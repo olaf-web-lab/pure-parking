@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ParkPulse TW</string>
+    <string name="title_activity_main">ParkPulse TW</string>
+    <string name="package_name">tw.parkpulse.app</string>
+    <string name="custom_url_scheme">tw.parkpulse.app</string>
+</resources>

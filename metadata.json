@@ -1,0 +1,6 @@
+{
+  "name": "ParkPulse TW",
+  "description": "Android-style Taiwan smart parking finder using Leaflet with NLSC basemaps and real-time Taiwan parking APIs.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

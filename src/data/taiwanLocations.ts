@@ -1,0 +1,382 @@
+import type { CityOption, LandmarkPreset } from '../types/parking';
+
+export const TAIWAN_CITIES: CityOption[] = [
+  { code: 'Taipei', nameZh: '台北市', center: { lat: 25.0478, lng: 121.517 } },
+  { code: 'NewTaipei', nameZh: '新北市', center: { lat: 25.0143, lng: 121.4637 } },
+  { code: 'Keelung', nameZh: '基隆市', center: { lat: 25.1322, lng: 121.7392 } },
+  { code: 'Taoyuan', nameZh: '桃園市', center: { lat: 24.9892, lng: 121.3135 } },
+  { code: 'Hsinchu', nameZh: '新竹市', center: { lat: 24.8016, lng: 120.9716 } },
+  { code: 'HsinchuCounty', nameZh: '新竹縣', center: { lat: 24.8268, lng: 121.0129 } },
+  { code: 'MiaoliCounty', nameZh: '苗栗縣', center: { lat: 24.5649, lng: 120.8207 } },
+  { code: 'Taichung', nameZh: '台中市', center: { lat: 24.1374, lng: 120.6869 } },
+  { code: 'ChanghuaCounty', nameZh: '彰化縣', center: { lat: 24.0755, lng: 120.5445 } },
+  { code: 'NantouCounty', nameZh: '南投縣', center: { lat: 23.9094, lng: 120.6844 } },
+  { code: 'YunlinCounty', nameZh: '雲林縣', center: { lat: 23.7092, lng: 120.5431 } },
+  { code: 'Chiayi', nameZh: '嘉義市', center: { lat: 23.4791, lng: 120.4411 } },
+  { code: 'ChiayiCounty', nameZh: '嘉義縣', center: { lat: 23.4588, lng: 120.2929 } },
+  { code: 'Tainan', nameZh: '台南市', center: { lat: 22.9971, lng: 120.2126 } },
+  { code: 'Kaohsiung', nameZh: '高雄市', center: { lat: 22.6396, lng: 120.3021 } },
+  { code: 'PingtungCounty', nameZh: '屏東縣', center: { lat: 22.6693, lng: 120.4862 } },
+  { code: 'YilanCounty', nameZh: '宜蘭縣', center: { lat: 24.7509, lng: 121.7582 } },
+  { code: 'HualienCounty', nameZh: '花蓮縣', center: { lat: 23.9933, lng: 121.6015 } },
+  { code: 'TaitungCounty', nameZh: '台東縣', center: { lat: 22.7583, lng: 121.1444 } },
+  { code: 'PenghuCounty', nameZh: '澎湖縣', center: { lat: 23.5711, lng: 119.5793 } },
+  { code: 'KinmenCounty', nameZh: '金門縣', center: { lat: 24.4493, lng: 118.3767 } },
+  { code: 'LienchiangCounty', nameZh: '連江縣', center: { lat: 26.1505, lng: 119.9499 } },
+];
+
+export const LANDMARK_PRESETS: LandmarkPreset[] = [
+  {
+    id: 'taipei-main',
+    label: '台北車站',
+    cityCode: 'Taipei',
+    lat: 25.0478,
+    lng: 121.517,
+  },
+  {
+    id: 'xinyi-101',
+    label: '信義台北101',
+    cityCode: 'Taipei',
+    lat: 25.0339,
+    lng: 121.5645,
+  },
+  {
+    id: 'banqiao',
+    label: '板橋車站',
+    cityCode: 'NewTaipei',
+    lat: 25.0143,
+    lng: 121.4637,
+  },
+  {
+    id: 'taoyuan-hsr',
+    label: '桃園青埔',
+    cityCode: 'Taoyuan',
+    lat: 25.013,
+    lng: 121.2146,
+  },
+  {
+    id: 'taichung-main',
+    label: '台中車站',
+    cityCode: 'Taichung',
+    lat: 24.1374,
+    lng: 120.6869,
+  },
+  {
+    id: 'tainan-main',
+    label: '台南車站',
+    cityCode: 'Tainan',
+    lat: 22.9971,
+    lng: 120.2126,
+  },
+  {
+    id: 'kaohsiung-arena',
+    label: '高雄巨蛋',
+    cityCode: 'Kaohsiung',
+    lat: 22.667,
+    lng: 120.3025,
+  },
+];
+
+export function formatDistance(meters: number): string {
+  if (meters < 1000) {
+    return `${meters} m`;
+  }
+  return `${(meters / 1000).toFixed(1)} km`;
+}
+
+export function inferNearestTaiwanCity(lat: number, lng: number): CityOption | null {
+  // Check if roughly inside Taiwan bounding box (including Penghu, Kinmen, and Lienchiang)
+  if (lat < 21.8 || lat > 26.4 || lng < 118.0 || lng > 122.1) {
+    return null;
+  }
+  let best = TAIWAN_CITIES[0];
+  let bestDist = Infinity;
+  for (const city of TAIWAN_CITIES) {
+    const dLat = lat - city.center.lat;
+    const dLng = lng - city.center.lng;
+    const d2 = dLat * dLat + dLng * dLng;
+    if (d2 < bestDist) {
+      bestDist = d2;
+      best = city;
+    }
+  }
+  return best;
+}
+
+export function formatUpdatedAt(raw: string | null | undefined): string | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+
+  // Taipei itaipeiparking returns local Taiwan time without offset, e.g. "2026-12-06 12:07" or "2026-12-06 12:02:04"
+  const localMatch = trimmed.match(
+    /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})[ T](\d{1,2}):(\d{2})(?::(\d{2}))?$/
+  );
+  let dateObj: Date;
+  let hasSeconds = false;
+
+  if (localMatch) {
+    const [, y, m, d, hh, mm, ss] = localMatch;
+    hasSeconds = Boolean(ss);
+    const isoTaipei = `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}T${hh.padStart(
+      2,
+      '0'
+    )}:${mm}:${ss ?? '00'}+08:00`;
+    dateObj = new Date(isoTaipei);
+  } else {
+    hasSeconds = /:\d{2}:\d{2}/.test(trimmed);
+    dateObj = new Date(trimmed);
+  }
+
+  if (Number.isNaN(dateObj.getTime())) {
+    return trimmed;
+  }
+
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'Asia/Taipei',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: hasSeconds ? '2-digit' : undefined,
+    hour12: false,
+  }).formatToParts(dateObj);
+
+  const getPart = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((p) => p.type === type)?.value ?? '';
+  const month = getPart('month');
+  const day = getPart('day');
+  const hour = getPart('hour') === '24' ? '00' : getPart('hour');
+  const minute = getPart('minute');
+  const second = getPart('second');
+
+  return hasSeconds
+    ? `${month}/${day} ${hour}:${minute}:${second}`
+    : `${month}/${day} ${hour}:${minute}`;
+}
+
+function normalizeDayAndTimeLabels(text: string): string {
+  return text
+    .replace(/週一[-~至]週五[，、, ]*(?:例假日及國定假日|國定例假日|假日)/g, '每日')
+    .replace(/週一[-~至]週日/g, '每日')
+    .replace(/週1[-~至]日/g, '每日')
+    .replace(/週一[-~至]週五/g, '週1-5')
+    .replace(/週一[-~至]週六/g, '週1-6')
+    .replace(/其餘時段\((?:含)?(?:國定)?例假日\)/g, '假日')
+    .replace(/(?:例假日及國定假日|國定例假日)/g, '假日')
+    .replace(/(週1-[56]|每日|平日|假日)(\d)/g, '$1 $2')
+    .replace(/(\d{1,2}:\d{2})\s*[~～-]\s*(\d{1,2}:\d{2})/g, '$1-$2')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+export function simplifyFareDescription(raw: string | null | undefined): string {
+  if (!raw) return '收費依現場公告';
+  const normalized = raw
+    .replace(/\r?\n+/g, ' ')
+    .replace(/（/g, '(')
+    .replace(/）/g, ')')
+    .replace(/：/g, ':')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!normalized) return '收費依現場公告';
+
+  // Case 1: Taipei on-street multi-vehicle comma-separated format
+  // e.g. "小車一般路邊計時40元，收費星期：週1-6,小車貨車計次30元，收費星期：週1-5,... (09:00-17:00)"
+  if (
+    /小車(?:一般|貨車|身障)|機車(?:一般|身障)|收費星期:/.test(normalized)
+  ) {
+    let working = normalized;
+    let trailingTime = '';
+    const timeMatch = working.match(/\(([^()]*\d{1,2}:\d{2}[^()]*)\)\s*$/);
+    if (timeMatch) {
+      trailingTime = `(${normalizeDayAndTimeLabels(timeMatch[1])})`;
+      working = working.slice(0, timeMatch.index).trim();
+    }
+
+    const segments = working
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+
+    const pickPrimarySegment = () => {
+      const carGeneral = segments.find((s) => /小車一般|汽車一般|小型車/.test(s));
+      if (carGeneral) return carGeneral;
+      const nonAnnouncementCar = segments.find(
+        (s) => !/機車/.test(s) && !/^依現場公告$/.test(s)
+      );
+      if (nonAnnouncementCar) return nonAnnouncementCar;
+      const nonAnnouncement = segments.find((s) => !/^依現場公告$/.test(s));
+      return nonAnnouncement ?? segments[0] ?? working;
+    };
+
+    let primary = pickPrimarySegment();
+    primary = primary
+      .replace(/^小車一般(?:路邊)?/, '')
+      .replace(/^小車貨車(?:路邊)?/, '貨車 ')
+      .replace(/^小車身障(?:路邊)?/, '身障 ')
+      .replace(/^小車(?:路邊)?/, '')
+      .replace(/^機車一般(?:路邊)?/, '機車 ')
+      .replace(/^機車身障(?:路邊)?/, '機車身障 ')
+      .replace(/路邊/g, '')
+      .replace(/計時(\d+(?:\.\d+)?元)/g, '$1/時')
+      .replace(/計次(\d+(?:\.\d+)?元)/g, '$1/次')
+      .replace(/[，,]?\s*收費星期:\s*/g, ' · ')
+      .trim();
+
+    primary = normalizeDayAndTimeLabels(primary)
+      .replace(/^·\s*/, '')
+      .replace(/\s*·\s*$/, '');
+
+    const combined = [primary, trailingTime].filter(Boolean).join(' ').trim();
+    if (combined) return combined;
+  }
+
+  let text = normalized;
+
+  // Case 2: Tiered 30-min progressive rates (New Taipei progressive segments)
+  // e.g. "30分鐘計費1次. 第1次該次20元/30分鐘,第2次該次30元/30分鐘, 第3次起每次60元/30分鐘 (...)"
+  text = text.replace(
+    /30分鐘計費1次[.,。]?\s*第1次該次(\d+)元\/30分鐘[,，\s]*第2次該次(\d+)元\/30分鐘[,，\s]*第3次起每次(\d+)元\/30分鐘/g,
+    '$1→$2→$3元/30分'
+  );
+
+  // Condense "二小時以內30元/時，超過二小時後40元/時" / "第1小時...第2小時起..."
+  text = text
+    .replace(/二小時以內(\d+元\/時)[，,、\s]*超過二小時後(\d+元\/時)/g, '2h內$1·超時$2')
+    .replace(/一小時以內(\d+元\/時)[，,、\s]*超過一小時後(\d+元\/時)/g, '1h內$1·超時$2');
+
+  // Remove trailing/embedded monthly pass & scooter clauses when primary hourly/per-use car rates exist
+  const hasCarHourlyOrPerUse =
+    /計時|計次|(?:\d+|元)\/(?:一?小時|半小時|30分鐘?|時|次)/.test(text);
+  if (hasCarHourlyOrPerUse) {
+    // Strip monthly pass block ("；月租..." / "，小型車-月租..." / ", 月租...")
+    const monthlySplit = text.split(
+      /[；;。.,，]\s*(?:(?:小型車|汽車|機車)[-\s]*)?(?:月租|季租|全日月票)/
+    );
+    if (monthlySplit[0] && /\d+(?:元|\/)/.test(monthlySplit[0])) {
+      text = monthlySplit[0];
+    }
+
+    // Strip scooter rates block ("；機車..." / "，機車-臨停..." / ", 機車...")
+    const scooterSplit = text.split(/[；;，,。]\s*(?:機車|大型重機|重型機車)(?![^(]*\))/);
+    if (scooterSplit[0] && /\d+(?:元|\/)/.test(scooterSplit[0])) {
+      text = scooterSplit[0];
+    }
+  }
+
+  // Strip verbose boilerplate phrases and vehicle prefixes
+  text = text
+    .replace(/一般小型車格\s*/g, '')
+    .replace(/(?:小型車|汽車)(?:\([^)]*大型重型機車[^)]*\))?[-:\s]*/g, '')
+    .replace(/\(含大型重型機車\)/g, '')
+    .replace(/^計時[:\s]*/g, '')
+    .replace(/臨停[:\s]*/g, '')
+    .replace(/[:\s]*計時(?=\s|$|\d|平|假|週)/g, ' ')
+    .replace(/(\d{1,2}:\d{2}\s*[~～-]\s*\d{1,2}:\d{2})收費\s*/g, '$1 ')
+    .replace(/[，,、]?(?:停車)?全程以半小時計(?:費)?/g, '')
+    .replace(/[，,、]?(?:停車)?未滿1小時以1小時計算/g, '')
+    .replace(/[，,、]?離場再停或隔日另計/g, '')
+    .replace(/\(隔日另計\)/g, '')
+    .replace(/每日(?:最高|收費)?上限(\d+元)/g, '上限$1/日')
+    .replace(/每小時(\d+元)/g, '$1/時')
+    .replace(/每半小時(\d+元)/g, '$1/30分')
+    .replace(/半小時(\d+元)/g, '$1/30分')
+    .replace(/每次(\d+元)/g, '$1/次')
+    .replace(/元\/一小時/g, '元/時')
+    .replace(/元\/小時/g, '元/時')
+    .replace(/元\/30分鐘/g, '元/30分')
+    .replace(/(\d+)\/(時|次)(?=[，,、\s]|$)/g, '$1元/$2')
+    .replace(/(\d+元\/(?:時|分|30分|次))\s*\((\d{2}-\d{2})\)/g, '$1($2)');
+
+  text = normalizeDayAndTimeLabels(text)
+    .replace(/^[，,、.;；:\s-]+|[，,、.;；:\s]+$/g, '')
+    .replace(/[，,]\s*(?=(?:平日|假日|週\d|每日|上限))/g, '、')
+    .replace(/、{2,}/g, '、')
+    .replace(/(\d+元\/(?:時|分|30分|次))\s+\((\d{2}-\d{2})\)/g, '$1($2)')
+    .trim();
+
+  return text || normalized;
+}
+
+export function extractHourlyFeeLabel(
+  raw: string | null | undefined,
+  spotName?: string
+): string | null {
+  if (!raw) return null;
+  let text = raw
+    .replace(/\r?\n+/g, ' ')
+    .replace(/[（]/g, '(')
+    .replace(/[）]/g, ')')
+    .replace(/：/g, ':')
+    .replace(/／/g, '/')
+    .replace(/,/g, '，')
+    .replace(/(\d)，(\d{3})/g, '$1$2')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!text) return null;
+  if (/^(?:暫)?免費(?:停車)?$/.test(text)) {
+    return '$0';
+  }
+
+  // Strip EV charging rates, monthly/seasonal passes, and daily caps
+  text = text
+    .replace(/[^；;。，元\n]*充電[^；;。，]*/g, ' ')
+    .replace(/[^；;。，元\n]*每度\s*\$?\d+[^；;。，]*/g, ' ')
+    .replace(/[^；;。，元\n]*[\d.]+\s*元\s*\/\s*分鐘[^；;。，]*/g, ' ')
+    .replace(/[^；;。，元\n]*(?:月租|月票|季租)[^；;。，]*/g, ' ')
+    .replace(/(?:當日|每日|12小時)?(?:連續停放)?(?:最高|收費)?上限\s*\$*\d+\s*元?(?:\/[天日])?/g, ' ');
+
+  // Strip motorcycle/scooter sections unless this lot itself is specifically for motorcycles
+  const isScooterLot = Boolean(spotName && /機車/.test(spotName) && !/汽車|小型車/.test(spotName));
+  if (!isScooterLot) {
+    text = text.replace(/(?:另?有)?(?:大型重機|重型機車|機車)(?!停車場)[^；;。]*/g, ' ');
+  }
+
+  text = text.replace(/\s+/g, ' ').trim();
+  if (!text) return null;
+
+  const isPlausibleFee = (n: number) => Number.isFinite(n) && n >= 5 && n <= 500;
+
+  // Scan candidate fee expressions in left-to-right order so the first car rate wins
+  const candidates: Array<{ index: number; hourlyAmount: number }> = [];
+
+  const collect = (regex: RegExp, multiplier: number) => {
+    for (const m of text.matchAll(regex)) {
+      const amount = Number(m[1]);
+      if (isPlausibleFee(amount)) {
+        candidates.push({
+          index: m.index ?? 0,
+          hourlyAmount: Math.round(amount * multiplier),
+        });
+      }
+    }
+  };
+
+  // Explicit half-hour rates (x2 -> hourly)
+  collect(/(?:NT)?\$?\s*(\d+)\s*元?\s*\/\s*(?:半小?時|30\s*分鐘?)/gi, 2);
+  collect(/(?:每半小?時|半小?時|每?30\s*分鐘?)\s*(?:收費)?[:：]?\s*(?:NT)?\$?\s*(\d+)\s*元?/gi, 2);
+
+  // Explicit 1-hour rates (x1)
+  collect(/(?:第[一1]小時|[一二12]小時以內)\s*(?:收費)?[:：]?\s*(?:NT)?\$?\s*(\d+)\s*元?/gi, 1);
+  collect(/(?:NT)?\$?\s*(\d+)\s*元?\s*\/\s*(?:[一1]?小?時|Hr?\b)/gi, 1);
+  collect(/(?:每小時|一小時)\s*(?:收費)?[:：]?\s*(?:NT)?\$?\s*(\d+)\s*元?/gi, 1);
+
+  if (candidates.length > 0) {
+    candidates.sort((a, b) => a.index - b.index);
+    return `$${candidates[0].hourlyAmount}`;
+  }
+
+  // Fallback for formats like "小型車計時80元" or "計時30元(以半小時計)"
+  const timedMatch = text.match(/(?:計時)\s*[:：]?\s*\$?\s*(\d+)\s*元?/);
+  if (timedMatch) {
+    const val = Number(timedMatch[1]);
+    if (isPlausibleFee(val)) {
+      return `$${val}`;
+    }
+  }
+
+  return null;
+}

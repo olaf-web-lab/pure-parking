@@ -1,0 +1,12 @@
+{
+	"appId": "tw.parkpulse.app",
+	"appName": "ParkPulse TW",
+	"webDir": "dist",
+	"server": {
+		"androidScheme": "https"
+	},
+	"android": {
+		"allowMixedContent": true,
+		"backgroundColor": "#ffffff"
+	}
+}
