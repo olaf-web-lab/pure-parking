@@ -35,7 +35,6 @@ const PURE_STATIC_CITY_SET = new Set([
   'YunlinCounty',
   'ChiayiCounty',
   'MiaoliCounty',
-  'PingtungCounty',
   'PenghuCounty',
   'KinmenCounty',
 ]);
@@ -681,8 +680,7 @@ export function ParkingMapView({
 
     const center = map.getCenter();
     const queryCity = inferNearestTaiwanCity(center.lat, center.lng)?.code ?? cityCode;
-    const targetIsStatic =
-      PURE_STATIC_CITY_SET.has(queryCity) || (queryCity === cityCode && dataMode === 'static');
+    const targetIsStatic = PURE_STATIC_CITY_SET.has(queryCity);
 
     if (!targetIsStatic && refreshRemaining <= 0) {
       onOpenAdModal();
@@ -722,11 +720,13 @@ export function ParkingMapView({
       maxLat: String(maxLat),
       minLng: String(minLng),
       maxLng: String(maxLng),
+      refresh: '1',
     });
 
     const runFetch = (attempt: number) => {
       fetch(apiUrl(`/api/parking/onstreet-stalls?${params.toString()}`), {
         signal: controller.signal,
+        cache: 'no-store',
         headers: { Accept: 'application/json' },
       })
         .then(async (resp) => {

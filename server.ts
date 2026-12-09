@@ -858,8 +858,10 @@ interface KhRawRoad {
 }
 
 let khLotsCache: CacheEntry<KhLotsSnapshot> | null = null;
+let khLotsLastGood: KhLotsSnapshot | null = null;
 let khLotsInFlight: Promise<KhLotsSnapshot> | null = null;
 let khSmartCache: CacheEntry<ParsedKhSmartStall[]> | null = null;
+let khSmartLastGood: ParsedKhSmartStall[] | null = null;
 let khSmartInFlight: Promise<ParsedKhSmartStall[]> | null = null;
 let khRoadMemoCache: CacheEntry<Map<string, string>> | null = null;
 let khRoadMemoInFlight: Promise<Map<string, string>> | null = null;
@@ -885,8 +887,8 @@ async function postKaohsiungJson(endpoint: string, timeoutMs = 15000): Promise<u
   return JSON.parse(rawText) as unknown;
 }
 
-async function fetchKaohsiungLots(): Promise<KhLotsSnapshot> {
-  if (khLotsCache && khLotsCache.expiresAt > Date.now()) {
+async function fetchKaohsiungLots(forceRefresh = false): Promise<KhLotsSnapshot> {
+  if (!forceRefresh && khLotsCache && khLotsCache.expiresAt > Date.now()) {
     return khLotsCache.data;
   }
   if (khLotsInFlight) {
@@ -894,7 +896,7 @@ async function fetchKaohsiungLots(): Promise<KhLotsSnapshot> {
   }
 
   khLotsInFlight = (async (): Promise<KhLotsSnapshot> => {
-    const payload = (await postKaohsiungJson('/ParkingLocation/ParkingLotPost', 12000)) as {
+    const payload = (await postKaohsiungJson('/ParkingLocation/ParkingLotPost', 15000)) as {
       parkingLots?: unknown;
     };
     const groups = Array.isArray(payload?.parkingLots) ? payload.parkingLots : [];
@@ -985,6 +987,7 @@ async function fetchKaohsiungLots(): Promise<KhLotsSnapshot> {
       fetchedAt: new Date().toISOString(),
     };
     if (snapshot.lots.length > 0) {
+      khLotsLastGood = snapshot;
       khLotsCache = {
         data: snapshot,
         expiresAt: Date.now() + 30 * 1000,
@@ -995,6 +998,11 @@ async function fetchKaohsiungLots(): Promise<KhLotsSnapshot> {
 
   try {
     return await khLotsInFlight;
+  } catch (err) {
+    if (khLotsLastGood) {
+      return khLotsLastGood;
+    }
+    throw err;
   } finally {
     khLotsInFlight = null;
   }
@@ -1048,8 +1056,10 @@ function formatKaohsiungTimestamp(dtRaw: unknown, tmRaw: unknown): string | null
   return null;
 }
 
-async function fetchKaohsiungSmartFacilities(): Promise<ParsedKhSmartStall[]> {
-  if (khSmartCache && khSmartCache.expiresAt > Date.now()) {
+async function fetchKaohsiungSmartFacilities(
+  forceRefresh = false
+): Promise<ParsedKhSmartStall[]> {
+  if (!forceRefresh && khSmartCache && khSmartCache.expiresAt > Date.now()) {
     return khSmartCache.data;
   }
   if (khSmartInFlight) {
@@ -1058,7 +1068,7 @@ async function fetchKaohsiungSmartFacilities(): Promise<ParsedKhSmartStall[]> {
 
   khSmartInFlight = (async (): Promise<ParsedKhSmartStall[]> => {
     const [payload, memoMap] = await Promise.all([
-      postKaohsiungJson('/ParkingLocation/SmartParkingFacilitiesPost', 15000),
+      postKaohsiungJson('/ParkingLocation/SmartParkingFacilitiesPost', 25000),
       fetchKaohsiungRoadMemoMap().catch(() => new Map<string, string>()),
     ]);
     const rawRows = Array.isArray(payload)
@@ -1119,6 +1129,7 @@ async function fetchKaohsiungSmartFacilities(): Promise<ParsedKhSmartStall[]> {
 
     const parsed = Array.from(byId.values());
     if (parsed.length > 0) {
+      khSmartLastGood = parsed;
       khSmartCache = {
         data: parsed,
         expiresAt: Date.now() + 45 * 1000,
@@ -1129,6 +1140,11 @@ async function fetchKaohsiungSmartFacilities(): Promise<ParsedKhSmartStall[]> {
 
   try {
     return await khSmartInFlight;
+  } catch (err) {
+    if (khSmartLastGood) {
+      return khSmartLastGood;
+    }
+    throw err;
   } finally {
     khSmartInFlight = null;
   }
@@ -5591,11 +5607,17 @@ async function startServer() {
     next();
   });
 
+  app.use('/api/parking', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
+
   app.get('/api/parking/nearest', async (req, res) => {
     const lat = Number(req.query.lat);
     const lng = Number(req.query.lng);
     const city = typeof req.query.city === 'string' ? req.query.city.trim() : 'Taipei';
     const filter = typeof req.query.filter === 'string' ? req.query.filter.trim() : 'all';
+    const forceRefresh = req.query.refresh === '1';
 
     if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lng) || lng < -180 || lng > 180) {
       res.status(400).json({ error: 'Invalid lat/lng coordinates.' });
@@ -6320,12 +6342,22 @@ async function startServer() {
 
     if (city === 'Kaohsiung') {
       try {
-        const [lotsSnapshot, smartStalls] = await Promise.all([
+        const [lotsResult, smartResult] = await Promise.allSettled([
           wantOffStreet
-            ? fetchKaohsiungLots()
+            ? fetchKaohsiungLots(forceRefresh)
             : Promise.resolve({ lots: [] as ParsedKhParkingLot[], fetchedAt: new Date().toISOString() }),
-          wantOnStreet ? fetchKaohsiungSmartFacilities() : Promise.resolve([]),
+          wantOnStreet ? fetchKaohsiungSmartFacilities(forceRefresh) : Promise.resolve([]),
         ]);
+
+        if (lotsResult.status === 'rejected' && smartResult.status === 'rejected') {
+          throw lotsResult.reason;
+        }
+
+        const lotsSnapshot =
+          lotsResult.status === 'fulfilled'
+            ? lotsResult.value
+            : { lots: [] as ParsedKhParkingLot[], fetchedAt: new Date().toISOString() };
+        const smartStalls = smartResult.status === 'fulfilled' ? smartResult.value : [];
 
         type KhMergedSpot = {
           id: string;
@@ -7858,6 +7890,7 @@ async function startServer() {
     const maxLat = Number(req.query.maxLat);
     const minLng = Number(req.query.minLng);
     const maxLng = Number(req.query.maxLng);
+    const forceRefresh = req.query.refresh === '1';
 
     if (!ALLOWED_CITIES.has(city)) {
       res.status(400).json({ error: 'Unsupported Taiwan city code.' });
@@ -8309,7 +8342,7 @@ async function startServer() {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
-        const smartStalls = await fetchKaohsiungSmartFacilities();
+        const smartStalls = await fetchKaohsiungSmartFacilities(forceRefresh);
 
         const candidates: Array<{ dist: number; stall: ParsedKhSmartStall }> = [];
         for (const stall of smartStalls) {
@@ -9300,6 +9333,169 @@ async function startServer() {
     }
   });
 
+  const reportRateLimits = new Map<string, number[]>();
+
+  app.post('/api/report', async (req, res) => {
+    const clientIp = String(req.ip || req.socket.remoteAddress || 'unknown');
+    const now = Date.now();
+    const recent = (reportRateLimits.get(clientIp) ?? []).filter((ts) => now - ts < 60_000);
+    if (recent.length >= 5) {
+      res.status(429).json({ error: '回報次數過於頻繁，請稍候再試。' });
+      return;
+    }
+    recent.push(now);
+    reportRateLimits.set(clientIp, recent);
+
+    const body = (req.body ?? {}) as {
+      category?: unknown;
+      description?: unknown;
+      contactInfo?: unknown;
+      cityName?: unknown;
+      cityCode?: unknown;
+      lat?: unknown;
+      lng?: unknown;
+      originLabel?: unknown;
+    };
+
+    const category =
+      typeof body.category === 'string' && body.category.trim()
+        ? body.category.replace(/[\r\n]+/g, ' ').trim().slice(0, 40)
+        : '其他問題';
+    const description =
+      typeof body.description === 'string' ? body.description.trim().slice(0, 2000) : '';
+    const contactInfo =
+      typeof body.contactInfo === 'string'
+        ? body.contactInfo.replace(/[\r\n]+/g, ' ').trim().slice(0, 120)
+        : '';
+
+    if (description.length < 4) {
+      res.status(400).json({ error: '請輸入至少 4 個字的問題描述。' });
+      return;
+    }
+
+    const cityName =
+      typeof body.cityName === 'string' ? body.cityName.replace(/[\r\n]+/g, ' ').trim().slice(0, 40) : '';
+    const cityCode =
+      typeof body.cityCode === 'string' ? body.cityCode.replace(/[\r\n]+/g, ' ').trim().slice(0, 40) : '';
+    const originLabel =
+      typeof body.originLabel === 'string' ? body.originLabel.replace(/[\r\n]+/g, ' ').trim().slice(0, 80) : '';
+    const lat = Number(body.lat);
+    const lng = Number(body.lng);
+    const coordText =
+      Number.isFinite(lat) && Number.isFinite(lng) ? `${lat.toFixed(5)}, ${lng.toFixed(5)}` : '未提供';
+
+    const issueTitle = `[問題回報] ${category}${cityName ? ` - ${cityName}` : ''}`;
+    const safeDesc = description.replace(/```/g, 'ˋˋˋ');
+    const issueBody = [
+      `### 問題類型`,
+      category,
+      '',
+      `### 問題描述`,
+      safeDesc,
+      '',
+      `### 環境與位置資訊`,
+      `- **縣市**：${cityName || '未知'}${cityCode ? ` (\`${cityCode}\`)` : ''}`,
+      `- **起點名稱**：${originLabel || '未指定'}`,
+      `- **地圖中心座標**：\`${coordText}\``,
+      `- **聯絡方式（選填）**：${contactInfo || '未提供'}`,
+      `- **回報時間**：${new Date().toISOString()}`,
+    ].join('\n');
+
+    const ghToken = process.env.GITHUB_TOKEN?.trim() || '';
+    const rawOwner = (process.env.GITHUB_OWNER?.trim() || '').replace(/^@/, '');
+    const rawRepo = (process.env.GITHUB_REPO?.trim() || '').replace(/\.git$/i, '');
+
+    let ghOwner = rawOwner;
+    let ghRepo = rawRepo;
+    const ownerUrlMatch = rawOwner.match(/github\.com\/([^/\s]+)(?:\/([^/\s]+))?/i);
+    if (ownerUrlMatch) {
+      ghOwner = ownerUrlMatch[1];
+      if (!ghRepo && ownerUrlMatch[2]) ghRepo = ownerUrlMatch[2].replace(/\.git$/i, '');
+    }
+    const repoUrlMatch = rawRepo.match(/github\.com\/([^/\s]+)\/([^/\s]+)/i);
+    if (repoUrlMatch) {
+      if (!ghOwner) ghOwner = repoUrlMatch[1];
+      ghRepo = repoUrlMatch[2].replace(/\.git$/i, '');
+    }
+
+    if (ghToken && ghOwner && ghRepo) {
+      const apiEndpoint = `https://api.github.com/repos/${encodeURIComponent(
+        ghOwner
+      )}/${encodeURIComponent(ghRepo)}/issues`;
+      const ghHeaders = {
+        Authorization: `Bearer ${ghToken}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'ParkPulseTW/1.0',
+        'Content-Type': 'application/json',
+      };
+
+      try {
+        let ghResp = await fetch(apiEndpoint, {
+          method: 'POST',
+          headers: ghHeaders,
+          body: JSON.stringify({
+            title: issueTitle,
+            body: issueBody,
+            labels: ['問題回報', category],
+          }),
+          signal: AbortSignal.timeout(12000),
+        });
+
+        // Some fine-grained PATs without label-creation rights return 422 if label doesn't exist yet
+        if (ghResp.status === 422) {
+          ghResp = await fetch(apiEndpoint, {
+            method: 'POST',
+            headers: ghHeaders,
+            body: JSON.stringify({
+              title: issueTitle,
+              body: issueBody,
+            }),
+            signal: AbortSignal.timeout(12000),
+          });
+        }
+
+        if (!ghResp.ok) {
+          const errText = await ghResp.text().catch(() => '');
+          console.error(`[ParkPulse] GitHub Issue API error (${ghResp.status}):`, errText.slice(0, 300));
+          res.status(502).json({ error: 'GitHub Issue 建立失敗，請稍後再試。' });
+          return;
+        }
+
+        const created = (await ghResp.json()) as { number?: number };
+        res.json({
+          ok: true,
+          createdIssue: true,
+          issueNumber: created.number ?? null,
+        });
+        return;
+      } catch (err) {
+        console.error('[ParkPulse] GitHub Issue creation failed:', err);
+        res.status(502).json({ error: '連線至 GitHub 服務失敗，請稍後再試。' });
+        return;
+      }
+    }
+
+    const publicRepoUrl = (process.env.GITHUB_PUBLIC_REPO_URL || '').trim().replace(/\/+$/, '');
+    if (/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(publicRepoUrl)) {
+      const issueUrl = `${publicRepoUrl}/issues/new?title=${encodeURIComponent(
+        issueTitle
+      )}&body=${encodeURIComponent(issueBody)}`;
+      res.json({
+        ok: true,
+        createdIssue: false,
+        issueUrl,
+        issueBody,
+      });
+      return;
+    }
+
+    res.status(503).json({
+      error:
+        '尚未完成 GitHub Issue 回報設定（請於伺服器環境變數設定 GITHUB_TOKEN、GITHUB_OWNER 與 GITHUB_REPO）。',
+    });
+  });
+
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'API endpoint not found.' });
   });
@@ -9307,8 +9503,21 @@ async function startServer() {
   if (process.env.NODE_ENV !== 'production') {
     const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
-      server: { middlewareMode: true },
+      server: { middlewareMode: true, hmr: false },
       appType: 'spa',
+      plugins: [
+        {
+          name: 'disable-hmr-client-ws',
+          transform(code, id) {
+            if (id.includes('vite/dist/client/client.mjs')) {
+              return code.replace(
+                /let wsTransport = createWebSocketModuleRunnerTransport\(\{[\s\S]*?pingInterval:\s*hmrTimeout\s*\}\);/,
+                'let wsTransport = { async connect() {}, async disconnect() {}, send() {} };'
+              );
+            }
+          },
+        },
+      ],
     });
     app.use(vite.middlewares);
   } else {

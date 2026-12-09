@@ -84,23 +84,120 @@ export function formatDistance(meters: number): string {
   return `${(meters / 1000).toFixed(1)} km`;
 }
 
+const CITY_BOUNDARY_ANCHORS: Array<{ code: string; lat: number; lng: number }> = [
+  // Taipei
+  { code: 'Taipei', lat: 25.0478, lng: 121.517 },
+  { code: 'Taipei', lat: 25.105, lng: 121.525 }, // 士林北投
+  { code: 'Taipei', lat: 25.065, lng: 121.595 }, // 內湖南港
+  { code: 'Taipei', lat: 24.993, lng: 121.565 }, // 文山木柵
+  // NewTaipei
+  { code: 'NewTaipei', lat: 25.0143, lng: 121.4637 },
+  { code: 'NewTaipei', lat: 25.172, lng: 121.445 }, // 淡水三芝
+  { code: 'NewTaipei', lat: 25.068, lng: 121.662 }, // 汐止
+  { code: 'NewTaipei', lat: 25.109, lng: 121.844 }, // 瑞芳貢寮
+  { code: 'NewTaipei', lat: 24.934, lng: 121.368 }, // 三峽鶯歌
+  { code: 'NewTaipei', lat: 24.967, lng: 121.542 }, // 新店
+  { code: 'NewTaipei', lat: 25.075, lng: 121.375 }, // 林口泰山
+  // Keelung
+  { code: 'Keelung', lat: 25.1322, lng: 121.7392 },
+  // Taoyuan
+  { code: 'Taoyuan', lat: 24.9892, lng: 121.3135 },
+  { code: 'Taoyuan', lat: 24.953, lng: 121.225 }, // 中壢平鎮
+  { code: 'Taoyuan', lat: 24.906, lng: 121.148 }, // 楊梅新屋
+  { code: 'Taoyuan', lat: 24.881, lng: 121.287 }, // 大溪龍潭
+  { code: 'Taoyuan', lat: 25.077, lng: 121.235 }, // 蘆竹大園
+  // Hsinchu / HsinchuCounty
+  { code: 'Hsinchu', lat: 24.8016, lng: 120.9716 },
+  { code: 'Hsinchu', lat: 24.782, lng: 120.922 }, // 香山
+  { code: 'HsinchuCounty', lat: 24.8268, lng: 121.0129 }, // 竹北
+  { code: 'HsinchuCounty', lat: 24.736, lng: 121.09 }, // 竹東橫山
+  { code: 'HsinchuCounty', lat: 24.896, lng: 121.045 }, // 新豐湖口
+  // MiaoliCounty
+  { code: 'MiaoliCounty', lat: 24.5649, lng: 120.8207 },
+  { code: 'MiaoliCounty', lat: 24.688, lng: 120.896 }, // 竹南頭份
+  { code: 'MiaoliCounty', lat: 24.442, lng: 120.654 }, // 苑裡通霄
+  // Taichung
+  { code: 'Taichung', lat: 24.1374, lng: 120.6869 },
+  { code: 'Taichung', lat: 24.252, lng: 120.716 }, // 豐原后里
+  { code: 'Taichung', lat: 24.265, lng: 120.574 }, // 清水梧棲沙鹿
+  { code: 'Taichung', lat: 24.348, lng: 120.623 }, // 大甲
+  { code: 'Taichung', lat: 24.106, lng: 120.692 }, // 大里霧峰
+  { code: 'Taichung', lat: 24.254, lng: 120.828 }, // 東勢新社
+  // ChanghuaCounty
+  { code: 'ChanghuaCounty', lat: 24.0755, lng: 120.5445 },
+  { code: 'ChanghuaCounty', lat: 23.959, lng: 120.573 }, // 員林
+  { code: 'ChanghuaCounty', lat: 24.057, lng: 120.435 }, // 鹿港
+  { code: 'ChanghuaCounty', lat: 23.854, lng: 120.491 }, // 北斗二林
+  // NantouCounty
+  { code: 'NantouCounty', lat: 23.9094, lng: 120.6844 },
+  { code: 'NantouCounty', lat: 23.966, lng: 120.967 }, // 埔里日月潭
+  { code: 'NantouCounty', lat: 23.758, lng: 120.684 }, // 竹山
+  // YunlinCounty
+  { code: 'YunlinCounty', lat: 23.7092, lng: 120.5431 },
+  { code: 'YunlinCounty', lat: 23.708, lng: 120.431 }, // 虎尾
+  { code: 'YunlinCounty', lat: 23.568, lng: 120.302 }, // 北港
+  { code: 'YunlinCounty', lat: 23.799, lng: 120.258 }, // 麥寮
+  // Chiayi / ChiayiCounty
+  { code: 'Chiayi', lat: 23.4791, lng: 120.4411 },
+  { code: 'ChiayiCounty', lat: 23.4588, lng: 120.2929 },
+  { code: 'ChiayiCounty', lat: 23.556, lng: 120.429 }, // 民雄大林
+  { code: 'ChiayiCounty', lat: 23.454, lng: 120.242 }, // 朴子布袋
+  { code: 'ChiayiCounty', lat: 23.452, lng: 120.556 }, // 中埔竹崎
+  // Tainan
+  { code: 'Tainan', lat: 22.9971, lng: 120.2126 },
+  { code: 'Tainan', lat: 23.132, lng: 120.296 }, // 善化新市
+  { code: 'Tainan', lat: 23.31, lng: 120.316 }, // 新營
+  { code: 'Tainan', lat: 22.948, lng: 120.273 }, // 仁德歸仁
+  // Kaohsiung
+  { code: 'Kaohsiung', lat: 22.6396, lng: 120.3021 }, // 高雄車站/市區
+  { code: 'Kaohsiung', lat: 22.687, lng: 120.308 }, // 左營楠梓
+  { code: 'Kaohsiung', lat: 22.796, lng: 120.295 }, // 岡山橋頭
+  { code: 'Kaohsiung', lat: 22.856, lng: 120.261 }, // 路竹湖內
+  { code: 'Kaohsiung', lat: 22.626, lng: 120.357 }, // 鳳山
+  { code: 'Kaohsiung', lat: 22.605, lng: 120.395 }, // 大寮
+  { code: 'Kaohsiung', lat: 22.566, lng: 120.356 }, // 小港
+  { code: 'Kaohsiung', lat: 22.501, lng: 120.395 }, // 林園
+  { code: 'Kaohsiung', lat: 22.704, lng: 120.377 }, // 仁武鳥松大社
+  { code: 'Kaohsiung', lat: 22.888, lng: 120.482 }, // 旗山美濃
+  // PingtungCounty
+  { code: 'PingtungCounty', lat: 22.6693, lng: 120.4862 },
+  { code: 'PingtungCounty', lat: 22.551, lng: 120.543 }, // 潮州
+  { code: 'PingtungCounty', lat: 22.465, lng: 120.449 }, // 東港
+  { code: 'PingtungCounty', lat: 22.004, lng: 120.744 }, // 恆春
+  // YilanCounty
+  { code: 'YilanCounty', lat: 24.7509, lng: 121.7582 },
+  { code: 'YilanCounty', lat: 24.677, lng: 121.767 }, // 羅東
+  { code: 'YilanCounty', lat: 24.828, lng: 121.771 }, // 礁溪頭城
+  { code: 'YilanCounty', lat: 24.596, lng: 121.849 }, // 蘇澳
+  // HualienCounty
+  { code: 'HualienCounty', lat: 23.9933, lng: 121.6015 },
+  { code: 'HualienCounty', lat: 23.332, lng: 121.316 }, // 玉里
+  // TaitungCounty
+  { code: 'TaitungCounty', lat: 22.7583, lng: 121.1444 },
+  { code: 'TaitungCounty', lat: 23.123, lng: 121.219 }, // 池上關山
+  // Offshore islands
+  { code: 'PenghuCounty', lat: 23.5711, lng: 119.5793 },
+  { code: 'KinmenCounty', lat: 24.4493, lng: 118.3767 },
+  { code: 'LienchiangCounty', lat: 26.1505, lng: 119.9499 },
+];
+
 export function inferNearestTaiwanCity(lat: number, lng: number): CityOption | null {
   // Check if roughly inside Taiwan bounding box (including Penghu, Kinmen, and Lienchiang)
   if (lat < 21.8 || lat > 26.4 || lng < 118.0 || lng > 122.1) {
     return null;
   }
-  let best = TAIWAN_CITIES[0];
+  let bestCode = TAIWAN_CITIES[0].code;
   let bestDist = Infinity;
-  for (const city of TAIWAN_CITIES) {
-    const dLat = lat - city.center.lat;
-    const dLng = lng - city.center.lng;
+  for (const anchor of CITY_BOUNDARY_ANCHORS) {
+    const dLat = lat - anchor.lat;
+    const dLng = lng - anchor.lng;
     const d2 = dLat * dLat + dLng * dLng;
     if (d2 < bestDist) {
       bestDist = d2;
-      best = city;
+      bestCode = anchor.code;
     }
   }
-  return best;
+  return TAIWAN_CITIES.find((c) => c.code === bestCode) ?? TAIWAN_CITIES[0];
 }
 
 export function formatUpdatedAt(raw: string | null | undefined): string | null {

@@ -12074,6 +12074,257 @@ var CapacitorHttpPluginWeb = class extends WebPlugin {
 	}
 };
 registerPlugin("CapacitorHttp", { web: () => new CapacitorHttpPluginWeb() });
+// node_modules/@capacitor-community/admob/dist/esm/definitions.js
+var MaxAdContentRating;
+(function(MaxAdContentRating) {
+	/**
+	* Content suitable for general audiences, including families.
+	*/
+	MaxAdContentRating["General"] = "General";
+	/**
+	* Content suitable for most audiences with parental guidance.
+	*/
+	MaxAdContentRating["ParentalGuidance"] = "ParentalGuidance";
+	/**
+	* Content suitable for teen and older audiences.
+	*/
+	MaxAdContentRating["Teen"] = "Teen";
+	/**
+	* Content suitable only for mature audiences.
+	*/
+	MaxAdContentRating["MatureAudience"] = "MatureAudience";
+})(MaxAdContentRating || (MaxAdContentRating = {}));
+// node_modules/@capacitor-community/admob/dist/esm/banner/banner-ad-plugin-events.enum.js
+var BannerAdPluginEvents;
+(function(BannerAdPluginEvents) {
+	BannerAdPluginEvents["SizeChanged"] = "bannerAdSizeChanged";
+	BannerAdPluginEvents["Loaded"] = "bannerAdLoaded";
+	BannerAdPluginEvents["FailedToLoad"] = "bannerAdFailedToLoad";
+	/**
+	* Open "Adsense" Event after user click banner
+	*/
+	BannerAdPluginEvents["Opened"] = "bannerAdOpened";
+	/**
+	* Close "Adsense" Event after user click banner
+	*/
+	BannerAdPluginEvents["Closed"] = "bannerAdClosed";
+	/**
+	* Similarly, this method should be called when an impression is recorded for the ad by the mediated SDK.
+	*/
+	BannerAdPluginEvents["AdImpression"] = "bannerAdImpression";
+})(BannerAdPluginEvents || (BannerAdPluginEvents = {}));
+// node_modules/@capacitor-community/admob/dist/esm/banner/banner-ad-position.enum.js
+/**
+* @see https://developer.android.com/reference/android/widget/LinearLayout#attr_android:gravity
+*/
+var BannerAdPosition;
+(function(BannerAdPosition) {
+	/**
+	* Banner position be top-center
+	*/
+	BannerAdPosition["TOP_CENTER"] = "TOP_CENTER";
+	/**
+	* Banner position be center
+	*/
+	BannerAdPosition["CENTER"] = "CENTER";
+	/**
+	* Banner position be bottom-center(default)
+	*/
+	BannerAdPosition["BOTTOM_CENTER"] = "BOTTOM_CENTER";
+})(BannerAdPosition || (BannerAdPosition = {}));
+// node_modules/@capacitor-community/admob/dist/esm/banner/banner-ad-size.enum.js
+/**
+*  For more information:
+*  https://developers.google.com/admob/ios/banner#banner_sizes
+*  https://developers.google.com/android/reference/com/google/android/gms/ads/AdSize
+*
+* */
+var BannerAdSize;
+(function(BannerAdSize) {
+	/**
+	* Mobile Marketing Association (MMA)
+	* banner ad size (320x50 density-independent pixels).
+	*/
+	BannerAdSize["BANNER"] = "BANNER";
+	/**
+	* Interactive Advertising Bureau (IAB)
+	* full banner ad size (468x60 density-independent pixels).
+	*/
+	BannerAdSize["FULL_BANNER"] = "FULL_BANNER";
+	/**
+	* Large banner ad size (320x100 density-independent pixels).
+	*/
+	BannerAdSize["LARGE_BANNER"] = "LARGE_BANNER";
+	/**
+	* Interactive Advertising Bureau (IAB)
+	* medium rectangle ad size (300x250 density-independent pixels).
+	*/
+	BannerAdSize["MEDIUM_RECTANGLE"] = "MEDIUM_RECTANGLE";
+	/**
+	* Interactive Advertising Bureau (IAB)
+	* leaderboard ad size (728x90 density-independent pixels).
+	*/
+	BannerAdSize["LEADERBOARD"] = "LEADERBOARD";
+	/**
+	* A dynamically sized banner that is full-width and auto-height.
+	*/
+	BannerAdSize["ADAPTIVE_BANNER"] = "ADAPTIVE_BANNER";
+	/**
+	* @deprecated
+	* Will be removed in next AdMob versions use `ADAPTIVE_BANNER`
+	* Screen width x 32|50|90
+	*/
+	BannerAdSize["SMART_BANNER"] = "SMART_BANNER";
+})(BannerAdSize || (BannerAdSize = {}));
+// node_modules/@capacitor-community/admob/dist/esm/interstitial/interstitial-ad-plugin-events.enum.js
+var InterstitialAdPluginEvents;
+(function(InterstitialAdPluginEvents) {
+	/**
+	* Emits after trying to prepare and Interstitial, when it is loaded and ready to be show
+	*/
+	InterstitialAdPluginEvents["Loaded"] = "interstitialAdLoaded";
+	/**
+	* Emits after trying to prepare and Interstitial, when it could not be loaded
+	*/
+	InterstitialAdPluginEvents["FailedToLoad"] = "interstitialAdFailedToLoad";
+	/**
+	* Emits when the Interstitial ad is visible to the user
+	*/
+	InterstitialAdPluginEvents["Showed"] = "interstitialAdShowed";
+	/**
+	* Emits when the Interstitial ad is failed to show
+	*/
+	InterstitialAdPluginEvents["FailedToShow"] = "interstitialAdFailedToShow";
+	/**
+	* Emits when the Interstitial ad is not visible to the user anymore.
+	*/
+	InterstitialAdPluginEvents["Dismissed"] = "interstitialAdDismissed";
+})(InterstitialAdPluginEvents || (InterstitialAdPluginEvents = {}));
+// node_modules/@capacitor-community/admob/dist/esm/reward-interstitial/reward-interstitial-ad-plugin-events.enum.js
+var RewardInterstitialAdPluginEvents;
+(function(RewardInterstitialAdPluginEvents) {
+	/**
+	* Emits after trying to prepare a RewardAd and the Video is loaded and ready to be show
+	*/
+	RewardInterstitialAdPluginEvents["Loaded"] = "onRewardedInterstitialAdLoaded";
+	/**
+	* Emits after trying to prepare a RewardAd when it could not be loaded
+	*/
+	RewardInterstitialAdPluginEvents["FailedToLoad"] = "onRewardedInterstitialAdFailedToLoad";
+	/**
+	* Emits when the AdReward video is visible to the user
+	*/
+	RewardInterstitialAdPluginEvents["Showed"] = "onRewardedInterstitialAdShowed";
+	/**
+	* Emits when the AdReward video is failed to show
+	*/
+	RewardInterstitialAdPluginEvents["FailedToShow"] = "onRewardedInterstitialAdFailedToShow";
+	/**
+	* Emits when the AdReward video is not visible to the user anymore.
+	*
+	* **Important**: This has nothing to do with the reward it self. This event
+	* will emits in this two cases:
+	* 1. The user starts the video ad but close it before the reward emit.
+	* 2. The user start the video and see it until end, then gets the reward
+	* and after that the ad is closed.
+	*/
+	RewardInterstitialAdPluginEvents["Dismissed"] = "onRewardedInterstitialAdDismissed";
+	/**
+	* Emits when user get rewarded from AdReward
+	*/
+	RewardInterstitialAdPluginEvents["Rewarded"] = "onRewardedInterstitialAdReward";
+})(RewardInterstitialAdPluginEvents || (RewardInterstitialAdPluginEvents = {}));
+// node_modules/@capacitor-community/admob/dist/esm/reward/reward-ad-plugin-events.enum.js
+var RewardAdPluginEvents;
+(function(RewardAdPluginEvents) {
+	/**
+	* Emits after trying to prepare a RewardAd and the Video is loaded and ready to be show
+	*/
+	RewardAdPluginEvents["Loaded"] = "onRewardedVideoAdLoaded";
+	/**
+	* Emits after trying to prepare a RewardAd when it could not be loaded
+	*/
+	RewardAdPluginEvents["FailedToLoad"] = "onRewardedVideoAdFailedToLoad";
+	/**
+	* Emits when the AdReward video is visible to the user
+	*/
+	RewardAdPluginEvents["Showed"] = "onRewardedVideoAdShowed";
+	/**
+	* Emits when the AdReward video is failed to show
+	*/
+	RewardAdPluginEvents["FailedToShow"] = "onRewardedVideoAdFailedToShow";
+	/**
+	* Emits when the AdReward video is not visible to the user anymore.
+	*
+	* **Important**: This has nothing to do with the reward it self. This event
+	* will emits in this two cases:
+	* 1. The user starts the video ad but close it before the reward emit.
+	* 2. The user start the video and see it until end, then gets the reward
+	* and after that the ad is closed.
+	*/
+	RewardAdPluginEvents["Dismissed"] = "onRewardedVideoAdDismissed";
+	/**
+	* Emits when user get rewarded from AdReward
+	*/
+	RewardAdPluginEvents["Rewarded"] = "onRewardedVideoAdReward";
+})(RewardAdPluginEvents || (RewardAdPluginEvents = {}));
+// node_modules/@capacitor-community/admob/dist/esm/consent/consent-status.enum.js
+/**
+*  For more information:
+*  https://developers.google.com/admob/unity/reference/namespace/google-mobile-ads/ump/api#consentstatus
+*
+* */
+var AdmobConsentStatus;
+(function(AdmobConsentStatus) {
+	/**
+	* User consent not required.
+	*/
+	AdmobConsentStatus["NOT_REQUIRED"] = "NOT_REQUIRED";
+	/**
+	* User consent already obtained.
+	*/
+	AdmobConsentStatus["OBTAINED"] = "OBTAINED";
+	/**
+	* User consent required but not yet obtained.
+	*/
+	AdmobConsentStatus["REQUIRED"] = "REQUIRED";
+	/**
+	* Unknown consent status, AdsConsent.requestInfoUpdate needs to be called to update it.
+	*/
+	AdmobConsentStatus["UNKNOWN"] = "UNKNOWN";
+})(AdmobConsentStatus || (AdmobConsentStatus = {}));
+// node_modules/@capacitor-community/admob/dist/esm/consent/consent-debug-geography.enum.js
+/**
+*  For more information:
+*  https://developers.google.com/admob/unity/reference/namespace/google-mobile-ads/ump/api#debuggeography
+*
+* */
+var AdmobConsentDebugGeography;
+(function(AdmobConsentDebugGeography) {
+	/**
+	* Debug geography disabled.
+	*/
+	AdmobConsentDebugGeography[AdmobConsentDebugGeography["DISABLED"] = 0] = "DISABLED";
+	/**
+	* Geography appears as in EEA for debug devices.
+	*/
+	AdmobConsentDebugGeography[AdmobConsentDebugGeography["EEA"] = 1] = "EEA";
+	/**
+	* Geography appears as not in EEA for debug devices.
+	* @deprecated
+	*/
+	AdmobConsentDebugGeography[AdmobConsentDebugGeography["NOT_EEA"] = 2] = "NOT_EEA";
+	/**
+	* Geography appears as in regulated US state for debug devices.
+	*/
+	AdmobConsentDebugGeography[AdmobConsentDebugGeography["US"] = 3] = "US";
+	/**
+	* Geography appears as OTHER state for debug devices.
+	*/
+	AdmobConsentDebugGeography[AdmobConsentDebugGeography["OTHER"] = 4] = "OTHER";
+})(AdmobConsentDebugGeography || (AdmobConsentDebugGeography = {}));
+// node_modules/@capacitor-community/admob/dist/esm/index.js
+var AdMob = registerPlugin("AdMob", { web: () => __vitePreload(() => import("./web-B0yIegIt.js").then((m) => new m.AdMobWeb()), []) });
 // src/lib/api.ts
 var DEFAULT_NATIVE_API_BASE_URL = "https://ais-pre-msl54kux4ejrgf2xtoqdgc-131589036474.asia-east1.run.app";
 function isCapacitorNative() {
@@ -12088,6 +12339,8 @@ function isStandalonePwa() {
 	return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
 }
 function getApiBaseUrl() {
+	const configured = "none".trim();
+	if (/^https?:\/\//i.test(configured)) return configured.replace(/\/+$/, "");
 	if (isCapacitorNative()) return DEFAULT_NATIVE_API_BASE_URL;
 	return "";
 }
@@ -12095,6 +12348,79 @@ function apiUrl(path) {
 	const normalized = path.startsWith("/") ? path : `/${path}`;
 	const base = getApiBaseUrl();
 	return base ? `${base}${normalized}` : normalized;
+}
+// src/lib/admob.ts
+var DEFAULT_REWARDED_AD_UNIT_ID = "ca-app-pub-2119560105676936/8121919513";
+function resolveRewardedAdUnitId() {
+	return DEFAULT_REWARDED_AD_UNIT_ID;
+}
+var ADMOB_REWARDED_AD_UNIT_ID = resolveRewardedAdUnitId();
+function isAdMobTestingMode() {
+	return false;
+}
+var initPromise = null;
+async function ensureAdMobInitialized() {
+	if (!isCapacitorNative()) return;
+	if (initPromise) return initPromise;
+	initPromise = (async () => {
+		const testing = isAdMobTestingMode();
+		await AdMob.initialize(testing ? { initializeForTesting: true } : {});
+		try {
+			const consentInfo = await AdMob.requestConsentInfo();
+			if (consentInfo.isConsentFormAvailable && consentInfo.status === AdmobConsentStatus.REQUIRED) await AdMob.showConsentForm();
+		} catch {}
+	})().catch((err) => {
+		initPromise = null;
+		throw err;
+	});
+	return initPromise;
+}
+async function showNativeRewardedAd() {
+	if (!isCapacitorNative()) throw new Error("原生 AdMob 僅支援在 Android / iOS App 中播放。");
+	await ensureAdMobInitialized();
+	const handles = [];
+	let earnedReward = false;
+	let settled = false;
+	try {
+		return await new Promise((resolve, reject) => {
+			const finish = (fn) => {
+				if (settled) return;
+				settled = true;
+				fn();
+			};
+			const setupAndShow = async () => {
+				handles.push(await AdMob.addListener(RewardAdPluginEvents.Rewarded, () => {
+					earnedReward = true;
+				}));
+				handles.push(await AdMob.addListener(RewardAdPluginEvents.Dismissed, () => {
+					finish(() => resolve({
+						rewarded: earnedReward,
+						cancelled: !earnedReward
+					}));
+				}));
+				handles.push(await AdMob.addListener(RewardAdPluginEvents.FailedToShow, (err) => {
+					const msg = err?.message ? `廣告播放失敗（${err.message}）` : "廣告播放失敗，請稍後再試。";
+					finish(() => reject(new Error(msg)));
+				}));
+				await AdMob.prepareRewardVideoAd({
+					adId: ADMOB_REWARDED_AD_UNIT_ID,
+					isTesting: isAdMobTestingMode()
+				});
+				await AdMob.showRewardVideoAd().then(() => {
+					earnedReward = true;
+				}).catch((err) => {
+					const msg = err instanceof Error && err.message ? err.message : "無法啟動獎勵式廣告，請稍後再試。";
+					finish(() => reject(new Error(msg)));
+				});
+			};
+			setupAndShow().catch((err) => {
+				const msg = err instanceof Error && err.message ? err.message : "廣告載入失敗，請檢查網路連線後重試。";
+				finish(() => reject(new Error(msg)));
+			});
+		});
+	} finally {
+		await Promise.allSettled(handles.map((h) => h.remove()));
+	}
 }
 // node_modules/lucide-react/dist/esm/shared/src/utils.js
 /**
@@ -12337,6 +12663,34 @@ var ChevronUp = createLucideIcon("chevron-up", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var CircleAlert = createLucideIcon("circle-alert", [
+	["circle", {
+		cx: "12",
+		cy: "12",
+		r: "10",
+		key: "1mglay"
+	}],
+	["line", {
+		x1: "12",
+		x2: "12",
+		y1: "8",
+		y2: "12",
+		key: "1pkeuh"
+	}],
+	["line", {
+		x1: "12",
+		x2: "12.01",
+		y1: "16",
+		y2: "16",
+		key: "4dfq90"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CircleCheck = createLucideIcon("circle-check", [["circle", {
 	cx: "12",
 	cy: "12",
@@ -12375,6 +12729,24 @@ var Clock = createLucideIcon("clock", [["path", {
 	cy: "12",
 	r: "10",
 	key: "1mglay"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Copy = createLucideIcon("copy", [["rect", {
+	width: "14",
+	height: "14",
+	x: "8",
+	y: "8",
+	rx: "2",
+	ry: "2",
+	key: "17jyea"
+}], ["path", {
+	d: "M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2",
+	key: "zix9uf"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -12520,6 +12892,16 @@ var Layers = createLucideIcon("layers", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var LoaderCircle = createLucideIcon("loader-circle", [["path", {
+	d: "M21 12a9 9 0 1 1-6.219-8.56",
+	key: "13zald"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var LocateFixed = createLucideIcon("locate-fixed", [
 	["line", {
 		x1: "2",
@@ -12599,6 +12981,26 @@ var Maximize2 = createLucideIcon("maximize-2", [
 	["path", {
 		d: "M9 21H3v-6",
 		key: "wtvkvv"
+	}]
+]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var MessageSquareWarning = createLucideIcon("message-square-warning", [
+	["path", {
+		d: "M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z",
+		key: "18887p"
+	}],
+	["path", {
+		d: "M12 15h.01",
+		key: "q59x07"
+	}],
+	["path", {
+		d: "M12 7v4",
+		key: "xawao1"
 	}]
 ]);
 /**
@@ -12717,6 +13119,19 @@ var RotateCcw = createLucideIcon("rotate-ccw", [["path", {
 }], ["path", {
 	d: "M3 3v5h5",
 	key: "1xhq8a"
+}]]);
+/**
+* @license lucide-react v0.546.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Send = createLucideIcon("send", [["path", {
+	d: "M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z",
+	key: "1ffxy3"
+}], ["path", {
+	d: "m21.854 2.147-10.94 10.939",
+	key: "12cjpa"
 }]]);
 /**
 * @license lucide-react v0.546.0 - ISC
@@ -12976,10 +13391,46 @@ var import_jsx_runtime = (/* @__PURE__ */ __commonJSMin(((exports, module) => {
 })))();
 var AD_DURATION_SECONDS = 5;
 function AdMobRewardedModal({ isOpen, onClose, onRewardEarned }) {
+	const isNative = isCapacitorNative();
 	const [secondsLeft, setSecondsLeft] = (0, import_react.useState)(AD_DURATION_SECONDS);
 	const [confirmEarlyExit, setConfirmEarlyExit] = (0, import_react.useState)(false);
+	const [nativeState, setNativeState] = (0, import_react.useState)("loading");
+	const [nativeError, setNativeError] = (0, import_react.useState)(null);
+	const [nativeAttempt, setNativeAttempt] = (0, import_react.useState)(0);
+	const triggerNativeAd = (0, import_react.useCallback)(async (isDisposed) => {
+		setNativeState("loading");
+		setNativeError(null);
+		try {
+			const outcome = await showNativeRewardedAd();
+			if (isDisposed()) return;
+			if (outcome.rewarded) {
+				onRewardEarned();
+				onClose();
+				return;
+			}
+			setNativeState("cancelled");
+		} catch (err) {
+			if (isDisposed()) return;
+			const message = err instanceof Error && err.message ? err.message : "無法載入 Google AdMob 廣告，請確認網路連線後再試。";
+			setNativeError(message);
+			setNativeState("error");
+		}
+	}, [onClose, onRewardEarned]);
 	(0, import_react.useEffect)(() => {
-		if (!isOpen) return;
+		if (!isOpen || !isNative) return;
+		let disposed = false;
+		triggerNativeAd(() => disposed);
+		return () => {
+			disposed = true;
+		};
+	}, [
+		isOpen,
+		isNative,
+		nativeAttempt,
+		triggerNativeAd
+	]);
+	(0, import_react.useEffect)(() => {
+		if (!isOpen || isNative) return;
 		setSecondsLeft(AD_DURATION_SECONDS);
 		setConfirmEarlyExit(false);
 		const timer = window.setInterval(() => {
@@ -12992,8 +13443,84 @@ function AdMobRewardedModal({ isOpen, onClose, onRewardEarned }) {
 			});
 		}, 1e3);
 		return () => window.clearInterval(timer);
-	}, [isOpen]);
+	}, [isOpen, isNative]);
 	if (!isOpen) return null;
+	if (isNative) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-labelledby": "admob-reward-title",
+		className: "absolute inset-0 z-[1300] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "w-full max-w-sm bg-slate-900 text-white rounded-3xl border border-slate-700 shadow-2xl overflow-hidden flex flex-col",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "px-4 py-3 bg-slate-800/80 border-b border-slate-700 flex items-center justify-between gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-bold shrink-0",
+						children: "AD"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						id: "admob-reward-title",
+						className: "text-xs font-semibold text-slate-200 truncate",
+						children: "Google AdMob 獎勵式廣告"
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": "關閉廣告視窗",
+					className: "w-8 h-8 rounded-xl bg-slate-700/80 hover:bg-slate-600 text-slate-200 inline-flex items-center justify-center cursor-pointer shrink-0",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4 h-4" })
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "p-5 space-y-4 text-center",
+				children: nativeState === "loading" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "py-4 space-y-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-9 h-9 mx-auto text-[#1A73E8] animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm font-bold text-white",
+							children: "正在載入獎勵式廣告…"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-slate-300",
+							children: "完整觀看廣告後，將自動重置 10 次即時車位重新整理額度。"
+						})]
+					})]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "space-y-4",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "w-6 h-6 text-amber-300" })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "space-y-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm font-bold text-white",
+								children: nativeState === "cancelled" ? "尚未完成觀看廣告" : "廣告暫時無法載入"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-slate-300 leading-relaxed",
+								children: nativeState === "cancelled" ? "需要完整觀看 Google AdMob 獎勵式廣告，才能重置 10 次重新整理次數。" : nativeError || "請確認網路連線正常後再試一次。"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-center gap-2 pt-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: onClose,
+								className: "flex-1 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer transition-colors",
+								children: "取消"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								onClick: () => setNativeAttempt((n) => n + 1),
+								className: "flex-[2] h-10 px-4 rounded-xl bg-[#0F9D58] hover:bg-emerald-600 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: nativeState === "cancelled" ? "重新觀看廣告" : "重新載入廣告" })]
+							})]
+						})
+					]
+				})
+			})]
+		})
+	});
 	const isCompleted = secondsLeft === 0;
 	const progressPct = Math.round((AD_DURATION_SECONDS - secondsLeft) / AD_DURATION_SECONDS * 100);
 	function handleAttemptClose() {
@@ -13021,7 +13548,7 @@ function AdMobRewardedModal({ isOpen, onClose, onRewardEarned }) {
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
 						id: "admob-reward-title",
 						className: "text-xs font-semibold text-slate-200 truncate",
-						children: "Google AdMob 獎勵式廣告（測試預覽）"
+						children: "Google AdMob 獎勵式廣告（網頁預覽）"
 					})]
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
@@ -13051,9 +13578,9 @@ function AdMobRewardedModal({ isOpen, onClose, onRewardEarned }) {
 								className: "text-xs text-blue-100 leading-relaxed",
 								children: isCompleted ? "感謝觀看！點擊下方按鈕即可立即重置 10 次地圖重新整理額度。" : "完整觀看 5 秒後即可免費重置 10 次即時車位重新整理次數。"
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 								className: "text-[10px] font-mono text-white/75 pt-1",
-								children: "Test Unit: ca-app-pub-3940256099942544/5224354917"
+								children: ["Android Ad Unit: ", ADMOB_REWARDED_AD_UNIT_ID]
 							})
 						]
 					}),
@@ -13437,20 +13964,402 @@ function formatDistance(meters) {
 	if (meters < 1e3) return `${meters} m`;
 	return `${(meters / 1e3).toFixed(1)} km`;
 }
+var CITY_BOUNDARY_ANCHORS = [
+	{
+		code: "Taipei",
+		lat: 25.0478,
+		lng: 121.517
+	},
+	{
+		code: "Taipei",
+		lat: 25.105,
+		lng: 121.525
+	},
+	{
+		code: "Taipei",
+		lat: 25.065,
+		lng: 121.595
+	},
+	{
+		code: "Taipei",
+		lat: 24.993,
+		lng: 121.565
+	},
+	{
+		code: "NewTaipei",
+		lat: 25.0143,
+		lng: 121.4637
+	},
+	{
+		code: "NewTaipei",
+		lat: 25.172,
+		lng: 121.445
+	},
+	{
+		code: "NewTaipei",
+		lat: 25.068,
+		lng: 121.662
+	},
+	{
+		code: "NewTaipei",
+		lat: 25.109,
+		lng: 121.844
+	},
+	{
+		code: "NewTaipei",
+		lat: 24.934,
+		lng: 121.368
+	},
+	{
+		code: "NewTaipei",
+		lat: 24.967,
+		lng: 121.542
+	},
+	{
+		code: "NewTaipei",
+		lat: 25.075,
+		lng: 121.375
+	},
+	{
+		code: "Keelung",
+		lat: 25.1322,
+		lng: 121.7392
+	},
+	{
+		code: "Taoyuan",
+		lat: 24.9892,
+		lng: 121.3135
+	},
+	{
+		code: "Taoyuan",
+		lat: 24.953,
+		lng: 121.225
+	},
+	{
+		code: "Taoyuan",
+		lat: 24.906,
+		lng: 121.148
+	},
+	{
+		code: "Taoyuan",
+		lat: 24.881,
+		lng: 121.287
+	},
+	{
+		code: "Taoyuan",
+		lat: 25.077,
+		lng: 121.235
+	},
+	{
+		code: "Hsinchu",
+		lat: 24.8016,
+		lng: 120.9716
+	},
+	{
+		code: "Hsinchu",
+		lat: 24.782,
+		lng: 120.922
+	},
+	{
+		code: "HsinchuCounty",
+		lat: 24.8268,
+		lng: 121.0129
+	},
+	{
+		code: "HsinchuCounty",
+		lat: 24.736,
+		lng: 121.09
+	},
+	{
+		code: "HsinchuCounty",
+		lat: 24.896,
+		lng: 121.045
+	},
+	{
+		code: "MiaoliCounty",
+		lat: 24.5649,
+		lng: 120.8207
+	},
+	{
+		code: "MiaoliCounty",
+		lat: 24.688,
+		lng: 120.896
+	},
+	{
+		code: "MiaoliCounty",
+		lat: 24.442,
+		lng: 120.654
+	},
+	{
+		code: "Taichung",
+		lat: 24.1374,
+		lng: 120.6869
+	},
+	{
+		code: "Taichung",
+		lat: 24.252,
+		lng: 120.716
+	},
+	{
+		code: "Taichung",
+		lat: 24.265,
+		lng: 120.574
+	},
+	{
+		code: "Taichung",
+		lat: 24.348,
+		lng: 120.623
+	},
+	{
+		code: "Taichung",
+		lat: 24.106,
+		lng: 120.692
+	},
+	{
+		code: "Taichung",
+		lat: 24.254,
+		lng: 120.828
+	},
+	{
+		code: "ChanghuaCounty",
+		lat: 24.0755,
+		lng: 120.5445
+	},
+	{
+		code: "ChanghuaCounty",
+		lat: 23.959,
+		lng: 120.573
+	},
+	{
+		code: "ChanghuaCounty",
+		lat: 24.057,
+		lng: 120.435
+	},
+	{
+		code: "ChanghuaCounty",
+		lat: 23.854,
+		lng: 120.491
+	},
+	{
+		code: "NantouCounty",
+		lat: 23.9094,
+		lng: 120.6844
+	},
+	{
+		code: "NantouCounty",
+		lat: 23.966,
+		lng: 120.967
+	},
+	{
+		code: "NantouCounty",
+		lat: 23.758,
+		lng: 120.684
+	},
+	{
+		code: "YunlinCounty",
+		lat: 23.7092,
+		lng: 120.5431
+	},
+	{
+		code: "YunlinCounty",
+		lat: 23.708,
+		lng: 120.431
+	},
+	{
+		code: "YunlinCounty",
+		lat: 23.568,
+		lng: 120.302
+	},
+	{
+		code: "YunlinCounty",
+		lat: 23.799,
+		lng: 120.258
+	},
+	{
+		code: "Chiayi",
+		lat: 23.4791,
+		lng: 120.4411
+	},
+	{
+		code: "ChiayiCounty",
+		lat: 23.4588,
+		lng: 120.2929
+	},
+	{
+		code: "ChiayiCounty",
+		lat: 23.556,
+		lng: 120.429
+	},
+	{
+		code: "ChiayiCounty",
+		lat: 23.454,
+		lng: 120.242
+	},
+	{
+		code: "ChiayiCounty",
+		lat: 23.452,
+		lng: 120.556
+	},
+	{
+		code: "Tainan",
+		lat: 22.9971,
+		lng: 120.2126
+	},
+	{
+		code: "Tainan",
+		lat: 23.132,
+		lng: 120.296
+	},
+	{
+		code: "Tainan",
+		lat: 23.31,
+		lng: 120.316
+	},
+	{
+		code: "Tainan",
+		lat: 22.948,
+		lng: 120.273
+	},
+	{
+		code: "Kaohsiung",
+		lat: 22.6396,
+		lng: 120.3021
+	},
+	{
+		code: "Kaohsiung",
+		lat: 22.687,
+		lng: 120.308
+	},
+	{
+		code: "Kaohsiung",
+		lat: 22.796,
+		lng: 120.295
+	},
+	{
+		code: "Kaohsiung",
+		lat: 22.856,
+		lng: 120.261
+	},
+	{
+		code: "Kaohsiung",
+		lat: 22.626,
+		lng: 120.357
+	},
+	{
+		code: "Kaohsiung",
+		lat: 22.605,
+		lng: 120.395
+	},
+	{
+		code: "Kaohsiung",
+		lat: 22.566,
+		lng: 120.356
+	},
+	{
+		code: "Kaohsiung",
+		lat: 22.501,
+		lng: 120.395
+	},
+	{
+		code: "Kaohsiung",
+		lat: 22.704,
+		lng: 120.377
+	},
+	{
+		code: "Kaohsiung",
+		lat: 22.888,
+		lng: 120.482
+	},
+	{
+		code: "PingtungCounty",
+		lat: 22.6693,
+		lng: 120.4862
+	},
+	{
+		code: "PingtungCounty",
+		lat: 22.551,
+		lng: 120.543
+	},
+	{
+		code: "PingtungCounty",
+		lat: 22.465,
+		lng: 120.449
+	},
+	{
+		code: "PingtungCounty",
+		lat: 22.004,
+		lng: 120.744
+	},
+	{
+		code: "YilanCounty",
+		lat: 24.7509,
+		lng: 121.7582
+	},
+	{
+		code: "YilanCounty",
+		lat: 24.677,
+		lng: 121.767
+	},
+	{
+		code: "YilanCounty",
+		lat: 24.828,
+		lng: 121.771
+	},
+	{
+		code: "YilanCounty",
+		lat: 24.596,
+		lng: 121.849
+	},
+	{
+		code: "HualienCounty",
+		lat: 23.9933,
+		lng: 121.6015
+	},
+	{
+		code: "HualienCounty",
+		lat: 23.332,
+		lng: 121.316
+	},
+	{
+		code: "TaitungCounty",
+		lat: 22.7583,
+		lng: 121.1444
+	},
+	{
+		code: "TaitungCounty",
+		lat: 23.123,
+		lng: 121.219
+	},
+	{
+		code: "PenghuCounty",
+		lat: 23.5711,
+		lng: 119.5793
+	},
+	{
+		code: "KinmenCounty",
+		lat: 24.4493,
+		lng: 118.3767
+	},
+	{
+		code: "LienchiangCounty",
+		lat: 26.1505,
+		lng: 119.9499
+	}
+];
 function inferNearestTaiwanCity(lat, lng) {
 	if (lat < 21.8 || lat > 26.4 || lng < 118 || lng > 122.1) return null;
-	let best = TAIWAN_CITIES[0];
+	let bestCode = TAIWAN_CITIES[0].code;
 	let bestDist = 1e400;
-	for (const city of TAIWAN_CITIES) {
-		const dLat = lat - city.center.lat;
-		const dLng = lng - city.center.lng;
+	for (const anchor of CITY_BOUNDARY_ANCHORS) {
+		const dLat = lat - anchor.lat;
+		const dLng = lng - anchor.lng;
 		const d2 = dLat * dLat + dLng * dLng;
 		if (d2 < bestDist) {
 			bestDist = d2;
-			best = city;
+			bestCode = anchor.code;
 		}
 	}
-	return best;
+	return TAIWAN_CITIES.find((c) => c.code === bestCode) ?? TAIWAN_CITIES[0];
 }
 function formatUpdatedAt(raw) {
 	if (!raw) return null;
@@ -21178,7 +22087,6 @@ var PURE_STATIC_CITY_SET = /* @__PURE__ */ new Set([
 	"YunlinCounty",
 	"ChiayiCounty",
 	"MiaoliCounty",
-	"PingtungCounty",
 	"PenghuCounty",
 	"KinmenCounty"
 ]);
@@ -21631,7 +22539,7 @@ function ParkingMapView({ cityCode, origin, originNonce, spots, selectedSpot, sp
 		if (!map) return;
 		const center = map.getCenter();
 		const queryCity = inferNearestTaiwanCity(center.lat, center.lng)?.code ?? cityCode;
-		const targetIsStatic = PURE_STATIC_CITY_SET.has(queryCity) || queryCity === cityCode && dataMode === "static";
+		const targetIsStatic = PURE_STATIC_CITY_SET.has(queryCity);
 		if (!targetIsStatic && refreshRemaining <= 0) {
 			onOpenAdModal();
 			return;
@@ -21660,11 +22568,13 @@ function ParkingMapView({ cityCode, origin, originNonce, spots, selectedSpot, sp
 			minLat: String(minLat),
 			maxLat: String(maxLat),
 			minLng: String(minLng),
-			maxLng: String(maxLng)
+			maxLng: String(maxLng),
+			refresh: "1"
 		});
 		const runFetch = (attempt) => {
 			fetch(apiUrl(`/api/parking/onstreet-stalls?${params.toString()}`), {
 				signal: controller.signal,
+				cache: "no-store",
 				headers: { Accept: "application/json" }
 			}).then(async (resp) => {
 				const rawText = await resp.text();
@@ -22145,6 +23055,263 @@ var OfflineIndicator = () => {
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(WifiOff, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "離線模式 · 顯示已快取地圖與介面" })]
 	});
 };
+// src/components/ReportIssueModal.tsx
+var REPORT_CATEGORIES = [
+	"車位數量/更新異常",
+	"收費或設備資訊有誤",
+	"定位/地圖顯示異常",
+	"導航路線問題",
+	"其他建議與問題"
+];
+function ReportIssueModal({ isOpen, onClose, cityNameZh, cityCode, originLabel, coordinates }) {
+	const [category, setCategory] = (0, import_react.useState)(REPORT_CATEGORIES[0]);
+	const [description, setDescription] = (0, import_react.useState)("");
+	const [contactInfo, setContactInfo] = (0, import_react.useState)("");
+	const [submitting, setSubmitting] = (0, import_react.useState)(false);
+	const [errorMsg, setErrorMsg] = (0, import_react.useState)(null);
+	const [submitResult, setSubmitResult] = (0, import_react.useState)(null);
+	const [copied, setCopied] = (0, import_react.useState)(false);
+	(0, import_react.useEffect)(() => {
+		if (!isOpen) return;
+		setErrorMsg(null);
+		setSubmitResult(null);
+		setCopied(false);
+	}, [isOpen]);
+	if (!isOpen) return null;
+	async function handleSubmit(e) {
+		e.preventDefault();
+		const trimmed = description.trim();
+		if (trimmed.length < 4) {
+			setErrorMsg("請輸入至少 4 個字的問題描述。");
+			return;
+		}
+		setSubmitting(true);
+		setErrorMsg(null);
+		try {
+			const resp = await fetch(apiUrl("/api/report"), {
+				method: "POST",
+				headers: {
+					"Content-Type": "application/json",
+					Accept: "application/json"
+				},
+				body: JSON.stringify({
+					category,
+					description: trimmed,
+					contactInfo: contactInfo.trim(),
+					cityName: cityNameZh,
+					cityCode,
+					originLabel,
+					lat: coordinates.lat,
+					lng: coordinates.lng
+				})
+			});
+			const rawText = await resp.text();
+			if (rawText.trimStart().startsWith("<")) {
+				setErrorMsg(`回報服務暫時回應異常（HTTP ${resp.status}），請重新整理頁面後再試。`);
+				return;
+			}
+			let data = {};
+			try {
+				data = rawText ? JSON.parse(rawText) : {};
+			} catch {
+				data = {};
+			}
+			if (!resp.ok || !data.ok) {
+				setErrorMsg(data.error || `送出問題回報時發生錯誤（HTTP ${resp.status}），請稍後再試。`);
+				return;
+			}
+			setSubmitResult({
+				createdIssue: Boolean(data.createdIssue),
+				issueNumber: data.issueNumber ?? null,
+				issueUrl: data.issueUrl,
+				issueBody: data.issueBody
+			});
+			setDescription("");
+		} catch {
+			setErrorMsg("網路連線異常，暫時無法送出回報。");
+		} finally {
+			setSubmitting(false);
+		}
+	}
+	async function handleCopyReport() {
+		if (!submitResult?.issueBody) return;
+		try {
+			await navigator.clipboard.writeText(submitResult.issueBody);
+			setCopied(true);
+			window.setTimeout(() => setCopied(false), 2e3);
+		} catch {
+			setCopied(false);
+		}
+	}
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-[2px] flex items-end md:items-center justify-center p-0 md:p-4",
+		role: "dialog",
+		"aria-modal": "true",
+		"aria-label": "問題回報",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "w-full max-w-md bg-white rounded-t-3xl md:rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90dvh]",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "px-5 py-4 border-b border-slate-100 flex items-center justify-between gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2.5 min-w-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "w-9 h-9 rounded-xl bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquareWarning, { className: "w-4.5 h-4.5" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "min-w-0",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "text-sm font-bold text-slate-900",
+							children: "問題回報"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-[11px] text-slate-500 truncate",
+							children: "匿名送交問題單追蹤處理（不公開個人聯絡資訊）"
+						})]
+					})]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": "關閉問題回報視窗",
+					className: "w-9 h-9 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 inline-flex items-center justify-center cursor-pointer",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "w-4.5 h-4.5" })
+				})]
+			}), submitResult ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "p-5 space-y-4 overflow-y-auto",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "w-5 h-5 text-emerald-600 shrink-0 mt-0.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "min-w-0 space-y-1",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm font-bold text-emerald-950",
+								children: submitResult.createdIssue ? "已成功建立問題單" : "已準備您的問題回報內容"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-emerald-800 leading-relaxed",
+								children: submitResult.createdIssue ? "感謝您的回報！" : "請點擊下方按鈕前往 GitHub Issue 頁面確認送出回報。"
+							})]
+						})]
+					}),
+					!submitResult.createdIssue && submitResult.issueUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
+							href: submitResult.issueUrl,
+							target: "_blank",
+							rel: "noopener noreferrer",
+							className: "w-full min-h-[44px] px-4 rounded-xl bg-[#1A73E8] hover:bg-blue-700 text-white text-xs font-bold inline-flex items-center justify-center gap-2 transition-colors shadow-xs",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLink, { className: "w-4 h-4 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "前往 GitHub Issue 提交回報" })]
+						}), submitResult.issueBody && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							type: "button",
+							onClick: () => void handleCopyReport(),
+							className: "w-full min-h-[40px] px-4 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: copied ? "已複製回報內容" : "複製回報內容" })]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+						type: "button",
+						onClick: onClose,
+						className: "w-full min-h-[42px] rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold cursor-pointer transition-colors",
+						children: "完成"
+					})
+				]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+				onSubmit: (e) => void handleSubmit(e),
+				className: "p-5 space-y-4 overflow-y-auto",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						className: "block text-xs font-semibold text-slate-700 mb-2",
+						children: "問題類型"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap gap-1.5",
+						children: REPORT_CATEGORIES.map((item) => {
+							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: () => setCategory(item),
+								className: `px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors cursor-pointer ${category === item ? "bg-[#1A73E8] text-white border-[#1A73E8]" : "bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100"}`,
+								children: item
+							}, item);
+						})
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+							htmlFor: "issue-description",
+							className: "block text-xs font-semibold text-slate-700 mb-1.5",
+							children: ["問題描述 ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-red-500",
+								children: "*"
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+							id: "issue-description",
+							rows: 4,
+							maxLength: 2e3,
+							value: description,
+							onChange: (e) => setDescription(e.target.value),
+							placeholder: "請說明遇到的狀況，例如：縣市、停車場名稱或畫面異常情形…",
+							className: "w-full rounded-xl border border-slate-200 bg-slate-50/60 px-3 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1A73E8]"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-1 flex items-center justify-between text-[11px] text-slate-400",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "將自動附上目前縣市與地圖中心座標以利排查" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "font-mono tabular-nums",
+								children: [description.length, "/2000"]
+							})]
+						})
+					] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						htmlFor: "issue-contact-info",
+						className: "block text-xs font-semibold text-slate-700 mb-1.5",
+						children: "聯絡方式（選填）"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+						id: "issue-contact-info",
+						type: "text",
+						maxLength: 120,
+						value: contactInfo,
+						onChange: (e) => setContactInfo(e.target.value),
+						placeholder: "例如暱稱、聯絡帳號或 Email（不填亦可）",
+						className: "w-full h-10 rounded-xl border border-slate-200 bg-slate-50/60 px-3 text-xs text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1A73E8]"
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "px-3 py-2 rounded-xl bg-slate-50 border border-slate-200/80 text-[11px] text-slate-600 flex items-center justify-between gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "truncate",
+							children: [
+								"回報範圍：",
+								cityNameZh,
+								"（",
+								originLabel,
+								"）"
+							]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "font-mono tabular-nums text-slate-500 shrink-0",
+							children: [
+								coordinates.lat.toFixed(4),
+								", ",
+								coordinates.lng.toFixed(4)
+							]
+						})]
+					}),
+					errorMsg && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-xs font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3 py-2",
+						children: errorMsg
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2 pt-1",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "button",
+							onClick: onClose,
+							className: "flex-1 min-h-[42px] rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer transition-colors",
+							children: "取消"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							type: "submit",
+							disabled: submitting,
+							className: "flex-[2] min-h-[42px] px-4 rounded-xl bg-[#1A73E8] hover:bg-blue-700 disabled:opacity-60 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors shadow-xs",
+							children: submitting ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoaderCircle, { className: "w-4 h-4 animate-spin" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "送出中…" })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "w-3.5 h-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "送出問題回報" })] })
+						})]
+					})
+				]
+			})]
+		})
+	});
+}
 // src/App.tsx
 var MAX_REFRESH_COUNT = 10;
 var PURE_STATIC_CITIES = /* @__PURE__ */ new Set([
@@ -22152,7 +23319,6 @@ var PURE_STATIC_CITIES = /* @__PURE__ */ new Set([
 	"YunlinCounty",
 	"ChiayiCounty",
 	"MiaoliCounty",
-	"PingtungCounty",
 	"PenghuCounty",
 	"KinmenCounty"
 ]);
@@ -22211,6 +23377,7 @@ function App() {
 		cityCode: initialPreset.cityCode
 	});
 	const [fixedModalOpen, setFixedModalOpen] = (0, import_react.useState)(false);
+	const [reportModalOpen, setReportModalOpen] = (0, import_react.useState)(false);
 	const [isPickingLocation, setIsPickingLocation] = (0, import_react.useState)(false);
 	const [pickedCoordinate, setPickedCoordinate] = (0, import_react.useState)(null);
 	const [adModalOpen, setAdModalOpen] = (0, import_react.useState)(false);
@@ -22241,7 +23408,7 @@ function App() {
 			window.localStorage.setItem(REFRESH_QUOTA_STORAGE_KEY, String(refreshRemaining));
 		} catch {}
 	}, [refreshRemaining]);
-	const fetchNearestSpots = (0, import_react.useCallback)(async (lat, lng, cityCode, activeFilter) => {
+	const fetchNearestSpots = (0, import_react.useCallback)(async (lat, lng, cityCode, activeFilter, forceRefresh = false) => {
 		setLoadingSpots(true);
 		setSpotsError(null);
 		try {
@@ -22251,7 +23418,8 @@ function App() {
 				city: cityCode,
 				filter: activeFilter
 			});
-			const resp = await fetch(apiUrl(`/api/parking/nearest?${params.toString()}`));
+			if (forceRefresh) params.set("refresh", "1");
+			const resp = await fetch(apiUrl(`/api/parking/nearest?${params.toString()}`), { cache: "no-store" });
 			const payload = await resp.json().catch(() => ({}));
 			if (resp.status === 401 && payload.code === "TDX_CREDENTIALS_MISSING") {
 				setSpotsError("此縣市目前未配置 TDX 服務金鑰，請選擇台北市、新北市、基隆市、桃園市、新竹市、新竹縣、台中市、彰化縣、南投縣、雲林縣、嘉義市、嘉義縣、台南市、高雄市、宜蘭縣、台東縣或連江縣。");
@@ -22411,7 +23579,7 @@ function App() {
 	}
 	function handleManualRefresh(center) {
 		const targetCity = inferNearestTaiwanCity(center.lat, center.lng)?.code ?? activeQueryLocation.cityCode;
-		if (!(PURE_STATIC_CITIES.has(targetCity) || targetCity === activeQueryLocation.cityCode && dataMode === "static")) {
+		if (!PURE_STATIC_CITIES.has(targetCity)) {
 			if (refreshRemaining <= 0) {
 				setAdModalOpen(true);
 				return;
@@ -22423,17 +23591,17 @@ function App() {
 			lng: center.lng,
 			cityCode: targetCity
 		});
-		fetchNearestSpots(center.lat, center.lng, targetCity, filter);
+		fetchNearestSpots(center.lat, center.lng, targetCity, filter, true);
 	}
 	function handleRetrySpots() {
-		if (!(PURE_STATIC_CITIES.has(activeQueryLocation.cityCode) || dataMode === "static")) {
+		if (!PURE_STATIC_CITIES.has(activeQueryLocation.cityCode)) {
 			if (refreshRemaining <= 0) {
 				setAdModalOpen(true);
 				return;
 			}
 			setRefreshRemaining((prev) => Math.max(0, prev - 1));
 		}
-		fetchNearestSpots(activeQueryLocation.lat, activeQueryLocation.lng, activeQueryLocation.cityCode, filter);
+		fetchNearestSpots(activeQueryLocation.lat, activeQueryLocation.lng, activeQueryLocation.cityCode, filter, true);
 	}
 	function handleRewardEarned() {
 		setRefreshRemaining(MAX_REFRESH_COUNT);
@@ -22507,13 +23675,13 @@ function App() {
 									})]
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-								className: "flex items-center gap-1.5 shrink-0",
+								className: "flex items-center gap-1 shrink-0",
 								children: [
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
 										"aria-label": "選擇台灣縣市",
 										value: origin.cityCode,
 										onChange: (e) => handleCityChange(e.target.value),
-										className: "h-10 px-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1A73E8] cursor-pointer",
+										className: "h-9 px-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1A73E8] cursor-pointer",
 										children: TAIWAN_CITIES.map((city) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
 											value: city.code,
 											children: city.nameZh
@@ -22524,8 +23692,16 @@ function App() {
 										onClick: () => setFixedModalOpen(true),
 										"aria-label": "管理固定地點",
 										title: "固定地點管理與命名",
-										className: "min-h-[40px] px-2.5 rounded-xl border bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-[#1A73E8] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookmarkCheck, { className: "w-4 h-4" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "固定地點" })]
+										className: "min-h-[36px] px-2 rounded-xl border bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-[#1A73E8] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookmarkCheck, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "固定地點" })]
+									}),
+									/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										type: "button",
+										onClick: () => setReportModalOpen(true),
+										"aria-label": "問題回報",
+										title: "問題回報",
+										className: "min-h-[36px] px-2 rounded-xl border bg-white border-slate-200 text-slate-700 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquareWarning, { className: "w-3.5 h-3.5 shrink-0" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "問題回報" })]
 									}),
 									/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PWAInstallButton, {})
 								]
@@ -22660,11 +23836,21 @@ function App() {
 					onClose: () => setAdModalOpen(false),
 					onRewardEarned: handleRewardEarned
 				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ReportIssueModal, {
+					isOpen: reportModalOpen,
+					onClose: () => setReportModalOpen(false),
+					cityNameZh: currentCityNameZh,
+					cityCode: activeQueryLocation.cityCode,
+					originLabel: origin.label,
+					coordinates: currentMapCenter
+				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(OfflineIndicator, {})
 			]
 		})
 	});
 }
 // src/main.tsx
-if (!isCapacitorNative() && typeof window !== "undefined" && "serviceWorker" in navigator) registerSW({ immediate: true });
+if (isCapacitorNative()) ensureAdMobInitialized().catch(() => {});
+else if (typeof window !== "undefined" && "serviceWorker" in navigator) registerSW({ immediate: true });
 (0, import_client.createRoot)(document.getElementById("root")).render(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, {}));
+export { WebPlugin as n, AdmobConsentStatus as t };

@@ -1,5 +1,16 @@
-import React, { useEffect, useState } from 'react';
-import { Award, CheckCircle2, PlayCircle, Sparkles, X } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import {
+  AlertCircle,
+  Award,
+  CheckCircle2,
+  Loader2,
+  PlayCircle,
+  RefreshCw,
+  Sparkles,
+  X,
+} from 'lucide-react';
+import { ADMOB_REWARDED_AD_UNIT_ID, showNativeRewardedAd } from '../lib/admob';
+import { isCapacitorNative } from '../lib/api';
 
 const AD_DURATION_SECONDS = 5;
 
@@ -9,16 +20,56 @@ interface AdMobRewardedModalProps {
   onRewardEarned: () => void;
 }
 
+type NativeAdState = 'loading' | 'cancelled' | 'error';
+
 export function AdMobRewardedModal({
   isOpen,
   onClose,
   onRewardEarned,
 }: AdMobRewardedModalProps) {
+  const isNative = isCapacitorNative();
+
   const [secondsLeft, setSecondsLeft] = useState(AD_DURATION_SECONDS);
   const [confirmEarlyExit, setConfirmEarlyExit] = useState(false);
 
+  const [nativeState, setNativeState] = useState<NativeAdState>('loading');
+  const [nativeError, setNativeError] = useState<string | null>(null);
+  const [nativeAttempt, setNativeAttempt] = useState(0);
+
+  const triggerNativeAd = useCallback(async (isDisposed: () => boolean) => {
+    setNativeState('loading');
+    setNativeError(null);
+    try {
+      const outcome = await showNativeRewardedAd();
+      if (isDisposed()) return;
+      if (outcome.rewarded) {
+        onRewardEarned();
+        onClose();
+        return;
+      }
+      setNativeState('cancelled');
+    } catch (err) {
+      if (isDisposed()) return;
+      const message =
+        err instanceof Error && err.message
+          ? err.message
+          : '無法載入 Google AdMob 廣告，請確認網路連線後再試。';
+      setNativeError(message);
+      setNativeState('error');
+    }
+  }, [onClose, onRewardEarned]);
+
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen || !isNative) return;
+    let disposed = false;
+    void triggerNativeAd(() => disposed);
+    return () => {
+      disposed = true;
+    };
+  }, [isOpen, isNative, nativeAttempt, triggerNativeAd]);
+
+  useEffect(() => {
+    if (!isOpen || isNative) return;
     setSecondsLeft(AD_DURATION_SECONDS);
     setConfirmEarlyExit(false);
 
@@ -33,9 +84,91 @@ export function AdMobRewardedModal({
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, [isOpen]);
+  }, [isOpen, isNative]);
 
   if (!isOpen) return null;
+
+  if (isNative) {
+    return (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="admob-reward-title"
+        className="absolute inset-0 z-[1300] bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4"
+      >
+        <div className="w-full max-w-sm bg-slate-900 text-white rounded-3xl border border-slate-700 shadow-2xl overflow-hidden flex flex-col">
+          <div className="px-4 py-3 bg-slate-800/80 border-b border-slate-700 flex items-center justify-between gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="px-1.5 py-0.5 rounded bg-amber-400 text-slate-950 text-[10px] font-bold shrink-0">
+                AD
+              </span>
+              <span id="admob-reward-title" className="text-xs font-semibold text-slate-200 truncate">
+                Google AdMob 獎勵式廣告
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="關閉廣告視窗"
+              className="w-8 h-8 rounded-xl bg-slate-700/80 hover:bg-slate-600 text-slate-200 inline-flex items-center justify-center cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          <div className="p-5 space-y-4 text-center">
+            {nativeState === 'loading' ? (
+              <div className="py-4 space-y-3">
+                <Loader2 className="w-9 h-9 mx-auto text-[#1A73E8] animate-spin" />
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-white">正在載入獎勵式廣告…</p>
+                  <p className="text-xs text-slate-300">
+                    完整觀看廣告後，將自動重置 10 次即時車位重新整理額度。
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                <div className="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center">
+                  <AlertCircle className="w-6 h-6 text-amber-300" />
+                </div>
+                <div className="space-y-1">
+                  <p className="text-sm font-bold text-white">
+                    {nativeState === 'cancelled'
+                      ? '尚未完成觀看廣告'
+                      : '廣告暫時無法載入'}
+                  </p>
+                  <p className="text-xs text-slate-300 leading-relaxed">
+                    {nativeState === 'cancelled'
+                      ? '需要完整觀看 Google AdMob 獎勵式廣告，才能重置 10 次重新整理次數。'
+                      : nativeError || '請確認網路連線正常後再試一次。'}
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="flex-1 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer transition-colors"
+                  >
+                    取消
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNativeAttempt((n) => n + 1)}
+                    className="flex-[2] h-10 px-4 rounded-xl bg-[#0F9D58] hover:bg-emerald-600 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    <span>{nativeState === 'cancelled' ? '重新觀看廣告' : '重新載入廣告'}</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const isCompleted = secondsLeft === 0;
   const progressPct = Math.round(
@@ -66,7 +199,7 @@ export function AdMobRewardedModal({
               AD
             </span>
             <span id="admob-reward-title" className="text-xs font-semibold text-slate-200 truncate">
-              Google AdMob 獎勵式廣告（測試預覽）
+              Google AdMob 獎勵式廣告（網頁預覽）
             </span>
           </div>
 
@@ -90,7 +223,7 @@ export function AdMobRewardedModal({
           </button>
         </div>
 
-        {/* Simulated Ad Content Stage */}
+        {/* Simulated Ad Content Stage (Web / PWA preview fallback) */}
         <div className="p-5 space-y-4">
           <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-emerald-600 p-5 text-center space-y-2.5 shadow-inner">
             <div className="w-12 h-12 mx-auto rounded-2xl bg-white/15 flex items-center justify-center">
@@ -111,7 +244,7 @@ export function AdMobRewardedModal({
                 : '完整觀看 5 秒後即可免費重置 10 次即時車位重新整理次數。'}
             </p>
             <p className="text-[10px] font-mono text-white/75 pt-1">
-              Test Unit: ca-app-pub-3940256099942544/5224354917
+              Android Ad Unit: {ADMOB_REWARDED_AD_UNIT_ID}
             </p>
           </div>
 

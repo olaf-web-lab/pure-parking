@@ -21,7 +21,7 @@ export function isStandalonePwa(): boolean {
 
 export function getApiBaseUrl(): string {
   const configured = import.meta.env.VITE_API_BASE_URL?.trim();
-  if (configured) {
+  if (configured && /^https?:\/\//i.test(configured)) {
     return configured.replace(/\/+$/, '');
   }
   if (isCapacitorNative()) {

@@ -4,4 +4,5 @@
     <string name="title_activity_main">ParkPulse TW</string>
     <string name="package_name">tw.parkpulse.app</string>
     <string name="custom_url_scheme">tw.parkpulse.app</string>
+    <string name="admob_app_id">ca-app-pub-2119560105676936~7822923655</string>
 </resources>

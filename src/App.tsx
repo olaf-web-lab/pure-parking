@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookmarkCheck, MapPin, Navigation2, Plus } from 'lucide-react';
+import { BookmarkCheck, MapPin, MessageSquareWarning, Navigation2, Plus } from 'lucide-react';
 import { AdMobRewardedModal } from './components/AdMobRewardedModal';
 import { AndroidShell } from './components/AndroidShell';
 import { FixedLocationsModal } from './components/FixedLocationsModal';
@@ -7,6 +7,7 @@ import { NavigationBanner, NavigationBottomDock } from './components/NavigationH
 import { ParkingBottomSheet } from './components/ParkingBottomSheet';
 import { ParkingMapView } from './components/ParkingMapView';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
+import { ReportIssueModal } from './components/ReportIssueModal';
 import { apiUrl } from './lib/api';
 import {
   inferNearestTaiwanCity,
@@ -30,7 +31,6 @@ const PURE_STATIC_CITIES = new Set([
   'YunlinCounty',
   'ChiayiCounty',
   'MiaoliCounty',
-  'PingtungCounty',
   'PenghuCounty',
   'KinmenCounty',
 ]);
@@ -108,6 +108,7 @@ export default function App() {
   });
 
   const [fixedModalOpen, setFixedModalOpen] = useState(false);
+  const [reportModalOpen, setReportModalOpen] = useState(false);
   const [isPickingLocation, setIsPickingLocation] = useState(false);
   const [pickedCoordinate, setPickedCoordinate] = useState<{
     lat: number;
@@ -154,7 +155,13 @@ export default function App() {
   }, [refreshRemaining]);
 
   const fetchNearestSpots = useCallback(
-    async (lat: number, lng: number, cityCode: string, activeFilter: ParkingFilterType) => {
+    async (
+      lat: number,
+      lng: number,
+      cityCode: string,
+      activeFilter: ParkingFilterType,
+      forceRefresh = false
+    ) => {
       setLoadingSpots(true);
       setSpotsError(null);
       try {
@@ -164,7 +171,12 @@ export default function App() {
           city: cityCode,
           filter: activeFilter,
         });
-        const resp = await fetch(apiUrl(`/api/parking/nearest?${params.toString()}`));
+        if (forceRefresh) {
+          params.set('refresh', '1');
+        }
+        const resp = await fetch(apiUrl(`/api/parking/nearest?${params.toString()}`), {
+          cache: 'no-store',
+        });
         const payload = (await resp.json().catch(() => ({}))) as Partial<NearestParkingResponse> & {
           code?: string;
           error?: string;
@@ -401,9 +413,7 @@ export default function App() {
   function handleManualRefresh(center: { lat: number; lng: number }) {
     const targetCity =
       inferNearestTaiwanCity(center.lat, center.lng)?.code ?? activeQueryLocation.cityCode;
-    const isStaticTarget =
-      PURE_STATIC_CITIES.has(targetCity) ||
-      (targetCity === activeQueryLocation.cityCode && dataMode === 'static');
+    const isStaticTarget = PURE_STATIC_CITIES.has(targetCity);
 
     if (!isStaticTarget) {
       if (refreshRemaining <= 0) {
@@ -418,12 +428,11 @@ export default function App() {
       lng: center.lng,
       cityCode: targetCity,
     });
-    void fetchNearestSpots(center.lat, center.lng, targetCity, filter);
+    void fetchNearestSpots(center.lat, center.lng, targetCity, filter, true);
   }
 
   function handleRetrySpots() {
-    const isStaticTarget =
-      PURE_STATIC_CITIES.has(activeQueryLocation.cityCode) || dataMode === 'static';
+    const isStaticTarget = PURE_STATIC_CITIES.has(activeQueryLocation.cityCode);
 
     if (!isStaticTarget) {
       if (refreshRemaining <= 0) {
@@ -436,7 +445,8 @@ export default function App() {
       activeQueryLocation.lat,
       activeQueryLocation.lng,
       activeQueryLocation.cityCode,
-      filter
+      filter,
+      true
     );
   }
 
@@ -521,12 +531,12 @@ export default function App() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-1 shrink-0">
                 <select
                   aria-label="選擇台灣縣市"
                   value={origin.cityCode}
                   onChange={(e) => handleCityChange(e.target.value)}
-                  className="h-10 px-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1A73E8] cursor-pointer"
+                  className="h-9 px-2 rounded-xl bg-slate-100 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#1A73E8] cursor-pointer"
                 >
                   {TAIWAN_CITIES.map((city) => (
                     <option key={city.code} value={city.code}>
@@ -540,10 +550,20 @@ export default function App() {
                   onClick={() => setFixedModalOpen(true)}
                   aria-label="管理固定地點"
                   title="固定地點管理與命名"
-                  className="min-h-[40px] px-2.5 rounded-xl border bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-[#1A73E8] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                  className="min-h-[36px] px-2 rounded-xl border bg-white border-slate-200 text-slate-700 hover:bg-slate-50 hover:text-[#1A73E8] text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
                 >
-                  <BookmarkCheck className="w-4 h-4" />
+                  <BookmarkCheck className="w-3.5 h-3.5 shrink-0" />
                   <span>固定地點</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setReportModalOpen(true)}
+                  aria-label="問題回報"
+                  title="問題回報"
+                  className="min-h-[36px] px-2 rounded-xl border bg-white border-slate-200 text-slate-700 hover:bg-amber-50 hover:text-amber-700 hover:border-amber-200 text-xs font-semibold inline-flex items-center gap-1 cursor-pointer transition-colors"
+                >
+                  <MessageSquareWarning className="w-3.5 h-3.5 shrink-0" />
+                  <span>問題回報</span>
                 </button>
                 <PWAInstallButton />
               </div>
@@ -704,6 +724,14 @@ export default function App() {
           isOpen={adModalOpen}
           onClose={() => setAdModalOpen(false)}
           onRewardEarned={handleRewardEarned}
+        />
+        <ReportIssueModal
+          isOpen={reportModalOpen}
+          onClose={() => setReportModalOpen(false)}
+          cityNameZh={currentCityNameZh}
+          cityCode={activeQueryLocation.cityCode}
+          originLabel={origin.label}
+          coordinates={currentMapCenter}
         />
         <OfflineIndicator />
       </AndroidShell>
