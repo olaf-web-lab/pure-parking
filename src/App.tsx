@@ -9,6 +9,7 @@ import { ParkingMapView } from './components/ParkingMapView';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { ReportIssueModal } from './components/ReportIssueModal';
 import { apiUrl } from './lib/api';
+import { tryFetchDirectNearestParking } from './lib/directParking';
 import {
   inferNearestTaiwanCity,
   LANDMARK_PRESETS,
@@ -165,40 +166,66 @@ export default function App() {
       setLoadingSpots(true);
       setSpotsError(null);
       try {
-        const params = new URLSearchParams({
-          lat: String(lat),
-          lng: String(lng),
+        let payload: (Partial<NearestParkingResponse> & { code?: string; error?: string }) | null =
+          null;
+
+        const directPayload = await tryFetchDirectNearestParking({
+          lat,
+          lng,
           city: cityCode,
           filter: activeFilter,
+          forceRefresh,
         });
-        if (forceRefresh) {
-          params.set('refresh', '1');
-        }
-        const resp = await fetch(apiUrl(`/api/parking/nearest?${params.toString()}`), {
-          cache: 'no-store',
-        });
-        const payload = (await resp.json().catch(() => ({}))) as Partial<NearestParkingResponse> & {
-          code?: string;
-          error?: string;
-        };
 
-        if (resp.status === 401 && payload.code === 'TDX_CREDENTIALS_MISSING') {
-          setSpotsError(
-            '此縣市目前未配置 TDX 服務金鑰，請選擇台北市、新北市、基隆市、桃園市、新竹市、新竹縣、台中市、彰化縣、南投縣、雲林縣、嘉義市、嘉義縣、台南市、高雄市、宜蘭縣、台東縣或連江縣。'
-          );
-          setSpots([]);
-          setSelectedSpot(null);
-          return;
+        if (
+          directPayload &&
+          (directPayload.spots.length > 0 ||
+            directPayload.meta.totalOffStreetWithData > 0 ||
+            directPayload.meta.totalOnStreetWithData > 0)
+        ) {
+          payload = directPayload;
+        } else {
+          const params = new URLSearchParams({
+            lat: String(lat),
+            lng: String(lng),
+            city: cityCode,
+            filter: activeFilter,
+          });
+          if (forceRefresh) {
+            params.set('refresh', '1');
+          }
+          const resp = await fetch(apiUrl(`/api/parking/nearest?${params.toString()}`), {
+            cache: 'no-store',
+          });
+          const serverPayload = (await resp.json().catch(() => ({}))) as Partial<NearestParkingResponse> & {
+            code?: string;
+            error?: string;
+          };
+
+          if (resp.status === 401 && serverPayload.code === 'TDX_CREDENTIALS_MISSING') {
+            setSpotsError(
+              '此縣市目前未配置 TDX 服務金鑰，請選擇台北市、新北市、基隆市、桃園市、新竹市、新竹縣、台中市、彰化縣、南投縣、雲林縣、嘉義市、嘉義縣、台南市、高雄市、宜蘭縣、台東縣或連江縣。'
+            );
+            setSpots([]);
+            setSelectedSpot(null);
+            return;
+          }
+
+          if (!resp.ok) {
+            if (directPayload) {
+              payload = directPayload;
+            } else {
+              setSpotsError(serverPayload.error || '無法取得即時停車位資料。');
+              setSpots([]);
+              setSelectedSpot(null);
+              return;
+            }
+          } else {
+            payload = serverPayload;
+          }
         }
 
-        if (!resp.ok) {
-          setSpotsError(payload.error || '無法取得即時停車位資料。');
-          setSpots([]);
-          setSelectedSpot(null);
-          return;
-        }
-
-        const rawList = payload.spots ?? [];
+        const rawList = payload?.spots ?? [];
         const seenIds = new Set<string>();
         const list = rawList.filter((item) => {
           if (seenIds.has(item.id)) return false;

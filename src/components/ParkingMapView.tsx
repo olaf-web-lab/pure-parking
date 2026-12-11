@@ -20,6 +20,7 @@ import {
   simplifyFareDescription,
 } from '../data/taiwanLocations';
 import { apiUrl } from '../lib/api';
+import { tryFetchDirectOnStreetViewport } from '../lib/directParking';
 import type {
   ActiveRouteSummary,
   OnStreetSegmentGeometryItem,
@@ -723,7 +724,7 @@ export function ParkingMapView({
       refresh: '1',
     });
 
-    const runFetch = (attempt: number) => {
+    const runServerFetch = (attempt: number) => {
       fetch(apiUrl(`/api/parking/onstreet-stalls?${params.toString()}`), {
         signal: controller.signal,
         cache: 'no-store',
@@ -735,7 +736,7 @@ export function ParkingMapView({
           if (isHtml) {
             if (attempt === 0 && !controller.signal.aborted) {
               window.setTimeout(() => {
-                if (!controller.signal.aborted) runFetch(1);
+                if (!controller.signal.aborted) runServerFetch(1);
               }, 1000);
               return null;
             }
@@ -756,7 +757,27 @@ export function ParkingMapView({
         });
     };
 
-    runFetch(0);
+    tryFetchDirectOnStreetViewport({
+      city: queryCity,
+      minLat,
+      maxLat,
+      minLng,
+      maxLng,
+      forceRefresh: true,
+      signal: controller.signal,
+    })
+      .then((directData) => {
+        if (controller.signal.aborted) return;
+        if (directData) {
+          handleStallsLoaded(directData.segments ?? [], directData.stalls ?? [], false);
+          return;
+        }
+        runServerFetch(0);
+      })
+      .catch(() => {
+        if (controller.signal.aborted) return;
+        runServerFetch(0);
+      });
   }
 
   // Render Origin Marker
