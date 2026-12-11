@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 
 const DEFAULT_NATIVE_API_BASE_URL =
-  'https://ais-pre-msl54kux4ejrgf2xtoqdgc-131589036474.asia-east1.run.app';
+  'https://pure-parking-j7jtvuosjq-el.a.run.app';
 
 export function isCapacitorNative(): boolean {
   try {
@@ -19,12 +19,17 @@ export function isStandalonePwa(): boolean {
   );
 }
 
+export function isGitHubPagesHost(): boolean {
+  if (typeof window === 'undefined') return false;
+  return window.location.hostname.toLowerCase().endsWith('.github.io');
+}
+
 export function getApiBaseUrl(): string {
   const configured = import.meta.env.VITE_API_BASE_URL?.trim();
   if (configured && /^https?:\/\//i.test(configured)) {
     return configured.replace(/\/+$/, '');
   }
-  if (isCapacitorNative()) {
+  if (isCapacitorNative() || isGitHubPagesHost()) {
     return DEFAULT_NATIVE_API_BASE_URL;
   }
   return '';

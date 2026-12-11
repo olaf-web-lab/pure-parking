@@ -5586,6 +5586,50 @@ async function getOnStreetSpotAvailabilityMap(
   return statusMap;
 }
 
+const PORTAL_COOLDOWN_MS = 5 * 60 * 1000;
+const portalCooldownUntil = new Map<string, number>();
+
+function isPortalInCooldown(city: string): boolean {
+  const until = portalCooldownUntil.get(city);
+  if (!until) return false;
+  if (Date.now() >= until) {
+    portalCooldownUntil.delete(city);
+    return false;
+  }
+  return true;
+}
+
+function isNetworkOrTimeoutError(err: unknown): boolean {
+  if (!err || typeof err !== 'object') return false;
+  const e = err as {
+    name?: string;
+    message?: string;
+    code?: string;
+    cause?: { code?: string; message?: string };
+  };
+  const name = e.name ?? '';
+  const msg = `${e.message ?? ''} ${e.cause?.message ?? ''}`.toLowerCase();
+  const code = `${e.code ?? ''} ${e.cause?.code ?? ''}`.toUpperCase();
+  return (
+    name === 'TimeoutError' ||
+    name === 'AbortError' ||
+    msg.includes('fetch failed') ||
+    msg.includes('timeout') ||
+    msg.includes('aborted') ||
+    code.includes('TIMEOUT') ||
+    code.includes('ECONNREFUSED') ||
+    code.includes('ENOTFOUND') ||
+    code.includes('EHOSTUNREACH') ||
+    code.includes('ECONNRESET')
+  );
+}
+
+function markPortalCooldownIfBlocked(city: string, err: unknown): void {
+  if (isNetworkOrTimeoutError(err)) {
+    portalCooldownUntil.set(city, Date.now() + PORTAL_COOLDOWN_MS);
+  }
+}
+
 async function startServer() {
   const app = express();
   app.use(express.json({ limit: '16kb' }));
@@ -5658,7 +5702,139 @@ async function startServer() {
       );
     };
 
-    const sendNlscFallbackOnOfficialError = async (_err: unknown, errorMessage: string) => {
+    const tryTdxNearestFallback = async (): Promise<boolean> => {
+      const creds = getActiveCredentials();
+      if (!creds) return false;
+      try {
+        const token = await fetchTdxAccessToken(creds.clientId, creds.clientSecret);
+        const [offStatic, offAvail, onStatic, onAvail] = await Promise.all([
+          wantOffStreet ? getOffStreetCarParks(city, token).catch(() => [] as ParsedStaticCarPark[]) : Promise.resolve([] as ParsedStaticCarPark[]),
+          wantOffStreet ? getOffStreetAvailability(city, token).catch(() => [] as ParsedOffStreetAvail[]) : Promise.resolve([] as ParsedOffStreetAvail[]),
+          wantOnStreet ? getOnStreetSegments(city, token) : Promise.resolve([] as ParsedStaticSegment[]),
+          wantOnStreet ? getOnStreetAvailability(city, token) : Promise.resolve([] as ParsedOnStreetAvail[]),
+        ]);
+
+        type TdxFallbackSpot = {
+          id: string;
+          name: string;
+          type: 'offstreet' | 'onstreet';
+          address: string;
+          lat: number;
+          lng: number;
+          distanceMeters: number;
+          availableSpaces: number;
+          totalSpaces: number | null;
+          fareDescription: string;
+          serviceStatus: string;
+          updatedAt: string | null;
+          facilities?: ParkingFacilities;
+        };
+
+        const mergedById = new Map<string, TdxFallbackSpot>();
+
+        if (wantOffStreet) {
+          const availById = new Map<string, ParsedOffStreetAvail>();
+          for (const a of offAvail) {
+            availById.set(a.id, a);
+          }
+          for (const cp of offStatic) {
+            const av = availById.get(cp.id);
+            if (!av || av.availableSpaces <= 0 || av.serviceStatus === 0) continue;
+            const spotId = `off-${cp.id}`;
+            const existing = mergedById.get(spotId);
+            if (!existing || av.availableSpaces > existing.availableSpaces) {
+              mergedById.set(spotId, {
+                id: spotId,
+                name: cp.name,
+                type: 'offstreet',
+                address: cp.address,
+                lat: cp.lat,
+                lng: cp.lng,
+                distanceMeters: haversineMeters(lat, lng, cp.lat, cp.lng),
+                availableSpaces: av.availableSpaces,
+                totalSpaces: av.totalSpaces ?? cp.totalSpaces,
+                fareDescription: cp.fareDescription,
+                serviceStatus: '營業中',
+                updatedAt: av.updatedAt,
+                facilities: mergeFacilities(cp.facilities, av.facilities),
+              });
+            }
+          }
+        }
+
+        if (wantOnStreet) {
+          const segById = new Map<string, ParsedStaticSegment>();
+          for (const seg of onStatic) {
+            segById.set(seg.id, seg);
+          }
+          for (const av of onAvail) {
+            if (av.availableSpaces <= 0 || av.serviceStatus === 0) continue;
+            const seg = segById.get(av.id);
+            const itemLat = seg?.lat ?? av.lat;
+            const itemLng = seg?.lng ?? av.lng;
+            if (itemLat === undefined || itemLng === undefined) continue;
+            const spotId = `on-${av.id}`;
+            const existing = mergedById.get(spotId);
+            if (!existing || av.availableSpaces > existing.availableSpaces) {
+              mergedById.set(spotId, {
+                id: spotId,
+                name: seg?.name ?? av.name ?? `路邊停車路段 ${av.id}`,
+                type: 'onstreet',
+                address: seg?.address ?? `${city} 路邊停車格`,
+                lat: itemLat,
+                lng: itemLng,
+                distanceMeters: haversineMeters(lat, lng, itemLat, itemLng),
+                availableSpaces: av.availableSpaces,
+                totalSpaces: av.totalSpaces ?? seg?.totalSpaces ?? null,
+                fareDescription: seg?.fareDescription ?? '依路段公告費率計費',
+                serviceStatus: '即時空位',
+                updatedAt: av.updatedAt,
+              });
+            }
+          }
+        }
+
+        const merged = Array.from(mergedById.values());
+        merged.sort((a, b) => a.distanceMeters - b.distanceMeters);
+
+        if (merged.length === 0 && offAvail.length === 0 && onAvail.length === 0) {
+          return false;
+        }
+
+        await sendWithNlscUnion({
+          spots: merged,
+          meta: {
+            city,
+            filter,
+            totalOffStreetWithData: offAvail.length,
+            totalOnStreetWithData: onAvail.length,
+            onStreetAvailableInCity: onAvail.length > 0,
+            dataSource: 'tdx',
+            fetchedAt: new Date().toISOString(),
+          },
+        });
+        return true;
+      } catch (err) {
+        const status = (err as { status?: number })?.status;
+        if (status === 401 || status === 403) {
+          tokenCache = null;
+        }
+        return false;
+      }
+    };
+
+    const sendNlscFallbackOnOfficialError = async (
+      _err: unknown,
+      errorMessage: string,
+      options?: { skipTdxFallback?: boolean }
+    ) => {
+      if (!options?.skipTdxFallback) {
+        markPortalCooldownIfBlocked(city, _err);
+        if (await tryTdxNearestFallback()) {
+          return;
+        }
+      }
+
       if (wantOffStreet) {
         const nlscLandmarks = await nlscLandmarksPromise;
         if (nlscLandmarks.length > 0) {
@@ -5686,6 +5862,18 @@ async function startServer() {
       }
       res.status(502).json({ error: errorMessage });
     };
+
+    if (getActiveCredentials() && isPortalInCooldown(city)) {
+      if (await tryTdxNearestFallback()) {
+        return;
+      }
+      await sendNlscFallbackOnOfficialError(
+        new Error('市政停車服務目前連線逾時冷卻中'),
+        '市政停車服務暫時無法連線',
+        { skipTdxFallback: true }
+      );
+      return;
+    }
 
     if (city === 'Taipei') {
       try {
@@ -6349,8 +6537,10 @@ async function startServer() {
           wantOnStreet ? fetchKaohsiungSmartFacilities(forceRefresh) : Promise.resolve([]),
         ]);
 
-        if (lotsResult.status === 'rejected' && smartResult.status === 'rejected') {
-          throw lotsResult.reason;
+        const offFailed = wantOffStreet && lotsResult.status === 'rejected';
+        const onFailed = wantOnStreet && smartResult.status === 'rejected';
+        if ((offFailed && (!wantOnStreet || onFailed)) || (!wantOffStreet && onFailed)) {
+          throw offFailed ? lotsResult.reason : (smartResult as PromiseRejectedResult).reason;
         }
 
         const lotsSnapshot =
@@ -7880,7 +8070,9 @@ async function startServer() {
       if (status === 401 || status === 403) {
         tokenCache = null;
       }
-      await sendNlscFallbackOnOfficialError(err, `無法連線至 TDX 服務：${message}`);
+      await sendNlscFallbackOnOfficialError(err, `無法連線至 TDX 服務：${message}`, {
+        skipTdxFallback: true,
+      });
     }
   });
 
@@ -7910,7 +8102,9 @@ async function startServer() {
       return;
     }
 
-    if (city === 'Taipei') {
+    const skipMunicipalPortalForTdx = Boolean(getActiveCredentials() && isPortalInCooldown(city));
+
+    if (city === 'Taipei' && !skipMunicipalPortalForTdx) {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
@@ -8018,13 +8212,16 @@ async function startServer() {
         });
         return;
       } catch (err) {
-        const message = err instanceof Error ? err.message : '北市好停車車格資料取得失敗';
-        res.status(502).json({ error: message });
-        return;
+        markPortalCooldownIfBlocked(city, err);
+        if (!getActiveCredentials() || !isNetworkOrTimeoutError(err)) {
+          const message = err instanceof Error ? err.message : '北市好停車車格資料取得失敗';
+          res.status(502).json({ error: message });
+          return;
+        }
       }
     }
 
-    if (city === 'NewTaipei') {
+    if (city === 'NewTaipei' && !skipMunicipalPortalForTdx) {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
@@ -8113,13 +8310,16 @@ async function startServer() {
         });
         return;
       } catch (err) {
-        const message = err instanceof Error ? err.message : '新北市路邊停車資料取得失敗';
-        res.status(502).json({ error: message });
-        return;
+        markPortalCooldownIfBlocked(city, err);
+        if (!getActiveCredentials() || !isNetworkOrTimeoutError(err)) {
+          const message = err instanceof Error ? err.message : '新北市路邊停車資料取得失敗';
+          res.status(502).json({ error: message });
+          return;
+        }
       }
     }
 
-    if (city === 'ChanghuaCounty') {
+    if (city === 'ChanghuaCounty' && !skipMunicipalPortalForTdx) {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
@@ -8216,13 +8416,16 @@ async function startServer() {
         });
         return;
       } catch (err) {
-        const message = err instanceof Error ? err.message : '彰化縣路邊車格資料取得失敗';
-        res.status(502).json({ error: message });
-        return;
+        markPortalCooldownIfBlocked(city, err);
+        if (!getActiveCredentials() || !isNetworkOrTimeoutError(err)) {
+          const message = err instanceof Error ? err.message : '彰化縣路邊車格資料取得失敗';
+          res.status(502).json({ error: message });
+          return;
+        }
       }
     }
 
-    if (city === 'Tainan') {
+    if (city === 'Tainan' && !skipMunicipalPortalForTdx) {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
@@ -8332,13 +8535,16 @@ async function startServer() {
         });
         return;
       } catch (err) {
-        const message = err instanceof Error ? err.message : '台南市路邊車格資料取得失敗';
-        res.status(502).json({ error: message });
-        return;
+        markPortalCooldownIfBlocked(city, err);
+        if (!getActiveCredentials() || !isNetworkOrTimeoutError(err)) {
+          const message = err instanceof Error ? err.message : '台南市路邊車格資料取得失敗';
+          res.status(502).json({ error: message });
+          return;
+        }
       }
     }
 
-    if (city === 'Kaohsiung') {
+    if (city === 'Kaohsiung' && !skipMunicipalPortalForTdx) {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
@@ -8425,13 +8631,16 @@ async function startServer() {
         });
         return;
       } catch (err) {
-        const message = err instanceof Error ? err.message : '高雄市路邊車格資料取得失敗';
-        res.status(502).json({ error: message });
-        return;
+        markPortalCooldownIfBlocked(city, err);
+        if (!getActiveCredentials() || !isNetworkOrTimeoutError(err)) {
+          const message = err instanceof Error ? err.message : '高雄市路邊車格資料取得失敗';
+          res.status(502).json({ error: message });
+          return;
+        }
       }
     }
 
-    if (city === 'Taichung') {
+    if (city === 'Taichung' && !skipMunicipalPortalForTdx) {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
@@ -8525,13 +8734,16 @@ async function startServer() {
         });
         return;
       } catch (err) {
-        const message = err instanceof Error ? err.message : '台中市路邊車格資料取得失敗';
-        res.status(502).json({ error: message });
-        return;
+        markPortalCooldownIfBlocked(city, err);
+        if (!getActiveCredentials() || !isNetworkOrTimeoutError(err)) {
+          const message = err instanceof Error ? err.message : '台中市路邊車格資料取得失敗';
+          res.status(502).json({ error: message });
+          return;
+        }
       }
     }
 
-    if (city === 'Taoyuan') {
+    if (city === 'Taoyuan' && !skipMunicipalPortalForTdx) {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
@@ -8620,13 +8832,16 @@ async function startServer() {
         });
         return;
       } catch (err) {
-        const message = err instanceof Error ? err.message : '桃園市路邊車格資料取得失敗';
-        res.status(502).json({ error: message });
-        return;
+        markPortalCooldownIfBlocked(city, err);
+        if (!getActiveCredentials() || !isNetworkOrTimeoutError(err)) {
+          const message = err instanceof Error ? err.message : '桃園市路邊車格資料取得失敗';
+          res.status(502).json({ error: message });
+          return;
+        }
       }
     }
 
-    if (city === 'Hsinchu') {
+    if (city === 'Hsinchu' && !skipMunicipalPortalForTdx) {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
@@ -8681,13 +8896,16 @@ async function startServer() {
         });
         return;
       } catch (err) {
-        const message = err instanceof Error ? err.message : '新竹市路邊車格資料取得失敗';
-        res.status(502).json({ error: message });
-        return;
+        markPortalCooldownIfBlocked(city, err);
+        if (!getActiveCredentials() || !isNetworkOrTimeoutError(err)) {
+          const message = err instanceof Error ? err.message : '新竹市路邊車格資料取得失敗';
+          res.status(502).json({ error: message });
+          return;
+        }
       }
     }
 
-    if (city === 'YilanCounty') {
+    if (city === 'YilanCounty' && !skipMunicipalPortalForTdx) {
       try {
         const stalls = await fetchYilanOnStreetStalls();
         const centerLat = (minLat + maxLat) / 2;
@@ -8743,9 +8961,12 @@ async function startServer() {
         });
         return;
       } catch (err) {
-        const message = err instanceof Error ? err.message : '宜蘭縣路邊車格資料取得失敗';
-        res.status(502).json({ error: message });
-        return;
+        markPortalCooldownIfBlocked(city, err);
+        if (!getActiveCredentials() || !isNetworkOrTimeoutError(err)) {
+          const message = err instanceof Error ? err.message : '宜蘭縣路邊車格資料取得失敗';
+          res.status(502).json({ error: message });
+          return;
+        }
       }
     }
 
@@ -8787,7 +9008,7 @@ async function startServer() {
       return;
     }
 
-    if (city === 'NantouCounty') {
+    if (city === 'NantouCounty' && !skipMunicipalPortalForTdx) {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
@@ -8863,9 +9084,12 @@ async function startServer() {
         });
         return;
       } catch (err) {
-        const message = err instanceof Error ? err.message : '南投縣路邊路段資料取得失敗';
-        res.status(502).json({ error: message });
-        return;
+        markPortalCooldownIfBlocked(city, err);
+        if (!getActiveCredentials() || !isNetworkOrTimeoutError(err)) {
+          const message = err instanceof Error ? err.message : '南投縣路邊路段資料取得失敗';
+          res.status(502).json({ error: message });
+          return;
+        }
       }
     }
 
