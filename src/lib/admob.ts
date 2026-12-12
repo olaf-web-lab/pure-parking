@@ -3,10 +3,17 @@ import {
   AdMob,
   AdmobConsentStatus,
   RewardAdPluginEvents,
+  type AdMobError,
 } from '@capacitor-community/admob';
 import { isCapacitorNative } from './api';
 
 const DEFAULT_REWARDED_AD_UNIT_ID = 'ca-app-pub-2119560105676936/8121919513';
+const INIT_SETTLE_DELAY_MS = 600;
+const EVENT_FLUSH_DELAY_MS = 50;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
 
 function resolveRewardedAdUnitId(): string {
   const configured = import.meta.env.VITE_ADMOB_REWARDED_AD_UNIT_ID?.trim();
@@ -22,7 +29,71 @@ export function isAdMobTestingMode(): boolean {
   return import.meta.env.VITE_ADMOB_TESTING?.trim().toLowerCase() === 'true';
 }
 
+function describeAdMobErrorCode(code: number): string | null {
+  switch (code) {
+    case 0:
+      return '廣告 SDK 內部錯誤';
+    case 1:
+      return '廣告請求或單元設定無效';
+    case 2:
+      return '網路連線異常';
+    case 3:
+      return '目前無可填充廣告（No fill）';
+    case 8:
+      return '缺少或無效的應用程式 ID';
+    default:
+      return null;
+  }
+}
+
+function formatAdMobError(
+  actionLabel: string,
+  err?: Partial<AdMobError> | null,
+  fallbackMessage?: string
+): string {
+  const code = typeof err?.code === 'number' ? err.code : null;
+  const rawMessage = typeof err?.message === 'string' ? err.message.trim() : '';
+  const hint = code !== null ? describeAdMobErrorCode(code) : null;
+
+  const detail = [hint, rawMessage || fallbackMessage]
+    .filter((v, idx, arr) => Boolean(v) && arr.indexOf(v) === idx)
+    .join('：');
+
+  if (code !== null) {
+    return detail
+      ? `${actionLabel}（錯誤碼 ${code}：${detail}）`
+      : `${actionLabel}（錯誤碼 ${code}）`;
+  }
+
+  return detail ? `${actionLabel}（${detail}）` : `${actionLabel}，請稍後再試。`;
+}
+
 let initPromise: Promise<void> | null = null;
+let preloadPromise: Promise<void> | null = null;
+let preloadedReady = false;
+
+export async function preloadRewardedAd(): Promise<void> {
+  if (!isCapacitorNative() || preloadedReady) return;
+  if (preloadPromise) return preloadPromise;
+
+  preloadPromise = (async () => {
+    try {
+      await ensureAdMobInitialized();
+      if (preloadedReady) return;
+      await AdMob.prepareRewardVideoAd({
+        adId: ADMOB_REWARDED_AD_UNIT_ID,
+        isTesting: isAdMobTestingMode(),
+      });
+      preloadedReady = true;
+    } catch {
+      preloadedReady = false;
+    } finally {
+      preloadPromise = null;
+    }
+  })();
+
+  return preloadPromise;
+}
 
 export async function ensureAdMobInitialized(): Promise<void> {
   if (!isCapacitorNative()) return;
@@ -43,10 +114,20 @@ export async function ensureAdMobInitialized(): Promise<void> {
     } catch {
       // UMP consent form may be unavailable offline or outside EEA/UK; continue safely
     }
-  })().catch((err) => {
-    initPromise = null;
-    throw err;
-  });
+
+    // Allow Google Mobile Ads SDK adapters to finish async initialization before loading ads
+    await sleep(INIT_SETTLE_DELAY_MS);
+  })()
+    .then(() => {
+      // Best-effort background preload right after initialization settles
+      window.setTimeout(() => {
+        void preloadRewardedAd();
+      }, 0);
+    })
+    .catch((err) => {
+      initPromise = null;
+      throw err;
+    });
 
   return initPromise;
 }
@@ -58,14 +139,19 @@ export interface NativeRewardedAdOutcome {
 
 export async function showNativeRewardedAd(): Promise<NativeRewardedAdOutcome> {
   if (!isCapacitorNative()) {
-    throw new Error('原生 AdMob 僅支援在 Android / iOS App 中播放。');
+    throw new Error('原生廣告僅支援在 Android / iOS App 中播放。');
   }
 
   await ensureAdMobInitialized();
 
+  if (preloadPromise) {
+    await preloadPromise.catch(() => {});
+  }
+
   const handles: PluginListenerHandle[] = [];
   let earnedReward = false;
   let settled = false;
+  let lastLoadError: Partial<AdMobError> | null = null;
 
   try {
     return await new Promise<NativeRewardedAdOutcome>((resolve, reject) => {
@@ -75,7 +161,23 @@ export async function showNativeRewardedAd(): Promise<NativeRewardedAdOutcome> {
         fn();
       };
 
+      const prepareAd = async () => {
+        lastLoadError = null;
+        await AdMob.prepareRewardVideoAd({
+          adId: ADMOB_REWARDED_AD_UNIT_ID,
+          isTesting: isAdMobTestingMode(),
+        });
+        preloadedReady = true;
+      };
+
       const setupAndShow = async () => {
+        handles.push(
+          await AdMob.addListener(RewardAdPluginEvents.FailedToLoad, (err) => {
+            preloadedReady = false;
+            lastLoadError = err ?? null;
+          })
+        );
+
         handles.push(
           await AdMob.addListener(RewardAdPluginEvents.Rewarded, () => {
             earnedReward = true;
@@ -95,38 +197,90 @@ export async function showNativeRewardedAd(): Promise<NativeRewardedAdOutcome> {
 
         handles.push(
           await AdMob.addListener(RewardAdPluginEvents.FailedToShow, (err) => {
-            const msg = err?.message ? `廣告播放失敗（${err.message}）` : '廣告播放失敗，請稍後再試。';
-            finish(() => reject(new Error(msg)));
+            preloadedReady = false;
+            finish(() => reject(new Error(formatAdMobError('廣告播放失敗', err))));
           })
         );
 
-        await AdMob.prepareRewardVideoAd({
-          adId: ADMOB_REWARDED_AD_UNIT_ID,
-          isTesting: isAdMobTestingMode(),
-        });
+        if (!preloadedReady) {
+          try {
+            await prepareAd();
+          } catch (err) {
+            await sleep(EVENT_FLUSH_DELAY_MS);
+            const fallbackMsg = err instanceof Error ? err.message : undefined;
+            finish(() =>
+              reject(new Error(formatAdMobError('廣告載入失敗', lastLoadError, fallbackMsg)))
+            );
+            return;
+          }
+        }
 
-        await AdMob.showRewardVideoAd()
-          .then(() => {
-            earnedReward = true;
-          })
-          .catch((err) => {
-            const msg =
-              err instanceof Error && err.message
-                ? err.message
-                : '無法啟動獎勵式廣告，請稍後再試。';
-            finish(() => reject(new Error(msg)));
-          });
+        const wasPreloaded = preloadedReady;
+        preloadedReady = false;
+
+        try {
+          await AdMob.showRewardVideoAd();
+          earnedReward = true;
+        } catch (showErr) {
+          // If the previously preloaded ad expired or became unavailable, prepare once and retry
+          if (wasPreloaded) {
+            try {
+              await prepareAd();
+              preloadedReady = false;
+              await AdMob.showRewardVideoAd();
+              earnedReward = true;
+              return;
+            } catch (retryErr) {
+              await sleep(EVENT_FLUSH_DELAY_MS);
+              const fallbackMsg =
+                retryErr instanceof Error
+                  ? retryErr.message
+                  : showErr instanceof Error
+                    ? showErr.message
+                    : undefined;
+              finish(() =>
+                reject(new Error(formatAdMobError('廣告載入失敗', lastLoadError, fallbackMsg)))
+              );
+              return;
+            }
+          }
+
+          await sleep(EVENT_FLUSH_DELAY_MS);
+          const fallbackMsg = showErr instanceof Error ? showErr.message : undefined;
+          finish(() =>
+            reject(
+              new Error(
+                formatAdMobError(
+                  lastLoadError ? '廣告載入失敗' : '無法啟動獎勵式廣告',
+                  lastLoadError,
+                  fallbackMsg
+                )
+              )
+            )
+          );
+        }
       };
 
-      setupAndShow().catch((err) => {
-        const msg =
-          err instanceof Error && err.message
-            ? err.message
-            : '廣告載入失敗，請檢查網路連線後重試。';
-        finish(() => reject(new Error(msg)));
+      setupAndShow().catch(async (err) => {
+        await sleep(EVENT_FLUSH_DELAY_MS);
+        const fallbackMsg = err instanceof Error ? err.message : undefined;
+        finish(() =>
+          reject(
+            new Error(
+              formatAdMobError(
+                '廣告載入失敗',
+                lastLoadError,
+                fallbackMsg || '請檢查網路連線後重試。'
+              )
+            )
+          )
+        );
       });
     });
   } finally {
     await Promise.allSettled(handles.map((h) => h.remove()));
+    window.setTimeout(() => {
+      void preloadRewardedAd();
+    }, 800);
   }
 }

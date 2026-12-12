@@ -2548,6 +2548,172 @@ async function fetchMatsuLotsDirect(lat: number, lng: number): Promise<ParkingSp
 }
 
 // ==========================================
+// Taipei (iTaipeiParking direct session + car/1, car/3, car/5)
+// ==========================================
+const ITAIPEI_DIRECT_BASE = 'https://itaipeiparking.pma.gov.taipei';
+
+interface TaipeiDirectSession {
+  cookie: string;
+  csrfToken: string;
+  expiresAt: number;
+}
+
+interface TaipeiDirectRawPark {
+  parkId?: string | null;
+  parkName?: string | null;
+  servicetime?: string | null;
+  address?: string | null;
+  payex?: string | null;
+  lon?: number | null;
+  lat?: number | null;
+  carTotalNum?: number | null;
+  carRemainderNum?: number | null;
+  pregnancy_First?: number | null;
+  pregnancy_FirstRemainderNum?: number | null;
+  handicap_First?: number | null;
+  handicap_FirstRemainderNum?: number | null;
+  chargeStationTotalNum?: number | null;
+  chargeStation?: number | null;
+  chargingCarInfo?: unknown;
+  wkt?: string | null;
+  remark?: string | null;
+  remarkBm?: string | null;
+  operationType?: string | null;
+  udt?: string | null;
+  deviceUpdateTime?: string | null;
+  updateTime?: string | null;
+}
+
+let taipeiDirectSession: TaipeiDirectSession | null = null;
+const taipeiDirectParksCache = new Map<string, CacheEntry<TaipeiDirectRawPark[]>>();
+
+function parseTaipeiWktPaths(wkt: unknown): {
+  paths: Array<Array<{ lat: number; lng: number }>>;
+  isPolygon: boolean;
+} {
+  if (typeof wkt !== 'string') return { paths: [], isPolygon: false };
+  const trimmed = wkt.trim();
+  const upper = trimmed.toUpperCase();
+  const isPolygon = upper.startsWith('POLYGON') || upper.startsWith('MULTIPOLYGON');
+  const ringMatches = [...trimmed.matchAll(/\(([^()]+)\)/g)];
+  const paths: Array<Array<{ lat: number; lng: number }>> = [];
+
+  for (const rm of ringMatches) {
+    const pts: Array<{ lat: number; lng: number }> = [];
+    for (const pair of rm[1].split(',')) {
+      const nums = pair.trim().split(/\s+/);
+      if (nums.length < 2) continue;
+      const lng = Number(nums[0]);
+      const lat = Number(nums[1]);
+      if (
+        Number.isFinite(lat) &&
+        Number.isFinite(lng) &&
+        lat >= 18 &&
+        lat <= 28 &&
+        lng >= 117 &&
+        lng <= 125
+      ) {
+        pts.push({ lat, lng });
+      }
+    }
+    if (pts.length > 0) {
+      paths.push(pts);
+    }
+  }
+  return { paths, isPolygon };
+}
+
+async function fetchTaipeiSessionDirect(forceRefresh = false): Promise<TaipeiDirectSession> {
+  if (!forceRefresh && taipeiDirectSession && taipeiDirectSession.expiresAt > Date.now()) {
+    return taipeiDirectSession;
+  }
+
+  const res = await clientHttpRequest({
+    url: `${ITAIPEI_DIRECT_BASE}/`,
+    timeoutMs: 10000,
+    headers: {
+      Accept: 'text/html,application/xhtml+xml',
+    },
+  });
+  if (!res.ok) {
+    throw new Error(`北市好停車連線失敗 (${res.status})`);
+  }
+
+  const rawSetCookie = res.headers['set-cookie'] ?? '';
+  const cookie = extractCookiePairsFromSetCookie(rawSetCookie);
+  const tokenMatch = res.text.match(/name="__RequestVerificationToken"[^>]*value="([^"]+)"/);
+  const csrfToken = tokenMatch?.[1] ?? '';
+
+  if (!cookie || !csrfToken) {
+    throw new Error('無法取得北市好停車驗證憑證');
+  }
+
+  taipeiDirectSession = {
+    cookie,
+    csrfToken,
+    expiresAt: Date.now() + 12 * 60 * 1000,
+  };
+  return taipeiDirectSession;
+}
+
+async function fetchTaipeiParksDirect(
+  lon: number,
+  lat: number,
+  selectType: 1 | 3 | 5,
+  forceRefresh = false
+): Promise<TaipeiDirectRawPark[]> {
+  const cacheKey = `${selectType}:${lon.toFixed(3)}:${lat.toFixed(3)}`;
+  if (!forceRefresh) {
+    const cached = taipeiDirectParksCache.get(cacheKey);
+    if (cached && cached.expiresAt > Date.now()) {
+      return cached.data;
+    }
+  }
+
+  const performFetch = (session: TaipeiDirectSession) =>
+    clientHttpRequest({
+      url: `${ITAIPEI_DIRECT_BASE}/w1/GetParks/${lon}/${lat}/car/${selectType}`,
+      timeoutMs: 12000,
+      headers: {
+        Accept: 'application/json',
+        'Content-Type': 'application/json',
+        'X-CSRF-TOKEN': session.csrfToken,
+        Cookie: session.cookie,
+        Referer: `${ITAIPEI_DIRECT_BASE}/`,
+      },
+    });
+
+  let session = await fetchTaipeiSessionDirect(false);
+  let res = await performFetch(session);
+  if (
+    res.status === 400 ||
+    res.status === 401 ||
+    res.status === 403 ||
+    res.text.trimStart().startsWith('<')
+  ) {
+    session = await fetchTaipeiSessionDirect(true);
+    res = await performFetch(session);
+  }
+
+  if (!res.ok || res.text.trimStart().startsWith('<')) {
+    throw new Error(`北市好停車 API 回應異常 (${res.status})`);
+  }
+
+  const data = res.jsonData !== undefined ? res.jsonData : JSON.parse(res.text);
+  const rows = Array.isArray(data)
+    ? data.filter((x): x is TaipeiDirectRawPark => Boolean(x && typeof x === 'object'))
+    : [];
+
+  if (rows.length > 0) {
+    taipeiDirectParksCache.set(cacheKey, {
+      data: rows,
+      expiresAt: Date.now() + 30 * 1000,
+    });
+  }
+  return rows;
+}
+
+// ==========================================
 // Public Direct Dispatchers
 // ==========================================
 export async function tryFetchDirectNearestParking(params: {
@@ -2569,6 +2735,286 @@ export async function tryFetchDirectNearestParking(params: {
     : Promise.resolve([] as NlscParkingLandmark[]);
 
   try {
+    if (city === 'Taipei') {
+      const [offRows, onRows, onSegRows] = await Promise.all([
+        wantOffStreet
+          ? fetchTaipeiParksDirect(lng, lat, 1, forceRefresh)
+          : Promise.resolve([] as TaipeiDirectRawPark[]),
+        wantOnStreet
+          ? fetchTaipeiParksDirect(lng, lat, 5, forceRefresh).catch(
+              () => [] as TaipeiDirectRawPark[]
+            )
+          : Promise.resolve([] as TaipeiDirectRawPark[]),
+        wantOnStreet
+          ? fetchTaipeiParksDirect(lng, lat, 3, forceRefresh).catch(
+              () => [] as TaipeiDirectRawPark[]
+            )
+          : Promise.resolve([] as TaipeiDirectRawPark[]),
+      ]);
+
+      const mergedById = new Map<string, ParkingSpotItem>();
+
+      if (wantOffStreet) {
+        for (const item of offRows) {
+          const parkId = String(item.parkId ?? '').trim();
+          const parkName = String(item.parkName ?? '').trim();
+          const itemLat = Number(item.lat);
+          const itemLng = Number(item.lon);
+          const total = Number(item.carTotalNum);
+          const avail = Number(item.carRemainderNum);
+          if (
+            !parkId ||
+            !parkName ||
+            !Number.isFinite(itemLat) ||
+            !Number.isFinite(itemLng) ||
+            !Number.isFinite(total) ||
+            !Number.isFinite(avail) ||
+            avail <= 0 ||
+            avail > total
+          ) {
+            continue;
+          }
+
+          const facilities = mergeFacilities(
+            {
+              charging:
+                Number(item.chargeStationTotalNum) > 0 ||
+                Number(item.chargeStation) > 0 ||
+                (Array.isArray(item.chargingCarInfo) && item.chargingCarInfo.length > 0),
+              women:
+                Number(item.pregnancy_First) > 0 ||
+                Number(item.pregnancy_FirstRemainderNum) > 0,
+              disabled:
+                Number(item.handicap_First) > 0 ||
+                Number(item.handicap_FirstRemainderNum) > 0,
+            },
+            detectFacilitiesFromTexts(item.payex, item.remark, item.remarkBm)
+          );
+
+          const spotId = `tpe-off-${parkId}`;
+          const existing = mergedById.get(spotId);
+          if (!existing || avail > existing.availableSpaces) {
+            mergedById.set(spotId, {
+              id: spotId,
+              name: parkName,
+              type: 'offstreet',
+              address: String(item.address ?? '').trim() || '台北市路外停車場',
+              lat: itemLat,
+              lng: itemLng,
+              distanceMeters: haversineMeters(lat, lng, itemLat, itemLng),
+              availableSpaces: avail,
+              totalSpaces: total > 0 ? total : null,
+              fareDescription:
+                String(item.payex ?? '').trim() || '依現場公告費率計費',
+              serviceStatus: String(item.operationType ?? '').trim() || '營業中',
+              updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
+              facilities,
+            });
+          }
+        }
+      }
+
+      if (wantOnStreet) {
+        const streetGroups = new Map<
+          string,
+          {
+            totalCount: number;
+            availableCount: number;
+            nearestOpen: { lat: number; lng: number; dist: number; updatedAt: string | null } | null;
+            fareDescription: string;
+            hasCharging: boolean;
+            hasWomen: boolean;
+            hasDisabled: boolean;
+          }
+        >();
+
+        for (const item of onRows) {
+          if (String(item.remark ?? '').trim() === '設備調整中') continue;
+          const streetName = String(item.parkName ?? '').trim();
+          const itemLat = Number(item.lat);
+          const itemLng = Number(item.lon);
+          if (!streetName || !Number.isFinite(itemLat) || !Number.isFinite(itemLng)) continue;
+
+          const payex = String(item.payex ?? '').trim();
+          const servicetime = String(item.servicetime ?? '').trim();
+          const fareDesc = payex
+            ? servicetime
+              ? `${payex} (${servicetime})`
+              : payex
+            : '依路段公告費率計費';
+
+          let group = streetGroups.get(streetName);
+          if (!group) {
+            group = {
+              totalCount: 0,
+              availableCount: 0,
+              nearestOpen: null,
+              fareDescription: fareDesc,
+              hasCharging: false,
+              hasWomen: false,
+              hasDisabled: false,
+            };
+            streetGroups.set(streetName, group);
+          }
+          group.totalCount += 1;
+          if (Number(item.chargeStationTotalNum) > 0) group.hasCharging = true;
+          if (Number(item.pregnancy_First) > 0) group.hasWomen = true;
+          if (Number(item.handicap_First) > 0) group.hasDisabled = true;
+
+          if (item.remark === '目前空格') {
+            group.availableCount += 1;
+            const dist = haversineMeters(lat, lng, itemLat, itemLng);
+            if (!group.nearestOpen || dist < group.nearestOpen.dist) {
+              group.nearestOpen = {
+                lat: itemLat,
+                lng: itemLng,
+                dist,
+                updatedAt: item.deviceUpdateTime ?? item.udt ?? null,
+              };
+            }
+          }
+        }
+
+        const coveredStreetNames = new Set<string>();
+        for (const [streetName, group] of streetGroups.entries()) {
+          if (group.availableCount <= 0 || !group.nearestOpen) continue;
+          coveredStreetNames.add(streetName);
+          const spotId = `tpe-on-${streetName}`;
+          mergedById.set(spotId, {
+            id: spotId,
+            name: streetName,
+            type: 'onstreet',
+            address: `台北市 ${streetName}`,
+            lat: group.nearestOpen.lat,
+            lng: group.nearestOpen.lng,
+            distanceMeters: group.nearestOpen.dist,
+            availableSpaces: group.availableCount,
+            totalSpaces: group.totalCount,
+            fareDescription: group.fareDescription,
+            serviceStatus: '即時空位',
+            updatedAt: group.nearestOpen.updatedAt,
+            facilities: normalizeFacilities({
+              charging: group.hasCharging,
+              women: group.hasWomen,
+              disabled: group.hasDisabled,
+            }),
+          });
+        }
+
+        const staticSegCandidates: ParkingSpotItem[] = [];
+        let liveSegAdded = 0;
+
+        for (const item of onSegRows) {
+          const parkId = String(item.parkId ?? '').trim();
+          const streetName = String(item.parkName ?? '').trim();
+          const itemLat = Number(item.lat);
+          const itemLng = Number(item.lon);
+          if (
+            !parkId ||
+            !streetName ||
+            coveredStreetNames.has(streetName) ||
+            !Number.isFinite(itemLat) ||
+            !Number.isFinite(itemLng)
+          ) {
+            continue;
+          }
+
+          const total = Number(item.carTotalNum);
+          const avail = Number(item.carRemainderNum);
+          const payex = String(item.payex ?? '').trim();
+          const servicetime = String(item.servicetime ?? '').trim();
+          const fareDesc = payex
+            ? servicetime
+              ? `${payex} (${servicetime})`
+              : payex
+            : '依路段公告費率計費';
+          const facilities = mergeFacilities(
+            {
+              charging:
+                Number(item.chargeStationTotalNum) > 0 || Number(item.chargeStation) > 0,
+              women:
+                Number(item.pregnancy_First) > 0 ||
+                Number(item.pregnancy_FirstRemainderNum) > 0,
+              disabled:
+                Number(item.handicap_First) > 0 ||
+                Number(item.handicap_FirstRemainderNum) > 0,
+            },
+            detectFacilitiesFromTexts(payex, item.remark, item.remarkBm)
+          );
+
+          const spotId = `tpe-on-${parkId}`;
+          const dist = haversineMeters(lat, lng, itemLat, itemLng);
+          const validTotal = Number.isFinite(total) && total > 0 ? total : null;
+
+          if (Number.isFinite(avail) && avail > 0 && (!validTotal || avail <= validTotal)) {
+            const existing = mergedById.get(spotId);
+            if (!existing || avail > existing.availableSpaces) {
+              mergedById.set(spotId, {
+                id: spotId,
+                name: streetName,
+                type: 'onstreet',
+                address: `台北市 ${streetName}`,
+                lat: itemLat,
+                lng: itemLng,
+                distanceMeters: dist,
+                availableSpaces: avail,
+                totalSpaces: validTotal,
+                fareDescription: fareDesc,
+                serviceStatus: '即時空位（半小時推估）',
+                updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
+                facilities,
+              });
+              liveSegAdded += 1;
+            }
+          } else if (validTotal !== null && validTotal > 0 && avail !== 0) {
+            staticSegCandidates.push({
+              id: spotId,
+              name: streetName,
+              type: 'onstreet',
+              address: `台北市 ${streetName}`,
+              lat: itemLat,
+              lng: itemLng,
+              distanceMeters: dist,
+              availableSpaces: 0,
+              totalSpaces: validTotal,
+              fareDescription: fareDesc,
+              serviceStatus: '依現場為準（非感測路段）',
+              updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
+              isStatic: true,
+              facilities,
+            });
+          }
+        }
+
+        if (coveredStreetNames.size === 0 && liveSegAdded === 0) {
+          for (const staticSeg of staticSegCandidates) {
+            if (!mergedById.has(staticSeg.id)) {
+              mergedById.set(staticSeg.id, staticSeg);
+            }
+          }
+        }
+      }
+
+      const nlscLandmarks = await nlscPromise;
+      return computeFusedNearestPayload({
+        lat,
+        lng,
+        wantOffStreet,
+        officialSpots: Array.from(mergedById.values()),
+        preferRealtimeOverStatic: true,
+        officialMeta: {
+          city,
+          filter,
+          totalOffStreetWithData: offRows.length,
+          totalOnStreetWithData: Math.max(onRows.length, onSegRows.length),
+          onStreetAvailableInCity: !wantOnStreet || onRows.length > 0 || onSegRows.length > 0,
+          dataSource: 'itaipeiparking',
+          fetchedAt: new Date().toISOString(),
+        },
+        nlscLandmarks,
+      });
+    }
+
     if (city === 'Kaohsiung') {
       const [lotsRes, smartRes] = await Promise.allSettled([
         wantOffStreet
@@ -3481,6 +3927,173 @@ export async function tryFetchDirectOnStreetViewport(params: {
   const centerLng = (minLng + maxLng) / 2;
 
   try {
+    if (city === 'Taipei') {
+      const [rows, segmentRows] = await Promise.all([
+        fetchTaipeiParksDirect(centerLng, centerLat, 5, forceRefresh).catch(
+          () => [] as TaipeiDirectRawPark[]
+        ),
+        fetchTaipeiParksDirect(centerLng, centerLat, 3, forceRefresh).catch(
+          () => [] as TaipeiDirectRawPark[]
+        ),
+      ]);
+      if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+
+      const candidates: Array<{
+        dist: number;
+        item: TaipeiDirectRawPark;
+        lat: number;
+        lng: number;
+      }> = [];
+
+      for (const item of rows) {
+        if (String(item.remark ?? '').trim() === '設備調整中') continue;
+        const itemLat = Number(item.lat);
+        const itemLng = Number(item.lon);
+        if (
+          !Number.isFinite(itemLat) ||
+          !Number.isFinite(itemLng) ||
+          itemLat < minLat ||
+          itemLat > maxLat ||
+          itemLng < minLng ||
+          itemLng > maxLng
+        ) {
+          continue;
+        }
+        candidates.push({
+          dist: haversineMeters(centerLat, centerLng, itemLat, itemLng),
+          item,
+          lat: itemLat,
+          lng: itemLng,
+        });
+      }
+      candidates.sort((a, b) => a.dist - b.dist);
+
+      const stalls: OnStreetStallItem[] = [];
+      const seenIds = new Set<string>();
+      for (let idx = 0; idx < candidates.length && stalls.length < 250; idx += 1) {
+        const { item, lat: itemLat, lng: itemLng } = candidates[idx];
+        const streetName = String(item.parkName ?? '').trim() || '台北市路邊停車格';
+        const stallCode = String(item.parkId ?? '').trim() || String(idx + 1);
+        let id = `${streetName}-${stallCode}`;
+        if (seenIds.has(id)) id = `${streetName}-${stallCode}-${idx}`;
+        seenIds.add(id);
+
+        const remark = String(item.remark ?? '').trim();
+        let status: 'available' | 'occupied' | 'unknown' = 'unknown';
+        let statusLabel = remark ? `${remark}（北市好停車）` : '靜態車格（北市好停車）';
+        if (remark === '目前空格') {
+          status = 'available';
+          statusLabel = '動態空位（北市好停車）';
+        } else if (remark === '目前有車停放') {
+          status = 'occupied';
+          statusLabel = '動態已佔用（北市好停車）';
+        }
+
+        const payex = String(item.payex ?? '').trim();
+        const servicetime = String(item.servicetime ?? '').trim();
+        stalls.push({
+          id,
+          stallCode,
+          segmentId: streetName,
+          segmentName: streetName,
+          lat: itemLat,
+          lng: itemLng,
+          status,
+          statusLabel,
+          fareDescription: payex
+            ? servicetime
+              ? `${payex} (${servicetime})`
+              : payex
+            : '依路段公告費率計費',
+          updatedAt: item.deviceUpdateTime ?? item.udt ?? item.updateTime ?? null,
+        });
+      }
+
+      const segCandidates: Array<{
+        dist: number;
+        item: TaipeiDirectRawPark;
+        lat: number;
+        lng: number;
+        paths: Array<Array<{ lat: number; lng: number }>>;
+        isPolygon: boolean;
+      }> = [];
+
+      for (const item of segmentRows) {
+        const itemLat = Number(item.lat);
+        const itemLng = Number(item.lon);
+        const wktInfo = parseTaipeiWktPaths(item.wkt);
+        const paths =
+          wktInfo.paths.length > 0
+            ? wktInfo.paths
+            : Number.isFinite(itemLat) && Number.isFinite(itemLng)
+              ? [[{ lat: itemLat, lng: itemLng }]]
+              : [];
+        if (paths.length === 0) continue;
+
+        const refLat = Number.isFinite(itemLat) ? itemLat : paths[0][0].lat;
+        const refLng = Number.isFinite(itemLng) ? itemLng : paths[0][0].lng;
+        const inBox =
+          (refLat >= minLat && refLat <= maxLat && refLng >= minLng && refLng <= maxLng) ||
+          paths.some((ring) =>
+            ring.some(
+              (pt) => pt.lat >= minLat && pt.lat <= maxLat && pt.lng >= minLng && pt.lng <= maxLng
+            )
+          );
+        if (!inBox) continue;
+
+        segCandidates.push({
+          dist: haversineMeters(centerLat, centerLng, refLat, refLng),
+          item,
+          lat: refLat,
+          lng: refLng,
+          paths,
+          isPolygon: wktInfo.isPolygon,
+        });
+      }
+      segCandidates.sort((a, b) => a.dist - b.dist);
+
+      const segments: OnStreetSegmentGeometryItem[] = [];
+      const seenSegIds = new Set<string>();
+      for (const cand of segCandidates) {
+        if (segments.length >= 120) break;
+        const { item } = cand;
+        const parkId = String(item.parkId ?? '').trim();
+        const streetName = String(item.parkName ?? '').trim() || '台北市路邊停車路段';
+        const segId = parkId || streetName;
+        if (seenSegIds.has(segId)) continue;
+        seenSegIds.add(segId);
+
+        const total = Number(item.carTotalNum);
+        const avail = Number(item.carRemainderNum);
+        const payex = String(item.payex ?? '').trim();
+        const servicetime = String(item.servicetime ?? '').trim();
+        segments.push({
+          id: segId,
+          name: streetName,
+          paths: cand.paths,
+          availableSpaces: Number.isFinite(avail) && avail >= 0 ? avail : null,
+          totalSpaces: Number.isFinite(total) && total > 0 ? total : null,
+          fareDescription: payex
+            ? servicetime
+              ? `${payex} (${servicetime})`
+              : payex
+            : '依路段公告費率計費',
+        });
+      }
+
+      return {
+        segments,
+        stalls,
+        meta: {
+          city,
+          hasSpotCoordinates: stalls.length > 0,
+          dataSource: 'itaipeiparking',
+          isStatic: stalls.length === 0 && !segments.some((s) => s.availableSpaces !== null),
+          fetchedAt: new Date().toISOString(),
+        },
+      };
+    }
+
     if (city === 'Kaohsiung') {
       const smartStalls = await fetchKaohsiungSmartDirect(forceRefresh);
       if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');

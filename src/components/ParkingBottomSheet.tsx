@@ -291,7 +291,7 @@ export function ParkingBottomSheet({
             </div>
           </div>
 
-          {/* Refresh Quota & Google AdMob Rewarded Reset Strip */}
+          {/* Refresh Quota & Rewarded Reset Strip */}
           {dataMode !== 'static' && (
             <div className="px-4 pb-2 shrink-0 flex items-center justify-between gap-2">
               <div className="text-[11px] text-slate-600 flex items-center gap-1.5">
@@ -319,7 +319,7 @@ export function ParkingBottomSheet({
                 }`}
               >
                 <PlayCircle className="w-3.5 h-3.5 shrink-0" />
-                <span>看 Google AdMob 廣告重置</span>
+                <span>看廣告重置</span>
               </button>
             </div>
           )}

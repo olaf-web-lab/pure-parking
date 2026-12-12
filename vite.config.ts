@@ -32,11 +32,11 @@ export default defineConfig(() => {
       tailwindcss(),
       VitePWA({
         registerType: 'autoUpdate',
-        includeAssets: ['icon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
+        includeAssets: ['favicon.ico', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png', 'pwa-maskable-512x512.png'],
         manifest: {
           id: base,
-          name: 'ParkPulse TW — 智慧停車與即時導航',
-          short_name: 'ParkPulse',
+          name: '好好找車位',
+          short_name: '好好找車位',
           description: '結合國土測繪中心 NLSC 通用電子地圖與即時車位資訊的台灣智慧停車導航應用程式。',
           theme_color: '#1A73E8',
           background_color: '#ffffff',

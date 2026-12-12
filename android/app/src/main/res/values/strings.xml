@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">ParkPulse TW</string>
-    <string name="title_activity_main">ParkPulse TW</string>
+    <string name="app_name">好好找車位</string>
+    <string name="title_activity_main">好好找車位</string>
     <string name="package_name">tw.parkpulse.app</string>
     <string name="custom_url_scheme">tw.parkpulse.app</string>
     <string name="admob_app_id">ca-app-pub-2119560105676936~7822923655</string>

@@ -9,7 +9,7 @@ import {
   Sparkles,
   X,
 } from 'lucide-react';
-import { ADMOB_REWARDED_AD_UNIT_ID, showNativeRewardedAd } from '../lib/admob';
+import { showNativeRewardedAd } from '../lib/admob';
 import { isCapacitorNative } from '../lib/api';
 
 const AD_DURATION_SECONDS = 5;
@@ -53,7 +53,7 @@ export function AdMobRewardedModal({
       const message =
         err instanceof Error && err.message
           ? err.message
-          : '無法載入 Google AdMob 廣告，請確認網路連線後再試。';
+          : '無法載入廣告，請確認網路連線後再試。';
       setNativeError(message);
       setNativeState('error');
     }
@@ -103,7 +103,7 @@ export function AdMobRewardedModal({
                 AD
               </span>
               <span id="admob-reward-title" className="text-xs font-semibold text-slate-200 truncate">
-                Google AdMob 獎勵式廣告
+                獎勵式廣告
               </span>
             </div>
             <button
@@ -140,7 +140,7 @@ export function AdMobRewardedModal({
                   </p>
                   <p className="text-xs text-slate-300 leading-relaxed">
                     {nativeState === 'cancelled'
-                      ? '需要完整觀看 Google AdMob 獎勵式廣告，才能重置 10 次重新整理次數。'
+                      ? '需要完整觀看獎勵式廣告，才能重置 10 次重新整理次數。'
                       : nativeError || '請確認網路連線正常後再試一次。'}
                   </p>
                 </div>
@@ -199,7 +199,7 @@ export function AdMobRewardedModal({
               AD
             </span>
             <span id="admob-reward-title" className="text-xs font-semibold text-slate-200 truncate">
-              Google AdMob 獎勵式廣告（網頁預覽）
+              獎勵式廣告（網頁預覽）
             </span>
           </div>
 
@@ -242,9 +242,6 @@ export function AdMobRewardedModal({
               {isCompleted
                 ? '感謝觀看！點擊下方按鈕即可立即重置 10 次地圖重新整理額度。'
                 : '完整觀看 5 秒後即可免費重置 10 次即時車位重新整理次數。'}
-            </p>
-            <p className="text-[10px] font-mono text-white/75 pt-1">
-              Android Ad Unit: {ADMOB_REWARDED_AD_UNIT_ID}
             </p>
           </div>
 

@@ -1229,7 +1229,7 @@ export function ParkingMapView({
                 isStaticMode
                   ? '依目前地圖中心重新排序附近靜態停車場（不扣次數）'
                   : quotaDepleted
-                    ? '重新整理次數已用完，點擊觀看 Google AdMob 廣告重置'
+                    ? '重新整理次數已用完，點擊觀看廣告重置'
                     : `重新整理目前地圖資訊（剩餘 ${refreshRemaining}/${maxRefreshCount} 次）`
               }
               aria-label={
@@ -1255,7 +1255,7 @@ export function ParkingMapView({
                         : 'bg-[#1A73E8] text-white'
                 }`}
               >
-                {isStaticMode ? '靜' : refreshRemaining}
+                {isStaticMode ? '∞' : refreshRemaining}
               </span>
             </button>
           )}

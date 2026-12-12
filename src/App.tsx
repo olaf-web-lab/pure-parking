@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookmarkCheck, MapPin, MessageSquareWarning, Navigation2, Plus } from 'lucide-react';
+import { BookmarkCheck, MapPin, MessageSquareWarning, Plus } from 'lucide-react';
 import { AdMobRewardedModal } from './components/AdMobRewardedModal';
 import { AndroidShell } from './components/AndroidShell';
 import { FixedLocationsModal } from './components/FixedLocationsModal';
@@ -545,12 +545,14 @@ export default function App() {
             {/* Compact Material Top App Bar */}
             <div className="h-12 px-3.5 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="w-8 h-8 rounded-xl bg-[#1A73E8] text-white flex items-center justify-center shrink-0">
-                  <Navigation2 className="w-4 h-4" />
-                </div>
+                <img
+                  src={`${import.meta.env.BASE_URL}pwa-192x192.png`}
+                  alt="好好找車位"
+                  className="w-8 h-8 rounded-xl shrink-0"
+                />
                 <div className="min-w-0">
                   <h1 className="text-sm font-bold text-slate-900 leading-tight truncate">
-                    找車位導航
+                    好好找車位
                   </h1>
                   <p className="text-[11px] text-slate-500 truncate">
                     起點：{origin.label}

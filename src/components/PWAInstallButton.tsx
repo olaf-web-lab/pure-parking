@@ -41,7 +41,7 @@ export const PWAInstallButton: React.FC = () => {
         {showIOSGuide && (
           <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 p-4">
             <div className="w-full max-w-sm rounded-2xl bg-white p-5 shadow-xl border border-slate-200">
-              <h3 className="text-base font-bold text-slate-900">安裝 ParkPulse 到主畫面</h3>
+              <h3 className="text-base font-bold text-slate-900">安裝 好好找車位 到主畫面</h3>
               <p className="mt-2 text-xs text-slate-600 leading-relaxed">
                 1. 點選 Safari 工具列的「分享」圖示。<br />
                 2. 向下滑動並點選「加入主畫面」。

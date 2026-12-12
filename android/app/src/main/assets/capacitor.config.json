@@ -1,6 +1,6 @@
 {
 	"appId": "tw.parkpulse.app",
-	"appName": "ParkPulse TW",
+	"appName": "好好找車位",
 	"webDir": "dist",
 	"server": {
 		"androidScheme": "https"

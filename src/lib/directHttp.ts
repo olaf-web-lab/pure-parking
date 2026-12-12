@@ -36,6 +36,7 @@ export const WEB_CORS_DIRECT_CITIES = new Set([
 ]);
 
 export const DIRECT_CAPACITOR_CITIES = new Set([
+  'Taipei',
   'Kaohsiung',
   'Taoyuan',
   'ChanghuaCounty',

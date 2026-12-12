@@ -134,6 +134,8 @@ interface TaipeiRawPark {
   chargeStationTotalNum?: number | null;
   chargeStation?: number | null;
   chargingCarInfo?: unknown;
+  wkt?: string | null;
+  infoType?: number | null;
   remark?: string | null;
   remarkBm?: string | null;
   operationType?: string | null;
@@ -192,7 +194,7 @@ async function getTaipeiSession(forceRefresh = false): Promise<TaipeiSession> {
 async function fetchTaipeiParks(
   lon: number,
   lat: number,
-  selectType: 1 | 5
+  selectType: 1 | 3 | 5
 ): Promise<TaipeiRawPark[]> {
   const cacheKey = `${selectType}:${lon.toFixed(3)}:${lat.toFixed(3)}`;
   const cached = taipeiParksCache.get(cacheKey);
@@ -5877,9 +5879,14 @@ async function startServer() {
 
     if (city === 'Taipei') {
       try {
-        const [offRows, onRows] = await Promise.all([
+        const [offRows, onRows, onSegRows] = await Promise.all([
           wantOffStreet ? fetchTaipeiParks(lng, lat, 1) : Promise.resolve([]),
-          wantOnStreet ? fetchTaipeiParks(lng, lat, 5) : Promise.resolve([]),
+          wantOnStreet
+            ? fetchTaipeiParks(lng, lat, 5).catch(() => [] as TaipeiRawPark[])
+            : Promise.resolve([]),
+          wantOnStreet
+            ? fetchTaipeiParks(lng, lat, 3).catch(() => [] as TaipeiRawPark[])
+            : Promise.resolve([]),
         ]);
 
         type TaipeiMergedSpot = {
@@ -5895,6 +5902,7 @@ async function startServer() {
           fareDescription: string;
           serviceStatus: string;
           updatedAt: string | null;
+          isStatic?: boolean;
           facilities?: ParkingFacilities;
         };
 
@@ -6032,8 +6040,10 @@ async function startServer() {
             }
           }
 
+          const coveredStreetNames = new Set<string>();
           for (const [streetName, group] of streetGroups.entries()) {
             if (group.availableCount <= 0 || !group.nearestOpen) continue;
+            coveredStreetNames.add(streetName);
             const spotId = `tpe-on-${streetName}`;
             mergedById.set(spotId, {
               id: spotId,
@@ -6055,6 +6065,101 @@ async function startServer() {
               }),
             });
           }
+
+          const staticSegCandidates: TaipeiMergedSpot[] = [];
+          let liveSegAdded = 0;
+
+          for (const item of onSegRows) {
+            const parkId = String(item.parkId ?? '').trim();
+            const streetName = String(item.parkName ?? '').trim();
+            const itemLat = Number(item.lat);
+            const itemLng = Number(item.lon);
+            if (
+              !parkId ||
+              !streetName ||
+              coveredStreetNames.has(streetName) ||
+              !Number.isFinite(itemLat) ||
+              !Number.isFinite(itemLng)
+            ) {
+              continue;
+            }
+
+            const total = Number(item.carTotalNum);
+            const avail = Number(item.carRemainderNum);
+            const payex = String(item.payex ?? '').trim();
+            const servicetime = String(item.servicetime ?? '').trim();
+            const fareDesc = payex
+              ? servicetime
+                ? `${payex} (${servicetime})`
+                : payex
+              : '依路段公告費率計費';
+
+            const facilities = mergeFacilities(
+              {
+                charging:
+                  Number(item.chargeStationTotalNum) > 0 ||
+                  Number(item.chargeStation) > 0,
+                women:
+                  Number(item.pregnancy_First) > 0 ||
+                  Number(item.pregnancy_FirstRemainderNum) > 0,
+                disabled:
+                  Number(item.handicap_First) > 0 ||
+                  Number(item.handicap_FirstRemainderNum) > 0,
+              },
+              detectFacilitiesFromTexts(payex, item.remark, item.remarkBm)
+            );
+
+            const spotId = `tpe-on-${parkId}`;
+            const dist = haversineMeters(lat, lng, itemLat, itemLng);
+            const validTotal = Number.isFinite(total) && total > 0 ? total : null;
+
+            if (Number.isFinite(avail) && avail > 0 && (!validTotal || avail <= validTotal)) {
+              const existing = mergedById.get(spotId);
+              if (!existing || avail > existing.availableSpaces) {
+                mergedById.set(spotId, {
+                  id: spotId,
+                  name: streetName,
+                  type: 'onstreet',
+                  address: `台北市 ${streetName}`,
+                  lat: itemLat,
+                  lng: itemLng,
+                  distanceMeters: dist,
+                  availableSpaces: avail,
+                  totalSpaces: validTotal,
+                  fareDescription: fareDesc,
+                  serviceStatus: '即時空位（半小時推估）',
+                  updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
+                  facilities,
+                });
+                liveSegAdded += 1;
+              }
+            } else if (validTotal !== null && validTotal > 0 && avail !== 0) {
+              staticSegCandidates.push({
+                id: spotId,
+                name: streetName,
+                type: 'onstreet',
+                address: `台北市 ${streetName}`,
+                lat: itemLat,
+                lng: itemLng,
+                distanceMeters: dist,
+                availableSpaces: 0,
+                totalSpaces: validTotal,
+                fareDescription: fareDesc,
+                serviceStatus: '依現場為準（非感測路段）',
+                updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
+                isStatic: true,
+                facilities,
+              });
+            }
+          }
+
+          if (coveredStreetNames.size === 0 && liveSegAdded === 0) {
+            for (const staticSeg of staticSegCandidates) {
+              if (!mergedById.has(staticSeg.id)) {
+                mergedById.set(staticSeg.id, staticSeg);
+              }
+            }
+          }
         }
 
         const merged = Array.from(mergedById.values());
@@ -6062,12 +6167,13 @@ async function startServer() {
 
         await sendWithNlscUnion({
           spots: merged,
+          preferRealtimeOverStatic: true,
           meta: {
             city,
             filter,
             totalOffStreetWithData: offRows.length,
-            totalOnStreetWithData: onRows.length,
-            onStreetAvailableInCity: true,
+            totalOnStreetWithData: Math.max(onRows.length, onSegRows.length),
+            onStreetAvailableInCity: !wantOnStreet || onRows.length > 0 || onSegRows.length > 0,
             dataSource: 'itaipeiparking',
             fetchedAt: new Date().toISOString(),
           },
@@ -8108,7 +8214,10 @@ async function startServer() {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
-        const rows = await fetchTaipeiParks(centerLng, centerLat, 5);
+        const [rows, segmentRows] = await Promise.all([
+          fetchTaipeiParks(centerLng, centerLat, 5).catch(() => [] as TaipeiRawPark[]),
+          fetchTaipeiParks(centerLng, centerLat, 3).catch(() => [] as TaipeiRawPark[]),
+        ]);
 
         const candidates: Array<{
           dist: number;
@@ -8200,13 +8309,170 @@ async function startServer() {
           });
         }
 
+        if (visibleStalls.length === 0) {
+          const creds = getActiveCredentials();
+          if (creds) {
+            try {
+              const token = await fetchTdxAccessToken(creds.clientId, creds.clientSecret);
+              const [onStatic, onAvail, onStaticSpots] = await Promise.all([
+                getOnStreetSegments(city, token),
+                getOnStreetAvailability(city, token),
+                getOnStreetSpots(city, token),
+              ]);
+              const spotStatusMap = await getOnStreetSpotAvailabilityMap(city, token, onAvail);
+              const segById = new Map<string, ParsedStaticSegment>();
+              for (const seg of onStatic) segById.set(seg.id, seg);
+              const availBySegId = new Map<string, ParsedOnStreetAvail>();
+              for (const av of onAvail) {
+                const prev = availBySegId.get(av.id);
+                if (!prev || av.availableSpaces > prev.availableSpaces) availBySegId.set(av.id, av);
+              }
+              const tdxCandidates: Array<{ dist: number; spot: ParsedStaticSpot }> = [];
+              for (const spot of onStaticSpots) {
+                if (
+                  spot.lat < minLat ||
+                  spot.lat > maxLat ||
+                  spot.lng < minLng ||
+                  spot.lng > maxLng
+                ) {
+                  continue;
+                }
+                tdxCandidates.push({
+                  dist: haversineMeters(centerLat, centerLng, spot.lat, spot.lng),
+                  spot,
+                });
+              }
+              tdxCandidates.sort((a, b) => a.dist - b.dist);
+              for (const { spot } of tdxCandidates) {
+                if (visibleStalls.length >= 250) break;
+                const uniqueId = `tdx-${spot.id}`;
+                if (seenIds.has(uniqueId)) continue;
+                seenIds.add(uniqueId);
+                const seg = segById.get(spot.segmentId);
+                const avSeg = availBySegId.get(spot.segmentId);
+                const spotStatusInfo = spotStatusMap.get(spot.id);
+                const rawStatus = spotStatusInfo?.status;
+                let status: 'available' | 'occupied' | 'unknown' = 'unknown';
+                let statusLabel = '靜態車格（TDX 台北市）';
+                if (rawStatus === 2) {
+                  status = 'available';
+                  statusLabel = '動態空位（TDX 台北市）';
+                } else if (rawStatus === 1 || rawStatus === 3) {
+                  status = 'occupied';
+                  statusLabel = '動態已佔用（TDX 台北市）';
+                }
+                visibleStalls.push({
+                  id: uniqueId,
+                  stallCode: spot.id,
+                  segmentId: spot.segmentId || seg?.name || '台北市路邊停車格',
+                  segmentName: seg?.name ?? `路邊停車格 ${spot.id}`,
+                  lat: spot.lat,
+                  lng: spot.lng,
+                  status,
+                  statusLabel,
+                  fareDescription: seg?.fareDescription ?? '依路段公告費率計費',
+                  updatedAt: spotStatusInfo?.updatedAt ?? avSeg?.updatedAt ?? null,
+                });
+              }
+            } catch {
+              // Keep segment data from itaipeiparking if TDX is unavailable
+            }
+          }
+        }
+
+        const segCandidates: Array<{
+          dist: number;
+          item: TaipeiRawPark;
+          lat: number;
+          lng: number;
+          paths: Array<Array<{ lat: number; lng: number }>>;
+        }> = [];
+
+        for (const item of segmentRows) {
+          const itemLat = Number(item.lat);
+          const itemLng = Number(item.lon);
+          const wktInfo = parseWktPaths(item.wkt);
+          const paths =
+            wktInfo.paths.length > 0
+              ? wktInfo.paths
+              : Number.isFinite(itemLat) && Number.isFinite(itemLng)
+                ? [[{ lat: itemLat, lng: itemLng }]]
+                : [];
+          if (paths.length === 0) continue;
+
+          const centerFallback = paths[0][0];
+          const refLat = Number.isFinite(itemLat) ? itemLat : centerFallback.lat;
+          const refLng = Number.isFinite(itemLng) ? itemLng : centerFallback.lng;
+
+          const inBox =
+            (refLat >= minLat && refLat <= maxLat && refLng >= minLng && refLng <= maxLng) ||
+            paths.some((ring) =>
+              ring.some(
+                (pt) => pt.lat >= minLat && pt.lat <= maxLat && pt.lng >= minLng && pt.lng <= maxLng
+              )
+            );
+          if (!inBox) continue;
+
+          segCandidates.push({
+            dist: haversineMeters(centerLat, centerLng, refLat, refLng),
+            item,
+            lat: refLat,
+            lng: refLng,
+            paths,
+          });
+        }
+
+        segCandidates.sort((a, b) => a.dist - b.dist);
+
+        const visibleSegments: Array<{
+          id: string;
+          name: string;
+          paths: Array<Array<{ lat: number; lng: number }>>;
+          availableSpaces: number | null;
+          totalSpaces: number | null;
+          fareDescription: string;
+        }> = [];
+        const seenSegIds = new Set<string>();
+
+        for (const cand of segCandidates) {
+          if (visibleSegments.length >= 120) break;
+          const { item } = cand;
+          const parkId = String(item.parkId ?? '').trim();
+          const streetName = String(item.parkName ?? '').trim() || '台北市路邊停車路段';
+          const segId = parkId || streetName;
+          if (seenSegIds.has(segId)) continue;
+          seenSegIds.add(segId);
+
+          const total = Number(item.carTotalNum);
+          const avail = Number(item.carRemainderNum);
+          const payex = String(item.payex ?? '').trim();
+          const servicetime = String(item.servicetime ?? '').trim();
+          const fareDescription = payex
+            ? servicetime
+              ? `${payex} (${servicetime})`
+              : payex
+            : '依路段公告費率計費';
+
+          visibleSegments.push({
+            id: segId,
+            name: streetName,
+            paths: cand.paths,
+            availableSpaces: Number.isFinite(avail) && avail >= 0 ? avail : null,
+            totalSpaces: Number.isFinite(total) && total > 0 ? total : null,
+            fareDescription,
+          });
+        }
+
         res.json({
-          segments: [],
+          segments: visibleSegments,
           stalls: visibleStalls,
           meta: {
             city,
-            hasSpotCoordinates: true,
+            hasSpotCoordinates: visibleStalls.length > 0,
             dataSource: 'itaipeiparking',
+            isStatic:
+              visibleStalls.length === 0 &&
+              !visibleSegments.some((seg) => seg.availableSpaces !== null),
             fetchedAt: new Date().toISOString(),
           },
         });

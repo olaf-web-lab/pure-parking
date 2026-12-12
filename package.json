@@ -18,6 +18,7 @@
     "@capacitor/android": "^7",
     "@capacitor/cli": "^7",
     "@capacitor/core": "^7",
+    "@capawesome/capacitor-app-update": "^7.2.0",
     "@google/genai": "^2.4.0",
     "@tailwindcss/vite": "^4.3.3",
     "@types/google.maps": "^3.67.1",
