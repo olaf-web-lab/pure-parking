@@ -18,14 +18,16 @@ interface AdMobRewardedModalProps {
   isOpen: boolean;
   onClose: () => void;
   onRewardEarned: () => void;
+  onAdError?: (errorMessage: string) => void;
 }
 
-type NativeAdState = 'loading' | 'cancelled' | 'error';
+type NativeAdState = 'loading' | 'cancelled';
 
 export function AdMobRewardedModal({
   isOpen,
   onClose,
   onRewardEarned,
+  onAdError,
 }: AdMobRewardedModalProps) {
   const isNative = isCapacitorNative();
 
@@ -33,12 +35,10 @@ export function AdMobRewardedModal({
   const [confirmEarlyExit, setConfirmEarlyExit] = useState(false);
 
   const [nativeState, setNativeState] = useState<NativeAdState>('loading');
-  const [nativeError, setNativeError] = useState<string | null>(null);
   const [nativeAttempt, setNativeAttempt] = useState(0);
 
   const triggerNativeAd = useCallback(async (isDisposed: () => boolean) => {
     setNativeState('loading');
-    setNativeError(null);
     try {
       const outcome = await showNativeRewardedAd();
       if (isDisposed()) return;
@@ -53,11 +53,15 @@ export function AdMobRewardedModal({
       const message =
         err instanceof Error && err.message
           ? err.message
-          : '無法載入廣告，請確認網路連線後再試。';
-      setNativeError(message);
-      setNativeState('error');
+          : '廣告載入或播放失敗（未知錯誤）';
+      if (onAdError) {
+        onAdError(message);
+        return;
+      }
+      onRewardEarned();
+      onClose();
     }
-  }, [onClose, onRewardEarned]);
+  }, [onAdError, onClose, onRewardEarned]);
 
   useEffect(() => {
     if (!isOpen || !isNative) return;
@@ -133,15 +137,9 @@ export function AdMobRewardedModal({
                   <AlertCircle className="w-6 h-6 text-amber-300" />
                 </div>
                 <div className="space-y-1">
-                  <p className="text-sm font-bold text-white">
-                    {nativeState === 'cancelled'
-                      ? '尚未完成觀看廣告'
-                      : '廣告暫時無法載入'}
-                  </p>
+                  <p className="text-sm font-bold text-white">尚未完成觀看廣告</p>
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    {nativeState === 'cancelled'
-                      ? '需要完整觀看獎勵式廣告，才能重置 10 次重新整理次數。'
-                      : nativeError || '請確認網路連線正常後再試一次。'}
+                    需要完整觀看獎勵式廣告，才能重置 10 次重新整理次數。
                   </p>
                 </div>
 
@@ -159,7 +157,7 @@ export function AdMobRewardedModal({
                     className="flex-[2] h-10 px-4 rounded-xl bg-[#0F9D58] hover:bg-emerald-600 text-white text-xs font-bold inline-flex items-center justify-center gap-1.5 cursor-pointer transition-colors"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
-                    <span>{nativeState === 'cancelled' ? '重新觀看廣告' : '重新載入廣告'}</span>
+                    <span>重新觀看廣告</span>
                   </button>
                 </div>
               </div>

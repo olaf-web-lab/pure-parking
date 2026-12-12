@@ -34,13 +34,6 @@ export const LANDMARK_PRESETS: LandmarkPreset[] = [
     lng: 121.517,
   },
   {
-    id: 'xinyi-101',
-    label: '信義台北101',
-    cityCode: 'Taipei',
-    lat: 25.0339,
-    lng: 121.5645,
-  },
-  {
     id: 'banqiao',
     label: '板橋車站',
     cityCode: 'NewTaipei',

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { BookmarkCheck, MapPin, MessageSquareWarning, Plus } from 'lucide-react';
+import { BookmarkCheck, MessageSquareWarning, Plus } from 'lucide-react';
 import { AdMobRewardedModal } from './components/AdMobRewardedModal';
 import { AndroidShell } from './components/AndroidShell';
 import { FixedLocationsModal } from './components/FixedLocationsModal';
@@ -8,8 +8,10 @@ import { ParkingBottomSheet } from './components/ParkingBottomSheet';
 import { ParkingMapView } from './components/ParkingMapView';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { ReportIssueModal } from './components/ReportIssueModal';
+import { reportAdPlaybackIssue } from './lib/admob';
 import { apiUrl } from './lib/api';
 import { tryFetchDirectNearestParking } from './lib/directParking';
+import { getCurrentGpsPosition } from './lib/geolocation';
 import {
   inferNearestTaiwanCity,
   LANDMARK_PRESETS,
@@ -61,6 +63,7 @@ function loadSavedFixedLocations(): LandmarkPreset[] {
         Boolean(item) &&
         typeof item === 'object' &&
         typeof (item as LandmarkPreset).id === 'string' &&
+        (item as LandmarkPreset).id !== 'xinyi-101' &&
         typeof (item as LandmarkPreset).label === 'string' &&
         typeof (item as LandmarkPreset).cityCode === 'string' &&
         Number.isFinite((item as LandmarkPreset).lat) &&
@@ -325,16 +328,14 @@ export default function App() {
   );
 
   const requestGpsLocation = useCallback(() => {
-    if (!('geolocation' in navigator)) {
+    if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
       setGpsNotice('裝置不支援 GPS 定位，已定位於目前固定地點');
       return;
     }
     setGpsNotice('正在取得 GPS 定位…');
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
+    void getCurrentGpsPosition()
+      .then(({ lat, lng }) => {
         if (skipInitialAutoGpsRef.current) return;
-        const lat = pos.coords.latitude;
-        const lng = pos.coords.longitude;
         const nearestCity = inferNearestTaiwanCity(lat, lng);
         if (!nearestCity) {
           setGpsNotice('目前位置不在台灣範圍內，維持目前固定地點');
@@ -348,12 +349,10 @@ export default function App() {
           cityCode: nearestCity.code,
           presetId: 'gps',
         });
-      },
-      () => {
+      })
+      .catch(() => {
         setGpsNotice('未取得定位權限，可使用固定地點快速切換');
-      },
-      { enableHighAccuracy: true, timeout: 6000, maximumAge: 60000 }
-    );
+      });
   }, [applyOrigin]);
 
   useEffect(() => {
@@ -481,6 +480,19 @@ export default function App() {
     setRefreshRemaining(MAX_REFRESH_COUNT);
   }
 
+  function handleAdPlaybackError(errorMessage: string) {
+    setRefreshRemaining(MAX_REFRESH_COUNT);
+    setAdModalOpen(false);
+    void reportAdPlaybackIssue({
+      errorMessage,
+      cityName: currentCityNameZh,
+      cityCode: activeQueryLocation.cityCode,
+      originLabel: origin.label,
+      lat: currentMapCenter.lat,
+      lng: currentMapCenter.lng,
+    });
+  }
+
   function handleUserSelectSpot(spot: ParkingSpotItem) {
     setSelectedSpot(spot);
     setSpotSelectNonce((n) => n + 1);
@@ -600,22 +612,6 @@ export default function App() {
 
             {/* Horizontal Saved Fixed Locations Quick-Switch Strip */}
             <div className="px-3.5 pb-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-              <button
-                type="button"
-                onClick={() => {
-                  skipInitialAutoGpsRef.current = false;
-                  requestGpsLocation();
-                }}
-                className={`min-h-[34px] px-2.5 rounded-lg text-xs font-semibold inline-flex items-center gap-1 shrink-0 cursor-pointer transition-colors ${
-                  origin.presetId === 'gps'
-                    ? 'bg-[#1A73E8] text-white'
-                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
-                }`}
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                <span>GPS 定位</span>
-              </button>
-
               {fixedLocations.map((preset) => {
                 const active = origin.presetId === preset.id;
                 return (
@@ -753,6 +749,7 @@ export default function App() {
           isOpen={adModalOpen}
           onClose={() => setAdModalOpen(false)}
           onRewardEarned={handleRewardEarned}
+          onAdError={handleAdPlaybackError}
         />
         <ReportIssueModal
           isOpen={reportModalOpen}

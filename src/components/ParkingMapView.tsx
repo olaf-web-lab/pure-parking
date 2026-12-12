@@ -5,6 +5,7 @@ import {
   Crosshair,
   Layers,
   LocateFixed,
+  MapPin,
   Minus,
   Navigation,
   PlayCircle,
@@ -199,6 +200,7 @@ export function ParkingMapView({
   const routeLayerRef = useRef<L.LayerGroup | null>(null);
 
   const pendingOriginFitRef = useRef<number>(-1);
+  const immediateOriginCenteredRef = useRef<number>(-1);
   const lastOriginNonceHandledRef = useRef<number>(-1);
   const lastRefreshedBoundsKeyRef = useRef<string>('');
   const stallsAbortRef = useRef<AbortController | null>(null);
@@ -502,7 +504,24 @@ export function ParkingMapView({
     setViewportDirty(false);
   }, [originNonce]);
 
-  // Camera fitBounds ONLY when originNonce changes (selecting fixed location / GPS / city)
+  // Immediately place the blue origin dot at map center whenever originNonce changes
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || isNavigating) return;
+    if (immediateOriginCenteredRef.current === originNonce) return;
+    immediateOriginCenteredRef.current = originNonce;
+
+    map.invalidateSize({ animate: false });
+    const currentZoomVal = map.getZoom();
+    const safeZoom =
+      Number.isFinite(currentZoomVal) && currentZoomVal >= 6
+        ? Math.min(17, Math.max(15, currentZoomVal))
+        : 15;
+    map.setView([origin.lat, origin.lng], safeZoom, { animate: false });
+  }, [originNonce, origin.lat, origin.lng, isNavigating]);
+
+  // Adjust zoom symmetrically around [origin.lat, origin.lng] once spots finish loading,
+  // keeping the blue solid origin dot at the exact center of the map.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || isNavigating) return;
@@ -510,23 +529,37 @@ export function ParkingMapView({
     if (isRefreshing) return;
 
     pendingOriginFitRef.current = -1;
+    map.invalidateSize({ animate: false });
 
     if (spots.length === 0) {
-      map.invalidateSize({ animate: false });
       map.setView([origin.lat, origin.lng], 15, { animate: false });
       return;
     }
 
-    const bounds = L.latLngBounds([[origin.lat, origin.lng]]);
+    let maxDLat = 0;
+    let maxDLng = 0;
     spots.forEach((s) => {
       if (Number.isFinite(s.lat) && Number.isFinite(s.lng)) {
-        bounds.extend([s.lat, s.lng]);
+        maxDLat = Math.max(maxDLat, Math.abs(s.lat - origin.lat));
+        maxDLng = Math.max(maxDLng, Math.abs(s.lng - origin.lng));
       }
     });
-    safeFitBounds(map, bounds, [36, 44], [36, 36], 17, {
-      lat: origin.lat,
-      lng: origin.lng,
-    });
+
+    if (maxDLat <= 1e-6 && maxDLng <= 1e-6) {
+      map.setView([origin.lat, origin.lng], 15, { animate: false });
+      return;
+    }
+
+    const symBounds = L.latLngBounds(
+      [origin.lat - maxDLat, origin.lng - maxDLng],
+      [origin.lat + maxDLat, origin.lng + maxDLng]
+    );
+    const rawZoom = map.getBoundsZoom(symBounds, false, L.point(72, 80));
+    const targetZoom =
+      Number.isFinite(rawZoom) && rawZoom >= 6
+        ? Math.min(17, Math.max(13, rawZoom))
+        : 15;
+    map.setView([origin.lat, origin.lng], targetZoom, { animate: false });
   }, [originNonce, origin.lat, origin.lng, spots, isNavigating, isRefreshing]);
 
   // Pan to selected spot ONLY when explicitly selected by user (not on auto-selection after Refresh)
@@ -1006,6 +1039,20 @@ export function ParkingMapView({
     >
       <div ref={mapContainerRef} className="absolute inset-0 w-full h-full z-0" />
 
+      {/* Center Map Pin Marker */}
+      {!isNavigating && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 top-1/2 z-[450]"
+        >
+          <span className="absolute left-0 top-0 w-1.5 h-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1A73E8] ring-2 ring-white shadow-xs" />
+          <MapPin
+            className="absolute left-0 top-0 w-6 h-6 -translate-x-1/2 -translate-y-full text-[#1A73E8] fill-white drop-shadow-md"
+            strokeWidth={2.25}
+          />
+        </div>
+      )}
+
       {/* Map Pick Mode Top Banner */}
       {isPickingLocation && (
         <div className="absolute left-3 right-3 top-3 z-[1100] px-3.5 py-2.5 rounded-2xl bg-[#1A73E8] text-white shadow-lg flex items-center justify-between gap-2">
@@ -1188,17 +1235,6 @@ export function ParkingMapView({
       {/* Floating Map Action Controls (Bottom-Right) */}
       {!isNavigating && (
         <div className="absolute right-3 bottom-3 z-[1000] flex flex-col items-end gap-1.5">
-          {!isPickingLocation && quotaDepleted && (
-            <button
-              type="button"
-              onClick={onOpenAdModal}
-              className="min-h-[38px] px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-md inline-flex items-center gap-1.5 cursor-pointer transition-colors"
-            >
-              <PlayCircle className="w-4 h-4 shrink-0" />
-              <span>看廣告重置次數</span>
-            </button>
-          )}
-
           <div className="flex flex-col rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-md overflow-hidden">
             <button
               type="button"
@@ -1219,6 +1255,16 @@ export function ParkingMapView({
               <Minus className="w-4 h-4" />
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={onRecenterGps}
+            title="使用我的 GPS 位置"
+            aria-label="使用我的 GPS 位置"
+            className="w-11 h-11 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-md flex items-center justify-center text-[#1A73E8] hover:bg-blue-50 active:scale-95 transition-all cursor-pointer"
+          >
+            <LocateFixed className="w-5 h-5" />
+          </button>
 
           {!isPickingLocation && (
             <button
@@ -1260,15 +1306,16 @@ export function ParkingMapView({
             </button>
           )}
 
-          <button
-            type="button"
-            onClick={onRecenterGps}
-            title="使用我的 GPS 位置"
-            aria-label="使用我的 GPS 位置"
-            className="w-11 h-11 rounded-2xl bg-white/95 backdrop-blur-sm border border-slate-200 shadow-md flex items-center justify-center text-[#1A73E8] hover:bg-blue-50 active:scale-95 transition-all cursor-pointer"
-          >
-            <LocateFixed className="w-5 h-5" />
-          </button>
+          {!isPickingLocation && quotaDepleted && (
+            <button
+              type="button"
+              onClick={onOpenAdModal}
+              className="min-h-[38px] px-3 rounded-2xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-md inline-flex items-center gap-1.5 cursor-pointer transition-colors"
+            >
+              <PlayCircle className="w-4 h-4 shrink-0" />
+              <span>看廣告重置次數</span>
+            </button>
+          )}
         </div>
       )}
     </div>

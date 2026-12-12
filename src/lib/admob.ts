@@ -1,13 +1,14 @@
-import type { PluginListenerHandle } from '@capacitor/core';
+import { Capacitor, type PluginListenerHandle } from '@capacitor/core';
 import {
   AdMob,
   AdmobConsentStatus,
   RewardAdPluginEvents,
   type AdMobError,
 } from '@capacitor-community/admob';
-import { isCapacitorNative } from './api';
+import { apiUrl, isCapacitorNative } from './api';
 
-const DEFAULT_REWARDED_AD_UNIT_ID = 'ca-app-pub-2119560105676936/8121919513';
+const PROD_REWARDED_AD_UNIT_ID = 'ca-app-pub-2119560105676936/8121919513';
+const TEST_REWARDED_AD_UNIT_ID = 'ca-app-pub-3940256099942544/5224354917';
 const INIT_SETTLE_DELAY_MS = 600;
 const EVENT_FLUSH_DELAY_MS = 50;
 
@@ -15,19 +16,19 @@ function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
 }
 
+export function isAdMobTestingMode(): boolean {
+  return import.meta.env.VITE_ADMOB_TESTING?.trim().toLowerCase() !== 'false';
+}
+
 function resolveRewardedAdUnitId(): string {
   const configured = import.meta.env.VITE_ADMOB_REWARDED_AD_UNIT_ID?.trim();
   if (configured && /^ca-app-pub-\d+\/\d+$/.test(configured)) {
     return configured;
   }
-  return DEFAULT_REWARDED_AD_UNIT_ID;
+  return isAdMobTestingMode() ? TEST_REWARDED_AD_UNIT_ID : PROD_REWARDED_AD_UNIT_ID;
 }
 
 export const ADMOB_REWARDED_AD_UNIT_ID = resolveRewardedAdUnitId();
-
-export function isAdMobTestingMode(): boolean {
-  return import.meta.env.VITE_ADMOB_TESTING?.trim().toLowerCase() === 'true';
-}
 
 function describeAdMobErrorCode(code: number): string | null {
   switch (code) {
@@ -282,5 +283,42 @@ export async function showNativeRewardedAd(): Promise<NativeRewardedAdOutcome> {
     window.setTimeout(() => {
       void preloadRewardedAd();
     }, 800);
+  }
+}
+
+export async function reportAdPlaybackIssue(params: {
+  errorMessage: string;
+  cityName: string;
+  cityCode: string;
+  originLabel: string;
+  lat: number;
+  lng: number;
+}): Promise<void> {
+  try {
+    const platform = Capacitor.getPlatform();
+    const description = [
+      '獎勵式廣告載入或播放失敗，已自動重置重新整理次數。',
+      `錯誤訊息：${params.errorMessage}`,
+      `平台：${platform}`,
+      `測試模式：${isAdMobTestingMode() ? 'true' : 'false'}`,
+      `廣告單元：${ADMOB_REWARDED_AD_UNIT_ID}`,
+    ].join('\n');
+
+    await fetch(apiUrl('/api/report'), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        category: '廣告播放異常',
+        description,
+        contactInfo: '系統自動回報',
+        cityName: params.cityName,
+        cityCode: params.cityCode,
+        originLabel: params.originLabel,
+        lat: params.lat,
+        lng: params.lng,
+      }),
+    });
+  } catch {
+    // Never surface auto-report errors to the user
   }
 }

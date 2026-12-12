@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Check,
   Crosshair,
@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { inferNearestTaiwanCity, TAIWAN_CITIES } from '../data/taiwanLocations';
+import { getCurrentGpsPosition } from '../lib/geolocation';
 import type { LandmarkPreset } from '../types/parking';
 
 interface FixedLocationsModalProps {
@@ -57,33 +58,54 @@ export function FixedLocationsModal({
 
   const [editingId, setEditingId] = useState<string | null>(null);
   const [editingLabel, setEditingLabel] = useState('');
+  const lastAppliedPickedNonceRef = useRef<number | null>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
-    if (!pickedCoordinate) return;
-    setSelectedLat(pickedCoordinate.lat);
-    setSelectedLng(pickedCoordinate.lng);
-    const inferred = inferNearestTaiwanCity(pickedCoordinate.lat, pickedCoordinate.lng);
-    if (inferred) {
-      setCityCode(inferred.code);
+    if (!isOpen) {
+      wasOpenRef.current = false;
+      return;
     }
-    setCoordSourceLabel('地圖點選位置');
-    setFormError(null);
-  }, [pickedCoordinate]);
+    const justOpened = !wasOpenRef.current;
+    wasOpenRef.current = true;
+
+    if (pickedCoordinate && pickedCoordinate.nonce !== lastAppliedPickedNonceRef.current) {
+      lastAppliedPickedNonceRef.current = pickedCoordinate.nonce;
+      setSelectedLat(pickedCoordinate.lat);
+      setSelectedLng(pickedCoordinate.lng);
+      const inferred = inferNearestTaiwanCity(pickedCoordinate.lat, pickedCoordinate.lng);
+      if (inferred) {
+        setCityCode(inferred.code);
+      }
+      setCoordSourceLabel('地圖點選位置');
+      setFormError(null);
+      return;
+    }
+
+    if (justOpened) {
+      setSelectedLat(currentMapCenter.lat);
+      setSelectedLng(currentMapCenter.lng);
+      const inferred = inferNearestTaiwanCity(currentMapCenter.lat, currentMapCenter.lng);
+      if (inferred) {
+        setCityCode(inferred.code);
+        setCoordSourceLabel(`${inferred.nameZh}目前位置`);
+      }
+      setFormError(null);
+    }
+  }, [isOpen, pickedCoordinate, currentMapCenter.lat, currentMapCenter.lng]);
 
   if (!isOpen) return null;
 
   function handleUseGps() {
-    if (!('geolocation' in navigator)) {
+    if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
       setFormError('此裝置不支援 GPS 定位功能。');
       return;
     }
     setGpsLoading(true);
     setFormError(null);
-    navigator.geolocation.getCurrentPosition(
-      (pos) => {
+    void getCurrentGpsPosition()
+      .then(({ lat, lng }) => {
         setGpsLoading(false);
-        const lat = pos.coords.latitude;
-        const lng = pos.coords.longitude;
         const inferred = inferNearestTaiwanCity(lat, lng);
         if (!inferred) {
           setFormError('目前 GPS 位置不在台灣本島／離島範圍內。');
@@ -93,13 +115,11 @@ export function FixedLocationsModal({
         setSelectedLng(lng);
         setCityCode(inferred.code);
         setCoordSourceLabel('目前 GPS 座標');
-      },
-      () => {
+      })
+      .catch(() => {
         setGpsLoading(false);
         setFormError('無法取得 GPS 定位權限，請改用「地圖點選」。');
-      },
-      { enableHighAccuracy: true, timeout: 6000, maximumAge: 30000 }
-    );
+      });
   }
 
   function handleCitySelectChange(nextCode: string) {
@@ -123,8 +143,8 @@ export function FixedLocationsModal({
       id: `custom-${Date.now()}`,
       label: trimmed,
       cityCode,
-      lat: Number(selectedLat.toFixed(6)),
-      lng: Number(selectedLng.toFixed(6)),
+      lat: selectedLat,
+      lng: selectedLng,
       isCustom: true,
     };
     onAddLocation(newLoc);
