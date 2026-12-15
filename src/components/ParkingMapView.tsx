@@ -17,11 +17,16 @@ import {
 import {
   extractHourlyFeeLabel,
   formatUpdatedAt,
-  inferNearestTaiwanCity,
   simplifyFareDescription,
 } from '../data/taiwanLocations';
-import { apiUrl } from '../lib/api';
+import { apiUrl, isCapacitorNative } from '../lib/api';
 import { tryFetchDirectOnStreetViewport } from '../lib/directParking';
+import { fetchDrivingRoute } from '../lib/directRouting';
+import {
+  fetchNativeTileDataUrl,
+  TRANSPARENT_PNG_DATA_URL,
+  type NlscLayerName,
+} from '../lib/nativeTiles';
 import type {
   ActiveRouteSummary,
   OnStreetSegmentGeometryItem,
@@ -58,7 +63,9 @@ interface ParkingMapViewProps {
   onRouteError: (message: string | null) => void;
   onRouteLoading: (loading: boolean) => void;
   onRecenterGps: () => void;
-  onManualRefresh: (center: { lat: number; lng: number }) => void;
+  onManualRefresh: (
+    center: { lat: number; lng: number }
+  ) => Promise<{ lat: number; lng: number; cityCode: string } | null>;
   isRefreshing: boolean;
   refreshRemaining: number;
   maxRefreshCount: number;
@@ -102,18 +109,89 @@ function extractOnStreetSegmentKey(spotId: string): string | null {
   return null;
 }
 
-function attachTileRetry(layer: L.TileLayer) {
+const LEAFLET_EMPTY_IMAGE_URL =
+  'data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=';
+
+function createNativeDirectTileLayer(
+  layerName: NlscLayerName,
+  options: L.TileLayerOptions
+): L.TileLayer {
+  const NativeTileLayer = L.TileLayer.extend({
+    createTile(coords: L.Coords, done: L.DoneCallback): HTMLElement {
+      const tile = document.createElement('img');
+      tile.alt = '';
+      tile.decoding = 'async';
+
+      let settled = false;
+      const finish = (err?: Error) => {
+        if (settled) return;
+        settled = true;
+        done(err, tile);
+      };
+
+      tile.onload = () => finish();
+      tile.onerror = () => finish(new Error('Tile image decode failed'));
+
+      const zoomForUrl =
+        (this as unknown as { _getZoomForUrl?: () => number })._getZoomForUrl?.() ?? coords.z;
+
+      fetchNativeTileDataUrl(layerName, zoomForUrl, coords.y, coords.x)
+        .then((dataUrl) => {
+          const layerMap = (this as unknown as { _map?: L.Map })._map;
+          if (!layerMap || tile.getAttribute('src') === LEAFLET_EMPTY_IMAGE_URL) {
+            finish();
+            return;
+          }
+          tile.src = dataUrl;
+        })
+        .catch((err: unknown) => {
+          const layerMap = (this as unknown as { _map?: L.Map })._map;
+          if (!layerMap || tile.getAttribute('src') === LEAFLET_EMPTY_IMAGE_URL) {
+            finish();
+            return;
+          }
+          finish(err instanceof Error ? err : new Error('Tile load failed'));
+        });
+
+      return tile;
+    },
+  });
+
+  return new (NativeTileLayer as unknown as {
+    new (urlTemplate: string, opts?: L.TileLayerOptions): L.TileLayer;
+  })('', options);
+}
+
+function attachWebTileRetry(layer: L.TileLayer, layerName: NlscLayerName) {
   layer.on('tileerror', (ev: L.TileErrorEvent) => {
     const img = ev.tile;
-    if (!img || img.dataset.nlscRetried === '1') return;
+    if (!img) return;
     const rawSrc = img.getAttribute('src') || img.src;
     if (!rawSrc || rawSrc.includes('NaN')) return;
-    img.dataset.nlscRetried = '1';
-    window.setTimeout(() => {
-      if (!img.isConnected) return;
-      const sep = rawSrc.includes('?') ? '&' : '?';
-      img.src = `${rawSrc}${sep}_r=1`;
-    }, 650);
+
+    if (img.dataset.nlscRetried !== '1') {
+      img.dataset.nlscRetried = '1';
+      window.setTimeout(() => {
+        if (!img.isConnected) return;
+        const sep = rawSrc.includes('?') ? '&' : '?';
+        img.src = `${rawSrc}${sep}_r=1`;
+      }, 650);
+      return;
+    }
+
+    if (img.dataset.nlscFallback !== '1') {
+      img.dataset.nlscFallback = '1';
+      if (layerName === 'EMAP') {
+        const match = rawSrc.match(/\/api\/tiles\/nlsc\/EMAP\/(\d+)\/(\d+)\/(\d+)/);
+        if (match) {
+          const [, z, y, x] = match;
+          img.referrerPolicy = 'no-referrer';
+          img.src = `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+        }
+      } else if (layerName === 'EMAP2') {
+        img.src = TRANSPARENT_PNG_DATA_URL;
+      }
+    }
   });
 }
 
@@ -276,6 +354,9 @@ export function ParkingMapView({
       maxZoom: 20,
       zoomControl: false,
       attributionControl: false,
+      scrollWheelZoom: 'center',
+      touchZoom: 'center',
+      doubleClickZoom: 'center',
     });
 
     L.control
@@ -285,39 +366,37 @@ export function ParkingMapView({
       })
       .addTo(map);
 
-    const emapLayer = L.tileLayer(apiUrl('/api/tiles/nlsc/EMAP/{z}/{y}/{x}'), {
-      minZoom: 6,
-      maxZoom: 20,
-      maxNativeZoom: 19,
-      updateWhenIdle: false,
-      updateWhenZooming: false,
-      keepBuffer: 1,
-      attribution:
-        '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener noreferrer">內政部國土測繪中心 NLSC</a>',
-    });
+    const useNativeDirectTiles = isCapacitorNative();
+    const createNlscLayer = (
+      layerName: NlscLayerName,
+      attribution?: string
+    ): L.TileLayer => {
+      const tileOptions: L.TileLayerOptions = {
+        minZoom: 6,
+        maxZoom: 20,
+        maxNativeZoom: 19,
+        updateWhenIdle: false,
+        updateWhenZooming: false,
+        keepBuffer: 1,
+        referrerPolicy: 'no-referrer',
+        ...(attribution ? { attribution } : {}),
+      };
+      if (useNativeDirectTiles) {
+        return createNativeDirectTileLayer(layerName, tileOptions);
+      }
+      const webLayer = L.tileLayer(
+        apiUrl(`/api/tiles/nlsc/${layerName}/{z}/{y}/{x}`),
+        tileOptions
+      );
+      attachWebTileRetry(webLayer, layerName);
+      return webLayer;
+    };
 
-    const photoTile = L.tileLayer(apiUrl('/api/tiles/nlsc/PHOTO2/{z}/{y}/{x}'), {
-      minZoom: 6,
-      maxZoom: 20,
-      maxNativeZoom: 19,
-      updateWhenIdle: false,
-      updateWhenZooming: false,
-      keepBuffer: 1,
-      attribution:
-        '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener noreferrer">內政部國土測繪中心 NLSC</a>',
-    });
-    const labelOverlay = L.tileLayer(apiUrl('/api/tiles/nlsc/EMAP2/{z}/{y}/{x}'), {
-      minZoom: 6,
-      maxZoom: 20,
-      maxNativeZoom: 19,
-      updateWhenIdle: false,
-      updateWhenZooming: false,
-      keepBuffer: 1,
-    });
-
-    attachTileRetry(emapLayer);
-    attachTileRetry(photoTile);
-    attachTileRetry(labelOverlay);
+    const nlscAttribution =
+      '&copy; <a href="https://maps.nlsc.gov.tw/" target="_blank" rel="noopener noreferrer">內政部國土測繪中心 NLSC</a>';
+    const emapLayer = createNlscLayer('EMAP', nlscAttribution);
+    const photoTile = createNlscLayer('PHOTO2', nlscAttribution);
+    const labelOverlay = createNlscLayer('EMAP2');
 
     const photoGroup = L.layerGroup([photoTile, labelOverlay]);
 
@@ -631,28 +710,13 @@ export function ParkingMapView({
     onRouteErrorRef.current(null);
     onRouteLoadingRef.current(true);
 
-    const params = new URLSearchParams({
-      originLat: String(origin.lat),
-      originLng: String(origin.lng),
-      destLat: String(destLat),
-      destLng: String(destLng),
-    });
-
-    fetch(apiUrl(`/api/routing/route?${params.toString()}`), {
+    fetchDrivingRoute({
+      originLat: origin.lat,
+      originLng: origin.lng,
+      destLat,
+      destLng,
       signal: controller.signal,
-      headers: { Accept: 'application/json' },
     })
-      .then(async (resp) => {
-        const rawText = await resp.text();
-        if (rawText.trimStart().startsWith('<')) {
-          throw new Error('路徑服務暫時回應異常，請稍後再試。');
-        }
-        const parsed = JSON.parse(rawText) as ActiveRouteSummary & { error?: string };
-        if (!resp.ok) {
-          throw new Error(parsed.error || '路徑規劃暫時無法取得。');
-        }
-        return parsed;
-      })
       .then((summary) => {
         if (controller.signal.aborted) return;
         lastRouteKeyRef.current = requestKey;
@@ -707,22 +771,21 @@ export function ParkingMapView({
     };
   }, [isNavigating, origin.lat, origin.lng, destLat, destLng]);
 
-  // Manual Refresh Handler (updates nearest spots around map center + local road stalls without snapping camera)
-  function handleManualRefreshClick() {
+  // Manual Refresh Handler (resolves GPS city first, then updates nearest spots + local road stalls)
+  async function handleManualRefreshClick() {
     const map = mapRef.current;
     if (!map) return;
 
     const center = map.getCenter();
-    const queryCity = inferNearestTaiwanCity(center.lat, center.lng)?.code ?? cityCode;
-    const targetIsStatic = PURE_STATIC_CITY_SET.has(queryCity);
-
-    if (!targetIsStatic && refreshRemaining <= 0) {
-      onOpenAdModal();
+    const resolved = await onManualRefresh({ lat: center.lat, lng: center.lng });
+    if (!resolved) {
+      setOnStreetStalls([]);
+      setActiveStall(null);
       return;
     }
 
-    onManualRefresh({ lat: center.lat, lng: center.lng });
-
+    const queryCity = resolved.cityCode;
+    const targetIsStatic = PURE_STATIC_CITY_SET.has(queryCity);
     if (isNavigating || targetIsStatic) {
       return;
     }
@@ -730,11 +793,11 @@ export function ParkingMapView({
     const bounds = map.getBounds();
     const sw = bounds.getSouthWest();
     const ne = bounds.getNorthEast();
-    // Cover at least a ~1.3 km neighborhood box around map center, clamped within API's 0.08 deg limit
-    const minLat = Math.max(center.lat - 0.035, Math.min(sw.lat, center.lat - 0.006));
-    const maxLat = Math.min(center.lat + 0.035, Math.max(ne.lat, center.lat + 0.006));
-    const minLng = Math.max(center.lng - 0.035, Math.min(sw.lng, center.lng - 0.006));
-    const maxLng = Math.min(center.lng + 0.035, Math.max(ne.lng, center.lng + 0.006));
+    // Cover at least a ~1.3 km neighborhood box around resolved center, clamped within API's 0.08 deg limit
+    const minLat = Math.max(resolved.lat - 0.035, Math.min(sw.lat, resolved.lat - 0.006));
+    const maxLat = Math.min(resolved.lat + 0.035, Math.max(ne.lat, resolved.lat + 0.006));
+    const minLng = Math.max(resolved.lng - 0.035, Math.min(sw.lng, resolved.lng - 0.006));
+    const maxLng = Math.min(resolved.lng + 0.035, Math.max(ne.lng, resolved.lng + 0.006));
 
     const boundsKey = `${sw.lat.toFixed(4)},${ne.lat.toFixed(4)},${sw.lng.toFixed(
       4
@@ -956,7 +1019,7 @@ export function ParkingMapView({
           ? 'bg-white border-slate-200'
           : 'bg-slate-900 border-white/80';
 
-      const countText = spot.isStatic ? '無資料' : `${spot.availableSpaces}位`;
+      const countText = spot.isStatic ? '--' : `${spot.availableSpaces}位`;
       const hourlyFee = extractHourlyFeeLabel(spot.fareDescription, spot.name);
       const countClass =
         !spot.isStatic && isLow && !isSelected
@@ -1010,13 +1073,7 @@ export function ParkingMapView({
   }, [visibleSpots, spots, selectedSpot]);
 
   function triggerZoomToStreetLevel() {
-    const map = mapRef.current;
-    if (!map) return;
-    const focusTarget = selectedSpot
-      ? { lat: selectedSpot.lat, lng: selectedSpot.lng }
-      : { lat: origin.lat, lng: origin.lng };
-
-    map.setView([focusTarget.lat, focusTarget.lng], 18, { animate: true });
+    mapRef.current?.setZoom(18, { animate: true });
   }
 
   function handleZoomIn() {
@@ -1269,7 +1326,7 @@ export function ParkingMapView({
           {!isPickingLocation && (
             <button
               type="button"
-              onClick={handleManualRefreshClick}
+              onClick={() => void handleManualRefreshClick()}
               disabled={refreshBusy}
               title={
                 isStaticMode

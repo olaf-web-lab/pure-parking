@@ -174,23 +174,46 @@ const CITY_BOUNDARY_ANCHORS: Array<{ code: string; lat: number; lng: number }> =
   { code: 'LienchiangCounty', lat: 26.1505, lng: 119.9499 },
 ];
 
+function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const R = 6371;
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
 export function inferNearestTaiwanCity(lat: number, lng: number): CityOption | null {
-  // Check if roughly inside Taiwan bounding box (including Penghu, Kinmen, and Lienchiang)
-  if (lat < 21.8 || lat > 26.4 || lng < 118.0 || lng > 122.1) {
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
     return null;
   }
-  let bestCode = TAIWAN_CITIES[0].code;
-  let bestDist = Infinity;
+  // Rough outer bounding box covering Taiwan main island + Penghu, Kinmen, and Lienchiang
+  if (lat < 21.8 || lat > 26.45 || lng < 118.1 || lng > 122.15) {
+    return null;
+  }
+  let bestAnchor = CITY_BOUNDARY_ANCHORS[0];
+  let bestDistKm = Infinity;
   for (const anchor of CITY_BOUNDARY_ANCHORS) {
-    const dLat = lat - anchor.lat;
-    const dLng = lng - anchor.lng;
-    const d2 = dLat * dLat + dLng * dLng;
-    if (d2 < bestDist) {
-      bestDist = d2;
-      bestCode = anchor.code;
+    const distKm = haversineKm(lat, lng, anchor.lat, anchor.lng);
+    if (distKm < bestDistKm) {
+      bestDistKm = distKm;
+      bestAnchor = anchor;
     }
   }
-  return TAIWAN_CITIES.find((c) => c.code === bestCode) ?? TAIWAN_CITIES[0];
+  const maxAllowedKm =
+    bestAnchor.code === 'KinmenCounty'
+      ? 22
+      : bestAnchor.code === 'PenghuCounty'
+        ? 48
+        : bestAnchor.code === 'LienchiangCounty'
+          ? 65
+          : 90;
+  if (bestDistKm > maxAllowedKm) {
+    return null;
+  }
+  return TAIWAN_CITIES.find((c) => c.code === bestAnchor.code) ?? null;
 }
 
 export function formatUpdatedAt(raw: string | null | undefined): string | null {
@@ -459,13 +482,30 @@ export function extractHourlyFeeLabel(
     return `$${candidates[0].hourlyAmount}`;
   }
 
-  // Fallback for formats like "小型車計時80元" or "計時30元(以半小時計)"
-  const timedMatch = text.match(/(?:計時)\s*[:：]?\s*\$?\s*(\d+)\s*元?/);
-  if (timedMatch) {
-    const val = Number(timedMatch[1]);
-    if (isPlausibleFee(val)) {
-      return `$${val}`;
+  // Fallback for formats like "小型車計時80元", "計時30元(以半小時計)", "計次30元(6小時乙次)", or "30元/次"
+  const fallbackCandidates: Array<{ index: number; label: string }> = [];
+  const collectFallback = (regex: RegExp, formatLabel: (val: number) => string) => {
+    for (const m of text.matchAll(regex)) {
+      const val = Number(m[1]);
+      if (isPlausibleFee(val)) {
+        fallbackCandidates.push({
+          index: m.index ?? 0,
+          label: formatLabel(val),
+        });
+      }
     }
+  };
+
+  collectFallback(/(?:計時)\s*[:：]?\s*(?:NT)?\$?\s*(\d+)\s*元?/gi, (val) => `$${val}`);
+  collectFallback(
+    /(?:計次|每次(?:收費)*)\s*[:：]?\s*(?:NT)?\$?\s*(\d+)\s*元?/gi,
+    (val) => `$${val}/次`
+  );
+  collectFallback(/(?:NT)?\$?\s*(\d+)\s*元?\s*\/\s*次/gi, (val) => `$${val}/次`);
+
+  if (fallbackCandidates.length > 0) {
+    fallbackCandidates.sort((a, b) => a.index - b.index);
+    return fallbackCandidates[0].label;
   }
 
   return null;

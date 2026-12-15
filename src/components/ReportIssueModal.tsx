@@ -176,7 +176,11 @@ export function ReportIssueModal({
               </div>
             </div>
 
-            {!submitResult.createdIssue && submitResult.issueUrl && (
+            {!submitResult.createdIssue &&
+              submitResult.issueUrl &&
+              /^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/issues\/new\b/.test(
+                submitResult.issueUrl
+              ) && (
               <div className="space-y-2">
                 <a
                   href={submitResult.issueUrl}

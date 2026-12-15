@@ -5634,15 +5634,56 @@ function markPortalCooldownIfBlocked(city: string, err: unknown): void {
 
 async function startServer() {
   const app = express();
+  app.set('trust proxy', 1);
+  app.disable('x-powered-by');
   app.use(express.json({ limit: '16kb' }));
+
+  app.use((_req, res, next) => {
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    next();
+  });
+
+  const isTrustedOrigin = (origin: string, hostHeader?: string): boolean => {
+    if (
+      origin === 'https://olaf-web-lab.github.io' ||
+      origin === 'https://pure-parking-j7jtvuosjq-el.a.run.app' ||
+      origin === 'https://localhost' ||
+      origin === 'http://localhost' ||
+      origin === 'capacitor://localhost'
+    ) {
+      return true;
+    }
+    if (/^https?:\/\/(localhost|127\.0\.0\.1)(:\d{1,5})?$/i.test(origin)) {
+      return true;
+    }
+    if (/^https:\/\/[a-z0-9-]+\.asia-east1\.run\.app$/i.test(origin)) {
+      return true;
+    }
+    if (hostHeader) {
+      try {
+        const parsed = new URL(origin);
+        if (parsed.host.toLowerCase() === hostHeader.toLowerCase()) {
+          return true;
+        }
+      } catch {
+        return false;
+      }
+    }
+    return false;
+  };
 
   app.use('/api', (req, res, next) => {
     const origin = req.headers.origin;
+    const hostHeader = typeof req.headers.host === 'string' ? req.headers.host : undefined;
     if (origin) {
-      res.setHeader('Access-Control-Allow-Origin', origin);
-      res.setHeader('Vary', 'Origin');
-    } else {
-      res.setHeader('Access-Control-Allow-Origin', '*');
+      if (isTrustedOrigin(origin, hostHeader)) {
+        res.setHeader('Access-Control-Allow-Origin', origin);
+        res.setHeader('Vary', 'Origin');
+      } else if (req.method === 'POST' || req.method === 'OPTIONS') {
+        res.status(403).json({ error: 'Origin not allowed.' });
+        return;
+      }
     }
     res.setHeader('Access-Control-Allow-Methods', 'GET,POST,OPTIONS');
     res.setHeader('Access-Control-Allow-Headers', 'Content-Type,Accept');
@@ -9583,7 +9624,15 @@ async function startServer() {
         !Number.isFinite(originLat) ||
         !Number.isFinite(originLng) ||
         !Number.isFinite(destLat) ||
-        !Number.isFinite(destLng)
+        !Number.isFinite(destLng) ||
+        originLat < -90 ||
+        originLat > 90 ||
+        destLat < -90 ||
+        destLat > 90 ||
+        originLng < -180 ||
+        originLng > 180 ||
+        destLng < -180 ||
+        destLng > 180
       ) {
         res.status(400).json({ error: '起點或終點經緯度參數無效。' });
         return;
@@ -9824,10 +9873,41 @@ async function startServer() {
   });
 
   const reportRateLimits = new Map<string, number[]>();
+  const ALLOWED_REPORT_CATEGORIES = new Set([
+    '車位數量/更新異常',
+    '收費或設備資訊有誤',
+    '定位/地圖顯示異常',
+    '導航路線問題',
+    '其他建議與問題',
+    '廣告播放異常',
+    '其他問題',
+  ]);
+  const sanitizeIssueField = (raw: unknown, maxLen: number): string => {
+    if (typeof raw !== 'string') return '';
+    return raw
+      .replace(/[\r\n]+/g, ' ')
+      .replace(/[<>`@]/g, '')
+      .trim()
+      .slice(0, maxLen);
+  };
 
   app.post('/api/report', async (req, res) => {
     const clientIp = String(req.ip || req.socket.remoteAddress || 'unknown');
     const now = Date.now();
+    if (reportRateLimits.size > 2000) {
+      for (const [ip, timestamps] of reportRateLimits.entries()) {
+        const active = timestamps.filter((ts) => now - ts < 60_000);
+        if (active.length === 0) {
+          reportRateLimits.delete(ip);
+        } else {
+          reportRateLimits.set(ip, active);
+        }
+      }
+      if (reportRateLimits.size > 5000) {
+        const oldestIp = reportRateLimits.keys().next().value;
+        if (oldestIp) reportRateLimits.delete(oldestIp);
+      }
+    }
     const recent = (reportRateLimits.get(clientIp) ?? []).filter((ts) => now - ts < 60_000);
     if (recent.length >= 5) {
       res.status(429).json({ error: '回報次數過於頻繁，請稍候再試。' });
@@ -9847,35 +9927,36 @@ async function startServer() {
       originLabel?: unknown;
     };
 
-    const category =
-      typeof body.category === 'string' && body.category.trim()
-        ? body.category.replace(/[\r\n]+/g, ' ').trim().slice(0, 40)
-        : '其他問題';
+    const rawCategory = sanitizeIssueField(body.category, 40);
+    const category = ALLOWED_REPORT_CATEGORIES.has(rawCategory) ? rawCategory : '其他問題';
     const description =
-      typeof body.description === 'string' ? body.description.trim().slice(0, 2000) : '';
-    const contactInfo =
-      typeof body.contactInfo === 'string'
-        ? body.contactInfo.replace(/[\r\n]+/g, ' ').trim().slice(0, 120)
+      typeof body.description === 'string'
+        ? body.description.replace(/[<>]/g, '').trim().slice(0, 2000)
         : '';
+    const contactInfo = sanitizeIssueField(body.contactInfo, 120);
 
     if (description.length < 4) {
       res.status(400).json({ error: '請輸入至少 4 個字的問題描述。' });
       return;
     }
 
-    const cityName =
-      typeof body.cityName === 'string' ? body.cityName.replace(/[\r\n]+/g, ' ').trim().slice(0, 40) : '';
-    const cityCode =
-      typeof body.cityCode === 'string' ? body.cityCode.replace(/[\r\n]+/g, ' ').trim().slice(0, 40) : '';
-    const originLabel =
-      typeof body.originLabel === 'string' ? body.originLabel.replace(/[\r\n]+/g, ' ').trim().slice(0, 80) : '';
+    const cityName = sanitizeIssueField(body.cityName, 40);
+    const cityCode = sanitizeIssueField(body.cityCode, 40);
+    const originLabel = sanitizeIssueField(body.originLabel, 80);
     const lat = Number(body.lat);
     const lng = Number(body.lng);
     const coordText =
-      Number.isFinite(lat) && Number.isFinite(lng) ? `${lat.toFixed(5)}, ${lng.toFixed(5)}` : '未提供';
+      Number.isFinite(lat) &&
+      lat >= -90 &&
+      lat <= 90 &&
+      Number.isFinite(lng) &&
+      lng >= -180 &&
+      lng <= 180
+        ? `${lat.toFixed(5)}, ${lng.toFixed(5)}`
+        : '未提供';
 
     const issueTitle = `[問題回報] ${category}${cityName ? ` - ${cityName}` : ''}`;
-    const safeDesc = description.replace(/```/g, 'ˋˋˋ');
+    const safeDesc = description.replace(/```/g, 'ˋˋˋ').replace(/@/g, '＠');
     const issueBody = [
       `### 問題類型`,
       category,

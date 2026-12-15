@@ -2548,6 +2548,1242 @@ async function fetchMatsuLotsDirect(lat: number, lng: number): Promise<ParkingSp
 }
 
 // ==========================================
+// Shared Coordinate Helpers (TWD97 & Google Maps Short Links)
+// ==========================================
+function isAllowedGoogleMapsShortUrl(rawUrl: string): string | null {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== 'https:') return null;
+    if (parsed.hostname === 'maps.app.goo.gl') {
+      return parsed.toString();
+    }
+    if (parsed.hostname === 'goo.gl' && parsed.pathname.startsWith('/maps/')) {
+      return parsed.toString();
+    }
+    return null;
+  } catch {
+    return null;
+  }
+}
+
+function extractCoordsFromMapsRedirect(locationUrl: string): { lat: number; lng: number } | null {
+  const candidates = [
+    /!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)/,
+    /\/search\/(-?\d+(?:\.\d+)?),\+?(-?\d+(?:\.\d+)?)/,
+    /@(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/,
+    /[?&]q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/,
+  ];
+  for (const regex of candidates) {
+    const match = locationUrl.match(regex);
+    if (!match) continue;
+    const lat = Number(match[1]);
+    const lng = Number(match[2]);
+    if (
+      Number.isFinite(lat) &&
+      Number.isFinite(lng) &&
+      lat >= 21.5 &&
+      lat <= 26.6 &&
+      lng >= 118.0 &&
+      lng <= 122.2
+    ) {
+      return { lat, lng };
+    }
+  }
+  return null;
+}
+
+const resolvedDirectMapCoordsCache = new Map<string, { lat: number; lng: number } | null>();
+
+async function resolveGoogleMapsCoordsDirect(
+  rawUrl: string
+): Promise<{ lat: number; lng: number } | null> {
+  const safeUrl = isAllowedGoogleMapsShortUrl(rawUrl);
+  if (!safeUrl) return null;
+
+  if (resolvedDirectMapCoordsCache.has(safeUrl)) {
+    return resolvedDirectMapCoordsCache.get(safeUrl) ?? null;
+  }
+
+  try {
+    const noRedirectRes = await clientHttpRequest({
+      url: safeUrl,
+      method: 'GET',
+      disableRedirects: true,
+      timeoutMs: 8000,
+    });
+    const locationHeader = noRedirectRes.headers['location'];
+    if (locationHeader) {
+      const coords = extractCoordsFromMapsRedirect(locationHeader);
+      if (coords) {
+        resolvedDirectMapCoordsCache.set(safeUrl, coords);
+        return coords;
+      }
+    }
+
+    // Fallback: follow redirects and inspect final URL or response body
+    const followedRes = await clientHttpRequest({
+      url: safeUrl,
+      method: 'GET',
+      disableRedirects: false,
+      timeoutMs: 8000,
+    });
+    const coordsFromFinalUrl = followedRes.url
+      ? extractCoordsFromMapsRedirect(followedRes.url)
+      : null;
+    const coords = coordsFromFinalUrl ?? extractCoordsFromMapsRedirect(followedRes.text);
+    resolvedDirectMapCoordsCache.set(safeUrl, coords);
+    return coords;
+  } catch {
+    return null;
+  }
+}
+
+async function resolveGoogleMapsCoordsBatchDirect(
+  urls: string[],
+  concurrency = 20
+): Promise<void> {
+  const missing = Array.from(
+    new Set(
+      urls
+        .map((u) => isAllowedGoogleMapsShortUrl(u))
+        .filter((u): u is string => u !== null)
+        .filter((u) => !resolvedDirectMapCoordsCache.has(u))
+    )
+  );
+  if (missing.length === 0) return;
+
+  for (let i = 0; i < missing.length; i += concurrency) {
+    const chunk = missing.slice(i, i + concurrency);
+    await Promise.all(chunk.map((url) => resolveGoogleMapsCoordsDirect(url)));
+  }
+}
+
+function twd97ToWgs84(x: number, y: number): { lat: number; lng: number } | null {
+  if (!Number.isFinite(x) || !Number.isFinite(y) || x <= 0 || y <= 0) return null;
+
+  const a = 6378137.0;
+  const b = 6356752.314245179;
+  const lon0 = (121 * Math.PI) / 180;
+  const k0 = 0.9999;
+  const dx = 250000;
+  const dy = 0;
+  const e = Math.sqrt(1 - (b * b) / (a * a));
+  const e2 = (e * e) / (1 - e * e);
+
+  const adjX = x - dx;
+  const adjY = y - dy;
+  const M = adjY / k0;
+
+  const mu =
+    M /
+    (a *
+      (1 -
+        Math.pow(e, 2) / 4 -
+        (3 * Math.pow(e, 4)) / 64 -
+        (5 * Math.pow(e, 6)) / 256));
+  const e1 = (1 - Math.sqrt(1 - e * e)) / (1 + Math.sqrt(1 - e * e));
+
+  const j1 = (3 * e1) / 2 - (27 * Math.pow(e1, 3)) / 32;
+  const j2 = (21 * Math.pow(e1, 2)) / 16 - (55 * Math.pow(e1, 4)) / 32;
+  const j3 = (151 * Math.pow(e1, 3)) / 96;
+  const j4 = (1097 * Math.pow(e1, 4)) / 512;
+
+  const fp =
+    mu +
+    j1 * Math.sin(2 * mu) +
+    j2 * Math.sin(4 * mu) +
+    j3 * Math.sin(6 * mu) +
+    j4 * Math.sin(8 * mu);
+
+  const sinFp = Math.sin(fp);
+  const cosFp = Math.cos(fp);
+  const tanFp = Math.tan(fp);
+
+  const C1 = e2 * cosFp * cosFp;
+  const T1 = tanFp * tanFp;
+  const R1 = (a * (1 - e * e)) / Math.pow(1 - e * e * sinFp * sinFp, 1.5);
+  const N1 = a / Math.sqrt(1 - e * e * sinFp * sinFp);
+  const D = adjX / (N1 * k0);
+
+  const Q1 = (N1 * tanFp) / R1;
+  const Q2 = (D * D) / 2;
+  const Q3 = ((5 + 3 * T1 + 10 * C1 - 4 * C1 * C1 - 9 * e2) * Math.pow(D, 4)) / 24;
+  const Q4 =
+    ((61 + 90 * T1 + 298 * C1 + 45 * T1 * T1 - 3 * C1 * C1 - 252 * e2) * Math.pow(D, 6)) /
+    720;
+
+  const latRad = fp - Q1 * (Q2 - Q3 + Q4);
+  const Q5 = D;
+  const Q6 = ((1 + 2 * T1 + C1) * Math.pow(D, 3)) / 6;
+  const Q7 =
+    ((5 - 2 * C1 + 28 * T1 - 3 * C1 * C1 + 8 * e2 + 24 * T1 * T1) * Math.pow(D, 5)) / 120;
+
+  const lngRad = lon0 + (Q5 - Q6 + Q7) / cosFp;
+
+  const lat = (latRad * 180) / Math.PI;
+  const lng = (lngRad * 180) / Math.PI;
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  return { lat, lng };
+}
+
+// ==========================================
+// 7. New Taipei Direct (data.ntpc.gov.tw)
+// ==========================================
+const NTPC_ONSTREET_DATASET_URL =
+  'https://data.ntpc.gov.tw/api/datasets/54a507c4-c038-41b5-bf60-bbecb9d052c6/json';
+const NTPC_STATIC_OFFSTREET_URL =
+  'https://data.ntpc.gov.tw/api/datasets/b1464ef0-9c7c-4a6f-abf7-6bdf32847e68/json';
+
+interface NtpcRawStall {
+  id?: string | null;
+  cellid?: string | null;
+  name?: string | null;
+  day?: string | null;
+  hour?: string | null;
+  pay?: string | null;
+  paycash?: string | null;
+  roadid?: string | null;
+  roadname?: string | null;
+  parkingstatus?: string | null;
+  latitude?: string | number | null;
+  longitude?: string | number | null;
+}
+
+interface ParsedNtpcStall {
+  id: string;
+  cellid: string;
+  name: string;
+  roadKey: string;
+  roadname: string;
+  parkingstatus: string;
+  fareDescription: string;
+  lat: number;
+  lng: number;
+}
+
+interface NtpcStallsSnapshot {
+  stalls: ParsedNtpcStall[];
+  fetchedAt: string;
+  fetchedAtMs: number;
+}
+
+interface ParsedNtpcStaticLot {
+  id: string;
+  name: string;
+  address: string;
+  lat: number;
+  lng: number;
+  totalSpaces: number | null;
+  fareDescription: string;
+  facilities?: ParkingSpotFacilities;
+}
+
+let ntpcDirectStallsCache: CacheEntry<NtpcStallsSnapshot> | null = null;
+let ntpcDirectStallsInFlight: Promise<NtpcStallsSnapshot> | null = null;
+let ntpcDirectStaticOffCache: ParsedNtpcStaticLot[] | null = null;
+let ntpcDirectStaticOffInFlight: Promise<ParsedNtpcStaticLot[]> | null = null;
+
+async function fetchNtpcOnStreetStallsDirect(
+  forceRefresh = false
+): Promise<NtpcStallsSnapshot> {
+  const now = Date.now();
+  if (ntpcDirectStallsCache) {
+    const isFreshEnoughForForce = now - ntpcDirectStallsCache.data.fetchedAtMs < 10_000;
+    if ((!forceRefresh && ntpcDirectStallsCache.expiresAt > now) || isFreshEnoughForForce) {
+      return ntpcDirectStallsCache.data;
+    }
+  }
+  if (ntpcDirectStallsInFlight) {
+    return ntpcDirectStallsInFlight;
+  }
+
+  ntpcDirectStallsInFlight = (async (): Promise<NtpcStallsSnapshot> => {
+    const pageSize = 10000;
+    const fetchPage = async (page: number): Promise<NtpcRawStall[]> => {
+      const data = await clientRequestJson<unknown>(
+        {
+          url: `${NTPC_ONSTREET_DATASET_URL}?page=${page}&size=${pageSize}`,
+          timeoutMs: 18000,
+          headers: { Accept: 'application/json' },
+        },
+        '新北市路邊停車 API 回應錯誤'
+      );
+      return Array.isArray(data)
+        ? data.filter((x): x is NtpcRawStall => Boolean(x && typeof x === 'object'))
+        : [];
+    };
+
+    const initialPages = await Promise.all([0, 1, 2, 3].map((p) => fetchPage(p)));
+    const rawRows: NtpcRawStall[] = initialPages.flat();
+
+    if (initialPages[3]?.length === pageSize) {
+      for (let page = 4; page < 12; page += 1) {
+        const extra = await fetchPage(page);
+        if (extra.length === 0) break;
+        rawRows.push(...extra);
+        if (extra.length < pageSize) break;
+      }
+    }
+
+    const byId = new Map<string, ParsedNtpcStall>();
+    for (const row of rawRows) {
+      const id = String(row.id ?? '').trim();
+      const lat = Number(row.latitude);
+      const lng = Number(row.longitude);
+      if (
+        !id ||
+        !Number.isFinite(lat) ||
+        !Number.isFinite(lng) ||
+        lat < 24.5 ||
+        lat > 25.4 ||
+        lng < 121.2 ||
+        lng > 122.1
+      ) {
+        continue;
+      }
+
+      const cellid = String(row.cellid ?? '').trim() || id;
+      const name = String(row.name ?? '').trim() || '汽車停車位';
+      const roadname = String(row.roadname ?? '').trim() || '新北市路邊停車格';
+      const roadid = String(row.roadid ?? '').trim();
+      const roadKey = roadid || roadname;
+      const parkingstatus = String(row.parkingstatus ?? '').trim();
+
+      const paycash = String(row.paycash ?? '').trim();
+      const pay = String(row.pay ?? '').trim();
+      const day = String(row.day ?? '').trim();
+      const hour = String(row.hour ?? '').trim();
+      const ratePart = paycash || pay || '依路段公告費率計費';
+      const timePart = [day, hour].filter(Boolean).join(' ');
+      const fareDescription = timePart ? `${ratePart} (${timePart})` : ratePart;
+
+      if (!byId.has(id)) {
+        byId.set(id, {
+          id,
+          cellid,
+          name,
+          roadKey,
+          roadname,
+          parkingstatus,
+          fareDescription,
+          lat,
+          lng,
+        });
+      }
+    }
+
+    const parsed = Array.from(byId.values());
+    const fetchedAtMs = Date.now();
+    const snapshot: NtpcStallsSnapshot = {
+      stalls: parsed,
+      fetchedAt: new Date(fetchedAtMs).toISOString(),
+      fetchedAtMs,
+    };
+    if (parsed.length > 0) {
+      ntpcDirectStallsCache = {
+        data: snapshot,
+        expiresAt: fetchedAtMs + 60 * 1000,
+      };
+    }
+    return snapshot;
+  })();
+
+  try {
+    return await ntpcDirectStallsInFlight;
+  } finally {
+    ntpcDirectStallsInFlight = null;
+  }
+}
+
+async function fetchNtpcStaticOffStreetLotsDirect(): Promise<ParsedNtpcStaticLot[]> {
+  if (ntpcDirectStaticOffCache) {
+    return ntpcDirectStaticOffCache;
+  }
+  if (ntpcDirectStaticOffInFlight) {
+    return ntpcDirectStaticOffInFlight;
+  }
+
+  ntpcDirectStaticOffInFlight = (async (): Promise<ParsedNtpcStaticLot[]> => {
+    const byId = new Map<string, ParsedNtpcStaticLot>();
+    const pageSize = 1000;
+
+    for (let page = 0; page < 5; page += 1) {
+      const rows = await clientRequestJson<
+        Array<{
+          ID?: string;
+          AREA?: string;
+          NAME?: string;
+          SUMMARY?: string;
+          ADDRESS?: string;
+          PAYEX?: string;
+          SERVICETIME?: string;
+          TW97X?: string | number;
+          TW97Y?: string | number;
+          TOTALCAR?: string | number;
+        }>
+      >(
+        {
+          url: `${NTPC_STATIC_OFFSTREET_URL}?page=${page}&size=${pageSize}`,
+          timeoutMs: 15000,
+          headers: { Accept: 'application/json' },
+        },
+        '新北市靜態停車場服務回應錯誤'
+      );
+      if (!Array.isArray(rows) || rows.length === 0) break;
+
+      for (const row of rows) {
+        if (!row || typeof row !== 'object') continue;
+        const coords = twd97ToWgs84(Number(row.TW97X), Number(row.TW97Y));
+        if (
+          !coords ||
+          coords.lat < 24.65 ||
+          coords.lat > 25.35 ||
+          coords.lng < 121.25 ||
+          coords.lng > 122.05
+        ) {
+          continue;
+        }
+        const id =
+          (row.ID ?? '').toString().trim() ||
+          `${coords.lat.toFixed(5)}-${coords.lng.toFixed(5)}`;
+        const name = (row.NAME ?? '').trim();
+        if (!name) continue;
+        const area = (row.AREA ?? '').trim();
+        const address =
+          (row.ADDRESS ?? '').trim() || (area ? `新北市${area}` : '新北市');
+        const totalRaw = Number(row.TOTALCAR);
+        const totalSpaces =
+          Number.isFinite(totalRaw) && totalRaw > 0 ? Math.floor(totalRaw) : null;
+        const pay = (row.PAYEX ?? '').trim();
+        const hours = (row.SERVICETIME ?? '').trim();
+        const fareDescription =
+          pay ||
+          (hours ? `營業時間 ${hours}，依現場公告費率計費` : '依新北市公有停車場公告費率計費');
+
+        if (!byId.has(id)) {
+          byId.set(id, {
+            id,
+            name,
+            address,
+            lat: coords.lat,
+            lng: coords.lng,
+            totalSpaces,
+            fareDescription,
+            facilities: detectFacilitiesFromTexts(row.PAYEX, row.SUMMARY),
+          });
+        }
+      }
+
+      if (rows.length < pageSize) break;
+    }
+
+    const parsed = Array.from(byId.values());
+    if (parsed.length > 0) {
+      ntpcDirectStaticOffCache = parsed;
+    }
+    return parsed;
+  })();
+
+  try {
+    return await ntpcDirectStaticOffInFlight;
+  } finally {
+    ntpcDirectStaticOffInFlight = null;
+  }
+}
+
+// ==========================================
+// 8. Tainan Direct (parkmap.tainan.gov.tw)
+// ==========================================
+const TAINAN_BASE = 'https://parkmap.tainan.gov.tw';
+
+interface TainanRawParking {
+  parking_id?: string | null;
+  parking_name?: string | null;
+  parking_type?: string | null;
+  parking_address?: string | null;
+  parking_coordinate?: string | null;
+  parking_space_car?: number | string | null;
+  parking_space_instant?: number | string | null;
+  parking_space_car_women?: number | string | null;
+  parking_space_car_disabled?: number | string | null;
+  parking_space_car_charge?: number | string | null;
+  charge_rate?: string | null;
+  charge_time?: string | null;
+  uptime?: string | null;
+}
+
+interface ParsedTainanParking {
+  id: string;
+  name: string;
+  address: string;
+  lat: number;
+  lng: number;
+  availableSpaces: number;
+  totalSpaces: number | null;
+  fareDescription: string;
+  serviceStatus: string;
+  updatedAt: string | null;
+  facilities?: ParkingSpotFacilities;
+}
+
+interface TainanRawRoad {
+  road_id?: string | null;
+  road_name?: string | null;
+  road_coordinate?: string | null;
+  parking_space_sum?: number | string | null;
+  parked_count?: number | string | null;
+  parking_rate?: number | string | null;
+  uptime?: string | null;
+  deleted_at?: string | null;
+}
+
+interface ParsedTainanRoad {
+  roadId: string;
+  roadName: string;
+  lat: number;
+  lng: number;
+  paths: Array<Array<{ lat: number; lng: number }>>;
+  availableSpaces: number;
+  totalSpaces: number;
+  updatedAt: string;
+}
+
+interface TainanRawSpace {
+  road_id?: string | null;
+  space_id?: string | null;
+  road_name?: string | null;
+  section_name?: string | null;
+  space_lat?: number | string | null;
+  space_lng?: number | string | null;
+  parked?: number | string | null;
+  uptime?: string | null;
+  system_uptime?: string | null;
+}
+
+interface ParsedTainanSpace {
+  id: string;
+  roadId: string;
+  roadName: string;
+  sectionName: string;
+  lat: number;
+  lng: number;
+  parked: number;
+  updatedAt: string | null;
+}
+
+let tainanDirectParkingsCache: CacheEntry<ParsedTainanParking[]> & { fetchedAtMs?: number } | null = null;
+let tainanDirectParkingsInFlight: Promise<ParsedTainanParking[]> | null = null;
+let tainanDirectRoadsCache: (CacheEntry<ParsedTainanRoad[]> & { fetchedAtMs?: number }) | null = null;
+let tainanDirectRoadsInFlight: Promise<ParsedTainanRoad[]> | null = null;
+let tainanDirectSpacesCache: (CacheEntry<ParsedTainanSpace[]> & { fetchedAtMs?: number }) | null = null;
+let tainanDirectSpacesInFlight: Promise<ParsedTainanSpace[]> | null = null;
+
+async function fetchTainanJsonDirect<T>(endpoint: string, timeoutMs = 15000): Promise<T[]> {
+  const payload = await clientRequestJson<{ data?: unknown }>(
+    {
+      url: `${TAINAN_BASE}${endpoint}`,
+      timeoutMs,
+      headers: {
+        Accept: 'application/json',
+        'X-Requested-With': 'XMLHttpRequest',
+      },
+    },
+    '台南停車地圖 API 回應錯誤'
+  );
+  return Array.isArray(payload?.data)
+    ? payload.data.filter((x): x is T => Boolean(x && typeof x === 'object'))
+    : [];
+}
+
+async function fetchTainanParkingsDirect(
+  forceRefresh = false
+): Promise<ParsedTainanParking[]> {
+  const now = Date.now();
+  if (tainanDirectParkingsCache) {
+    const isFresh = now - (tainanDirectParkingsCache.fetchedAtMs ?? 0) < 10_000;
+    if ((!forceRefresh && tainanDirectParkingsCache.expiresAt > now) || isFresh) {
+      return tainanDirectParkingsCache.data;
+    }
+  }
+  if (tainanDirectParkingsInFlight) {
+    return tainanDirectParkingsInFlight;
+  }
+
+  tainanDirectParkingsInFlight = (async (): Promise<ParsedTainanParking[]> => {
+    const rawRows = await fetchTainanJsonDirect<TainanRawParking>('/api/parkings', 12000);
+    const byId = new Map<string, ParsedTainanParking>();
+
+    for (const row of rawRows) {
+      const id = String(row.parking_id ?? '').trim();
+      const name = String(row.parking_name ?? '').trim();
+      const coordParts = String(row.parking_coordinate ?? '')
+        .split(/[,，]/)
+        .map((s) => Number(s.trim()));
+      const lat = coordParts[0];
+      const lng = coordParts[1];
+      if (
+        !id ||
+        !name ||
+        !Number.isFinite(lat) ||
+        !Number.isFinite(lng) ||
+        lat < 22.7 ||
+        lat > 23.5 ||
+        lng < 119.9 ||
+        lng > 120.7
+      ) {
+        continue;
+      }
+
+      const avail = Number(row.parking_space_instant);
+      if (!Number.isFinite(avail) || avail <= 0) continue;
+      const totalRaw = Number(row.parking_space_car);
+      const totalSpaces = Number.isFinite(totalRaw) && totalRaw > 0 ? totalRaw : null;
+      const chargeRate = String(row.charge_rate ?? '')
+        .replace(/，(?=\d)/g, ',')
+        .trim();
+      const chargeTime = String(row.charge_time ?? '').trim();
+      const fareDescription = chargeRate
+        ? chargeTime && !chargeRate.includes(chargeTime)
+          ? `${chargeRate} (${chargeTime})`
+          : chargeRate
+        : chargeTime || '依現場公告費率計費';
+      const updatedAt =
+        typeof row.uptime === 'string' && row.uptime.trim() ? row.uptime.trim() : null;
+
+      const facilities = mergeFacilities(
+        {
+          charging: Number(row.parking_space_car_charge) > 0,
+          women: Number(row.parking_space_car_women) > 0,
+          disabled: Number(row.parking_space_car_disabled) > 0,
+        },
+        detectFacilitiesFromTexts(chargeRate)
+      );
+
+      if (!byId.has(id)) {
+        byId.set(id, {
+          id,
+          name,
+          address: String(row.parking_address ?? '').trim() || '台南市路外停車場',
+          lat,
+          lng,
+          availableSpaces: avail,
+          totalSpaces,
+          fareDescription,
+          serviceStatus: String(row.parking_type ?? '').trim() || '營業中',
+          updatedAt,
+          facilities,
+        });
+      }
+    }
+
+    const parsed = Array.from(byId.values());
+    if (parsed.length > 0) {
+      const fetchedAtMs = Date.now();
+      tainanDirectParkingsCache = {
+        data: parsed,
+        expiresAt: fetchedAtMs + 30 * 1000,
+        fetchedAtMs,
+      };
+    }
+    return parsed;
+  })();
+
+  try {
+    return await tainanDirectParkingsInFlight;
+  } finally {
+    tainanDirectParkingsInFlight = null;
+  }
+}
+
+async function fetchTainanRoadsDirect(forceRefresh = false): Promise<ParsedTainanRoad[]> {
+  const now = Date.now();
+  if (tainanDirectRoadsCache) {
+    const isFresh = now - (tainanDirectRoadsCache.fetchedAtMs ?? 0) < 10_000;
+    if ((!forceRefresh && tainanDirectRoadsCache.expiresAt > now) || isFresh) {
+      return tainanDirectRoadsCache.data;
+    }
+  }
+  if (tainanDirectRoadsInFlight) {
+    return tainanDirectRoadsInFlight;
+  }
+
+  tainanDirectRoadsInFlight = (async (): Promise<ParsedTainanRoad[]> => {
+    const rawRows = await fetchTainanJsonDirect<TainanRawRoad>('/api/roads', 12000);
+    const byId = new Map<string, ParsedTainanRoad>();
+
+    for (const row of rawRows) {
+      if (row.deleted_at) continue;
+      const roadId = String(row.road_id ?? '').trim();
+      const roadName = String(row.road_name ?? '').trim();
+      const uptime = typeof row.uptime === 'string' ? row.uptime.trim() : '';
+      const rate = Number(row.parking_rate);
+      const total = Number(row.parking_space_sum);
+      const parked = Number(row.parked_count);
+      if (
+        !roadId ||
+        !roadName ||
+        !uptime ||
+        !Number.isFinite(rate) ||
+        rate < 0 ||
+        rate > 100 ||
+        !Number.isFinite(total) ||
+        total <= 0 ||
+        !Number.isFinite(parked)
+      ) {
+        continue;
+      }
+
+      const paths: Array<Array<{ lat: number; lng: number }>> = [];
+      let sumLat = 0;
+      let sumLng = 0;
+      let count = 0;
+      try {
+        const parsedCoords = JSON.parse(String(row.road_coordinate ?? '[]')) as unknown;
+        if (Array.isArray(parsedCoords)) {
+          for (const poly of parsedCoords) {
+            if (!Array.isArray(poly)) continue;
+            const ring: Array<{ lat: number; lng: number }> = [];
+            for (const pt of poly) {
+              if (!pt || typeof pt !== 'object') continue;
+              const pObj = pt as { lat?: unknown; lng?: unknown };
+              const pLat = Number(pObj.lat);
+              const pLng = Number(pObj.lng);
+              if (
+                Number.isFinite(pLat) &&
+                Number.isFinite(pLng) &&
+                pLat >= 22.7 &&
+                pLat <= 23.5 &&
+                pLng >= 119.9 &&
+                pLng <= 120.7
+              ) {
+                ring.push({ lat: pLat, lng: pLng });
+                sumLat += pLat;
+                sumLng += pLng;
+                count += 1;
+              }
+            }
+            if (ring.length > 0) paths.push(ring);
+          }
+        }
+      } catch {
+        continue;
+      }
+
+      if (count === 0) continue;
+      const availableSpaces = Math.max(0, total - parked);
+
+      if (!byId.has(roadId)) {
+        byId.set(roadId, {
+          roadId,
+          roadName,
+          lat: sumLat / count,
+          lng: sumLng / count,
+          paths,
+          availableSpaces,
+          totalSpaces: total,
+          updatedAt: uptime,
+        });
+      }
+    }
+
+    const parsed = Array.from(byId.values());
+    if (parsed.length > 0) {
+      const fetchedAtMs = Date.now();
+      tainanDirectRoadsCache = {
+        data: parsed,
+        expiresAt: fetchedAtMs + 30 * 1000,
+        fetchedAtMs,
+      };
+    }
+    return parsed;
+  })();
+
+  try {
+    return await tainanDirectRoadsInFlight;
+  } finally {
+    tainanDirectRoadsInFlight = null;
+  }
+}
+
+async function fetchTainanSpacesDirect(forceRefresh = false): Promise<ParsedTainanSpace[]> {
+  const now = Date.now();
+  if (tainanDirectSpacesCache) {
+    const isFresh = now - (tainanDirectSpacesCache.fetchedAtMs ?? 0) < 10_000;
+    if ((!forceRefresh && tainanDirectSpacesCache.expiresAt > now) || isFresh) {
+      return tainanDirectSpacesCache.data;
+    }
+  }
+  if (tainanDirectSpacesInFlight) {
+    return tainanDirectSpacesInFlight;
+  }
+
+  tainanDirectSpacesInFlight = (async (): Promise<ParsedTainanSpace[]> => {
+    const rawRows = await fetchTainanJsonDirect<TainanRawSpace>('/api/spaces', 18000);
+    const byId = new Map<string, ParsedTainanSpace>();
+
+    for (const row of rawRows) {
+      const parked = Number(row.parked);
+      if (parked !== 0 && parked !== 1) continue;
+      const id = String(row.space_id ?? '').trim();
+      const roadId = String(row.road_id ?? '').trim();
+      const roadName = String(row.road_name ?? '').trim() || '台南市路邊停車格';
+      const sectionName = String(row.section_name ?? '').trim();
+      const lat = Number(row.space_lat);
+      const lng = Number(row.space_lng);
+      if (
+        !id ||
+        !Number.isFinite(lat) ||
+        !Number.isFinite(lng) ||
+        lat < 22.7 ||
+        lat > 23.5 ||
+        lng < 119.9 ||
+        lng > 120.7
+      ) {
+        continue;
+      }
+
+      const updatedAt =
+        typeof row.uptime === 'string' && row.uptime.trim()
+          ? row.uptime.trim()
+          : typeof row.system_uptime === 'string' && row.system_uptime.trim()
+            ? row.system_uptime.trim()
+            : null;
+
+      if (!byId.has(id)) {
+        byId.set(id, {
+          id,
+          roadId: roadId || roadName,
+          roadName,
+          sectionName,
+          lat,
+          lng,
+          parked,
+          updatedAt,
+        });
+      }
+    }
+
+    const parsed = Array.from(byId.values());
+    if (parsed.length > 0) {
+      const fetchedAtMs = Date.now();
+      tainanDirectSpacesCache = {
+        data: parsed,
+        expiresAt: fetchedAtMs + 45 * 1000,
+        fetchedAtMs,
+      };
+    }
+    return parsed;
+  })();
+
+  try {
+    return await tainanDirectSpacesInFlight;
+  } finally {
+    tainanDirectSpacesInFlight = null;
+  }
+}
+
+// ==========================================
+// 9. Chiayi City Direct (iparking.chiayi.gov.tw/car/open)
+// ==========================================
+interface ParsedChiayiDirectLot {
+  id: string;
+  name: string;
+  address: string;
+  lat: number;
+  lng: number;
+  availableSpaces: number;
+  totalSpaces: number | null;
+  fareDescription: string;
+  updatedAt: string | null;
+}
+
+const CHIAYI_PARKING_URL = 'https://iparking.chiayi.gov.tw/car/open';
+let chiayiDirectParkingCache: CacheEntry<ParsedChiayiDirectLot[]> | null = null;
+let chiayiDirectLastGood: ParsedChiayiDirectLot[] | null = null;
+let chiayiDirectInFlight: Promise<ParsedChiayiDirectLot[]> | null = null;
+
+async function fetchChiayiParkingLotsDirect(
+  forceRefresh = false
+): Promise<ParsedChiayiDirectLot[]> {
+  const now = Date.now();
+  if (!forceRefresh && chiayiDirectParkingCache && chiayiDirectParkingCache.expiresAt > now) {
+    return chiayiDirectParkingCache.data;
+  }
+  if (chiayiDirectInFlight) {
+    return chiayiDirectInFlight;
+  }
+
+  chiayiDirectInFlight = (async (): Promise<ParsedChiayiDirectLot[]> => {
+    let html = '';
+    let lastErr: unknown = null;
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const res = await clientHttpRequest({
+          url: CHIAYI_PARKING_URL,
+          timeoutMs: 15000,
+          headers: { Accept: 'text/html,application/xhtml+xml' },
+        });
+        if (!res.ok) {
+          throw new Error(`嘉義市智慧停車雲端平台回應錯誤 (${res.status})`);
+        }
+        html = res.text;
+        lastErr = null;
+        break;
+      } catch (err) {
+        lastErr = err;
+      }
+    }
+    if (!html) {
+      if (chiayiDirectLastGood && chiayiDirectLastGood.length > 0) {
+        return chiayiDirectLastGood;
+      }
+      throw lastErr instanceof Error ? lastErr : new Error('嘉義市智慧停車雲端平台連線逾時');
+    }
+
+    const rows: Array<{
+      name: string;
+      totalSpaces: number | null;
+      availableSpaces: number;
+      mapUrl: string;
+      updatedAt: string | null;
+    }> = [];
+
+    const trMatches = html.match(/<tr\b[\s\S]*?<\/tr>/gi) ?? [];
+    for (const tr of trMatches) {
+      const tds = Array.from(tr.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)).map((m) => m[1]);
+      if (tds.length < 6) continue;
+
+      const name = stripHtmlTagsAndDecode(tds[1]);
+      if (!name) continue;
+
+      const totalText = stripHtmlTagsAndDecode(tds[2]);
+      const totalNum = Number(totalText.replace(/[^\d]/g, ''));
+      const totalSpaces =
+        Number.isFinite(totalNum) && totalNum > 0 ? Math.floor(totalNum) : null;
+
+      const availText = stripHtmlTagsAndDecode(tds[3]);
+      const parenMatch = availText.match(/[（(]\s*(\d+)\s*[）)]/);
+      const availStr = parenMatch ? parenMatch[1] : availText.match(/(\d+)/)?.[1] ?? '';
+      const availableSpaces = Number(availStr);
+      if (!Number.isFinite(availableSpaces) || availableSpaces <= 0) continue;
+
+      const hrefMatch = tds[4].match(/href=["'](https:\/\/[^"']+)["']/i);
+      const rawMapUrl = hrefMatch ? hrefMatch[1].replace(/&amp;/gi, '&').trim() : '';
+      const safeMapUrl = isAllowedGoogleMapsShortUrl(rawMapUrl);
+      if (!safeMapUrl) continue;
+
+      const updatedRaw = stripHtmlTagsAndDecode(tds[5]);
+      const updatedAt = /^\d{4}-\d{2}-\d{2}/.test(updatedRaw)
+        ? normalizeTaiwanLocalIso(updatedRaw)
+        : null;
+
+      rows.push({
+        name,
+        totalSpaces,
+        availableSpaces: Math.floor(availableSpaces),
+        mapUrl: safeMapUrl,
+        updatedAt,
+      });
+    }
+
+    await resolveGoogleMapsCoordsBatchDirect(
+      rows.map((r) => r.mapUrl),
+      20
+    );
+
+    const byName = new Map<string, ParsedChiayiDirectLot>();
+    for (const row of rows) {
+      const coords = resolvedDirectMapCoordsCache.get(row.mapUrl);
+      if (
+        !coords ||
+        coords.lat < 23.42 ||
+        coords.lat > 23.54 ||
+        coords.lng < 120.38 ||
+        coords.lng > 120.52
+      ) {
+        continue;
+      }
+      const existing = byName.get(row.name);
+      if (!existing || row.availableSpaces > existing.availableSpaces) {
+        byName.set(row.name, {
+          id: `cy-${row.name}`,
+          name: row.name,
+          address: `嘉義市 ${row.name}`,
+          lat: coords.lat,
+          lng: coords.lng,
+          availableSpaces: row.availableSpaces,
+          totalSpaces: row.totalSpaces,
+          fareDescription: '依嘉義市停車場公告費率計費',
+          updatedAt: row.updatedAt,
+        });
+      }
+    }
+
+    const parsed = Array.from(byName.values());
+    if (parsed.length > 0) {
+      chiayiDirectLastGood = parsed;
+      chiayiDirectParkingCache = {
+        data: parsed,
+        expiresAt: Date.now() + 30 * 1000,
+      };
+    }
+    return parsed;
+  })();
+
+  try {
+    return await chiayiDirectInFlight;
+  } finally {
+    chiayiDirectInFlight = null;
+  }
+}
+
+// ==========================================
+// 10. Yunlin County Direct (parking.yunlin.gov.tw, Load-Once)
+// ==========================================
+interface YunlinDirectStaticLot {
+  id: string;
+  name: string;
+  address: string;
+  lat: number;
+  lng: number;
+  fareDescription: string;
+}
+
+const YUNLIN_LOT_URL = 'https://parking.yunlin.gov.tw/ParkingLocation/ParkingLotPost';
+let yunlinDirectStaticCache: YunlinDirectStaticLot[] | null = null;
+let yunlinDirectStaticInFlight: Promise<YunlinDirectStaticLot[]> | null = null;
+
+async function fetchYunlinStaticLotsDirect(): Promise<YunlinDirectStaticLot[]> {
+  if (yunlinDirectStaticCache) {
+    return yunlinDirectStaticCache;
+  }
+  if (yunlinDirectStaticInFlight) {
+    return yunlinDirectStaticInFlight;
+  }
+
+  yunlinDirectStaticInFlight = (async (): Promise<YunlinDirectStaticLot[]> => {
+    const rawLots = await clientRequestJson<
+      Array<{
+        carParkID?: string;
+        carParkName?: string;
+        positionLat?: string | number;
+        positionLon?: string | number;
+        address?: string;
+        fareDescription?: string;
+        description?: string;
+      }>
+    >(
+      {
+        url: YUNLIN_LOT_URL,
+        method: 'POST',
+        timeoutMs: 15000,
+        headers: {
+          'X-Requested-With': 'XMLHttpRequest',
+          Accept: 'application/json',
+        },
+      },
+      '雲林縣停車場服務網回應錯誤'
+    );
+
+    const byId = new Map<string, YunlinDirectStaticLot>();
+    for (const row of Array.isArray(rawLots) ? rawLots : []) {
+      if (!row || typeof row !== 'object') continue;
+      const lat = Number(row.positionLat);
+      const lng = Number(row.positionLon);
+      if (
+        !Number.isFinite(lat) ||
+        !Number.isFinite(lng) ||
+        lat < 23.45 ||
+        lat > 23.9 ||
+        lng < 120.1 ||
+        lng > 120.8
+      ) {
+        continue;
+      }
+      const id = (row.carParkID ?? '').trim() || `${lat.toFixed(5)}-${lng.toFixed(5)}`;
+      const name = (row.carParkName ?? '').trim();
+      if (!name) continue;
+      const fareDescription =
+        (row.fareDescription ?? '').trim() ||
+        (row.description ?? '').trim() ||
+        '依雲林縣停車場公告費率計費';
+
+      if (!byId.has(id)) {
+        byId.set(id, {
+          id,
+          name,
+          address: (row.address ?? '').trim() || '雲林縣',
+          lat,
+          lng,
+          fareDescription,
+        });
+      }
+    }
+
+    const parsed = Array.from(byId.values());
+    if (parsed.length > 0) {
+      yunlinDirectStaticCache = parsed;
+    }
+    return parsed;
+  })();
+
+  try {
+    return await yunlinDirectStaticInFlight;
+  } finally {
+    yunlinDirectStaticInFlight = null;
+  }
+}
+
+// ==========================================
+// 11. Hsinchu County Direct (hcpark.hchg.gov.tw, Load-Once)
+// ==========================================
+interface HsinchuCountyDirectStaticLot {
+  id: string;
+  name: string;
+  address: string;
+  lat: number;
+  lng: number;
+  fareDescription: string;
+}
+
+const HSINCHU_COUNTY_STATIC_URL = 'https://hcpark.hchg.gov.tw/web/Parking';
+let hsinchuCountyDirectStaticCache: HsinchuCountyDirectStaticLot[] | null = null;
+let hsinchuCountyDirectStaticInFlight: Promise<HsinchuCountyDirectStaticLot[]> | null = null;
+
+async function fetchHsinchuCountyStaticLotsDirect(): Promise<HsinchuCountyDirectStaticLot[]> {
+  if (hsinchuCountyDirectStaticCache) {
+    return hsinchuCountyDirectStaticCache;
+  }
+  if (hsinchuCountyDirectStaticInFlight) {
+    return hsinchuCountyDirectStaticInFlight;
+  }
+
+  hsinchuCountyDirectStaticInFlight = (async (): Promise<HsinchuCountyDirectStaticLot[]> => {
+    const res = await clientHttpRequest({
+      url: HSINCHU_COUNTY_STATIC_URL,
+      timeoutMs: 15000,
+      headers: { Accept: 'text/html,application/xhtml+xml' },
+    });
+    if (!res.ok) {
+      throw new Error(`新竹縣路邊停車中心回應錯誤 (${res.status})`);
+    }
+    const html = res.text;
+
+    const rows: Array<{
+      idxLabel: string;
+      name: string;
+      address: string;
+      fareDescription: string;
+      mapUrl: string;
+    }> = [];
+
+    const trMatches = html.match(/<tr\b[\s\S]*?<\/tr>/gi) ?? [];
+    for (const tr of trMatches) {
+      const tds = Array.from(tr.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)).map((m) => m[1]);
+      if (tds.length < 5) continue;
+
+      const idxLabel = stripHtmlTagsAndDecode(tds[0]);
+      const name = stripHtmlTagsAndDecode(tds[1]);
+      const address = stripHtmlTagsAndDecode(tds[2]);
+      const hours = stripHtmlTagsAndDecode(tds[3]);
+      const fee = stripHtmlTagsAndDecode(tds[4]);
+
+      if (!name) continue;
+      const hrefMatch = tr.match(/href=["'](https:\/\/[^"']+)["']/i);
+      const rawMapUrl = hrefMatch ? hrefMatch[1].replace(/&amp;/gi, '&').trim() : '';
+      const safeMapUrl = isAllowedGoogleMapsShortUrl(rawMapUrl);
+      if (!safeMapUrl) continue;
+
+      const fareParts = [fee, hours ? `收費時段 ${hours}` : ''].filter(Boolean);
+      rows.push({
+        idxLabel,
+        name,
+        address: address || '新竹縣',
+        fareDescription: fareParts.join(' · ') || '依新竹縣路邊停車公告費率計費',
+        mapUrl: safeMapUrl,
+      });
+    }
+
+    await resolveGoogleMapsCoordsBatchDirect(
+      rows.map((r) => r.mapUrl),
+      20
+    );
+
+    const byId = new Map<string, HsinchuCountyDirectStaticLot>();
+    for (let i = 0; i < rows.length; i += 1) {
+      const row = rows[i];
+      let coords = resolvedDirectMapCoordsCache.get(row.mapUrl) ?? null;
+      if (!coords) {
+        const cleanName = row.name.replace(/[（(][^）)]*[）)]/g, '').trim();
+        const queries = [
+          `新竹縣 ${cleanName}`,
+          `${row.address.replace(/\([^)]*\)/g, '').trim()} 新竹縣`,
+        ].filter(Boolean);
+        for (const qText of queries) {
+          try {
+            const nomList = await clientRequestJson<Array<{ lat?: string; lon?: string }>>(
+              {
+                url: `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(qText)}&limit=1`,
+                timeoutMs: 6000,
+              },
+              'Nominatim 地理編碼失敗'
+            );
+            const nLat = Number(nomList[0]?.lat);
+            const nLng = Number(nomList[0]?.lon);
+            if (
+              Number.isFinite(nLat) &&
+              Number.isFinite(nLng) &&
+              nLat >= 24.55 &&
+              nLat <= 25.0 &&
+              nLng >= 120.8 &&
+              nLng <= 121.45
+            ) {
+              coords = { lat: nLat, lng: nLng };
+              resolvedDirectMapCoordsCache.set(row.mapUrl, coords);
+              break;
+            }
+          } catch {
+            // Ignore fallback geocoding errors
+          }
+        }
+      }
+      if (
+        !coords ||
+        coords.lat < 24.55 ||
+        coords.lat > 25.0 ||
+        coords.lng < 120.8 ||
+        coords.lng > 121.45
+      ) {
+        continue;
+      }
+      const id = `hc-static-${row.idxLabel || i + 1}-${row.name}`;
+      if (!byId.has(id)) {
+        byId.set(id, {
+          id,
+          name: row.name,
+          address: row.address,
+          lat: coords.lat,
+          lng: coords.lng,
+          fareDescription: row.fareDescription,
+        });
+      }
+    }
+
+    const parsed = Array.from(byId.values());
+    if (parsed.length > 0) {
+      hsinchuCountyDirectStaticCache = parsed;
+    }
+    return parsed;
+  })();
+
+  try {
+    return await hsinchuCountyDirectStaticInFlight;
+  } finally {
+    hsinchuCountyDirectStaticInFlight = null;
+  }
+}
+
+// ==========================================
 // Taipei (iTaipeiParking direct session + car/1, car/3, car/5)
 // ==========================================
 const ITAIPEI_DIRECT_BASE = 'https://itaipeiparking.pma.gov.taipei';
@@ -3900,6 +5136,404 @@ export async function tryFetchDirectNearestParking(params: {
       });
     }
 
+    if (city === 'NewTaipei') {
+      const [ntpcStaticOffStreet, ntpcSnapshot] = await Promise.all([
+        wantOffStreet
+          ? fetchNtpcStaticOffStreetLotsDirect()
+          : Promise.resolve([] as ParsedNtpcStaticLot[]),
+        wantOnStreet
+          ? fetchNtpcOnStreetStallsDirect(forceRefresh)
+          : Promise.resolve({
+              stalls: [] as ParsedNtpcStall[],
+              fetchedAt: new Date().toISOString(),
+              fetchedAtMs: Date.now(),
+            }),
+      ]);
+      const ntpcStalls = ntpcSnapshot.stalls;
+      const mergedById = new Map<string, ParkingSpotItem>();
+
+      if (wantOffStreet) {
+        for (const cp of ntpcStaticOffStreet) {
+          const spotId = `ntpc-static-off-${cp.id}`;
+          if (!mergedById.has(spotId)) {
+            mergedById.set(spotId, {
+              id: spotId,
+              name: cp.name,
+              type: 'offstreet',
+              address: cp.address,
+              lat: cp.lat,
+              lng: cp.lng,
+              distanceMeters: haversineMeters(lat, lng, cp.lat, cp.lng),
+              availableSpaces: 0,
+              totalSpaces: cp.totalSpaces,
+              fareDescription: cp.fareDescription,
+              serviceStatus: '靜態資料(依現場為主)',
+              updatedAt: null,
+              isStatic: true,
+              facilities: cp.facilities,
+            });
+          }
+        }
+      }
+
+      if (wantOnStreet) {
+        const disabledRoadKeys = new Set<string>();
+        const roadGroups = new Map<
+          string,
+          {
+            roadname: string;
+            totalCount: number;
+            availableCount: number;
+            nearestOpen: { lat: number; lng: number; dist: number } | null;
+            fareDescription: string;
+          }
+        >();
+
+        for (const s of ntpcStalls) {
+          if (s.parkingstatus === '5') continue;
+          if (s.name.includes('身心障礙')) {
+            disabledRoadKeys.add(s.roadKey);
+            continue;
+          }
+          if (s.name !== '汽車停車位') {
+            continue;
+          }
+          let group = roadGroups.get(s.roadKey);
+          if (!group) {
+            group = {
+              roadname: s.roadname,
+              totalCount: 0,
+              availableCount: 0,
+              nearestOpen: null,
+              fareDescription: s.fareDescription,
+            };
+            roadGroups.set(s.roadKey, group);
+          }
+          group.totalCount += 1;
+          if (s.parkingstatus === '2') {
+            group.availableCount += 1;
+            const dist = haversineMeters(lat, lng, s.lat, s.lng);
+            if (!group.nearestOpen || dist < group.nearestOpen.dist) {
+              group.nearestOpen = { lat: s.lat, lng: s.lng, dist };
+            }
+          }
+        }
+
+        for (const [roadKey, group] of roadGroups.entries()) {
+          if (group.availableCount <= 0 || !group.nearestOpen) continue;
+          const spotId = `ntpc-on-${roadKey}`;
+          mergedById.set(spotId, {
+            id: spotId,
+            name: group.roadname,
+            type: 'onstreet',
+            address: `新北市 ${group.roadname}`,
+            lat: group.nearestOpen.lat,
+            lng: group.nearestOpen.lng,
+            distanceMeters: group.nearestOpen.dist,
+            availableSpaces: group.availableCount,
+            totalSpaces: group.totalCount,
+            fareDescription: group.fareDescription,
+            serviceStatus: '即時空位',
+            updatedAt: ntpcSnapshot.fetchedAt,
+            isStatic: false,
+            facilities: disabledRoadKeys.has(roadKey) ? { disabled: true } : undefined,
+          });
+        }
+      }
+
+      const nlscLandmarks = await nlscPromise;
+      const fallbackDataMode: ParkingDataMode =
+        filter === 'onstreet'
+          ? 'realtime'
+          : filter === 'offstreet'
+            ? 'static'
+            : 'mixed';
+
+      return computeFusedNearestPayload({
+        lat,
+        lng,
+        wantOffStreet,
+        officialSpots: Array.from(mergedById.values()),
+        preferRealtimeOverStatic: true,
+        officialMeta: {
+          city,
+          filter,
+          totalOffStreetWithData: ntpcStaticOffStreet.length,
+          totalOnStreetWithData: ntpcStalls.length,
+          onStreetAvailableInCity: true,
+          dataSource: 'ntpc',
+          dataMode: fallbackDataMode,
+          fetchedAt: new Date().toISOString(),
+        },
+        nlscLandmarks,
+      });
+    }
+
+    if (city === 'Tainan') {
+      const [parkings, roads] = await Promise.all([
+        wantOffStreet
+          ? fetchTainanParkingsDirect(forceRefresh)
+          : Promise.resolve([] as ParsedTainanParking[]),
+        wantOnStreet
+          ? fetchTainanRoadsDirect(forceRefresh)
+          : Promise.resolve([] as ParsedTainanRoad[]),
+      ]);
+      const spots: ParkingSpotItem[] = [];
+
+      if (wantOffStreet) {
+        for (const cp of parkings) {
+          spots.push({
+            id: `tn-off-${cp.id}`,
+            name: cp.name,
+            type: 'offstreet',
+            address: cp.address,
+            lat: cp.lat,
+            lng: cp.lng,
+            distanceMeters: haversineMeters(lat, lng, cp.lat, cp.lng),
+            availableSpaces: cp.availableSpaces,
+            totalSpaces: cp.totalSpaces,
+            fareDescription: cp.fareDescription,
+            serviceStatus: cp.serviceStatus,
+            updatedAt: cp.updatedAt,
+            facilities: cp.facilities,
+          });
+        }
+      }
+
+      if (wantOnStreet) {
+        for (const road of roads) {
+          if (road.availableSpaces <= 0) continue;
+          spots.push({
+            id: `tn-on-${road.roadId}`,
+            name: road.roadName,
+            type: 'onstreet',
+            address: `台南市 ${road.roadName}`,
+            lat: road.lat,
+            lng: road.lng,
+            distanceMeters: haversineMeters(lat, lng, road.lat, road.lng),
+            availableSpaces: road.availableSpaces,
+            totalSpaces: road.totalSpaces,
+            fareDescription: '依台南市路邊停車公告費率計費',
+            serviceStatus: '即時空位',
+            updatedAt: road.updatedAt,
+          });
+        }
+      }
+
+      const nlscLandmarks = await nlscPromise;
+      return computeFusedNearestPayload({
+        lat,
+        lng,
+        wantOffStreet,
+        officialSpots: spots,
+        officialMeta: {
+          city,
+          filter,
+          totalOffStreetWithData: parkings.length,
+          totalOnStreetWithData: roads.length,
+          onStreetAvailableInCity: true,
+          dataSource: 'tainan',
+          fetchedAt: new Date().toISOString(),
+        },
+        nlscLandmarks,
+      });
+    }
+
+    if (city === 'Chiayi') {
+      if (!wantOffStreet) {
+        return {
+          spots: [],
+          meta: {
+            city,
+            filter,
+            totalOffStreetWithData: 0,
+            totalOnStreetWithData: 0,
+            onStreetAvailableInCity: false,
+            dataSource: 'chiayi',
+            dataMode: 'realtime',
+            fetchedAt: new Date().toISOString(),
+          },
+        };
+      }
+      const lots = await fetchChiayiParkingLotsDirect(forceRefresh);
+      const spots: ParkingSpotItem[] = lots.map((lot) => ({
+        id: lot.id,
+        name: lot.name,
+        type: 'offstreet',
+        address: lot.address,
+        lat: lot.lat,
+        lng: lot.lng,
+        distanceMeters: haversineMeters(lat, lng, lot.lat, lot.lng),
+        availableSpaces: lot.availableSpaces,
+        totalSpaces: lot.totalSpaces,
+        fareDescription: lot.fareDescription,
+        serviceStatus: '營業中',
+        updatedAt: lot.updatedAt,
+        isStatic: false,
+      }));
+      const nlscLandmarks = await nlscPromise;
+      return computeFusedNearestPayload({
+        lat,
+        lng,
+        wantOffStreet: true,
+        officialSpots: spots,
+        officialMeta: {
+          city,
+          filter,
+          totalOffStreetWithData: lots.length,
+          totalOnStreetWithData: 0,
+          onStreetAvailableInCity: false,
+          dataSource: 'chiayi',
+          dataMode: 'realtime',
+          fetchedAt: new Date().toISOString(),
+        },
+        nlscLandmarks,
+      });
+    }
+
+    if (city === 'YunlinCounty') {
+      if (!wantOffStreet) {
+        return {
+          spots: [],
+          meta: {
+            city,
+            filter,
+            totalOffStreetWithData: 0,
+            totalOnStreetWithData: 0,
+            onStreetAvailableInCity: false,
+            dataSource: 'static',
+            dataMode: 'static',
+            fetchedAt: new Date().toISOString(),
+          },
+        };
+      }
+      const lots = await fetchYunlinStaticLotsDirect();
+      const spots: ParkingSpotItem[] = lots.map((lot) => ({
+        id: `yl-off-${lot.id}`,
+        name: lot.name,
+        type: 'offstreet',
+        address: lot.address,
+        lat: lot.lat,
+        lng: lot.lng,
+        distanceMeters: haversineMeters(lat, lng, lot.lat, lot.lng),
+        availableSpaces: 0,
+        totalSpaces: null,
+        fareDescription: lot.fareDescription,
+        serviceStatus: '靜態資料(依現場為主)',
+        updatedAt: null,
+        isStatic: true,
+        facilities: detectFacilitiesFromTexts(lot.fareDescription),
+      }));
+      const nlscLandmarks = await nlscPromise;
+      return computeFusedNearestPayload({
+        lat,
+        lng,
+        wantOffStreet: true,
+        officialSpots: spots,
+        officialMeta: {
+          city,
+          filter,
+          totalOffStreetWithData: lots.length,
+          totalOnStreetWithData: 0,
+          onStreetAvailableInCity: false,
+          dataSource: 'static',
+          dataMode: 'static',
+          fetchedAt: new Date().toISOString(),
+        },
+        nlscLandmarks,
+      });
+    }
+
+    if (city === 'HsinchuCounty') {
+      if (!wantOffStreet) {
+        return {
+          spots: [],
+          meta: {
+            city,
+            filter,
+            totalOffStreetWithData: 0,
+            totalOnStreetWithData: 0,
+            onStreetAvailableInCity: false,
+            dataSource: 'hcpark',
+            dataMode: 'static',
+            fetchedAt: new Date().toISOString(),
+          },
+        };
+      }
+      const lots = await fetchHsinchuCountyStaticLotsDirect();
+      const spots: ParkingSpotItem[] = lots.map((lot) => ({
+        id: lot.id,
+        name: lot.name,
+        type: 'offstreet',
+        address: lot.address,
+        lat: lot.lat,
+        lng: lot.lng,
+        distanceMeters: haversineMeters(lat, lng, lot.lat, lot.lng),
+        availableSpaces: 0,
+        totalSpaces: null,
+        fareDescription: lot.fareDescription,
+        serviceStatus: '靜態資料(依現場為主)',
+        updatedAt: null,
+        isStatic: true,
+        facilities: detectFacilitiesFromTexts(lot.fareDescription),
+      }));
+      const nlscLandmarks = await nlscPromise;
+      return computeFusedNearestPayload({
+        lat,
+        lng,
+        wantOffStreet: true,
+        officialSpots: spots,
+        officialMeta: {
+          city,
+          filter,
+          totalOffStreetWithData: lots.length,
+          totalOnStreetWithData: 0,
+          onStreetAvailableInCity: false,
+          dataSource: 'hcpark',
+          dataMode: 'static',
+          fetchedAt: new Date().toISOString(),
+        },
+        nlscLandmarks,
+      });
+    }
+
+    if (city === 'ChiayiCounty') {
+      if (!wantOffStreet) {
+        return {
+          spots: [],
+          meta: {
+            city,
+            filter,
+            totalOffStreetWithData: 0,
+            totalOnStreetWithData: 0,
+            onStreetAvailableInCity: false,
+            dataSource: 'nlsc',
+            dataMode: 'static',
+            nlscSupplemented: false,
+            fetchedAt: new Date().toISOString(),
+          },
+        };
+      }
+      const nlscLandmarks = await nlscPromise;
+      return computeFusedNearestPayload({
+        lat,
+        lng,
+        wantOffStreet: true,
+        officialSpots: [],
+        officialMeta: {
+          city,
+          filter,
+          totalOffStreetWithData: nlscLandmarks.length,
+          totalOnStreetWithData: 0,
+          onStreetAvailableInCity: false,
+          dataSource: 'nlsc',
+          dataMode: 'static',
+          fetchedAt: new Date().toISOString(),
+        },
+        nlscLandmarks,
+      });
+    }
+
     return null;
   } catch {
     return null;
@@ -4435,14 +6069,205 @@ export async function tryFetchDirectOnStreetViewport(params: {
       };
     }
 
-    if (city === 'Keelung' || city === 'TaitungCounty' || city === 'LienchiangCounty') {
+    if (city === 'NewTaipei') {
+      const ntpcSnapshot = await fetchNtpcOnStreetStallsDirect(forceRefresh);
+      if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+      const candidates: Array<{ dist: number; stall: ParsedNtpcStall }> = [];
+      for (const stall of ntpcSnapshot.stalls) {
+        if (stall.name === '機車停車位' || stall.parkingstatus === '5') {
+          continue;
+        }
+        if (
+          stall.lat < minLat ||
+          stall.lat > maxLat ||
+          stall.lng < minLng ||
+          stall.lng > maxLng
+        ) {
+          continue;
+        }
+        candidates.push({
+          dist: haversineMeters(centerLat, centerLng, stall.lat, stall.lng),
+          stall,
+        });
+      }
+      candidates.sort((a, b) => a.dist - b.dist);
+
+      const stalls: OnStreetStallItem[] = [];
+      const seenIds = new Set<string>();
+      for (let idx = 0; idx < candidates.length && stalls.length < 250; idx += 1) {
+        const { stall } = candidates[idx];
+        const uniqueId = `ntpc-${stall.id}`;
+        if (seenIds.has(uniqueId)) continue;
+        seenIds.add(uniqueId);
+
+        let status: 'available' | 'occupied' | 'unknown' = 'unknown';
+        let statusLabel = '非收費時段/靜態（新北市交通局）';
+        if (stall.parkingstatus === '2') {
+          status = 'available';
+          statusLabel = '動態空位（新北市交通局）';
+        } else if (stall.parkingstatus === '1') {
+          status = 'occupied';
+          statusLabel = '動態已佔用（新北市交通局）';
+        }
+
+        const displayRoad =
+          stall.name && stall.name !== '汽車停車位'
+            ? `${stall.roadname}（${stall.name}）`
+            : stall.roadname;
+
+        stalls.push({
+          id: uniqueId,
+          stallCode: stall.cellid,
+          segmentId: stall.roadKey,
+          segmentName: displayRoad,
+          lat: stall.lat,
+          lng: stall.lng,
+          status,
+          statusLabel,
+          fareDescription: stall.fareDescription,
+          updatedAt: ntpcSnapshot.fetchedAt,
+        });
+      }
+
+      return {
+        segments: [],
+        stalls,
+        meta: {
+          city,
+          hasSpotCoordinates: true,
+          dataSource: 'ntpc',
+          fetchedAt: new Date().toISOString(),
+        },
+      };
+    }
+
+    if (city === 'Tainan') {
+      const [allSpaces, allRoads] = await Promise.all([
+        fetchTainanSpacesDirect(forceRefresh),
+        fetchTainanRoadsDirect(forceRefresh).catch(() => [] as ParsedTainanRoad[]),
+      ]);
+      if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+
+      const segments: OnStreetSegmentGeometryItem[] = [];
+      const seenRoadIds = new Set<string>();
+      for (const road of allRoads) {
+        if (seenRoadIds.has(road.roadId)) continue;
+        const inBox =
+          (road.lat >= minLat &&
+            road.lat <= maxLat &&
+            road.lng >= minLng &&
+            road.lng <= maxLng) ||
+          road.paths.some((ring) =>
+            ring.some(
+              (pt) =>
+                pt.lat >= minLat &&
+                pt.lat <= maxLat &&
+                pt.lng >= minLng &&
+                pt.lng <= maxLng
+            )
+          );
+        if (!inBox) continue;
+        seenRoadIds.add(road.roadId);
+        segments.push({
+          id: road.roadId,
+          name: road.roadName,
+          paths: road.paths,
+          availableSpaces: road.availableSpaces,
+          totalSpaces: road.totalSpaces,
+          fareDescription: '依台南市路邊停車公告費率計費',
+        });
+        if (segments.length >= 80) break;
+      }
+
+      const candidates: Array<{ dist: number; space: ParsedTainanSpace }> = [];
+      for (const space of allSpaces) {
+        if (
+          space.lat < minLat ||
+          space.lat > maxLat ||
+          space.lng < minLng ||
+          space.lng > maxLng
+        ) {
+          continue;
+        }
+        candidates.push({
+          dist: haversineMeters(centerLat, centerLng, space.lat, space.lng),
+          space,
+        });
+      }
+      candidates.sort((a, b) => a.dist - b.dist);
+
+      const stalls: OnStreetStallItem[] = [];
+      const seenIds = new Set<string>();
+      for (let idx = 0; idx < candidates.length && stalls.length < 250; idx += 1) {
+        const { space } = candidates[idx];
+        const uniqueId = `tn-${space.id}`;
+        if (seenIds.has(uniqueId)) continue;
+        seenIds.add(uniqueId);
+
+        const status: 'available' | 'occupied' =
+          space.parked === 0 ? 'available' : 'occupied';
+        const statusLabel =
+          status === 'available'
+            ? '動態空位（台南停車地圖）'
+            : '動態已佔用（台南停車地圖）';
+
+        stalls.push({
+          id: uniqueId,
+          stallCode: space.id,
+          segmentId: space.roadId,
+          segmentName: space.roadName,
+          lat: space.lat,
+          lng: space.lng,
+          status,
+          statusLabel,
+          fareDescription: space.sectionName
+            ? `${space.sectionName} · 依台南市路邊公告費率計費`
+            : '依台南市路邊停車公告費率計費',
+          updatedAt: space.updatedAt,
+        });
+      }
+
+      return {
+        segments,
+        stalls,
+        meta: {
+          city,
+          hasSpotCoordinates: true,
+          dataSource: 'tainan',
+          fetchedAt: new Date().toISOString(),
+        },
+      };
+    }
+
+    if (
+      city === 'Keelung' ||
+      city === 'TaitungCounty' ||
+      city === 'LienchiangCounty' ||
+      city === 'Chiayi' ||
+      city === 'YunlinCounty' ||
+      city === 'HsinchuCounty' ||
+      city === 'ChiayiCounty'
+    ) {
       return {
         segments: [],
         stalls: [],
         meta: {
           city,
           hasSpotCoordinates: false,
-          dataSource: city === 'Keelung' ? 'keelung' : city === 'TaitungCounty' ? 'taitung' : 'matsu',
+          dataSource:
+            city === 'Keelung'
+              ? 'keelung'
+              : city === 'TaitungCounty'
+                ? 'taitung'
+                : city === 'LienchiangCounty'
+                  ? 'matsu'
+                  : city === 'Chiayi'
+                    ? 'chiayi'
+                    : city === 'HsinchuCounty'
+                      ? 'hcpark'
+                      : city === 'ChiayiCounty'
+                        ? 'nlsc'
+                        : 'static',
           fetchedAt: new Date().toISOString(),
         },
       };

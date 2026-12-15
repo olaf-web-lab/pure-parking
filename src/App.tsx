@@ -52,6 +52,12 @@ function haversineMeters(lat1: number, lng1: number, lat2: number, lng2: number)
   return R * c;
 }
 
+const ALLOWED_CITY_CODES = new Set(TAIWAN_CITIES.map((c) => c.code));
+
+function pickCustomFallbackLocation(locations: LandmarkPreset[]): LandmarkPreset {
+  return locations.find((loc) => loc.isCustom) ?? locations[0] ?? LANDMARK_PRESETS[0];
+}
+
 function loadSavedFixedLocations(): LandmarkPreset[] {
   try {
     const raw = window.localStorage.getItem(FIXED_LOCATIONS_STORAGE_KEY);
@@ -65,9 +71,15 @@ function loadSavedFixedLocations(): LandmarkPreset[] {
         typeof (item as LandmarkPreset).id === 'string' &&
         (item as LandmarkPreset).id !== 'xinyi-101' &&
         typeof (item as LandmarkPreset).label === 'string' &&
+        (item as LandmarkPreset).label.trim().length > 0 &&
         typeof (item as LandmarkPreset).cityCode === 'string' &&
+        ALLOWED_CITY_CODES.has((item as LandmarkPreset).cityCode) &&
         Number.isFinite((item as LandmarkPreset).lat) &&
-        Number.isFinite((item as LandmarkPreset).lng)
+        (item as LandmarkPreset).lat >= -90 &&
+        (item as LandmarkPreset).lat <= 90 &&
+        Number.isFinite((item as LandmarkPreset).lng) &&
+        (item as LandmarkPreset).lng >= -180 &&
+        (item as LandmarkPreset).lng <= 180
     );
     return valid.length > 0 ? valid : LANDMARK_PRESETS;
   } catch {
@@ -91,7 +103,7 @@ export default function App() {
   const [fixedLocations, setFixedLocations] = useState<LandmarkPreset[]>(loadSavedFixedLocations);
   const [refreshRemaining, setRefreshRemaining] = useState<number>(loadSavedRefreshRemaining);
 
-  const initialPreset = fixedLocations[0] ?? LANDMARK_PRESETS[0];
+  const initialPreset = pickCustomFallbackLocation(fixedLocations);
   const [origin, setOrigin] = useState({
     lat: initialPreset.lat,
     lng: initialPreset.lng,
@@ -99,7 +111,7 @@ export default function App() {
     cityCode: initialPreset.cityCode,
     presetId: initialPreset.id as string | null,
   });
-  const [originNonce, setOriginNonce] = useState(1);
+  const [originNonce, setOriginNonce] = useState(0);
 
   const [currentMapCenter, setCurrentMapCenter] = useState({
     lat: initialPreset.lat,
@@ -141,6 +153,11 @@ export default function App() {
   const [activeStepIndex, setActiveStepIndex] = useState(0);
 
   const skipInitialAutoGpsRef = useRef(false);
+  const skipNextOriginEffectFetchRef = useRef(false);
+  const fixedLocationsRef = useRef<LandmarkPreset[]>(fixedLocations);
+  fixedLocationsRef.current = fixedLocations;
+  const originNonceRef = useRef(originNonce);
+  originNonceRef.current = originNonce;
 
   useEffect(() => {
     try {
@@ -184,7 +201,9 @@ export default function App() {
           directPayload &&
           (directPayload.spots.length > 0 ||
             directPayload.meta.totalOffStreetWithData > 0 ||
-            directPayload.meta.totalOnStreetWithData > 0)
+            directPayload.meta.totalOnStreetWithData > 0 ||
+            (activeFilter === 'onstreet' &&
+              directPayload.meta.onStreetAvailableInCity === false))
         ) {
           payload = directPayload;
         } else {
@@ -327,39 +346,80 @@ export default function App() {
     []
   );
 
-  const requestGpsLocation = useCallback(() => {
-    if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
-      setGpsNotice('裝置不支援 GPS 定位，已定位於目前固定地點');
-      return;
-    }
-    setGpsNotice('正在取得 GPS 定位…');
-    void getCurrentGpsPosition()
-      .then(({ lat, lng }) => {
-        if (skipInitialAutoGpsRef.current) return;
-        const nearestCity = inferNearestTaiwanCity(lat, lng);
-        if (!nearestCity) {
-          setGpsNotice('目前位置不在台灣範圍內，維持目前固定地點');
-          return;
+  const requestGpsLocation = useCallback(
+    (options?: { isInitialLaunch?: boolean }) => {
+      const isInitialLaunch = Boolean(options?.isInitialLaunch);
+      const customFallback = pickCustomFallbackLocation(fixedLocationsRef.current);
+
+      const fallbackToCustom = (notice: string) => {
+        if (isInitialLaunch) {
+          if (skipInitialAutoGpsRef.current) return;
+          applyOrigin({
+            lat: customFallback.lat,
+            lng: customFallback.lng,
+            label: customFallback.label,
+            cityCode: customFallback.cityCode,
+            presetId: customFallback.id,
+          });
         }
-        setGpsNotice(null);
-        applyOrigin({
-          lat,
-          lng,
-          label: '目前位置 (GPS)',
-          cityCode: nearestCity.code,
-          presetId: 'gps',
+        setGpsNotice(notice);
+      };
+
+      if (typeof navigator === 'undefined' || !('geolocation' in navigator)) {
+        fallbackToCustom(
+          isInitialLaunch
+            ? `裝置不支援 GPS 定位，已定位於「${customFallback.label}」`
+            : '裝置不支援 GPS 定位，已維持目前固定地點'
+        );
+        return;
+      }
+
+      setGpsNotice('正在取得 GPS 定位…');
+      void getCurrentGpsPosition()
+        .then(({ lat, lng }) => {
+          if (isInitialLaunch && skipInitialAutoGpsRef.current) return;
+          const nearestCity = inferNearestTaiwanCity(lat, lng);
+          if (!nearestCity) {
+            if (isInitialLaunch) {
+              fallbackToCustom(`目前 GPS 位置不在台灣服務範圍內，已定位於「${customFallback.label}」`);
+            } else {
+              setGpsNotice('此地點超出服務範圍');
+              setSpotsError('此地點超出服務範圍');
+              setSpots([]);
+              setSelectedSpot(null);
+            }
+            return;
+          }
+          setGpsNotice(null);
+          applyOrigin({
+            lat,
+            lng,
+            label: '目前位置 (GPS)',
+            cityCode: nearestCity.code,
+            presetId: 'gps',
+          });
+        })
+        .catch(() => {
+          fallbackToCustom(
+            isInitialLaunch
+              ? `未取得 GPS 定位信號，已指向「${customFallback.label}」`
+              : '未取得 GPS 定位信號，可使用固定地點快速切換'
+          );
         });
-      })
-      .catch(() => {
-        setGpsNotice('未取得定位權限，可使用固定地點快速切換');
-      });
-  }, [applyOrigin]);
+    },
+    [applyOrigin]
+  );
 
   useEffect(() => {
-    requestGpsLocation();
+    requestGpsLocation({ isInitialLaunch: true });
   }, [requestGpsLocation]);
 
   useEffect(() => {
+    if (originNonce === 0) return;
+    if (skipNextOriginEffectFetchRef.current) {
+      skipNextOriginEffectFetchRef.current = false;
+      return;
+    }
     void fetchNearestSpots(origin.lat, origin.lng, origin.cityCode, filter);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [originNonce, filter]);
@@ -436,44 +496,77 @@ export default function App() {
     });
   }
 
-  function handleManualRefresh(center: { lat: number; lng: number }) {
-    const targetCity =
-      inferNearestTaiwanCity(center.lat, center.lng)?.code ?? activeQueryLocation.cityCode;
+  async function handleManualRefresh(
+    center: { lat: number; lng: number }
+  ): Promise<{ lat: number; lng: number; cityCode: string } | null> {
+    setLoadingSpots(true);
+    setSpotsError(null);
+
+    let targetLat = center.lat;
+    let targetLng = center.lng;
+    let resolvedViaGps = false;
+
+    try {
+      const gpsPos = await getCurrentGpsPosition();
+      targetLat = gpsPos.lat;
+      targetLng = gpsPos.lng;
+      resolvedViaGps = true;
+    } catch {
+      // No GPS signal available; fall back to current map center coordinates
+    }
+
+    const detectedCity = inferNearestTaiwanCity(targetLat, targetLng);
+    if (!detectedCity) {
+      setSpotsError('此地點超出服務範圍');
+      setGpsNotice('此地點超出服務範圍');
+      setSpots([]);
+      setSelectedSpot(null);
+      setLoadingSpots(false);
+      return null;
+    }
+
+    const targetCity = detectedCity.code;
     const isStaticTarget = PURE_STATIC_CITIES.has(targetCity);
 
     if (!isStaticTarget) {
       if (refreshRemaining <= 0) {
+        setLoadingSpots(false);
         setAdModalOpen(true);
-        return;
+        return null;
       }
       setRefreshRemaining((prev) => Math.max(0, prev - 1));
+    }
+
+    setGpsNotice(null);
+    if (resolvedViaGps) {
+      skipInitialAutoGpsRef.current = true;
+      skipNextOriginEffectFetchRef.current = true;
+      setIsNavigating(false);
+      setRouteSummary(null);
+      setActiveStepIndex(0);
+      setOrigin({
+        lat: targetLat,
+        lng: targetLng,
+        label: '目前位置 (GPS)',
+        cityCode: targetCity,
+        presetId: 'gps',
+      });
+      setOriginNonce((n) => n + 1);
+    } else {
+      setOrigin((prev) => (prev.cityCode === targetCity ? prev : { ...prev, cityCode: targetCity }));
     }
 
     setActiveQueryLocation({
-      lat: center.lat,
-      lng: center.lng,
+      lat: targetLat,
+      lng: targetLng,
       cityCode: targetCity,
     });
-    void fetchNearestSpots(center.lat, center.lng, targetCity, filter, true);
+    void fetchNearestSpots(targetLat, targetLng, targetCity, filter, true);
+    return { lat: targetLat, lng: targetLng, cityCode: targetCity };
   }
 
   function handleRetrySpots() {
-    const isStaticTarget = PURE_STATIC_CITIES.has(activeQueryLocation.cityCode);
-
-    if (!isStaticTarget) {
-      if (refreshRemaining <= 0) {
-        setAdModalOpen(true);
-        return;
-      }
-      setRefreshRemaining((prev) => Math.max(0, prev - 1));
-    }
-    void fetchNearestSpots(
-      activeQueryLocation.lat,
-      activeQueryLocation.lng,
-      activeQueryLocation.cityCode,
-      filter,
-      true
-    );
+    void handleManualRefresh(currentMapCenter);
   }
 
   function handleRewardEarned() {
@@ -691,6 +784,16 @@ export default function App() {
             onMapCenterChange={setCurrentMapCenter}
             onUserInteract={() => {
               skipInitialAutoGpsRef.current = true;
+              if (originNonceRef.current === 0) {
+                const customFallback = pickCustomFallbackLocation(fixedLocationsRef.current);
+                applyOrigin({
+                  lat: customFallback.lat,
+                  lng: customFallback.lng,
+                  label: customFallback.label,
+                  cityCode: customFallback.cityCode,
+                  presetId: customFallback.id,
+                });
+              }
             }}
           />
         </div>

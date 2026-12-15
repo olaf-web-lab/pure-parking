@@ -7,6 +7,7 @@ export interface DirectHttpOptions {
   headers?: Record<string, string>;
   body?: string;
   timeoutMs?: number;
+  disableRedirects?: boolean;
   signal?: AbortSignal;
 }
 
@@ -16,6 +17,7 @@ export interface DirectHttpResult {
   headers: Record<string, string>;
   text: string;
   jsonData?: unknown;
+  url?: string;
 }
 
 const WEB_UNSAFE_HEADERS = new Set([
@@ -37,11 +39,17 @@ export const WEB_CORS_DIRECT_CITIES = new Set([
 
 export const DIRECT_CAPACITOR_CITIES = new Set([
   'Taipei',
+  'NewTaipei',
   'Kaohsiung',
+  'Tainan',
   'Taoyuan',
   'ChanghuaCounty',
   'Hsinchu',
+  'HsinchuCounty',
   'NantouCounty',
+  'YunlinCounty',
+  'Chiayi',
+  'ChiayiCounty',
   'Taichung',
   'Keelung',
   'YilanCounty',
@@ -101,6 +109,7 @@ export async function clientHttpRequest(options: DirectHttpOptions): Promise<Dir
       data: options.body,
       connectTimeout: Math.min(timeoutMs, 12000),
       readTimeout: timeoutMs,
+      disableRedirects: options.disableRedirects,
       responseType: 'text',
     });
 
@@ -135,6 +144,7 @@ export async function clientHttpRequest(options: DirectHttpOptions): Promise<Dir
       headers: normalizeHeaders(resp.headers),
       text,
       jsonData: isStringData ? undefined : resp.data,
+      url: typeof resp.url === 'string' ? resp.url : undefined,
     };
   }
 
