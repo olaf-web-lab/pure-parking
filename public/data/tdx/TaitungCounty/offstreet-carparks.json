@@ -1,0 +1,260 @@
+[
+  {
+    "CarParkID": "TTT019",
+    "CarParkName": {
+      "Zh_tw": "台東新生地下停車場",
+      "En": "XingShengLohasParkingLot"
+    },
+    "CarParkShortName": {
+      "Zh_tw": "新生地停"
+    },
+    "CarParkRegNo": "110年東縣停字第005號",
+    "OperatorID": "TTT80738683",
+    "Description": "地下式停車場，地下二層",
+    "CarParkType": 3,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4,
+      1
+    ],
+    "ParkingSiteTypes": [
+      4,
+      5,
+      7,
+      8,
+      9,
+      10,
+      19,
+      21
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "Telephone": "089-357718",
+    "EmergencyPhone": "0928-989406",
+    "CarParkPosition": {
+      "PositionLat": 22.752660751342773,
+      "PositionLon": 121.14778137207031
+    },
+    "Email": "yoyoliou@gmail.com",
+    "Address": "臺東縣臺東市新生路107號",
+    "FareDescription": "汽車每小時10元",
+    "IsFreeParkingOutOfHours": 0,
+    "VehicleRestriction": "停車場高度限高2M",
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 1,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "LandMark": "台東秀泰廣場",
+    "City": "TaitungCounty",
+    "CityCode": "TTT"
+  },
+  {
+    "CarParkID": "TTT016",
+    "CarParkName": {
+      "Zh_tw": "長濱鄉壹號停車場"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "110年東縣停字第003號",
+    "OperatorID": "TTT93503604",
+    "Description": "立體式停車格48格(含身心障礙停車格1格、孕婦及育有六歲以下兒童者停車位1格)",
+    "CarParkType": 2,
+    "ParkingGuideType": 1,
+    "ParkingAreas": [
+      {
+        "ParkingAreaID": "2",
+        "ParkingAreaName": {
+          "Zh_tw": "立體停車場",
+          "En": "Multi-storey"
+        },
+        "ParkingTypes": [],
+        "Geometry": ""
+      }
+    ],
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      4,
+      20
+    ],
+    "ChargeTypes": [
+      3
+    ],
+    "Telephone": "089-832139",
+    "EmergencyPhone": "089-832139",
+    "CarParkPosition": {
+      "PositionLat": 23.3170108795166,
+      "PositionLon": 121.45423889160156
+    },
+    "Email": "cbnd024@cbn.taitung.gov.tw",
+    "Address": "臺東縣長濱鄉長濱村中興23號",
+    "FareDescription": "8000/一年，4000/半年，667/月。",
+    "IsFreeParkingOutOfHours": 0,
+    "VehicleRestriction": "只允許小型車停靠",
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 2,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "LandMark": "長濱分駐所",
+    "City": "TaitungCounty",
+    "CityCode": "TTT"
+  },
+  {
+    "CarParkID": "TTT010",
+    "CarParkName": {
+      "Zh_tw": "台東火車站四處路外停車場(A區)"
+    },
+    "CarParkShortName": {
+      "Zh_tw": "火車站A區停車場"
+    },
+    "CarParkRegNo": "111年東縣停字第005號",
+    "OperatorID": "TTT54619682",
+    "Description": "平面式小型車112格(含身障專用車格4格、婦幼專用車格3格)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      1,
+      4
+    ],
+    "ParkingSiteTypes": [
+      254
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "Telephone": "089-342500",
+    "EmergencyPhone": "073388177",
+    "CarParkPosition": {
+      "PositionLat": 22.794769287109375,
+      "PositionLon": 121.1246337890625
+    },
+    "Email": "Arvin74228@gmail.com",
+    "Address": "臺東縣臺東市岩灣路101巷598 號",
+    "FareDescription": "小型車及重型機車(250CC以上)，停車第1小時內皆以1小時計費10元，第2小時起計時收費5元/30分，當日收費最高上限為100元，逾當日日期另計(時間為00時至24時)。",
+    "IsFreeParkingOutOfHours": 0,
+    "VehicleRestriction": "只允許小型車、250cc以上重型機車停放",
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 1,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "LandMark": "南迴鐵路紀念公園",
+    "City": "TaitungCounty",
+    "CityCode": "TTT"
+  },
+  {
+    "CarParkID": "TTT003",
+    "CarParkName": {
+      "Zh_tw": "基督教醫院停車場"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "108年東縣停字第005號",
+    "OperatorID": "TTT93506428",
+    "Description": "平面及立體停車場小型車停車格107格",
+    "CarParkType": 6,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      254
+    ],
+    "ParkingSiteTypes": [
+      254
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "Telephone": "089323362",
+    "CarParkPosition": {
+      "PositionLat": 22.763469696044922,
+      "PositionLon": 121.14607238769531
+    },
+    "Email": "advice@tch.org.tw",
+    "Address": "開封街350號",
+    "FareDescription": "每30分鐘收費10元，每日收費最高300元。",
+    "IsFreeParkingOutOfHours": 0,
+    "VehicleRestriction": "基督教醫院專用停車場",
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 0,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 0,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 0,
+    "BuildingName": "東基醫療財團法人台東基督教醫院",
+    "City": "TaitungCounty",
+    "CityCode": "TTT"
+  }
+]

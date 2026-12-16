@@ -1,0 +1,994 @@
+[
+  {
+    "ParkingSegmentID": "0915",
+    "ParkingSegmentName": {
+      "Zh_tw": "東港中山路-東港中正路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.46535,
+      "PositionLon": 120.45259
+    },
+    "Description": "東港中山路-東港中正路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0947",
+    "ParkingSegmentName": {
+      "Zh_tw": "建國路-永大路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.66412,
+      "PositionLon": 120.47873
+    },
+    "Description": "建國路-永大路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0872",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67317,
+      "PositionLon": 120.49466
+    },
+    "Description": "自由路-杭州街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0885",
+    "ParkingSegmentName": {
+      "Zh_tw": "自由路-廣東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68147,
+      "PositionLon": 120.50176
+    },
+    "Description": "自由路-廣東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0865",
+    "ParkingSegmentName": {
+      "Zh_tw": "仁愛路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68164,
+      "PositionLon": 120.49671
+    },
+    "Description": "自由路-公勤街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0860",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路(書院)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67906,
+      "PositionLon": 120.49215
+    },
+    "Description": "勝利路-瀋陽街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0868",
+    "ParkingSegmentName": {
+      "Zh_tw": "信義路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68348,
+      "PositionLon": 120.49064
+    },
+    "Description": "自由路-公正四街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0919",
+    "ParkingSegmentName": {
+      "Zh_tw": "復興南路-合作街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.65782,
+      "PositionLon": 120.48614
+    },
+    "Description": "復興南路-合作街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0896",
+    "ParkingSegmentName": {
+      "Zh_tw": "廣東路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68771,
+      "PositionLon": 120.48868
+    },
+    "Description": "太原一路-忠孝路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0956",
+    "ParkingSegmentName": {
+      "Zh_tw": "建豐路一巷-大連路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.6766,
+      "PositionLon": 120.50937
+    },
+    "Description": "建豐路一巷-大連路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0925",
+    "ParkingSegmentName": {
+      "Zh_tw": "復興路-自由路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67055,
+      "PositionLon": 120.49088
+    },
+    "Description": "復興路-自由路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0920",
+    "ParkingSegmentName": {
+      "Zh_tw": "機場北路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68293,
+      "PositionLon": 120.47119
+    },
+    "Description": "勝利路-廣勝路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0943",
+    "ParkingSegmentName": {
+      "Zh_tw": "萬全街-公園路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.66891,
+      "PositionLon": 120.49437
+    },
+    "Description": "萬全街-公園路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0930",
+    "ParkingSegmentName": {
+      "Zh_tw": "濟南街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67696,
+      "PositionLon": 120.49105
+    },
+    "Description": "中正路-中華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0941",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園路-大連路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67455,
+      "PositionLon": 120.49665
+    },
+    "Description": "公園路-大連路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0873",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67741,
+      "PositionLon": 120.49752
+    },
+    "Description": "自由路-廣東路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0880",
+    "ParkingSegmentName": {
+      "Zh_tw": "廣東路-公裕街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68917,
+      "PositionLon": 120.49492
+    },
+    "Description": "廣東路-公裕街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0875",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67921,
+      "PositionLon": 120.48148
+    },
+    "Description": "博愛路-中山路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0870",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.66612,
+      "PositionLon": 120.48287
+    },
+    "Description": "建國路-自由路西段",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0901",
+    "ParkingSegmentName": {
+      "Zh_tw": "建興路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.6647,
+      "PositionLon": 120.4857
+    },
+    "Description": "建國路-自立路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0924",
+    "ParkingSegmentName": {
+      "Zh_tw": "自由路-廣東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.66898,
+      "PositionLon": 120.49523
+    },
+    "Description": "自由路-廣東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0855",
+    "ParkingSegmentName": {
+      "Zh_tw": "林森路-自由路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67751,
+      "PositionLon": 120.49066
+    },
+    "Description": "林森路-自由路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0895",
+    "ParkingSegmentName": {
+      "Zh_tw": "大連路-勝利東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68072,
+      "PositionLon": 120.50154
+    },
+    "Description": "大連路-勝利東路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0881",
+    "ParkingSegmentName": {
+      "Zh_tw": "博愛路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68043,
+      "PositionLon": 120.48104
+    },
+    "Description": "青島街-迪化街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0882",
+    "ParkingSegmentName": {
+      "Zh_tw": "和平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68019,
+      "PositionLon": 120.47779
+    },
+    "Description": "勝利路-迪化街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0851",
+    "ParkingSegmentName": {
+      "Zh_tw": "信義路-勝利路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67911,
+      "PositionLon": 120.48481
+    },
+    "Description": "信義路-勝利路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0852",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利路-蘭州街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67974,
+      "PositionLon": 120.48461
+    },
+    "Description": "勝利路-蘭州街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0948",
+    "ParkingSegmentName": {
+      "Zh_tw": "上海路-林森路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67381,
+      "PositionLon": 120.48866
+    },
+    "Description": "上海路-林森路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0929",
+    "ParkingSegmentName": {
+      "Zh_tw": "漢口街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67045,
+      "PositionLon": 120.48995
+    },
+    "Description": "民生路-復興路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0867",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路-成都街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67296,
+      "PositionLon": 120.48554
+    },
+    "Description": "中山路-成都街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0871",
+    "ParkingSegmentName": {
+      "Zh_tw": "自由路-水源街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67225,
+      "PositionLon": 120.49794
+    },
+    "Description": "自由路-水源街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0940",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-迪化街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68285,
+      "PositionLon": 120.49177
+    },
+    "Description": "中正路-迪化街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0859",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67127,
+      "PositionLon": 120.48935
+    },
+    "Description": "中華路-復興路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0856",
+    "ParkingSegmentName": {
+      "Zh_tw": "永福路-林森路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67345,
+      "PositionLon": 120.48916
+    },
+    "Description": "永福路-林森路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0927",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-中山路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67129,
+      "PositionLon": 120.48739
+    },
+    "Description": "中正路-中山路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0916",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-蘇州街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.6739,
+      "PositionLon": 120.489
+    },
+    "Description": "中正路-蘇州街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0921",
+    "ParkingSegmentName": {
+      "Zh_tw": "廣勝路-古松巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68928,
+      "PositionLon": 120.47122
+    },
+    "Description": "廣勝路-古松巷",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0933",
+    "ParkingSegmentName": {
+      "Zh_tw": "復興北路-仁愛路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.66861,
+      "PositionLon": 120.49045
+    },
+    "Description": "復興北路-仁愛路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0949",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-民族路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67058,
+      "PositionLon": 120.48721
+    },
+    "Description": "中正路-民族路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0866",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路-勝利路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67378,
+      "PositionLon": 120.48714
+    },
+    "Description": "中山路-勝利路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0953",
+    "ParkingSegmentName": {
+      "Zh_tw": "重慶路-中山路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67839,
+      "PositionLon": 120.48459
+    },
+    "Description": "重慶路-中山路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0942",
+    "ParkingSegmentName": {
+      "Zh_tw": "自由路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68254,
+      "PositionLon": 120.49271
+    },
+    "Description": "大連路-忠孝路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0890",
+    "ParkingSegmentName": {
+      "Zh_tw": "屏東總圖B區"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67959,
+      "PositionLon": 120.49954
+    },
+    "Description": "大連路69號旁",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0923",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路-和平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67162,
+      "PositionLon": 120.47861
+    },
+    "Description": "中山路-和平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "1074",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利星村空翔區停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67954,
+      "PositionLon": 120.4832
+    },
+    "Description": "勝利星村空翔區停車場",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0905",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路-青島街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.6741,
+      "PositionLon": 120.48619
+    },
+    "Description": "中山路-青島街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0937",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣府後方"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.68103,
+      "PositionLon": 120.48674
+    },
+    "Description": "縣府後方",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0853",
+    "ParkingSegmentName": {
+      "Zh_tw": "永福路-信義路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67212,
+      "PositionLon": 120.48607
+    },
+    "Description": "永福路-信義路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0900",
+    "ParkingSegmentName": {
+      "Zh_tw": "建興南路33巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.6586,
+      "PositionLon": 120.48482
+    },
+    "Description": "建興南路-棒球路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0917",
+    "ParkingSegmentName": {
+      "Zh_tw": "蘇州街-信義路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67394,
+      "PositionLon": 120.48843
+    },
+    "Description": "蘇州街-信義路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0926",
+    "ParkingSegmentName": {
+      "Zh_tw": "華盛街-永大路90巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.66074,
+      "PositionLon": 120.47826
+    },
+    "Description": "華盛街-永大路90巷",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0876",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67882,
+      "PositionLon": 120.47744
+    },
+    "Description": "和平路-機場北路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0906",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠孝路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67369,
+      "PositionLon": 120.48517
+    },
+    "Description": "中山路-成都街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0897",
+    "ParkingSegmentName": {
+      "Zh_tw": "建豐路-大連路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67743,
+      "PositionLon": 120.50094
+    },
+    "Description": "建豐路-大連路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0945",
+    "ParkingSegmentName": {
+      "Zh_tw": "自由路-和平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.66629,
+      "PositionLon": 120.48464
+    },
+    "Description": "自由路-和平路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0950",
+    "ParkingSegmentName": {
+      "Zh_tw": "重慶路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67162,
+      "PositionLon": 120.48432
+    },
+    "Description": "民族路-桂林街",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0894",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利東路-民生路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.6758,
+      "PositionLon": 120.50057
+    },
+    "Description": "勝利東路-民生路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0877",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67945,
+      "PositionLon": 120.48746
+    },
+    "Description": "成功路-中山路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0898",
+    "ParkingSegmentName": {
+      "Zh_tw": "復興路-自立路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.66357,
+      "PositionLon": 120.48587
+    },
+    "Description": "復興路-自立路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0874",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.67951,
+      "PositionLon": 120.48869
+    },
+    "Description": "中正路-忠孝路",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0899",
+    "ParkingSegmentName": {
+      "Zh_tw": "棒球路-建興南路50巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.65794,
+      "PositionLon": 120.48489
+    },
+    "Description": "棒球路-建興南路50巷",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  },
+  {
+    "ParkingSegmentID": "0944",
+    "ParkingSegmentName": {
+      "Zh_tw": "自由路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.66344,
+      "PositionLon": 120.49079
+    },
+    "Description": "萬全街-自由路西段",
+    "FareDescription": "每次 30 元",
+    "HasChargingPoint": 0,
+    "City": "PingtungCounty",
+    "CityCode": "PIF"
+  }
+]

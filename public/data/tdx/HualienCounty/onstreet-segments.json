@@ -1,0 +1,210 @@
+[
+  {
+    "ParkingSegmentID": "679578U",
+    "ParkingSegmentName": {
+      "Zh_tw": "和平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.975638,
+      "PositionLon": 121.602205
+    },
+    "Description": "和平路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "679239U",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.976363,
+      "PositionLon": 121.610181
+    },
+    "Description": "公園路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "6790850U",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.983191,
+      "PositionLon": 121.604399
+    },
+    "Description": "中山路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "679924U",
+    "ParkingSegmentName": {
+      "Zh_tw": "國聯五路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.991953,
+      "PositionLon": 121.605158
+    },
+    "Description": "國聯五路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "679973U",
+    "ParkingSegmentName": {
+      "Zh_tw": "富安路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.992147,
+      "PositionLon": 121.597836
+    },
+    "Description": "富安路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "679159U",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.975757,
+      "PositionLon": 121.605756
+    },
+    "Description": "中華路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "679123U",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.976353,
+      "PositionLon": 121.606143
+    },
+    "Description": "中正路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "679689U",
+    "ParkingSegmentName": {
+      "Zh_tw": "林森路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.979876,
+      "PositionLon": 121.60324
+    },
+    "Description": "林森路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "679370U",
+    "ParkingSegmentName": {
+      "Zh_tw": "民國路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.978074,
+      "PositionLon": 121.604378
+    },
+    "Description": "民國路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "679920U",
+    "ParkingSegmentName": {
+      "Zh_tw": "國聯一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.988837,
+      "PositionLon": 121.600337
+    },
+    "Description": "國聯一路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "679776U",
+    "ParkingSegmentName": {
+      "Zh_tw": "南濱路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9692,
+      "PositionLon": 121.610566
+    },
+    "Description": "南濱路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "679528U",
+    "ParkingSegmentName": {
+      "Zh_tw": "自由街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.978027,
+      "PositionLon": 121.604655
+    },
+    "Description": "自由街",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  },
+  {
+    "ParkingSegmentID": "680158U",
+    "ParkingSegmentName": {
+      "Zh_tw": "福町路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.974848,
+      "PositionLon": 121.609934
+    },
+    "Description": "福町路",
+    "FareDescription": "平假日收費30分:$10平假日卸貨收費30分:$20",
+    "HasChargingPoint": 0,
+    "City": "HualienCounty",
+    "CityCode": "HUA"
+  }
+]

@@ -1,0 +1,2324 @@
+[
+  {
+    "CarParkID": "KEE22206",
+    "CarParkName": {
+      "Zh_tw": "基隆義三路"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "28858068",
+    "Description": "平面小型車13格(含身心障礙停車位1格)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      254,
+      4
+    ],
+    "ParkingSiteTypes": [
+      20,
+      254
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.13051,
+      "PositionLon": 121.74694
+    },
+    "Address": "基隆市信義區信二路281號旁",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時40元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "LandMark": "0",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE11307",
+    "CarParkName": {
+      "Zh_tw": "信義國小地下停車場"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "111039",
+    "OperatorID": "80304384",
+    "Geometry": "???????????",
+    "Description": "信義國小地下平面停車場",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4,
+      2
+    ],
+    "ParkingSiteTypes": [
+      20,
+      4,
+      10,
+      8
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.12745,
+      "PositionLon": 121.74721
+    },
+    "Address": "基隆市仁愛區仁二路135號B1",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "VehicleRestriction": "小型車",
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12601",
+    "CarParkName": {
+      "Zh_tw": "力揚源遠249巷"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "84136348",
+    "OperatorID": "72882930",
+    "Description": "停車場聯絡人聯絡人:謝欣宏聯絡電話:0982-979-939n業務經理:鄭雲龍 Brian Cheng",
+    "CarParkType": 255,
+    "ParkingGuideType": 255,
+    "ParkingTypes": [
+      255
+    ],
+    "ParkingSiteTypes": [
+      255
+    ],
+    "ChargeTypes": [
+      255
+    ],
+    "EmergencyPhone": "02-2455-1299",
+    "CarParkPosition": {
+      "PositionLat": 25.09977,
+      "PositionLon": 121.75437
+    },
+    "Address": "源遠路249巷68號旁(源遠路249巷停車場)",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "停車場聯絡人聯絡人:謝欣宏聯絡電話:0982-979-939n業務經理:鄭雲龍 Brian Cheng",
+    "SpecialOfferDescription": "停車場聯絡人聯絡人:謝欣宏聯絡電話:0982-979-939n業務經理:鄭雲龍 Brian Cheng",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 0,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 0,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 0,
+    "SupervisionType": 255,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12402",
+    "CarParkName": {
+      "Zh_tw": "西三停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "00277104",
+    "Description": "平面式小型車464格(含無障礙車位20格)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      2
+    ],
+    "ParkingSiteTypes": [
+      3
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.13629,
+      "PositionLon": 121.74156
+    },
+    "Address": "基隆市仁愛區港西街16號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車平日每小時30元、假日每小時40元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 2,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12109",
+    "CarParkName": {
+      "Zh_tw": "濱海遊憩區停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "52492792",
+    "Description": "平面式小型車60格",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      3,
+      2,
+      1
+    ],
+    "ParkingSiteTypes": [
+      10,
+      255,
+      8
+    ],
+    "ChargeTypes": [
+      2
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.13648,
+      "PositionLon": 121.80204
+    },
+    "Address": "基隆市中正區長潭段513地號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車平日每小時20元、假日每小時50元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE11302",
+    "CarParkName": {
+      "Zh_tw": "基隆成功站"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "33029464",
+    "Description": "小車：447(格)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      10
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "EmergencyPhone": "02-26550818",
+    "CarParkPosition": {
+      "PositionLat": 25.12738,
+      "PositionLon": 121.73739
+    },
+    "Address": "基隆市成功一路88號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車平日每小時20元、假日每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12501",
+    "CarParkName": {
+      "Zh_tw": "鶯歌石溪停車場",
+      "En": "Yingge-Shixi Parking Lot"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "基市停車登字第109009號",
+    "OperatorID": "80682490",
+    "Description": "平面式小型車 76 格(含身心障礙停車位2格 婦幼專用車位2格)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      20
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "EmergencyPhone": "0900219002",
+    "CarParkPosition": {
+      "PositionLat": 25.12932,
+      "PositionLon": 121.7203
+    },
+    "Address": "基隆市安樂區麥金路與安和二街交叉口",
+    "ImageURLs": [
+      ""
+    ],
+    "WebURL": "https://www.altob.com.tw/",
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 1,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12704",
+    "CarParkName": {
+      "Zh_tw": "崇孝街停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "72635093",
+    "Description": "210格小型車格(含5格身障)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4,
+      3,
+      1
+    ],
+    "ParkingSiteTypes": [
+      10,
+      8,
+      4
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.09695,
+      "PositionLon": 121.71044
+    },
+    "Address": "基隆市.七堵區.大華段303.1034.1294地號)",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 1,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE22111",
+    "CarParkName": {
+      "Zh_tw": "非凡物業管理顧問有限公司和平島停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "82160102",
+    "Description": "非凡物業和平島停車場",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      10
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.15613,
+      "PositionLon": 121.77025
+    },
+    "Address": "基隆市中正區和一路2巷內",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時60元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12603",
+    "CarParkName": {
+      "Zh_tw": "暖暖街281巷平面停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "22763918",
+    "Description": "平面式小型車17格含身心障礙停車位1格。",
+    "CarParkType": 1,
+    "ParkingGuideType": 2,
+    "ParkingTypes": [
+      3,
+      1,
+      4
+    ],
+    "ParkingSiteTypes": [
+      4,
+      6,
+      11
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "EmergencyPhone": "0955357239",
+    "CarParkPosition": {
+      "PositionLat": 25.09697,
+      "PositionLon": 121.73529
+    },
+    "Address": "暖暖街281巷58號旁",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "計時：30元/時。全程以半小時計費。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "LandMark": "0",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12115",
+    "CarParkName": {
+      "Zh_tw": "八斗子漁港C區停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "02550590",
+    "Description": "計次收費 : 每日80/次 , 季租4500",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      255
+    ],
+    "ParkingSiteTypes": [
+      255
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "EmergencyPhone": "0224690552",
+    "CarParkPosition": {
+      "PositionLat": 25.14401,
+      "PositionLon": 121.78819
+    },
+    "Address": "基隆市中正區環港街3號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車當日每次80元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 0,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "LandMark": "0",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12108",
+    "CarParkName": {
+      "Zh_tw": "復育環保公園停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "52492792",
+    "Description": "平面式小客車100格。",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      1,
+      3,
+      2
+    ],
+    "ParkingSiteTypes": [
+      8,
+      13,
+      10
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "EmergencyPhone": "02-87718502",
+    "CarParkPosition": {
+      "PositionLat": 25.146,
+      "PositionLon": 121.80481
+    },
+    "Address": "基隆市中正區北寧路369巷61號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車平日每小時20元、假日每小時50元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12117",
+    "CarParkName": {
+      "Zh_tw": "基隆社寮橋停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "80304384",
+    "Description": "戶外停車場",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      10
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.15473,
+      "PositionLon": 121.77319
+    },
+    "Address": "基隆市中正區正濱路116巷5弄旁空地停車場",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE11101",
+    "CarParkName": {
+      "Zh_tw": "力揚基隆信二立體"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "84136348",
+    "OperatorID": "92794317",
+    "Description": "",
+    "CarParkType": 255,
+    "ParkingGuideType": 255,
+    "ParkingTypes": [
+      255
+    ],
+    "ParkingSiteTypes": [
+      255
+    ],
+    "ChargeTypes": [
+      255
+    ],
+    "EmergencyPhone": "02-2455-1299",
+    "CarParkPosition": {
+      "PositionLat": 25.130823,
+      "PositionLon": 121.7463
+    },
+    "Address": "信二路232之1號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "詳細費率請洽停車場",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 0,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 0,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 0,
+    "SupervisionType": 255,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE11106",
+    "CarParkName": {
+      "Zh_tw": "海洋劇場停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "52492792",
+    "Description": "平面式小型車297格。",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      2,
+      3,
+      1
+    ],
+    "ParkingSiteTypes": [
+      13,
+      8,
+      10
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "EmergencyPhone": "02-87718502",
+    "CarParkPosition": {
+      "PositionLat": 25.1401,
+      "PositionLon": 121.79791
+    },
+    "Address": "基隆市中正區北寧路367號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車平日每小時20元、假日每小時50元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12119",
+    "CarParkName": {
+      "Zh_tw": "基隆義一路停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "70369154",
+    "Description": "戶外平面停車",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      8,
+      5,
+      21,
+      7,
+      4,
+      20
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.13587,
+      "PositionLon": 121.74752
+    },
+    "Address": "基隆市中正區義一路177號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 1,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12112",
+    "CarParkName": {
+      "Zh_tw": "南區大客車停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "52492792",
+    "Description": "平面式大客車41格。",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      3,
+      1,
+      2
+    ],
+    "ParkingSiteTypes": [
+      10,
+      8,
+      13
+    ],
+    "ChargeTypes": [
+      2
+    ],
+    "EmergencyPhone": "02-87718502",
+    "CarParkPosition": {
+      "PositionLat": 25.13969,
+      "PositionLon": 121.79904
+    },
+    "Address": "基隆市中正區北寧路446號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "大型車平日每小時40元、假日每小時60元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE22112",
+    "CarParkName": {
+      "Zh_tw": "非凡物業管理顧問有限公司八尺門停車場"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "申辦中",
+    "OperatorID": "92762321",
+    "Geometry": "????????",
+    "Description": "八尺門平面停車場",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      10
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.1558,
+      "PositionLon": 121.7702
+    },
+    "Address": "基隆市中正區和一路2巷11之28號東南側",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車平日每小時30元、假日每小時40元。",
+    "IsFreeParkingOutOfHours": 0,
+    "VehicleRestriction": "小型車",
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE22410",
+    "CarParkName": {
+      "Zh_tw": "基隆新橫濱停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "70369154",
+    "Description": "戶外平面停車場",
+    "CarParkType": 2,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      20
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.14879,
+      "PositionLon": 121.72457
+    },
+    "Address": "基隆市中山區復興路221號新橫濱社區A棟建築北方空地",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時20元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 1,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE11201",
+    "CarParkName": {
+      "Zh_tw": "信義國中停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "72852534",
+    "Description": "",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      1,
+      4,
+      3
+    ],
+    "ParkingSiteTypes": [
+      10,
+      8,
+      4
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.12891,
+      "PositionLon": 121.76847
+    },
+    "Address": "基隆區.東信路4號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 1,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 1,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12113",
+    "CarParkName": {
+      "Zh_tw": "基隆和一停車場"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "申辦中",
+    "OperatorID": "80304384",
+    "Geometry": "???????",
+    "Description": "和一平面停車場",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      10,
+      8,
+      20
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.15484,
+      "PositionLon": 121.76812
+    },
+    "Address": "基隆市中正區和一路和平街交叉口空地",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元，另提供免費機車格21格。",
+    "IsFreeParkingOutOfHours": 0,
+    "VehicleRestriction": "小型車",
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 1,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 0,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12707",
+    "CarParkName": {
+      "Zh_tw": "福六街停車場",
+      "En": "Fu 6th St., Parking Lot"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "基市停車登字第109013號",
+    "OperatorID": "80682490",
+    "Description": "平面式小型車 30 格(含身心障礙停車位1格 婦幼專用車位1格)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      20
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "EmergencyPhone": "0900219002",
+    "CarParkPosition": {
+      "PositionLat": 25.08525,
+      "PositionLon": 121.69927
+    },
+    "Address": "基隆市七堵區福六街131號對面空地",
+    "ImageURLs": [
+      ""
+    ],
+    "WebURL": "https://www.altob.com.tw/",
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 1,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12401",
+    "CarParkName": {
+      "Zh_tw": "基隆市中和路168巷停車場",
+      "En": "Zhonghe Rd., Parking Lot"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "基市停車登字第109010號",
+    "OperatorID": "80682490",
+    "Description": "平面式小型車 49 格(含身心障礙停車位1格 婦幼專用車位1格)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      20
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "EmergencyPhone": "0900219002",
+    "CarParkPosition": {
+      "PositionLat": 25.15127,
+      "PositionLon": 121.71499
+    },
+    "Address": "基隆市中山區中和路168巷大慶大城社區旁",
+    "ImageURLs": [
+      ""
+    ],
+    "WebURL": "https://www.altob.com.tw/",
+    "FareDescription": "小型車每小時20 元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 1,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "LandMark": "大慶大城社區",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE11205",
+    "CarParkName": {
+      "Zh_tw": "中興國小停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "91669804",
+    "Description": "計時收費 : 一小時20 , 月租3000",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      255
+    ],
+    "ParkingSiteTypes": [
+      255
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "EmergencyPhone": "0224265609",
+    "CarParkPosition": {
+      "PositionLat": 25.13031,
+      "PositionLon": 121.75723
+    },
+    "Address": "基隆市信義區信二路40號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元，機車當日每次10元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 0,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "LandMark": "0",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE22705",
+    "CarParkName": {
+      "Zh_tw": "百二停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "29048926",
+    "Description": "小型車142格，含殘障車格3格與電動車專用車格1格",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      1
+    ],
+    "ParkingSiteTypes": [
+      4
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "EmergencyPhone": "0932237171",
+    "CarParkPosition": {
+      "PositionLat": 25.08101,
+      "PositionLon": 121.69766
+    },
+    "Address": "基隆市七堵區百二街76號對面空地",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "臨停第一小時30元，第二小時起每小時10元，月租收費：季繳5000元，充電樁使用費1元/分鐘。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 1,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "LandMark": "0",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE11303",
+    "CarParkName": {
+      "Zh_tw": "南榮公墓殯儀館停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "92571049",
+    "Description": "計時收費 : 一小時30元 , 月租2500元",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      255
+    ],
+    "ParkingSiteTypes": [
+      255
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "EmergencyPhone": "0224281210",
+    "CarParkPosition": {
+      "PositionLat": 25.11273,
+      "PositionLon": 121.7406
+    },
+    "Address": "基隆市仁愛區南榮路509巷2號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 0,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "LandMark": "0",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12114",
+    "CarParkName": {
+      "Zh_tw": "八斗子觀光漁港停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "02550590",
+    "Description": "計時收費 : 一小時30",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      255
+    ],
+    "ParkingSiteTypes": [
+      255
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "EmergencyPhone": "0224693606",
+    "CarParkPosition": {
+      "PositionLat": 25.14482,
+      "PositionLon": 121.78631
+    },
+    "Address": "基隆市中正區北寧路211號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 0,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "LandMark": "0",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE11703",
+    "CarParkName": {
+      "Zh_tw": "尚京典建設有限公司光明營業所停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "50885758",
+    "Description": "293(含身障6)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      2
+    ],
+    "ParkingSiteTypes": [
+      254
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.09524,
+      "PositionLon": 121.71395
+    },
+    "Address": "基隆市七堵區光明路122號對面空地",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時40元，機車每小時10元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12103",
+    "CarParkName": {
+      "Zh_tw": "力揚基隆義二"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "84136348",
+    "OperatorID": "72882495",
+    "Description": "停車場聯絡人聯絡人:王仁聖聯絡電話:02-2455-1299n業務經理:鄭雲龍 Brian Cheng",
+    "CarParkType": 255,
+    "ParkingGuideType": 255,
+    "ParkingTypes": [
+      255
+    ],
+    "ParkingSiteTypes": [
+      255
+    ],
+    "ChargeTypes": [
+      255
+    ],
+    "EmergencyPhone": "02-2455-1299",
+    "CarParkPosition": {
+      "PositionLat": 25.1365,
+      "PositionLon": 121.74892
+    },
+    "Address": "義二路266號(斜對面)",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "停車場聯絡人聯絡人:王仁聖聯絡電話:02-2455-1299n業務經理:鄭雲龍 Brian Cheng",
+    "SpecialOfferDescription": "停車場聯絡人聯絡人:王仁聖聯絡電話:02-2455-1299n業務經理:鄭雲龍 Brian Cheng",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 0,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 0,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 0,
+    "SupervisionType": 255,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12107",
+    "CarParkName": {
+      "Zh_tw": "區域探索館平面停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "52492792",
+    "Description": "平面式小型車148格。",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      2,
+      1,
+      3
+    ],
+    "ParkingSiteTypes": [
+      10,
+      8,
+      13
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "EmergencyPhone": "02-87718502",
+    "CarParkPosition": {
+      "PositionLat": 25.14075,
+      "PositionLon": 121.79495
+    },
+    "Address": "基隆市中正區北寧路367號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車平日每小時20元、假日每小時50元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE11305",
+    "CarParkName": {
+      "Zh_tw": "基隆東岸停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "93724769",
+    "Description": "地下小型車666格(含身心障礙停車位14格,婦幼停車位14格)",
+    "CarParkType": 3,
+    "ParkingGuideType": 2,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      4,
+      21
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.13041,
+      "PositionLon": 121.74374
+    },
+    "Address": "基隆市仁愛區仁二路236號B1-B4",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元，機車當日每次20元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12705",
+    "CarParkName": {
+      "Zh_tw": "光明停一停車場",
+      "En": "Guangming 1st Parking Lot"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "基市停車登字第109012號",
+    "OperatorID": "80682490",
+    "Description": "平面式小型車 56 格(含身心障礙停車位2格 婦幼專用車位1格)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      20,
+      19
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "EmergencyPhone": "0900219002",
+    "CarParkPosition": {
+      "PositionLat": 25.09808,
+      "PositionLon": 121.71691
+    },
+    "Address": "基隆市七堵區光明路空地(七堵區行政大樓旁)",
+    "ImageURLs": [
+      ""
+    ],
+    "WebURL": "https://www.altob.com.tw/",
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 1,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "LandMark": "七堵區行政大樓",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12111",
+    "CarParkName": {
+      "Zh_tw": "65高地停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "52492792",
+    "Description": "平面小型車33格",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      1,
+      2
+    ],
+    "ParkingSiteTypes": [
+      8,
+      10
+    ],
+    "ChargeTypes": [
+      2
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.14506,
+      "PositionLon": 121.79856
+    },
+    "Address": "基隆市中正區長潭段168-9地號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車平日當日每次50元、假日當日每次100元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12110",
+    "CarParkName": {
+      "Zh_tw": "潮境公園停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "52492792",
+    "Description": "平面式小客車33格。",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      3,
+      1,
+      2
+    ],
+    "ParkingSiteTypes": [
+      10,
+      13,
+      8
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "EmergencyPhone": "02-87718502",
+    "CarParkPosition": {
+      "PositionLat": 25.14272,
+      "PositionLon": 121.80297
+    },
+    "Address": "基隆市中正區北寧路369巷45號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車平日每小時20元、假日每小時50元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 0,
+    "Toilet": 1,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12706",
+    "CarParkName": {
+      "Zh_tw": "光明停二停車場",
+      "En": "Guangming 2st Parking Lot"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "基市停車登字第109011號",
+    "OperatorID": "80682490",
+    "Description": "平面式小型車 101 格(含身心障礙停車位3格 婦幼專用車位2格)",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      20,
+      21
+    ],
+    "ChargeTypes": [
+      1,
+      3
+    ],
+    "EmergencyPhone": "0900219002",
+    "CarParkPosition": {
+      "PositionLat": 25.09675,
+      "PositionLon": 121.71562
+    },
+    "Address": "基隆市七堵區光明路與七堵地下道交叉口",
+    "ImageURLs": [
+      ""
+    ],
+    "WebURL": "https://www.altob.com.tw/",
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 1,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12306",
+    "CarParkName": {
+      "Zh_tw": "仁愛獅球平面停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "22763918",
+    "Description": "平面式小型車108格含身心障礙停車位3格。",
+    "CarParkType": 1,
+    "ParkingGuideType": 2,
+    "ParkingTypes": [
+      1,
+      3,
+      4
+    ],
+    "ParkingSiteTypes": [
+      11,
+      4,
+      6
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "EmergencyPhone": "0955357239",
+    "CarParkPosition": {
+      "PositionLat": 25.12551,
+      "PositionLon": 121.73785
+    },
+    "Address": "獅球路8-1號旁",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "計時：30元/時。全程以半小時計費。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 1,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "LandMark": "0",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12105",
+    "CarParkName": {
+      "Zh_tw": "基隆和平島停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "82160102",
+    "Description": "和平島停車場",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      10
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.16042,
+      "PositionLon": 121.76339
+    },
+    "Address": "基隆市中正區平一路27巷1號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車平日當日每次50元、假日每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12204",
+    "CarParkName": {
+      "Zh_tw": "基隆醫院停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "70369154",
+    "Description": "戶外平面停車場",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      4
+    ],
+    "ParkingSiteTypes": [
+      4
+    ],
+    "ChargeTypes": [
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.13074,
+      "PositionLon": 121.74846
+    },
+    "Address": "基隆市信義區信二路268號",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 1,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 1,
+    "Supervision": 1,
+    "SupervisionType": 1,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12202",
+    "CarParkName": {
+      "Zh_tw": "力揚信義區公所"
+    },
+    "CarParkShortName": {},
+    "CarParkRegNo": "84136348",
+    "OperatorID": "87547338",
+    "Description": "停車場聯絡人聯絡人:王仁聖聯絡電話:02-2465-9419n業務經理:鄭雲龍 Brian Cheng",
+    "CarParkType": 255,
+    "ParkingGuideType": 255,
+    "ParkingTypes": [
+      255
+    ],
+    "ParkingSiteTypes": [
+      255
+    ],
+    "ChargeTypes": [
+      255
+    ],
+    "EmergencyPhone": "02-2455-1299",
+    "CarParkPosition": {
+      "PositionLat": 25.12954,
+      "PositionLon": 121.75171
+    },
+    "Address": "信二路179號(旁)(區公所停車場)",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "停車場聯絡人聯絡人:王仁聖聯絡電話:02-2465-9419n業務經理:鄭雲龍 Brian Cheng",
+    "SpecialOfferDescription": "停車場聯絡人聯絡人:王仁聖聯絡電話:02-2465-9419n業務經理:鄭雲龍 Brian Cheng",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 1,
+    "IsMotorcycle": 0,
+    "OperationType": 1,
+    "LiveOccuppancyAvailable": 0,
+    "EVRechargingAvailable": 1,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 0,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 0,
+    "TicketMachine": 0,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 0,
+    "Gated": 0,
+    "Lighting": 0,
+    "SecureParking": 0,
+    "TicketOffice": 0,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 0,
+    "SupervisionType": 255,
+    "City": "Keelung",
+    "CityCode": "KEE"
+  },
+  {
+    "CarParkID": "KEE12203",
+    "CarParkName": {
+      "Zh_tw": "基隆六合停車場"
+    },
+    "CarParkShortName": {},
+    "OperatorID": "50885758",
+    "Description": "492格小型車停車位10格殘障車位88格大型車位",
+    "CarParkType": 1,
+    "ParkingGuideType": 1,
+    "ParkingTypes": [
+      1,
+      4,
+      8
+    ],
+    "ParkingSiteTypes": [
+      5,
+      20,
+      3
+    ],
+    "ChargeTypes": [
+      3,
+      1
+    ],
+    "CarParkPosition": {
+      "PositionLat": 25.12741,
+      "PositionLon": 121.75825
+    },
+    "Address": "基隆市信義區東明路177號旁空地",
+    "ImageURLs": [
+      ""
+    ],
+    "FareDescription": "小型車每小時30元，大型車每小時60元。",
+    "IsFreeParkingOutOfHours": 0,
+    "IsPublic": 0,
+    "IsMotorcycle": 0,
+    "OperationType": 3,
+    "LiveOccuppancyAvailable": 1,
+    "EVRechargingAvailable": 0,
+    "MonthlyTicketAvailable": 0,
+    "SeasonTicketAvailable": 1,
+    "ReservationAvailable": 0,
+    "WheelchairAccessible": 0,
+    "OvernightPermitted": 1,
+    "TicketMachine": 1,
+    "Toilet": 0,
+    "Restaurant": 0,
+    "GasStation": 0,
+    "Shop": 1,
+    "Gated": 1,
+    "Lighting": 1,
+    "SecureParking": 1,
+    "TicketOffice": 1,
+    "ProhibitedForAnyHazardousMaterialLoads": 0,
+    "SecurityGuard": 0,
+    "Supervision": 1,
+    "LandMark": "全聯福利中心",
+    "City": "Keelung",
+    "CityCode": "KEE"
+  }
+]

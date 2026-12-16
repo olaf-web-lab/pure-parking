@@ -1,0 +1,2066 @@
+[
+  {
+    "ParkingSegmentID": "R505033",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮光復路段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.058621,
+      "PositionLon": 120.427517
+    },
+    "Description": "中山路至復興南路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510069",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市靜修路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9624773583275,
+      "PositionLon": 120.563716591974
+    },
+    "Description": "員大路一段2巷至南平街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500023",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市建國陸橋下"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0893411296532,
+      "PositionLon": 120.551128675015
+    },
+    "Description": "建國陸橋下的計時車格",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多50元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500022",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市泰安二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.092822384297,
+      "PositionLon": 120.547330035408
+    },
+    "Description": "茄苳路一段至自強路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R508008",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣和美鎮忠孝路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.1111828574913,
+      "PositionLon": 120.49974010969
+    },
+    "Description": "彰美路5段至忠明路段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510063",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市正興街 (2)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9607378937508,
+      "PositionLon": 120.576127022116
+    },
+    "Description": "林森路至育英路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500010",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市中華陸橋下"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0754639256302,
+      "PositionLon": 120.534545062955
+    },
+    "Description": "中華陸橋下的計時車格",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510052",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市大同路一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9608383596044,
+      "PositionLon": 120.580150163229
+    },
+    "Description": "正興街至三民東街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500040",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市南郭路一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0732281014534,
+      "PositionLon": 120.552918082396
+    },
+    "Description": "介壽北路至寶山路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510077",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市大同路二段129巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9687221804058,
+      "PositionLon": 120.576836544341
+    },
+    "Description": "大同路二段至大仁南街15巷",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510076",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市林森路 (2)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.958389486395,
+      "PositionLon": 120.577593629677
+    },
+    "Description": "三民東街至員東路二段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500030",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市崙平南路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0667099134378,
+      "PositionLon": 120.527196745028
+    },
+    "Description": "中央路到中央路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510059",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市法院街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9667526834233,
+      "PositionLon": 120.572424382564
+    },
+    "Description": "中山路二段至育英路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510072",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市光復街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9531591468858,
+      "PositionLon": 120.569768891416
+    },
+    "Description": "員鹿路至惠明街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500016",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市三民路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0856697228096,
+      "PositionLon": 120.543860286669
+    },
+    "Description": "建國南路至站前廣場",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510048",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市四維街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9510229716367,
+      "PositionLon": 120.574958487368
+    },
+    "Description": "光明街123巷至中正路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510041",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市大同路二段129巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9682847787372,
+      "PositionLon": 120.57686063332
+    },
+    "Description": "大仁南街15巷至大仁南街37巷",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500043",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市延平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0629099553845,
+      "PositionLon": 120.538647990807
+    },
+    "Description": "中山路一段至埔西街",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510047",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市成功路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9645539480717,
+      "PositionLon": 120.578473363352
+    },
+    "Description": "大同路一段至靜修東路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521014",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮文苑路一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.875393056172,
+      "PositionLon": 120.522382670277
+    },
+    "Description": "中山路二段至光復路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500018",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市曉陽路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.072610382983,
+      "PositionLon": 120.538816892162
+    },
+    "Description": "中正路至中山路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R505036",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮中正路段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0620309801724,
+      "PositionLon": 120.436205182511
+    },
+    "Description": "建國路至正興路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510028",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市中山路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9661302267027,
+      "PositionLon": 120.571345937072
+    },
+    "Description": "靜修路至大同路二段",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R505037",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮天后路段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.05953,
+      "PositionLon": 120.435107
+    },
+    "Description": "建國路至正興路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500014",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市華山路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0749185390134,
+      "PositionLon": 120.53966113006
+    },
+    "Description": "中正路二段至中山路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500008",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市中華路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0782221993066,
+      "PositionLon": 120.539397741717
+    },
+    "Description": "金馬路至中山路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500021",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市中央路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0659045719422,
+      "PositionLon": 120.528881195419
+    },
+    "Description": "中華西路至中山路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R505038",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮復興路段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0587717091765,
+      "PositionLon": 120.434800910398
+    },
+    "Description": "建國路至正興路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510078",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市萬年路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9550031582821,
+      "PositionLon": 120.577214338717
+    },
+    "Description": "員水路二段至林森路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R508006",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣和美鎮彰美路五、六段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.1117393224042,
+      "PositionLon": 120.498875134331
+    },
+    "Description": "孝文路至道周路段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521008",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮興農路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8715230177833,
+      "PositionLon": 120.528262625339
+    },
+    "Description": "斗苑路1段至民族路",
+    "FareDescription": "系統暫停使用 | 當日最高40元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510025",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市大同路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9689716870728,
+      "PositionLon": 120.576434508537
+    },
+    "Description": "中山路二段至浮圳路二段",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500041",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市中興路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0707471974961,
+      "PositionLon": 120.551493048748
+    },
+    "Description": "介壽北路至南郭路一段",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510082",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市靜修路 (2)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9622826103955,
+      "PositionLon": 120.567121974958
+    },
+    "Description": "莒光路至大同路二段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521017",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮文苑東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8753981233496,
+      "PositionLon": 120.52700502856
+    },
+    "Description": "地政路360巷至復興路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500029",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市中興路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0698308341036,
+      "PositionLon": 120.545109049948
+    },
+    "Description": "中山路二段至介壽北路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510065",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市三民東街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9594022981701,
+      "PositionLon": 120.577520468145
+    },
+    "Description": "育英路至大同路一段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510064",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市林森路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9618859023818,
+      "PositionLon": 120.576844379166
+    },
+    "Description": "和平東街至正興街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521010",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮光復路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8740903330373,
+      "PositionLon": 120.52417237549
+    },
+    "Description": "中華路至文苑東路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510055",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市萬年路三段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9623565908987,
+      "PositionLon": 120.573895147817
+    },
+    "Description": "和平東街至育英路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510023",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市大仁南街15巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9684982157634,
+      "PositionLon": 120.575964045988
+    },
+    "Description": "大同路二段219巷至大仁南街",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510066",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市員水路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9555669106888,
+      "PositionLon": 120.580493313804
+    },
+    "Description": "育英路至三條街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510056",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市中山路二段(2)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9627077728812,
+      "PositionLon": 120.570999265798
+    },
+    "Description": "靜修路至中山路二段131巷",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R508009",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣和美鎮愛惜路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.1077071602619,
+      "PositionLon": 120.495252766739
+    },
+    "Description": "道周路至仁和路段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R505035",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮自由路段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.065207912415,
+      "PositionLon": 120.438150503509
+    },
+    "Description": "建國路至自由路239巷",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510050",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市至平街(2)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9610528998041,
+      "PositionLon": 120.564678788055
+    },
+    "Description": "靜修路至福林街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510086",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市民生路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9565952756059,
+      "PositionLon": 120.57476604926
+    },
+    "Description": "萬年路三段至博愛路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510030",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市四維街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9509721903881,
+      "PositionLon": 120.574598965204
+    },
+    "Description": "光明街123巷至中正路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510039",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市中山路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9627465199669,
+      "PositionLon": 120.571010297637
+    },
+    "Description": "靜修路至中山路二段131巷",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510044",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市莒光路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9704279768764,
+      "PositionLon": 120.569076334753
+    },
+    "Description": "新生路至員林大道5段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510083",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市莒光路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9634732861084,
+      "PositionLon": 120.566584754565
+    },
+    "Description": "靜修路至雙平路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510031",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市正興街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9608179286647,
+      "PositionLon": 120.576899060648
+    },
+    "Description": "大同路一段至育英路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500017",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市中正路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0723416767668,
+      "PositionLon": 120.536201053423
+    },
+    "Description": "站前廣場至中央路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500006",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市民生路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0818916964567,
+      "PositionLon": 120.542505355892
+    },
+    "Description": "三民路至中華路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510053",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市中山路一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9563127296551,
+      "PositionLon": 120.569444611473
+    },
+    "Description": "員鹿路至光復街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510054",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市中山路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9656594679677,
+      "PositionLon": 120.571246901869
+    },
+    "Description": "雙平路至大同路二段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500020",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市建國南、北路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0880128623784,
+      "PositionLon": 120.551467079379
+    },
+    "Description": "金馬路至中山路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510081",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市雙平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9645052268273,
+      "PositionLon": 120.56902005335
+    },
+    "Description": "莒光路至中山路二段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510061",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市靜修東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9638377551579,
+      "PositionLon": 120.577314038753
+    },
+    "Description": "成功路至林森路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510026",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市大同路二段129巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9682119468005,
+      "PositionLon": 120.576868461384
+    },
+    "Description": "大仁南街15巷至大仁南街37巷",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500035",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市博愛街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0730427772378,
+      "PositionLon": 120.545215881389
+    },
+    "Description": "南郭路一段至南校街",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510074",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市靜修東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9651413490047,
+      "PositionLon": 120.577255938934
+    },
+    "Description": "浮圳路二段至靜修東路176巷",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500015",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市仁愛路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0696336530331,
+      "PositionLon": 120.538062793834
+    },
+    "Description": "中正路二段至中山路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510051",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市正興街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.961090316197,
+      "PositionLon": 120.578425505832
+    },
+    "Description": "大同路一段至林森路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500028",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市介壽北路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0715183518439,
+      "PositionLon": 120.548186285757
+    },
+    "Description": "南郭路一段至介壽南路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510029",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市中正路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9597089585771,
+      "PositionLon": 120.571891008498
+    },
+    "Description": "員林大道二段至中山路二段131巷",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500042",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市實踐路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0834416256333,
+      "PositionLon": 120.555674001259
+    },
+    "Description": "中山路三段至進德路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510079",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市三義路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9544312853519,
+      "PositionLon": 120.569385219759
+    },
+    "Description": "光復街至日泰街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521009",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮中山路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8770708310885,
+      "PositionLon": 120.520155766142
+    },
+    "Description": "斗苑路二段至復興路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510042",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市至平街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9597520931143,
+      "PositionLon": 120.5647627566
+    },
+    "Description": "至善街至至善街50巷",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510071",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市南昌東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9561794242008,
+      "PositionLon": 120.57533365363
+    },
+    "Description": "民生路至惠來東街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510070",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市南昌路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9546566948828,
+      "PositionLon": 120.573150086904
+    },
+    "Description": "光明街至中正路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521015",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮地政路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8744100453083,
+      "PositionLon": 120.524279671321
+    },
+    "Description": "文苑路一段至宮後街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521019",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮中正路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.871153620252,
+      "PositionLon": 120.522225742409
+    },
+    "Description": "斗苑路一段至民族路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510038",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市中正路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9628047859975,
+      "PositionLon": 120.571325564717
+    },
+    "Description": "靜修路至中山路二段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R505040",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮正興路段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.060364,
+      "PositionLon": 120.436361
+    },
+    "Description": "中正路至復興路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500024",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市南校街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0718451809748,
+      "PositionLon": 120.547067840597
+    },
+    "Description": "旭光路至介壽北路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521011",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮光復路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8775559973403,
+      "PositionLon": 120.523738190157
+    },
+    "Description": "文苑東路至復興路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R505034",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮媽祖路段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0576008609177,
+      "PositionLon": 120.425409957664
+    },
+    "Description": "鹽埕巷至復興南路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510080",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市建國路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9675477738823,
+      "PositionLon": 120.575993770778
+    },
+    "Description": "育英路至大同路二段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510027",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市中山路一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9576529980974,
+      "PositionLon": 120.57084040892
+    },
+    "Description": "員鹿路至光復街",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510085",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市圓林園 (2)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9715398621521,
+      "PositionLon": 120.577915678031
+    },
+    "Description": "橋愛街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510084",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市圓林園"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9717943584892,
+      "PositionLon": 120.576719269868
+    },
+    "Description": "大勇街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521016",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮地政路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8744162368922,
+      "PositionLon": 120.529311567271
+    },
+    "Description": "復興路至中興街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510068",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市育英路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9597358866744,
+      "PositionLon": 120.575009654637
+    },
+    "Description": "員東路二段至和平東街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510049",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市中正路(3)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9504614558745,
+      "PositionLon": 120.575813699834
+    },
+    "Description": "四維街至中正路31巷",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500039",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市大埔截水溝"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0675476911316,
+      "PositionLon": 120.548074812994
+    },
+    "Description": "介壽路108巷至延長街",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500038",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市介壽陸橋下"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0643324997556,
+      "PositionLon": 120.534086995923
+    },
+    "Description": "介壽陸橋下計時停車格",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多50元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500027",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市旭光路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0731839771712,
+      "PositionLon": 120.546568535606
+    },
+    "Description": "中山路二段至公園路一段",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R505041",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮中正路生態公園停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0624903201503,
+      "PositionLon": 120.43576578065
+    },
+    "Description": "生態公園停車場區內",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510058",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市法院南街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9658577607386,
+      "PositionLon": 120.572470413398
+    },
+    "Description": "中山路二段至育英路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510067",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市員東路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9587018379874,
+      "PositionLon": 120.580384255644
+    },
+    "Description": "育英路至大同路一段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500007",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市光復路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0807358375802,
+      "PositionLon": 120.542921780283
+    },
+    "Description": "站前廣場至中山路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521018",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮光華街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8730319659291,
+      "PositionLon": 120.522511011734
+    },
+    "Description": "斗苑路一段至復興路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500011",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市中民街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0846673772894,
+      "PositionLon": 120.547109988255
+    },
+    "Description": "三民路至中山路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500013",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市民族路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0736466228457,
+      "PositionLon": 120.539749273449
+    },
+    "Description": "中華路至四維路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500026",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市南郭路一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0748921479298,
+      "PositionLon": 120.547367341599
+    },
+    "Description": "中山路二段至介壽北路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500033",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市忠誠路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0843492339112,
+      "PositionLon": 120.532744910572
+    },
+    "Description": "金馬路三段至自強南路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R505042",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮復興南路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.054093,
+      "PositionLon": 120.429862
+    },
+    "Description": "光復路至菜園路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R508007",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣和美鎮德美路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.1157351864921,
+      "PositionLon": 120.500637639875
+    },
+    "Description": "德美路5段至忠勤路段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500025",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市東民街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.076261860815,
+      "PositionLon": 120.545070900989
+    },
+    "Description": "中山路二段至旭光路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500036",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市埔西街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0592040459913,
+      "PositionLon": 120.535955798461
+    },
+    "Description": "延平路至中山路一段",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510046",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市中正路(2)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9495492596888,
+      "PositionLon": 120.575799291038
+    },
+    "Description": "員林大道二段至中正路31巷",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500034",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市天祥路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0628060761709,
+      "PositionLon": 120.533314964265
+    },
+    "Description": "中正路二段至南興街",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521007",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮復興路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8769732255923,
+      "PositionLon": 120.517424060212
+    },
+    "Description": "中山路二段至斗苑路二段",
+    "FareDescription": "系統暫停使用 | 當日最高60元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510040",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市大仁南街15巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9684858539276,
+      "PositionLon": 120.576109991779
+    },
+    "Description": "大同路二段219巷至大仁南街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500031",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市自強路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0901466723723,
+      "PositionLon": 120.543559779952
+    },
+    "Description": "建國北路至彰美路一段",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510057",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市大同路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9688251108442,
+      "PositionLon": 120.577435438088
+    },
+    "Description": "中山路二段至浮圳路二段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521020",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮民族路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8703739812843,
+      "PositionLon": 120.524265230607
+    },
+    "Description": "中正路至宮前街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510062",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市和平東街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9624452847709,
+      "PositionLon": 120.576519128447
+    },
+    "Description": "育英路至大同路一段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521022",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮三民街B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8701427546586,
+      "PositionLon": 120.524029043061
+    },
+    "Description": "民權路至河濱街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500009",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市和平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0797723082406,
+      "PositionLon": 120.540403365028
+    },
+    "Description": "中華路至光復路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510060",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市大同路一段 (?)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9636441062542,
+      "PositionLon": 120.579514184497
+    },
+    "Description": "正興街至浮圳路二段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521006",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮復興路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8730730163635,
+      "PositionLon": 120.523568808428
+    },
+    "Description": "東斗路至中山路二段",
+    "FareDescription": "系統暫停使用 | 當日最高40元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510022",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市三民東街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9596290881341,
+      "PositionLon": 120.578478901558
+    },
+    "Description": "育英路至大同路一段",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500037",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市建國東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0936331658202,
+      "PositionLon": 120.551944140369
+    },
+    "Description": "建國北路至金馬路一段",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R505032",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮中山路段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.056695,
+      "PositionLon": 120.433469
+    },
+    "Description": "文開路-民族路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510075",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市員鹿路245巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9562167467664,
+      "PositionLon": 120.56323960257
+    },
+    "Description": "莒光路161巷至惠安街",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510045",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市育英路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9662227353407,
+      "PositionLon": 120.573739789474
+    },
+    "Description": "法院街至育英路474巷",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521012",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮學府路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.878145942196,
+      "PositionLon": 120.522342981547
+    },
+    "Description": "中山路二段至光復路",
+    "FareDescription": "系統暫停使用 | 當日最高40元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510024",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市大同路一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9633807551432,
+      "PositionLon": 120.579655375451
+    },
+    "Description": "三民東街至浮圳路二段",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500019",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市旭光西路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0712903763051,
+      "PositionLon": 120.541278682837
+    },
+    "Description": "南瑤路至中山路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500012",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市中正路一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0828303597547,
+      "PositionLon": 120.543721317869
+    },
+    "Description": "中山路至站前廣場",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R500032",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣彰化市自強南路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0841978026518,
+      "PositionLon": 120.534806139385
+    },
+    "Description": "彰美路一段至金馬路三段",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元(最多60元)",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510043",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市至善街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9594196261559,
+      "PositionLon": 120.565429891269
+    },
+    "Description": "至平街至至善街109巷",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521021",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮三民街A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8718744359316,
+      "PositionLon": 120.523638406679
+    },
+    "Description": "中華路至民權路",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R521013",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣北斗鎮神社路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.8767133126261,
+      "PositionLon": 120.522582237756
+    },
+    "Description": "學府路至文苑路一段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R510073",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣員林市浮圳路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.9656765275393,
+      "PositionLon": 120.576863988034
+    },
+    "Description": "大仁南街至大同路一段",
+    "FareDescription": "系統暫停使用 | ",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  },
+  {
+    "ParkingSegmentID": "R505039",
+    "ParkingSegmentName": {
+      "Zh_tw": "彰化縣鹿港鎮建國路段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.0644833006228,
+      "PositionLon": 120.43615117065
+    },
+    "Description": "自由路至建國路",
+    "FareDescription": "系統暫停使用 | 第一小時20元，第二小時開始每半小時10元",
+    "HasChargingPoint": 0,
+    "City": "ChanghuaCounty",
+    "CityCode": "CHA"
+  }
+]

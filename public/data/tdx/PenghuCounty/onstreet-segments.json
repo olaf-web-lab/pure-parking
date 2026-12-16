@@ -1,0 +1,994 @@
+[
+  {
+    "ParkingSegmentID": "A05",
+    "ParkingSegmentName": {
+      "Zh_tw": "明遠路停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56887,
+      "PositionLon": 119.5731
+    },
+    "Description": "明遠路停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A03",
+    "ParkingSegmentName": {
+      "Zh_tw": "小郵局旁停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57134,
+      "PositionLon": 119.57264
+    },
+    "Description": "小郵局旁停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A04",
+    "ParkingSegmentName": {
+      "Zh_tw": "陽明公園停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57177,
+      "PositionLon": 119.57487
+    },
+    "Description": "陽明公園停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B56",
+    "ParkingSegmentName": {
+      "Zh_tw": "興港北街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56645,
+      "PositionLon": 119.5709
+    },
+    "Description": "興港北街光正碼頭",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B18",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "臨海路至民族路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A12",
+    "ParkingSegmentName": {
+      "Zh_tw": "金龍頭停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56298,
+      "PositionLon": 119.56169
+    },
+    "Description": "金龍頭停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A11",
+    "ParkingSegmentName": {
+      "Zh_tw": "第一碼頭停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "第一碼頭",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B57",
+    "ParkingSegmentName": {
+      "Zh_tw": "介壽路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56576,
+      "PositionLon": 119.56136
+    },
+    "Description": "觀音亭前道路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B38",
+    "ParkingSegmentName": {
+      "Zh_tw": "北辰街A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56952,
+      "PositionLon": 119.57187
+    },
+    "Description": "同和路至海埔路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B35",
+    "ParkingSegmentName": {
+      "Zh_tw": "新生路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56803,
+      "PositionLon": 119.57816
+    },
+    "Description": "民生路至新村路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B50",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠孝路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57203,
+      "PositionLon": 119.56751
+    },
+    "Description": "樹德路至明遠路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A13",
+    "ParkingSegmentName": {
+      "Zh_tw": "兒少館附屬停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57537,
+      "PositionLon": 119.57236
+    },
+    "Description": "兒少館附屬停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B26",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56532,
+      "PositionLon": 119.56751
+    },
+    "Description": "中山路至民生路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A01",
+    "ParkingSegmentName": {
+      "Zh_tw": "南海停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.5678,
+      "PositionLon": 119.5729
+    },
+    "Description": "南海停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B30",
+    "ParkingSegmentName": {
+      "Zh_tw": "海埔路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "新營路至北辰街",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B52",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56616,
+      "PositionLon": 119.56522
+    },
+    "Description": "治平路至樹德路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B47",
+    "ParkingSegmentName": {
+      "Zh_tw": "光復路D"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "陽明路至朝陽路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B12",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "中正路至惠民一路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B02",
+    "ParkingSegmentName": {
+      "Zh_tw": "陽明路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57004,
+      "PositionLon": 119.56954
+    },
+    "Description": "中華路至光復路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B06",
+    "ParkingSegmentName": {
+      "Zh_tw": "同和路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57256,
+      "PositionLon": 119.57646
+    },
+    "Description": "中華路至新生路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A07",
+    "ParkingSegmentName": {
+      "Zh_tw": "海埔路停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56897,
+      "PositionLon": 119.57324
+    },
+    "Description": "海埔路停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B36",
+    "ParkingSegmentName": {
+      "Zh_tw": "新生路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57047,
+      "PositionLon": 119.57502
+    },
+    "Description": "北辰街至同和路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B32",
+    "ParkingSegmentName": {
+      "Zh_tw": "新營路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56556,
+      "PositionLon": 119.57766
+    },
+    "Description": "海埔路至同和路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B39",
+    "ParkingSegmentName": {
+      "Zh_tw": "北辰街B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "海埔路至水源路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B11",
+    "ParkingSegmentName": {
+      "Zh_tw": "治平路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.5698,
+      "PositionLon": 119.5678
+    },
+    "Description": "工務處前道路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B24",
+    "ParkingSegmentName": {
+      "Zh_tw": "重慶街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56547,
+      "PositionLon": 119.56681
+    },
+    "Description": "仁愛路至中山路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A02",
+    "ParkingSegmentName": {
+      "Zh_tw": "水源路停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57003,
+      "PositionLon": 119.57185
+    },
+    "Description": "水源路停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B19",
+    "ParkingSegmentName": {
+      "Zh_tw": "民族路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57415,
+      "PositionLon": 119.56749
+    },
+    "Description": "中興路至中山路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B44",
+    "ParkingSegmentName": {
+      "Zh_tw": "光復路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57424,
+      "PositionLon": 119.57302
+    },
+    "Description": "三多路至大勇街",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B14",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠孝路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57202,
+      "PositionLon": 119.56762
+    },
+    "Description": "明遠路至自立路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B29",
+    "ParkingSegmentName": {
+      "Zh_tw": "海埔路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56771,
+      "PositionLon": 119.57062
+    },
+    "Description": "民福路至新營路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A06",
+    "ParkingSegmentName": {
+      "Zh_tw": "公賣局停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56795,
+      "PositionLon": 119.56331
+    },
+    "Description": "公賣局停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B01",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57253,
+      "PositionLon": 119.57559
+    },
+    "Description": "治平路至新生路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B03",
+    "ParkingSegmentName": {
+      "Zh_tw": "陽明路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57258,
+      "PositionLon": 119.57619
+    },
+    "Description": "光復路至民族路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B21",
+    "ParkingSegmentName": {
+      "Zh_tw": "惠民一路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.5667,
+      "PositionLon": 119.56471
+    },
+    "Description": "仁愛路至中興路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B46",
+    "ParkingSegmentName": {
+      "Zh_tw": "光復路C"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "大勇街至陽明路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B22",
+    "ParkingSegmentName": {
+      "Zh_tw": "惠民一路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "光明路至中興路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A14",
+    "ParkingSegmentName": {
+      "Zh_tw": "南海碼頭第2停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56857,
+      "PositionLon": 119.57379
+    },
+    "Description": "雅霖飯店前",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B10",
+    "ParkingSegmentName": {
+      "Zh_tw": "樹德路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.5692,
+      "PositionLon": 119.56715
+    },
+    "Description": "忠孝路至中正路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B25",
+    "ParkingSegmentName": {
+      "Zh_tw": "文化路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56819,
+      "PositionLon": 119.56733
+    },
+    "Description": "民生路至樹德路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B31",
+    "ParkingSegmentName": {
+      "Zh_tw": "海埔路C"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "北辰街至新店路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B51",
+    "ParkingSegmentName": {
+      "Zh_tw": "信義路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "明遠路至治平路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B20",
+    "ParkingSegmentName": {
+      "Zh_tw": "民族路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57278,
+      "PositionLon": 119.56677
+    },
+    "Description": "明遠路至陽明路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B54",
+    "ParkingSegmentName": {
+      "Zh_tw": "復國路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56687,
+      "PositionLon": 119.5638
+    },
+    "Description": "民族路至仁愛路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B49",
+    "ParkingSegmentName": {
+      "Zh_tw": "信義路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "自立路至陽明路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B23",
+    "ParkingSegmentName": {
+      "Zh_tw": "惠民一路C"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "中興路至民生路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A10",
+    "ParkingSegmentName": {
+      "Zh_tw": "舊法院停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "舊法院停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B48",
+    "ParkingSegmentName": {
+      "Zh_tw": "光復路E"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "朝陽路至三多路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B16",
+    "ParkingSegmentName": {
+      "Zh_tw": "建國路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56667,
+      "PositionLon": 119.56612
+    },
+    "Description": "民生路至仁愛路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B15",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56658,
+      "PositionLon": 119.56537
+    },
+    "Description": "中山路至臨海路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B28",
+    "ParkingSegmentName": {
+      "Zh_tw": "民福路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56534,
+      "PositionLon": 119.5682
+    },
+    "Description": "新生路至仁愛路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B43",
+    "ParkingSegmentName": {
+      "Zh_tw": "明遠路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57098,
+      "PositionLon": 119.56774
+    },
+    "Description": "光復路至信義路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B42",
+    "ParkingSegmentName": {
+      "Zh_tw": "新村路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56915,
+      "PositionLon": 119.57085
+    },
+    "Description": "新生路至明遠路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A08",
+    "ParkingSegmentName": {
+      "Zh_tw": "城隍廟停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56652,
+      "PositionLon": 119.56625
+    },
+    "Description": "城隍廟停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B33",
+    "ParkingSegmentName": {
+      "Zh_tw": "臨海路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56313,
+      "PositionLon": 119.56603
+    },
+    "Description": "中正路至中山路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B07",
+    "ParkingSegmentName": {
+      "Zh_tw": "同和路B"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57201,
+      "PositionLon": 119.57878
+    },
+    "Description": "新生路至新營路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B55",
+    "ParkingSegmentName": {
+      "Zh_tw": "信義路C"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57233,
+      "PositionLon": 119.56843
+    },
+    "Description": "(忠孝路至信義路)",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B13",
+    "ParkingSegmentName": {
+      "Zh_tw": "仁愛路A"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56564,
+      "PositionLon": 119.56612
+    },
+    "Description": "建國路至民福路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "A09",
+    "ParkingSegmentName": {
+      "Zh_tw": "建國市場停車場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.57092,
+      "PositionLon": 119.57102
+    },
+    "Description": "建國市場停車場",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B53",
+    "ParkingSegmentName": {
+      "Zh_tw": "自立路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "文光路至忠孝路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B34",
+    "ParkingSegmentName": {
+      "Zh_tw": "興港南街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56511,
+      "PositionLon": 119.56917
+    },
+    "Description": "民福路至臨海路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  },
+  {
+    "ParkingSegmentID": "B04",
+    "ParkingSegmentName": {
+      "Zh_tw": "陽明路C"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.56701,
+      "PositionLon": 119.57291
+    },
+    "Description": "文光路至信義路",
+    "FareDescription": "計時20元/每小時。(以上參考，實際以現場公告為主)",
+    "HasChargingPoint": 0,
+    "City": "PenghuCounty",
+    "CityCode": "PEN"
+  }
+]

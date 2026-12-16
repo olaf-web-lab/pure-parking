@@ -1,0 +1,2498 @@
+[
+  {
+    "ParkingSegmentID": "A2S",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵七路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.807811,
+      "PositionLon": 121.041186
+    },
+    "Description": "文興路二段-光明六東二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1M",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政九路南段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.822691,
+      "PositionLon": 121.007077
+    },
+    "Description": "福興路-興隆路一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "B06",
+    "ParkingSegmentName": {
+      "Zh_tw": "湖口鄉郵局"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.900364,
+      "PositionLon": 121.046228
+    },
+    "Description": "中興街-民族街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "B10",
+    "ParkingSegmentName": {
+      "Zh_tw": "湖口農會倉庫周圍"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.902979,
+      "PositionLon": 121.045507
+    },
+    "Description": "中正路一段-達生路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H06",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮中豐路1段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.723238,
+      "PositionLon": 121.098739
+    },
+    "Description": "東榮路-東寧路一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4U",
+    "ParkingSegmentName": {
+      "Zh_tw": "細兒33"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.818869,
+      "PositionLon": 121.026202
+    },
+    "Description": "成功二街-成功三路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3P",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利十二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.826411,
+      "PositionLon": 121.030848
+    },
+    "Description": "莊敬六街-莊敬七街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2J",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵停一"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.812799,
+      "PositionLon": 121.034095
+    },
+    "Description": "光明六路東二段-復興一街",
+    "FareDescription": "平日08:00~23:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2L",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵停三"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.808504,
+      "PositionLon": 121.029935
+    },
+    "Description": "六家一路一段-六家三街",
+    "FareDescription": "平日08:00~23:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1E",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉勤北路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.826256,
+      "PositionLon": 121.017388
+    },
+    "Description": "嘉仁街-嘉仁街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0G",
+    "ParkingSegmentName": {
+      "Zh_tw": "新泰路中泰路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.839162,
+      "PositionLon": 121.007893
+    },
+    "Description": "中華路-中正東路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1Q",
+    "ParkingSegmentName": {
+      "Zh_tw": "文興路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.808754,
+      "PositionLon": 121.032054
+    },
+    "Description": "自強三路-興隆路五段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H27",
+    "ParkingSegmentName": {
+      "Zh_tw": "仁愛路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.734527,
+      "PositionLon": 121.090712
+    },
+    "Description": "學前路-中山新生路",
+    "FareDescription": "每日08:00~21:00每小時20元",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H19",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮新正路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.732475,
+      "PositionLon": 121.091541
+    },
+    "Description": "中山新生路-中正路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H03",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮杞林路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.736443,
+      "PositionLon": 121.091928
+    },
+    "Description": "長安路-杞林路116號",
+    "FareDescription": "每日08:00~21:00每小時20元",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2T",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵八路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.807461,
+      "PositionLon": 121.04253
+    },
+    "Description": "文興路二段-光明六東二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3W",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉興三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.823186,
+      "PositionLon": 121.035038
+    },
+    "Description": "勝利八街二段-十興五街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0W",
+    "ParkingSegmentName": {
+      "Zh_tw": "三民路文田街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.832925,
+      "PositionLon": 121.015373
+    },
+    "Description": "三民路241巷-三名路102巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2P",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉豐南路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.810665,
+      "PositionLon": 121.034023
+    },
+    "Description": "文興路一段-光明六東二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0F",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正西路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.839844,
+      "PositionLon": 121.002749
+    },
+    "Description": "中華路-中正西路139巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3L",
+    "ParkingSegmentName": {
+      "Zh_tw": "莊敬南路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.813813,
+      "PositionLon": 121.018738
+    },
+    "Description": "文興路-興隆路二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H12",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮大林路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.729559,
+      "PositionLon": 121.088707
+    },
+    "Description": "文林路-大林路180巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "B09",
+    "ParkingSegmentName": {
+      "Zh_tw": "湖口鄉中山路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.902833,
+      "PositionLon": 121.044356
+    },
+    "Description": "達生路-中山路50巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2I",
+    "ParkingSegmentName": {
+      "Zh_tw": "停七文興"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.812747,
+      "PositionLon": 121.023885
+    },
+    "Description": "六家一路一段-自強南路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3U",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉興一街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.8252,
+      "PositionLon": 121.033869
+    },
+    "Description": "十興三街-十興五街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1C",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政十四光明十光明八街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.827275,
+      "PositionLon": 121.003794
+    },
+    "Description": "縣政十四街-光明九路301巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4G",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉豐七街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.810324,
+      "PositionLon": 121.031424
+    },
+    "Description": "復興三路一段-嘉豐七街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3B",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉豐六路一二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.810722,
+      "PositionLon": 121.029468
+    },
+    "Description": "光明六路東二段-興隆路三段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H17",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮興農街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.741835,
+      "PositionLon": 121.089618
+    },
+    "Description": "莊敬路-北興路二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2O",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵停九"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.81132,
+      "PositionLon": 121.035802
+    },
+    "Description": "嘉豐九路-嘉豐十一路一段",
+    "FareDescription": "平日08:00~23:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3O",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利十一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.826632,
+      "PositionLon": 121.02913
+    },
+    "Description": "莊敬北路-莊敬七街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4C",
+    "ParkingSegmentName": {
+      "Zh_tw": "成功八街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.818071,
+      "PositionLon": 121.017362
+    },
+    "Description": "莊敬南路-自強二路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1F",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明五街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.828704,
+      "PositionLon": 121.010038
+    },
+    "Description": "光明五街-縣政九路135巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1J",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉勤南路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.819545,
+      "PositionLon": 121.014061
+    },
+    "Description": "嘉勤南路-光明九路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1A",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明三路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.830411,
+      "PositionLon": 121.008105
+    },
+    "Description": "博愛街-縣政九路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3Z",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵六路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.802806,
+      "PositionLon": 121.039198
+    },
+    "Description": "文興路二段-六家五路二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3M",
+    "ParkingSegmentName": {
+      "Zh_tw": "成功三路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.818966,
+      "PositionLon": 121.024416
+    },
+    "Description": "莊敬南路-自強南路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H22",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮大同路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.737833,
+      "PositionLon": 121.087623
+    },
+    "Description": "康寧街-東寧路三段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4K",
+    "ParkingSegmentName": {
+      "Zh_tw": "自強五路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.817923,
+      "PositionLon": 121.023011
+    },
+    "Description": "成功八路-成功三路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2W",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉豐北路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.813581,
+      "PositionLon": 121.036097
+    },
+    "Description": "東興路一段-光明六路東二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "B04",
+    "ParkingSegmentName": {
+      "Zh_tw": "湖口鄉達生路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.903783,
+      "PositionLon": 121.045469
+    },
+    "Description": "中山路二段-中興街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0C",
+    "ParkingSegmentName": {
+      "Zh_tw": "福德街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.835631,
+      "PositionLon": 121.009231
+    },
+    "Description": "信義街-種正東路393巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H15",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮莊敬路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.7422,
+      "PositionLon": 121.086748
+    },
+    "Description": "惠昌街-興農街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3E",
+    "ParkingSegmentName": {
+      "Zh_tw": "六家五路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.80656,
+      "PositionLon": 121.031151
+    },
+    "Description": "自強南路-高鐵五路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "P05",
+    "ParkingSegmentName": {
+      "Zh_tw": "(縣府特區)光明五街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.827936,
+      "PositionLon": 121.011787
+    },
+    "Description": "縣政八街-縣政五街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3I",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利七街二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.822411,
+      "PositionLon": 121.033795
+    },
+    "Description": "嘉興路-安溪寮橋",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1K",
+    "ParkingSegmentName": {
+      "Zh_tw": "莊敬北路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.827763,
+      "PositionLon": 121.025385
+    },
+    "Description": "勝利二路-中山路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0A",
+    "ParkingSegmentName": {
+      "Zh_tw": "華興一街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.840863,
+      "PositionLon": 120.998817
+    },
+    "Description": "新光街-中正西路139巷",
+    "FareDescription": "每日08:00~20:00每小時20元",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0B",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹北市公所前後"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.839572,
+      "PositionLon": 121.004015
+    },
+    "Description": "中華路-中正西路56巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H29",
+    "ParkingSegmentName": {
+      "Zh_tw": "五豐三路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.746762,
+      "PositionLon": 121.079893
+    },
+    "Description": "長春路三段327巷-長春路三段370號",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4I",
+    "ParkingSegmentName": {
+      "Zh_tw": "聯發街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.83007,
+      "PositionLon": 121.025544
+    },
+    "Description": "十興路-智慧二路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0I",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政六路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.824226,
+      "PositionLon": 121.011412
+    },
+    "Description": "光明六路-福興路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "P16",
+    "ParkingSegmentName": {
+      "Zh_tw": "官邸旁(光明七街)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.826509,
+      "PositionLon": 121.014806
+    },
+    "Description": "縣政五街-縣政二路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3C",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉豐南二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.806447,
+      "PositionLon": 121.03148
+    },
+    "Description": "文興路一段-興隆路三段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "B07",
+    "ParkingSegmentName": {
+      "Zh_tw": "湖口鄉民族街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.902581,
+      "PositionLon": 121.04528
+    },
+    "Description": "中山路50巷-忠孝路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2Y",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉豐九路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.811027,
+      "PositionLon": 121.035617
+    },
+    "Description": "復興一街-復興二路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1W",
+    "ParkingSegmentName": {
+      "Zh_tw": "興隆路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.824083,
+      "PositionLon": 121.000561
+    },
+    "Description": "博愛南路-自強南路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H04",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮長安路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.735779,
+      "PositionLon": 121.093715
+    },
+    "Description": "中山新生路-仁愛路",
+    "FareDescription": "每日08:00~21:00每小時20元",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0K",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政九路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.828458,
+      "PositionLon": 121.010571
+    },
+    "Description": "文信路-縣政九路28巷",
+    "FareDescription": "光明商圈每小時30元，其餘每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3Q",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利十三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.827486,
+      "PositionLon": 121.029875
+    },
+    "Description": "莊敬五街-莊敬六街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0N",
+    "ParkingSegmentName": {
+      "Zh_tw": "文信路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.831686,
+      "PositionLon": 121.015316
+    },
+    "Description": "文忠路-光明一路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1S",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.832323,
+      "PositionLon": 121.00668
+    },
+    "Description": "博愛街-光明二路81巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "B08",
+    "ParkingSegmentName": {
+      "Zh_tw": "湖口鄉中山路50巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.902517,
+      "PositionLon": 121.044672
+    },
+    "Description": "中山路二段-民族路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4M",
+    "ParkingSegmentName": {
+      "Zh_tw": "成功路十六街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.811637,
+      "PositionLon": 121.020058
+    },
+    "Description": "自強南路-自強五路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "P17",
+    "ParkingSegmentName": {
+      "Zh_tw": "官邸旁(光明五街)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.827351,
+      "PositionLon": 121.015144
+    },
+    "Description": "縣政五街-縣政二路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4H",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政十八街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.833918,
+      "PositionLon": 121.003142
+    },
+    "Description": "縣政十八街33巷-縣政二十路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "B05",
+    "ParkingSegmentName": {
+      "Zh_tw": "湖口鄉鄉公所"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.900963,
+      "PositionLon": 121.048261
+    },
+    "Description": "達生路-忠孝路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0T",
+    "ParkingSegmentName": {
+      "Zh_tw": "莊敬五街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.825101,
+      "PositionLon": 121.027494
+    },
+    "Description": "光明六路東一段-十興路一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4Q",
+    "ParkingSegmentName": {
+      "Zh_tw": "水瀧三街(停三)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.836247,
+      "PositionLon": 121.025118
+    },
+    "Description": "水瀧三街-中山二街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3Y",
+    "ParkingSegmentName": {
+      "Zh_tw": "莊敬一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.830707,
+      "PositionLon": 121.021411
+    },
+    "Description": "勝利八街一段-莊敬一路540巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2N",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵停五"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.801815,
+      "PositionLon": 121.042003
+    },
+    "Description": "高鐵九路-隘口三街",
+    "FareDescription": "平日08:00~23:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1U",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政二十路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.83292,
+      "PositionLon": 121.00189
+    },
+    "Description": "光明六路-縣政二十路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4T",
+    "ParkingSegmentName": {
+      "Zh_tw": "智慧二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.829989,
+      "PositionLon": 121.023768
+    },
+    "Description": "莊敬北路-莊敬一路540巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "B02",
+    "ParkingSegmentName": {
+      "Zh_tw": "湖口鄉中興街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.901714,
+      "PositionLon": 121.048719
+    },
+    "Description": "中央街-中興街55巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4E",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明十四街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.831007,
+      "PositionLon": 121.000971
+    },
+    "Description": "中華路-縣政二十路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1L",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政二路南段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.820048,
+      "PositionLon": 121.012714
+    },
+    "Description": "福興路-興隆路一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H20",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮北興路1段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.733931,
+      "PositionLon": 121.098367
+    },
+    "Description": "工業一路-北興路一段591號",
+    "FareDescription": "每日08:00~21:00每小時20元",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2K",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵停二"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.810302,
+      "PositionLon": 121.032912
+    },
+    "Description": "復興三路一段-復興七路",
+    "FareDescription": "平日08:00~23:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4N",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路(泰和)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.834987,
+      "PositionLon": 121.02589
+    },
+    "Description": "中山路10巷30弄",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2Q",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉豐十一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.809497,
+      "PositionLon": 121.036218
+    },
+    "Description": "文興路二段-光明六東二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H05",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮工業二路(大客車)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.727828,
+      "PositionLon": 121.096026
+    },
+    "Description": "東寧路一段-北興路一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1T",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉德街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.820343,
+      "PositionLon": 121.013709
+    },
+    "Description": "嘉勤南路-福興路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3G",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.80531,
+      "PositionLon": 121.036758
+    },
+    "Description": "文興路二段-隘口三街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0Y",
+    "ParkingSegmentName": {
+      "Zh_tw": "文喜街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.831485,
+      "PositionLon": 121.010623
+    },
+    "Description": "光明一路-文平路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2R",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.810171,
+      "PositionLon": 121.038402
+    },
+    "Description": "復興二路-光明六東二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1R",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.836157,
+      "PositionLon": 121.01941
+    },
+    "Description": "惟馨街-環北路一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1V",
+    "ParkingSegmentName": {
+      "Zh_tw": "經國橋下"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.810263,
+      "PositionLon": 121.021151
+    },
+    "Description": "興隆路二段-成功十五街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1B",
+    "ParkingSegmentName": {
+      "Zh_tw": "博愛街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.831317,
+      "PositionLon": 121.004795
+    },
+    "Description": "光明六路-光明三路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "P04",
+    "ParkingSegmentName": {
+      "Zh_tw": "(縣府特區)縣政三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.825777,
+      "PositionLon": 121.01452
+    },
+    "Description": "光明六路-光明七街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0M",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明九路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.823847,
+      "PositionLon": 121.012174
+    },
+    "Description": "縣政九路-嘉勤南路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4B",
+    "ParkingSegmentName": {
+      "Zh_tw": "自強三路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.815036,
+      "PositionLon": 121.016715
+    },
+    "Description": "興隆路二段-文興路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1I",
+    "ParkingSegmentName": {
+      "Zh_tw": "福興一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.825929,
+      "PositionLon": 121.003365
+    },
+    "Description": "博愛南路-福興一路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3J",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利八街二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.822925,
+      "PositionLon": 121.03331
+    },
+    "Description": "自強北路-安溪寮橋",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H14",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮東林路(含圓環)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.736972,
+      "PositionLon": 121.092339
+    },
+    "Description": "東林路(圓環)",
+    "FareDescription": "每日08:00~21:00每小時20元",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H26",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮鎮民代表會前廣場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.736708,
+      "PositionLon": 121.091841
+    },
+    "Description": "已塗銷(公務車格)",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "P01",
+    "ParkingSegmentName": {
+      "Zh_tw": "(縣府特區)縣政八街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.827331,
+      "PositionLon": 121.010967
+    },
+    "Description": "光明六路-光明五街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3F",
+    "ParkingSegmentName": {
+      "Zh_tw": "隘口二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.80468,
+      "PositionLon": 121.038717
+    },
+    "Description": "嘉豐十一路二段127巷-興隆路五段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0Z",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政十三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.829048,
+      "PositionLon": 121.006744
+    },
+    "Description": "光明十路-光明三路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3D",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉豐五路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.811668,
+      "PositionLon": 121.028011
+    },
+    "Description": "光明六路東二段-興隆路三段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H02",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮沿河街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.733251,
+      "PositionLon": 121.100279
+    },
+    "Description": "仁愛路468巷-沿河街800號",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3X",
+    "ParkingSegmentName": {
+      "Zh_tw": "田厝街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.829128,
+      "PositionLon": 121.027056
+    },
+    "Description": "勝利十二街-十興路一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2M",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵停四"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.80359,
+      "PositionLon": 121.037215
+    },
+    "Description": "高鐵二路-高鐵三路",
+    "FareDescription": "平日08:00~23:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H30",
+    "ParkingSegmentName": {
+      "Zh_tw": "信義路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.734904,
+      "PositionLon": 121.089842
+    },
+    "Description": "中山路-惠昌街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "B01",
+    "ParkingSegmentName": {
+      "Zh_tw": "湖口鄉和愛路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.903775,
+      "PositionLon": 121.047594
+    },
+    "Description": "中山路二段-民權街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4A",
+    "ParkingSegmentName": {
+      "Zh_tw": "自強二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.819423,
+      "PositionLon": 121.016098
+    },
+    "Description": "福興東二段-成功八路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0E",
+    "ParkingSegmentName": {
+      "Zh_tw": "仁義市場"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.83315,
+      "PositionLon": 121.013402
+    },
+    "Description": "三民路-四維街",
+    "FareDescription": "每日08:00~20:00每小時20元",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4J",
+    "ParkingSegmentName": {
+      "Zh_tw": "惟馨街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.837391,
+      "PositionLon": 121.019131
+    },
+    "Description": "中山路-環北路一段71巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3T",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉興路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.819209,
+      "PositionLon": 121.029878
+    },
+    "Description": "嘉興路168巷-勝利七街二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0H",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.828504,
+      "PositionLon": 121.016857
+    },
+    "Description": "文忠路-福興路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H18",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮工業一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.730743,
+      "PositionLon": 121.094002
+    },
+    "Description": "工業一路8號-龍鳳路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0L",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明六路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.828977,
+      "PositionLon": 121.006554
+    },
+    "Description": "縣政七街-縣政二十一街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2Z",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉豐十路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.808594,
+      "PositionLon": 121.03436
+    },
+    "Description": "復興三路二段-文興路二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2U",
+    "ParkingSegmentName": {
+      "Zh_tw": "復興二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.810029,
+      "PositionLon": 121.036865
+    },
+    "Description": "光明六東二段-嘉豐南路一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H16",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮惠昌街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.739828,
+      "PositionLon": 121.089162
+    },
+    "Description": "信義路-莊敬路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3S",
+    "ParkingSegmentName": {
+      "Zh_tw": "十興一街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.824011,
+      "PositionLon": 121.033029
+    },
+    "Description": "自強北路-嘉興街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "PD1",
+    "ParkingSegmentName": {
+      "Zh_tw": "新埔鎮中正路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.828052,
+      "PositionLon": 121.075877
+    },
+    "Description": "田新路-田新路",
+    "FareDescription": "每日08:00~17:00每小時20元",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0S",
+    "ParkingSegmentName": {
+      "Zh_tw": "莊敬三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.825662,
+      "PositionLon": 121.026589
+    },
+    "Description": "光明六路東一段-勝利七街一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H01",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮北興路2~3段(含橋下)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.741579,
+      "PositionLon": 121.090596
+    },
+    "Description": "東林路-永康街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1G",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利五路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.82385,
+      "PositionLon": 121.027001
+    },
+    "Description": "莊敬北路-莊敬六街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4F",
+    "ParkingSegmentName": {
+      "Zh_tw": "清水祖師廟"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.825333,
+      "PositionLon": 121.006921
+    },
+    "Description": "福興路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0Q",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.821605,
+      "PositionLon": 121.026337
+    },
+    "Description": "莊敬二街-自強北路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "P02",
+    "ParkingSegmentName": {
+      "Zh_tw": "(縣府特區)縣政七街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.827227,
+      "PositionLon": 121.012141
+    },
+    "Description": "光明六路-光明五街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1N",
+    "ParkingSegmentName": {
+      "Zh_tw": "科大一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.821086,
+      "PositionLon": 121.009844
+    },
+    "Description": "縣政二路南段-縣政九路南段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H10",
+    "ParkingSegmentName": {
+      "Zh_tw": "自強路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.745661,
+      "PositionLon": 121.094099
+    },
+    "Description": "民德路-自強路100號",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1H",
+    "ParkingSegmentName": {
+      "Zh_tw": "國盛街國華街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.844111,
+      "PositionLon": 120.999944
+    },
+    "Description": "國盛街-國華街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H21",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮長春路二、三段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.738872,
+      "PositionLon": 121.087512
+    },
+    "Description": "東林路10號-朝陽路",
+    "FareDescription": "每日08:00~21:00每小時20元",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2X",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉祥五路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.812753,
+      "PositionLon": 121.037985
+    },
+    "Description": "東興路一段-光明六路東二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0J",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.8242,
+      "PositionLon": 121.013919
+    },
+    "Description": "光明六路-光明九路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H13",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮文林路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.729676,
+      "PositionLon": 121.089675
+    },
+    "Description": "中正南路-文林路143號",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0U",
+    "ParkingSegmentName": {
+      "Zh_tw": "莊敬六街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.823949,
+      "PositionLon": 121.028681
+    },
+    "Description": "光明六路東一段-十興路一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0V",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.830674,
+      "PositionLon": 121.013738
+    },
+    "Description": "文信路-文平路",
+    "FareDescription": "平日08:00~20:00每小時30元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0R",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.822619,
+      "PositionLon": 121.026562
+    },
+    "Description": "莊敬二街-莊敬六街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1P",
+    "ParkingSegmentName": {
+      "Zh_tw": "台科路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.820663,
+      "PositionLon": 121.009558
+    },
+    "Description": "興隆路一段-福興路755巷",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4D",
+    "ParkingSegmentName": {
+      "Zh_tw": "成功十二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.8131,
+      "PositionLon": 121.021781
+    },
+    "Description": "自強南路-自強五路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A2V",
+    "ParkingSegmentName": {
+      "Zh_tw": "復興三路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.809385,
+      "PositionLon": 121.034634
+    },
+    "Description": "嘉豐六路一段-高鐵二路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4P",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山五街(停二)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.838039,
+      "PositionLon": 121.02476
+    },
+    "Description": "水瀧二街-中山五街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "P03",
+    "ParkingSegmentName": {
+      "Zh_tw": "(縣府特區)縣政五街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.826499,
+      "PositionLon": 121.013663
+    },
+    "Description": "光明六路-光明五街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H28",
+    "ParkingSegmentName": {
+      "Zh_tw": "中興路一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.747601,
+      "PositionLon": 121.079968
+    },
+    "Description": "中興路一段57巷-五豐三路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0P",
+    "ParkingSegmentName": {
+      "Zh_tw": "吳濁流路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.830625,
+      "PositionLon": 121.013632
+    },
+    "Description": "光明一路-文平路",
+    "FareDescription": "平日08:00~20:00每小時30元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "B03",
+    "ParkingSegmentName": {
+      "Zh_tw": "湖口鄉中和街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.901986,
+      "PositionLon": 121.047802
+    },
+    "Description": "達生路-和愛街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0X",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明六路東一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.821018,
+      "PositionLon": 121.025264
+    },
+    "Description": "莊敬二街-莊敬六街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3N",
+    "ParkingSegmentName": {
+      "Zh_tw": "縣政八街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.825708,
+      "PositionLon": 121.01014
+    },
+    "Description": "光明六路-光明九路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1D",
+    "ParkingSegmentName": {
+      "Zh_tw": "文忠路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.830982,
+      "PositionLon": 121.020665
+    },
+    "Description": "光明一路-縣政二路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H08",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮中正路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.73214,
+      "PositionLon": 121.092905
+    },
+    "Description": "中原街-東林路(郵局)",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3H",
+    "ParkingSegmentName": {
+      "Zh_tw": "福興東路二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.814359,
+      "PositionLon": 121.028673
+    },
+    "Description": "福興東路二段36巷-嘉豐六路一段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H11",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮中山路、新生路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.733893,
+      "PositionLon": 121.095258
+    },
+    "Description": "仁愛路-工業一路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3A",
+    "ParkingSegmentName": {
+      "Zh_tw": "高鐵九路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.802211,
+      "PositionLon": 121.042154
+    },
+    "Description": "文興路二段-興隆路五段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4O",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山六街(停一)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.838813,
+      "PositionLon": 121.025356
+    },
+    "Description": "水瀧二街-中山六街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3V",
+    "ParkingSegmentName": {
+      "Zh_tw": "嘉興二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.82366,
+      "PositionLon": 121.034499
+    },
+    "Description": "勝利八街二段-十興路二段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A4R",
+    "ParkingSegmentName": {
+      "Zh_tw": "光明六路東二段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.819491,
+      "PositionLon": 121.029156
+    },
+    "Description": "自強南北路-嘉興路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0O",
+    "ParkingSegmentName": {
+      "Zh_tw": "文平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.829089,
+      "PositionLon": 121.012983
+    },
+    "Description": "光明一路-光明一路",
+    "FareDescription": "平日08:00~20:00每小時30元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H09",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮和江街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.720643,
+      "PositionLon": 121.092496
+    },
+    "Description": "和平街-和江街2號",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "H07",
+    "ParkingSegmentName": {
+      "Zh_tw": "竹東鎮東寧路3段(台泥)"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.723612,
+      "PositionLon": 121.095507
+    },
+    "Description": "中豐路一段-中正路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A1O",
+    "ParkingSegmentName": {
+      "Zh_tw": "科大二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.820351,
+      "PositionLon": 121.009342
+    },
+    "Description": "縣政二路南段-縣政九路南段",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A0D",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正東路路橋下"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.838304,
+      "PositionLon": 121.006343
+    },
+    "Description": "中華路408巷2弄-信義街",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  },
+  {
+    "ParkingSegmentID": "A3R",
+    "ParkingSegmentName": {
+      "Zh_tw": "十興路一段"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 24.829715,
+      "PositionLon": 121.02757
+    },
+    "Description": "莊敬北路-莊敬三路",
+    "FareDescription": "平日08:00~20:00每小時20元，星期日及國定假日不收費",
+    "HasChargingPoint": 0,
+    "City": "HsinchuCounty",
+    "CityCode": "HSQ"
+  }
+]

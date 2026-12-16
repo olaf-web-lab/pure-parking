@@ -1,0 +1,7762 @@
+[
+  {
+    "ParkingSegmentID": "7010",
+    "ParkingSegmentName": {
+      "Zh_tw": "歸仁十路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.92539,
+      "PositionLon": 120.28197
+    },
+    "Description": "歸仁十路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "4106",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.15801,
+      "PositionLon": 120.17732
+    },
+    "Description": "中山路158號前",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1501",
+    "ParkingSegmentName": {
+      "Zh_tw": "文化三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97639,
+      "PositionLon": 120.23329
+    },
+    "Description": "文化一街至文化三街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0272",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99788,
+      "PositionLon": 120.20695
+    },
+    "Description": "民族路至成功路東側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1201",
+    "ParkingSegmentName": {
+      "Zh_tw": "新建路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.96368,
+      "PositionLon": 120.18528
+    },
+    "Description": "新興路至中華西路一段2巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0448",
+    "ParkingSegmentName": {
+      "Zh_tw": "育德一街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01485,
+      "PositionLon": 120.2053
+    },
+    "Description": "文成一路至文成二路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0953",
+    "ParkingSegmentName": {
+      "Zh_tw": "興昌路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97675,
+      "PositionLon": 120.19806
+    },
+    "Description": "西門路至水交社路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0982",
+    "ParkingSegmentName": {
+      "Zh_tw": "國平西路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98248,
+      "PositionLon": 120.16979
+    },
+    "Description": "健康路至國平南路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2007",
+    "ParkingSegmentName": {
+      "Zh_tw": "復華六街67巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01127,
+      "PositionLon": 120.24578
+    },
+    "Description": "復國一路341巷至復華五街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0031",
+    "ParkingSegmentName": {
+      "Zh_tw": "成功路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99808,
+      "PositionLon": 120.20725
+    },
+    "Description": "台南飯店至公園路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0053",
+    "ParkingSegmentName": {
+      "Zh_tw": "府前路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98934,
+      "PositionLon": 120.20348
+    },
+    "Description": "南門路至忠義路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1607",
+    "ParkingSegmentName": {
+      "Zh_tw": "平實七街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99381,
+      "PositionLon": 120.23461
+    },
+    "Description": "中華東路至後甲一路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3091",
+    "ParkingSegmentName": {
+      "Zh_tw": "大同路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30917,
+      "PositionLon": 120.3226
+    },
+    "Description": "新營火車站至民治路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3011",
+    "ParkingSegmentName": {
+      "Zh_tw": "民治路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.31057,
+      "PositionLon": 120.3125
+    },
+    "Description": "東興路至健康路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "7007",
+    "ParkingSegmentName": {
+      "Zh_tw": "歸仁七路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.92943,
+      "PositionLon": 120.29149
+    },
+    "Description": "高發二路-高發三路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "7002",
+    "ParkingSegmentName": {
+      "Zh_tw": "高發二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.92041,
+      "PositionLon": 120.29284
+    },
+    "Description": "大武路至歸仁十五路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0574",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇明路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97448,
+      "PositionLon": 120.22289
+    },
+    "Description": "崇學路至中華東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0211",
+    "ParkingSegmentName": {
+      "Zh_tw": "開山路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98928,
+      "PositionLon": 120.20737
+    },
+    "Description": "民生綠園至府前路西側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "4003",
+    "ParkingSegmentName": {
+      "Zh_tw": "九份子大道"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0188,
+      "PositionLon": 120.17861
+    },
+    "Description": "宜居路-安明路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3181",
+    "ParkingSegmentName": {
+      "Zh_tw": "東興路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.31941,
+      "PositionLon": 120.32281
+    },
+    "Description": "民治東路至長榮路一段",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0135",
+    "ParkingSegmentName": {
+      "Zh_tw": "南島路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99142,
+      "PositionLon": 120.18327
+    },
+    "Description": "中華西路至建平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0084",
+    "ParkingSegmentName": {
+      "Zh_tw": "民生路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99474,
+      "PositionLon": 120.19812
+    },
+    "Description": "西門路至海安路南側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0751",
+    "ParkingSegmentName": {
+      "Zh_tw": "怡東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99532,
+      "PositionLon": 120.22869
+    },
+    "Description": "東寧路至東平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0455",
+    "ParkingSegmentName": {
+      "Zh_tw": "小東路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00148,
+      "PositionLon": 120.22736
+    },
+    "Description": "小東路147巷(小東路至東豐路)",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2006",
+    "ParkingSegmentName": {
+      "Zh_tw": "復華五街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01111,
+      "PositionLon": 120.24589
+    },
+    "Description": "復華三街76巷至國華街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1215",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山南路123巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01348,
+      "PositionLon": 120.22906
+    },
+    "Description": "中山南路123巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1301",
+    "ParkingSegmentName": {
+      "Zh_tw": "德光街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9821,
+      "PositionLon": 120.22361
+    },
+    "Description": "崇仁街至崇善路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "5002",
+    "ParkingSegmentName": {
+      "Zh_tw": "陽光北一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.11637,
+      "PositionLon": 120.30529
+    },
+    "Description": "目加溜灣大道至蓮潭路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0311",
+    "ParkingSegmentName": {
+      "Zh_tw": "西華街-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99951,
+      "PositionLon": 120.21065
+    },
+    "Description": "公園南路至成功路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0312",
+    "ParkingSegmentName": {
+      "Zh_tw": "西華街-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9968,
+      "PositionLon": 120.21002
+    },
+    "Description": "成功路至中山路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0322",
+    "ParkingSegmentName": {
+      "Zh_tw": "金華路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97744,
+      "PositionLon": 120.1911
+    },
+    "Description": "新興路至健康路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0791",
+    "ParkingSegmentName": {
+      "Zh_tw": "東平路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99564,
+      "PositionLon": 120.22723
+    },
+    "Description": "東興路至後甲國中後門",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0431",
+    "ParkingSegmentName": {
+      "Zh_tw": "長榮路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98649,
+      "PositionLon": 120.21871
+    },
+    "Description": "林森路至東門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0033",
+    "ParkingSegmentName": {
+      "Zh_tw": "成功路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99966,
+      "PositionLon": 120.20152
+    },
+    "Description": "忠義路至西門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0457",
+    "ParkingSegmentName": {
+      "Zh_tw": "復興路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99874,
+      "PositionLon": 120.2453
+    },
+    "Description": "復興路277巷至營區門口",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0301",
+    "ParkingSegmentName": {
+      "Zh_tw": "南門路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99132,
+      "PositionLon": 120.20482
+    },
+    "Description": "民生綠園至府前路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3032",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.3188,
+      "PositionLon": 120.31632
+    },
+    "Description": "民治路至長榮路二段",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0971",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇德一街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98187,
+      "PositionLon": 120.22105
+    },
+    "Description": "崇德路至崇善路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1161",
+    "ParkingSegmentName": {
+      "Zh_tw": "東和路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99848,
+      "PositionLon": 120.22454
+    },
+    "Description": "小東路至林森路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0961",
+    "ParkingSegmentName": {
+      "Zh_tw": "大林路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97582,
+      "PositionLon": 120.21238
+    },
+    "Description": "大同路至國民路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1002",
+    "ParkingSegmentName": {
+      "Zh_tw": "永華三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99443,
+      "PositionLon": 120.18191
+    },
+    "Description": "怡平路至建平十一街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0749",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕孝路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98283,
+      "PositionLon": 120.24345
+    },
+    "Description": "裕英街-裕平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1281",
+    "ParkingSegmentName": {
+      "Zh_tw": "龍山街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98386,
+      "PositionLon": 120.2234
+    },
+    "Description": "崇善路至崇善25巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0604",
+    "ParkingSegmentName": {
+      "Zh_tw": "林森路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.003,
+      "PositionLon": 120.22489
+    },
+    "Description": "小東路至開元路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "5005",
+    "ParkingSegmentName": {
+      "Zh_tw": "龍目井路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.10932,
+      "PositionLon": 120.30348
+    },
+    "Description": "善新大道至善新西路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0883",
+    "ParkingSegmentName": {
+      "Zh_tw": "郡平路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98957,
+      "PositionLon": 120.16178
+    },
+    "Description": "平豐路至光州路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0461",
+    "ParkingSegmentName": {
+      "Zh_tw": "東豐路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00324,
+      "PositionLon": 120.21796
+    },
+    "Description": "北門路至勝利路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0512",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華西路二段-永華一街口"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98956,
+      "PositionLon": 120.18806
+    },
+    "Description": "中華西路二段至永華一街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1901",
+    "ParkingSegmentName": {
+      "Zh_tw": "巴克禮路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.972,
+      "PositionLon": 120.22187
+    },
+    "Description": "中華路三段399巷29弄至崇賢七路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0082",
+    "ParkingSegmentName": {
+      "Zh_tw": "民生路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99369,
+      "PositionLon": 120.20146
+    },
+    "Description": "忠義路至永福路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0202",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98614,
+      "PositionLon": 120.19765
+    },
+    "Description": "健康路至永華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0436",
+    "ParkingSegmentName": {
+      "Zh_tw": "長榮路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00891,
+      "PositionLon": 120.22057
+    },
+    "Description": "開元路至長勝路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0561",
+    "ParkingSegmentName": {
+      "Zh_tw": "勞工中心"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97973,
+      "PositionLon": 120.20418
+    },
+    "Description": "南門路至體育場",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0422",
+    "ParkingSegmentName": {
+      "Zh_tw": "東寧路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99149,
+      "PositionLon": 120.22336
+    },
+    "Description": "長榮路至林森路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0132",
+    "ParkingSegmentName": {
+      "Zh_tw": "永華路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9891,
+      "PositionLon": 120.18731
+    },
+    "Description": "金華路至中華西路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0191",
+    "ParkingSegmentName": {
+      "Zh_tw": "友愛街-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99096,
+      "PositionLon": 120.20584
+    },
+    "Description": "忠義路至開山路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1381",
+    "ParkingSegmentName": {
+      "Zh_tw": "北安路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01693,
+      "PositionLon": 120.20953
+    },
+    "Description": "西門路至北安橋",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0332",
+    "ParkingSegmentName": {
+      "Zh_tw": "大同路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98328,
+      "PositionLon": 120.21122
+    },
+    "Description": "開山路至健康路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "5006",
+    "ParkingSegmentName": {
+      "Zh_tw": "蓮潭路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.11355,
+      "PositionLon": 120.30973
+    },
+    "Description": "善新大道至善新西路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0183",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠義路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99254,
+      "PositionLon": 120.20293
+    },
+    "Description": "中正路至民生路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1131",
+    "ParkingSegmentName": {
+      "Zh_tw": "華平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.996,
+      "PositionLon": 120.17584
+    },
+    "Description": "健康路至慶平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0325",
+    "ParkingSegmentName": {
+      "Zh_tw": "金華路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99075,
+      "PositionLon": 120.19266
+    },
+    "Description": "永華路至府前路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0397",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康路-7"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9825,
+      "PositionLon": 120.1835
+    },
+    "Description": "中華西路至建平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0443",
+    "ParkingSegmentName": {
+      "Zh_tw": "前鋒路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00366,
+      "PositionLon": 120.21502
+    },
+    "Description": "小東路－東豐路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1605",
+    "ParkingSegmentName": {
+      "Zh_tw": "平實三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99569,
+      "PositionLon": 120.2349
+    },
+    "Description": "中華東路至後甲一路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1364",
+    "ParkingSegmentName": {
+      "Zh_tw": "建平十一街-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99469,
+      "PositionLon": 120.18119
+    },
+    "Description": "建平路至文平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0208",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路-8"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01106,
+      "PositionLon": 120.20841
+    },
+    "Description": "公園北路至和緯路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1371",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路4段1巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00646,
+      "PositionLon": 120.20478
+    },
+    "Description": "西門路至民德國中側門",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1212",
+    "ParkingSegmentName": {
+      "Zh_tw": "開元路71巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00692,
+      "PositionLon": 120.21682
+    },
+    "Description": "開元路至開元國小校門間",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0171",
+    "ParkingSegmentName": {
+      "Zh_tw": "五妃街-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98262,
+      "PositionLon": 120.20026
+    },
+    "Description": "永福路至慶中街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0743",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕和二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98575,
+      "PositionLon": 120.2411
+    },
+    "Description": "裕平路至裕英街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0748",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕興街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98337,
+      "PositionLon": 120.24336
+    },
+    "Description": "裕興街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0441",
+    "ParkingSegmentName": {
+      "Zh_tw": "前鋒路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99363,
+      "PositionLon": 120.21306
+    },
+    "Description": "青年路至民族路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1408",
+    "ParkingSegmentName": {
+      "Zh_tw": "東橋八街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02088,
+      "PositionLon": 120.23372
+    },
+    "Description": "東橋一路至康橋大道",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3111",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30882,
+      "PositionLon": 120.31214
+    },
+    "Description": "復興路至民治路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0442",
+    "ParkingSegmentName": {
+      "Zh_tw": "前鋒路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99566,
+      "PositionLon": 120.21349
+    },
+    "Description": "民族路至小東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0394",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98141,
+      "PositionLon": 120.19591
+    },
+    "Description": "西門路至夏林路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0131",
+    "ParkingSegmentName": {
+      "Zh_tw": "永華路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98742,
+      "PositionLon": 120.19707
+    },
+    "Description": "西門路至金華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0138",
+    "ParkingSegmentName": {
+      "Zh_tw": "永華路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99094,
+      "PositionLon": 120.15736
+    },
+    "Description": "光州路至安億路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1322",
+    "ParkingSegmentName": {
+      "Zh_tw": "大涼路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99516,
+      "PositionLon": 120.18989
+    },
+    "Description": "府前一街至星鑽路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2005",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠勇街65巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00156,
+      "PositionLon": 120.23716
+    },
+    "Description": "忠義街至華興街120巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0464",
+    "ParkingSegmentName": {
+      "Zh_tw": "東豐路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00241,
+      "PositionLon": 120.22628
+    },
+    "Description": "林森路至桌球館",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0435",
+    "ParkingSegmentName": {
+      "Zh_tw": "長榮路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00743,
+      "PositionLon": 120.2209
+    },
+    "Description": "東豐路至開元路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1151",
+    "ParkingSegmentName": {
+      "Zh_tw": "文賢路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01109,
+      "PositionLon": 120.19389
+    },
+    "Description": "和緯路至大興街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0281",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99087,
+      "PositionLon": 120.21778
+    },
+    "Description": "東門路至大學路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0321",
+    "ParkingSegmentName": {
+      "Zh_tw": "金華路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97109,
+      "PositionLon": 120.1905
+    },
+    "Description": "中華南路至新興路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0845",
+    "ParkingSegmentName": {
+      "Zh_tw": "東門路二段158巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98431,
+      "PositionLon": 120.22042
+    },
+    "Description": "東門路至光華街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0045",
+    "ParkingSegmentName": {
+      "Zh_tw": "北門路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01548,
+      "PositionLon": 120.21752
+    },
+    "Description": "實踐街至實踐街15巷36弄",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0134",
+    "ParkingSegmentName": {
+      "Zh_tw": "永華路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99169,
+      "PositionLon": 120.1602
+    },
+    "Description": "平豐路至光州路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "5003",
+    "ParkingSegmentName": {
+      "Zh_tw": "陽光二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.11813,
+      "PositionLon": 120.30674
+    },
+    "Description": "蓮潭北一街至蓮潭北三街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0836",
+    "ParkingSegmentName": {
+      "Zh_tw": "文善街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97384,
+      "PositionLon": 120.24154
+    },
+    "Description": "文善街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1411",
+    "ParkingSegmentName": {
+      "Zh_tw": "文華路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.93749,
+      "PositionLon": 120.22444
+    },
+    "Description": "二仁路二段至德成路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1391",
+    "ParkingSegmentName": {
+      "Zh_tw": "開南街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00676,
+      "PositionLon": 120.22404
+    },
+    "Description": "開元街至林森路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0853",
+    "ParkingSegmentName": {
+      "Zh_tw": "慶平路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99729,
+      "PositionLon": 120.17207
+    },
+    "Description": "華平路至國平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0092",
+    "ParkingSegmentName": {
+      "Zh_tw": "大埔街89巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98643,
+      "PositionLon": 120.20818
+    },
+    "Description": "大埔街至樹林街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0087",
+    "ParkingSegmentName": {
+      "Zh_tw": "民生路-7"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99721,
+      "PositionLon": 120.19028
+    },
+    "Description": "金華路至臨安路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0681",
+    "ParkingSegmentName": {
+      "Zh_tw": "尊王路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99239,
+      "PositionLon": 120.19204
+    },
+    "Description": "西門路至環河街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0141",
+    "ParkingSegmentName": {
+      "Zh_tw": "衛民街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99345,
+      "PositionLon": 120.20749
+    },
+    "Description": "北門路至中山路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1156",
+    "ParkingSegmentName": {
+      "Zh_tw": "文賢一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01011,
+      "PositionLon": 120.19551
+    },
+    "Description": "文成路至和緯路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1409",
+    "ParkingSegmentName": {
+      "Zh_tw": "東橋二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01912,
+      "PositionLon": 120.238
+    },
+    "Description": "東橋一路至康橋大道",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "5001",
+    "ParkingSegmentName": {
+      "Zh_tw": "月眉園路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.10986,
+      "PositionLon": 120.30388
+    },
+    "Description": "蓮潭南街至龍目井路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0291",
+    "ParkingSegmentName": {
+      "Zh_tw": "大學路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9968,
+      "PositionLon": 120.21454
+    },
+    "Description": "前鋒路至勝利路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0555",
+    "ParkingSegmentName": {
+      "Zh_tw": "海安路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00358,
+      "PositionLon": 120.19988
+    },
+    "Description": "民族路至臨安路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0721",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇善路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98165,
+      "PositionLon": 120.22188
+    },
+    "Description": "林森路至中華東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1801",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇興路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.96859,
+      "PositionLon": 120.2221
+    },
+    "Description": "崇明路至巴克禮路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0012",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99441,
+      "PositionLon": 120.20808
+    },
+    "Description": "民權路至民族路",
+    "FareDescription": "第一小時20元,後續每小時30元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0186",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠義路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00147,
+      "PositionLon": 120.20602
+    },
+    "Description": "成功路至公園南路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0847",
+    "ParkingSegmentName": {
+      "Zh_tw": "自由路二段175巷51弄"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97382,
+      "PositionLon": 120.23594
+    },
+    "Description": "自由路二段175巷51弄162號-自由路二段175巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1082",
+    "ParkingSegmentName": {
+      "Zh_tw": "和緯路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01128,
+      "PositionLon": 120.20895
+    },
+    "Description": "公園路至西門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0172",
+    "ParkingSegmentName": {
+      "Zh_tw": "五妃街-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98258,
+      "PositionLon": 120.20593
+    },
+    "Description": "慶中街至大同路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0014",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9964,
+      "PositionLon": 120.21084
+    },
+    "Description": "民族路至火車站圓環西側",
+    "FareDescription": "第一小時20元,後續每小時30元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0926",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇德路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.96599,
+      "PositionLon": 120.22758
+    },
+    "Description": "崇德二十二街至生產路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0882",
+    "ParkingSegmentName": {
+      "Zh_tw": "郡平路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98945,
+      "PositionLon": 120.16538
+    },
+    "Description": "育平路-平豐路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0557",
+    "ParkingSegmentName": {
+      "Zh_tw": "海安路-7"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01998,
+      "PositionLon": 120.1993
+    },
+    "Description": "文成一路至中華北路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1426",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華二路340巷15弄"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00913,
+      "PositionLon": 120.23032
+    },
+    "Description": "中華二路340巷至中華二路348巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1405",
+    "ParkingSegmentName": {
+      "Zh_tw": "東橋五路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02121,
+      "PositionLon": 120.23571
+    },
+    "Description": "東橋一路至東橋二街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0925",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇德路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.96796,
+      "PositionLon": 120.22757
+    },
+    "Description": "崇德十七街至崇德二十二街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1202",
+    "ParkingSegmentName": {
+      "Zh_tw": "新建路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97639,
+      "PositionLon": 120.18565
+    },
+    "Description": "新興路至中華西路一段3巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1001",
+    "ParkingSegmentName": {
+      "Zh_tw": "建平17街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99754,
+      "PositionLon": 120.18058
+    },
+    "Description": "建平路至慶平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0513",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華西路二段12巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98746,
+      "PositionLon": 120.18753
+    },
+    "Description": "中華西路至永華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0844",
+    "ParkingSegmentName": {
+      "Zh_tw": "東門路三段266巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97468,
+      "PositionLon": 120.23587
+    },
+    "Description": "東門路三段266巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1412",
+    "ParkingSegmentName": {
+      "Zh_tw": "東橋十二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02612,
+      "PositionLon": 120.2374
+    },
+    "Description": "康橋大道至東橋七路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "7005",
+    "ParkingSegmentName": {
+      "Zh_tw": "武當路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.92594,
+      "PositionLon": 120.28377
+    },
+    "Description": "武當路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0041",
+    "ParkingSegmentName": {
+      "Zh_tw": "北門路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99078,
+      "PositionLon": 120.21161
+    },
+    "Description": "東門圓環至青年路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0086",
+    "ParkingSegmentName": {
+      "Zh_tw": "民生路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99572,
+      "PositionLon": 120.19507
+    },
+    "Description": "海安路至金華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0307",
+    "ParkingSegmentName": {
+      "Zh_tw": "國民路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97339,
+      "PositionLon": 120.20577
+    },
+    "Description": "大成路至中華南路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0083",
+    "ParkingSegmentName": {
+      "Zh_tw": "民生路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99407,
+      "PositionLon": 120.2003
+    },
+    "Description": "永福路至西門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3151",
+    "ParkingSegmentName": {
+      "Zh_tw": "建業路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.29822,
+      "PositionLon": 120.3074
+    },
+    "Description": "延平路至新生路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "4103",
+    "ParkingSegmentName": {
+      "Zh_tw": "安北路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.16865,
+      "PositionLon": 120.17459
+    },
+    "Description": "延平路-公園路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1413",
+    "ParkingSegmentName": {
+      "Zh_tw": "東橋三路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02166,
+      "PositionLon": 120.23366
+    },
+    "Description": "東橋一路至東橋八街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0855",
+    "ParkingSegmentName": {
+      "Zh_tw": "慶平路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99771,
+      "PositionLon": 120.16555
+    },
+    "Description": "育平路至安億橋",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0472",
+    "ParkingSegmentName": {
+      "Zh_tw": "運河北岸C-68"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99765,
+      "PositionLon": 120.18729
+    },
+    "Description": "環河街至民生路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1451",
+    "ParkingSegmentName": {
+      "Zh_tw": "武聖路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00795,
+      "PositionLon": 120.18774
+    },
+    "Description": "中華北路一段78巷至和緯路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1192",
+    "ParkingSegmentName": {
+      "Zh_tw": "光州路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99061,
+      "PositionLon": 120.16002
+    },
+    "Description": "安億路至健康路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0206",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99934,
+      "PositionLon": 120.20098
+    },
+    "Description": "西門圓環至成功路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0744",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕強街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98567,
+      "PositionLon": 120.24104
+    },
+    "Description": "裕農三街至裕和二街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1361",
+    "ParkingSegmentName": {
+      "Zh_tw": "建平路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9867,
+      "PositionLon": 120.18209
+    },
+    "Description": "健康路至永華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1420",
+    "ParkingSegmentName": {
+      "Zh_tw": "復興路1巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99596,
+      "PositionLon": 120.25045
+    },
+    "Description": "復興路至復興路1巷41弄2號",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0072",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9917,
+      "PositionLon": 120.20804
+    },
+    "Description": "東門圓環至青年路北側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0073",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99338,
+      "PositionLon": 120.2069
+    },
+    "Description": "青年路至中山路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1424",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝學路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0052,
+      "PositionLon": 120.23109
+    },
+    "Description": "勝華街至中華二路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0333",
+    "ParkingSegmentName": {
+      "Zh_tw": "大同路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97376,
+      "PositionLon": 120.21446
+    },
+    "Description": "健康路至生產路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0902",
+    "ParkingSegmentName": {
+      "Zh_tw": "育平路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99761,
+      "PositionLon": 120.16759
+    },
+    "Description": "永華路至慶平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1132",
+    "ParkingSegmentName": {
+      "Zh_tw": "華平路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00362,
+      "PositionLon": 120.17562
+    },
+    "Description": "民權路至和緯路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1141",
+    "ParkingSegmentName": {
+      "Zh_tw": "民德路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00685,
+      "PositionLon": 120.20088
+    },
+    "Description": "西門路至海安路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1083",
+    "ParkingSegmentName": {
+      "Zh_tw": "和緯路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0125,
+      "PositionLon": 120.20434
+    },
+    "Description": "西門路至文賢路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3012",
+    "ParkingSegmentName": {
+      "Zh_tw": "民治路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30942,
+      "PositionLon": 120.30749
+    },
+    "Description": "健康路至復興路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0024",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99273,
+      "PositionLon": 120.19899
+    },
+    "Description": "永福路至西門路北側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0983",
+    "ParkingSegmentName": {
+      "Zh_tw": "國平北路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98347,
+      "PositionLon": 120.16639
+    },
+    "Description": "國平東路至國平南路(北側)",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0013",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99661,
+      "PositionLon": 120.21142
+    },
+    "Description": "民族路至火車站圓環東側",
+    "FareDescription": "第一小時20元,後續每小時30元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0395",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98143,
+      "PositionLon": 120.19423
+    },
+    "Description": "夏林路至金華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0752",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕文路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98235,
+      "PositionLon": 120.24334
+    },
+    "Description": "裕忠路至裕孝路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1702",
+    "ParkingSegmentName": {
+      "Zh_tw": "後甲二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99746,
+      "PositionLon": 120.23707
+    },
+    "Description": "平實路至後甲三路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1422",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路121巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00231,
+      "PositionLon": 120.23416
+    },
+    "Description": "中華路至中華路121巷28弄",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0622",
+    "ParkingSegmentName": {
+      "Zh_tw": "光華街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98514,
+      "PositionLon": 120.21756
+    },
+    "Description": "長榮路一段至府連路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0532",
+    "ParkingSegmentName": {
+      "Zh_tw": "夏林路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98502,
+      "PositionLon": 120.19507
+    },
+    "Description": "建南路至永華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0621",
+    "ParkingSegmentName": {
+      "Zh_tw": "府連東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98415,
+      "PositionLon": 120.21809
+    },
+    "Description": "長榮路至林森路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0851",
+    "ParkingSegmentName": {
+      "Zh_tw": "慶平路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99714,
+      "PositionLon": 120.17992
+    },
+    "Description": "建平路至文平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0981",
+    "ParkingSegmentName": {
+      "Zh_tw": "國平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99706,
+      "PositionLon": 120.17182
+    },
+    "Description": "健康路至慶平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "5007",
+    "ParkingSegmentName": {
+      "Zh_tw": "陽光南一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.11063,
+      "PositionLon": 120.30514
+    },
+    "Description": "西拉雅大道至蓮潭南街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1432",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0107,
+      "PositionLon": 120.23269
+    },
+    "Description": "小東路至中山南路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0204",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99384,
+      "PositionLon": 120.19892
+    },
+    "Description": "府前路至民生路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0221",
+    "ParkingSegmentName": {
+      "Zh_tw": "永福路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98489,
+      "PositionLon": 120.20014
+    },
+    "Description": "健康路至府前路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0531",
+    "ParkingSegmentName": {
+      "Zh_tw": "夏林路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97866,
+      "PositionLon": 120.19531
+    },
+    "Description": "大成路至建南路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0088",
+    "ParkingSegmentName": {
+      "Zh_tw": "民生路-8"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99753,
+      "PositionLon": 120.18844
+    },
+    "Description": "臨安路至中華西路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3031",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30598,
+      "PositionLon": 120.3162
+    },
+    "Description": "新營圓環至民治路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0161",
+    "ParkingSegmentName": {
+      "Zh_tw": "南寧街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98509,
+      "PositionLon": 120.19671
+    },
+    "Description": "慶中街至夏林路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1331",
+    "ParkingSegmentName": {
+      "Zh_tw": "大興街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01135,
+      "PositionLon": 120.19184
+    },
+    "Description": "文賢路至大興街96巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0233",
+    "ParkingSegmentName": {
+      "Zh_tw": "青年路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99159,
+      "PositionLon": 120.21111
+    },
+    "Description": "興華街至北門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0741",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇道路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97222,
+      "PositionLon": 120.22962
+    },
+    "Description": "崇明路至崇善路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "7012",
+    "ParkingSegmentName": {
+      "Zh_tw": "歸仁十二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.92167,
+      "PositionLon": 120.2833
+    },
+    "Description": "歸仁十二路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0212",
+    "ParkingSegmentName": {
+      "Zh_tw": "開山路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99185,
+      "PositionLon": 120.2057
+    },
+    "Description": "民生綠園至府前路東側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0605",
+    "ParkingSegmentName": {
+      "Zh_tw": "林森路二段192巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99075,
+      "PositionLon": 120.2249
+    },
+    "Description": "林森路至東寧路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0712",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康路一段133巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97781,
+      "PositionLon": 120.20787
+    },
+    "Description": "健康路一段133巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1604",
+    "ParkingSegmentName": {
+      "Zh_tw": "平實二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99669,
+      "PositionLon": 120.23928
+    },
+    "Description": "後甲二路至裕永路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1449",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝華街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00656,
+      "PositionLon": 120.23282
+    },
+    "Description": "中華路至勝學路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3131",
+    "ParkingSegmentName": {
+      "Zh_tw": "綠川北街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30814,
+      "PositionLon": 120.31629
+    },
+    "Description": "民治東路至中正路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1419",
+    "ParkingSegmentName": {
+      "Zh_tw": "東橋九路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02254,
+      "PositionLon": 120.23791
+    },
+    "Description": "東橋六街至東橋八街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3021",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.31934,
+      "PositionLon": 120.31225
+    },
+    "Description": "民治路-長榮路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0232",
+    "ParkingSegmentName": {
+      "Zh_tw": "青年路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99194,
+      "PositionLon": 120.20865
+    },
+    "Description": "民權路至興華街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1511",
+    "ParkingSegmentName": {
+      "Zh_tw": "生產路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.96497,
+      "PositionLon": 120.22912
+    },
+    "Description": "大同路至崇善路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1421",
+    "ParkingSegmentName": {
+      "Zh_tw": "正興街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9948,
+      "PositionLon": 120.19519
+    },
+    "Description": "康樂街至海安路225巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0842",
+    "ParkingSegmentName": {
+      "Zh_tw": "東門路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98582,
+      "PositionLon": 120.22125
+    },
+    "Description": "長榮路至林森路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0071",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99176,
+      "PositionLon": 120.2079
+    },
+    "Description": "東門圓環至青年路南側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0631",
+    "ParkingSegmentName": {
+      "Zh_tw": "建南路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98485,
+      "PositionLon": 120.19229
+    },
+    "Description": "夏林路至金華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3041",
+    "ParkingSegmentName": {
+      "Zh_tw": "復興路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30518,
+      "PositionLon": 120.29853
+    },
+    "Description": "新營交通台至金華路二段",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1101",
+    "ParkingSegmentName": {
+      "Zh_tw": "西和路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00183,
+      "PositionLon": 120.19112
+    },
+    "Description": "中華西路至文賢路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "7011",
+    "ParkingSegmentName": {
+      "Zh_tw": "歸仁十一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.92695,
+      "PositionLon": 120.29313
+    },
+    "Description": "高發二路-高發三路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0275",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01013,
+      "PositionLon": 120.21069
+    },
+    "Description": "和緯路至延平國中門口",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3102",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.3014,
+      "PositionLon": 120.29981
+    },
+    "Description": "新進路二段至太子路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0745",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕英街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98674,
+      "PositionLon": 120.24711
+    },
+    "Description": "裕平一街-裕孝路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0451",
+    "ParkingSegmentName": {
+      "Zh_tw": "小東路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00085,
+      "PositionLon": 120.21841
+    },
+    "Description": "前鋒路至勝利路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1323",
+    "ParkingSegmentName": {
+      "Zh_tw": "自強街34巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0001,
+      "PositionLon": 120.20271
+    },
+    "Description": "西門路三段至成功路238巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "5004",
+    "ParkingSegmentName": {
+      "Zh_tw": "陽光三路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.11648,
+      "PositionLon": 120.30963
+    },
+    "Description": "目加溜灣大道至龍目井路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0558",
+    "ParkingSegmentName": {
+      "Zh_tw": "海安路三段135巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00464,
+      "PositionLon": 120.19616
+    },
+    "Description": "海安路三段135巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0723",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇善三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97671,
+      "PositionLon": 120.23015
+    },
+    "Description": "崇善三街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0465",
+    "ParkingSegmentName": {
+      "Zh_tw": "大仁街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00029,
+      "PositionLon": 120.25692
+    },
+    "Description": "大灣路-崑山街5巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0872",
+    "ParkingSegmentName": {
+      "Zh_tw": "平通路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99356,
+      "PositionLon": 120.17099
+    },
+    "Description": "永華六街至健康三街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0454",
+    "ParkingSegmentName": {
+      "Zh_tw": "小東路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99904,
+      "PositionLon": 120.23023
+    },
+    "Description": "長榮路至中華東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1802",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇興路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.96814,
+      "PositionLon": 120.22019
+    },
+    "Description": "巴克禮路至崇聖路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0991",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99511,
+      "PositionLon": 120.16939
+    },
+    "Description": "健康路至慶平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0573",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇明路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9785,
+      "PositionLon": 120.21915
+    },
+    "Description": "林森路至崇學路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1428",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路58巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0017,
+      "PositionLon": 120.2354
+    },
+    "Description": "中華路至中華路134巷5弄",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0306",
+    "ParkingSegmentName": {
+      "Zh_tw": "南門路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97754,
+      "PositionLon": 120.20356
+    },
+    "Description": "興中街至大成路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0022",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9923,
+      "PositionLon": 120.20105
+    },
+    "Description": "忠義路至永福路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0424",
+    "ParkingSegmentName": {
+      "Zh_tw": "東寧路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98966,
+      "PositionLon": 120.2293
+    },
+    "Description": "東興路至後甲圓環",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0732",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇學路20巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97775,
+      "PositionLon": 120.22139
+    },
+    "Description": "崇學路至榮譽街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0043",
+    "ParkingSegmentName": {
+      "Zh_tw": "北門路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00339,
+      "PositionLon": 120.21342
+    },
+    "Description": "火車站至公園北路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0136",
+    "ParkingSegmentName": {
+      "Zh_tw": "東南榕大道"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98946,
+      "PositionLon": 120.18516
+    },
+    "Description": "永華路二段至南島路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0203",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98812,
+      "PositionLon": 120.19743
+    },
+    "Description": "永華路至府前路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0556",
+    "ParkingSegmentName": {
+      "Zh_tw": "海安路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01325,
+      "PositionLon": 120.20032
+    },
+    "Description": "臨安路至文成一路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0843",
+    "ParkingSegmentName": {
+      "Zh_tw": "東門路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98212,
+      "PositionLon": 120.22793
+    },
+    "Description": "林森路至中華東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0591",
+    "ParkingSegmentName": {
+      "Zh_tw": "體育路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98237,
+      "PositionLon": 120.20719
+    },
+    "Description": "健康路至五妃街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1803",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇興路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.96777,
+      "PositionLon": 120.21809
+    },
+    "Description": "崇聖路以西",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "6001",
+    "ParkingSegmentName": {
+      "Zh_tw": "大目降園區周邊"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.03419,
+      "PositionLon": 120.30844
+    },
+    "Description": "大目降園區周邊",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3101",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30461,
+      "PositionLon": 120.30615
+    },
+    "Description": "民生路至新進路二段",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0207",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路-7"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00329,
+      "PositionLon": 120.20394
+    },
+    "Description": "成功路至公園北路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0011",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99346,
+      "PositionLon": 120.20661
+    },
+    "Description": "民生綠園至民權路",
+    "FareDescription": "第一小時20元,後續每小時30元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0252",
+    "ParkingSegmentName": {
+      "Zh_tw": "康樂街-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99183,
+      "PositionLon": 120.19424
+    },
+    "Description": "中正路至大勇街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0032",
+    "ParkingSegmentName": {
+      "Zh_tw": "成功路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9988,
+      "PositionLon": 120.20411
+    },
+    "Description": "公園路至忠義路",
+    "FareDescription": "第一小時20元,後續每小時30元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0731",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇學路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98082,
+      "PositionLon": 120.22429
+    },
+    "Description": "崇明路至東門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0081",
+    "ParkingSegmentName": {
+      "Zh_tw": "民生路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99313,
+      "PositionLon": 120.20403
+    },
+    "Description": "民生綠園至忠義路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0434",
+    "ParkingSegmentName": {
+      "Zh_tw": "長榮路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00229,
+      "PositionLon": 120.2225
+    },
+    "Description": "大學路至東豐路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0121",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園北路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00526,
+      "PositionLon": 120.20676
+    },
+    "Description": "公園路至西門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1321",
+    "ParkingSegmentName": {
+      "Zh_tw": "金華新路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99342,
+      "PositionLon": 120.19268
+    },
+    "Description": "康樂街至環河街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0951",
+    "ParkingSegmentName": {
+      "Zh_tw": "水交社路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98117,
+      "PositionLon": 120.20061
+    },
+    "Description": "健康路至新興東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0327",
+    "ParkingSegmentName": {
+      "Zh_tw": "金華路-7"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00121,
+      "PositionLon": 120.19603
+    },
+    "Description": "民生路至成功路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2003",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠義街60巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00031,
+      "PositionLon": 120.23657
+    },
+    "Description": "忠義街至忠勇街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "4001",
+    "ParkingSegmentName": {
+      "Zh_tw": "海佃路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02752,
+      "PositionLon": 120.19101
+    },
+    "Description": "府安路至郡安路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0058",
+    "ParkingSegmentName": {
+      "Zh_tw": "府前路-8"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99245,
+      "PositionLon": 120.18804
+    },
+    "Description": "永華一街至中華西路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1606",
+    "ParkingSegmentName": {
+      "Zh_tw": "平實四街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99564,
+      "PositionLon": 120.23846
+    },
+    "Description": "後甲二路至裕永路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3082",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30285,
+      "PositionLon": 120.31441
+    },
+    "Description": "新營圓環至復興路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1454",
+    "ParkingSegmentName": {
+      "Zh_tw": "甲頂一街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01936,
+      "PositionLon": 120.22024
+    },
+    "Description": "甲頂路-美里街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1602",
+    "ParkingSegmentName": {
+      "Zh_tw": "平實六路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99463,
+      "PositionLon": 120.23726
+    },
+    "Description": "後甲二路至裕永路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0292",
+    "ParkingSegmentName": {
+      "Zh_tw": "大學路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.996,
+      "PositionLon": 120.22121
+    },
+    "Description": "勝利路至長榮路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0453",
+    "ParkingSegmentName": {
+      "Zh_tw": "小東路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00062,
+      "PositionLon": 120.22213
+    },
+    "Description": "成大側門口至長榮路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0274",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00053,
+      "PositionLon": 120.20843
+    },
+    "Description": "成功路至公園北路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0812",
+    "ParkingSegmentName": {
+      "Zh_tw": "凱旋路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99316,
+      "PositionLon": 120.22949
+    },
+    "Description": "中華東路至東興路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0462",
+    "ParkingSegmentName": {
+      "Zh_tw": "東豐路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00259,
+      "PositionLon": 120.22229
+    },
+    "Description": "勝利路至長榮路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0091",
+    "ParkingSegmentName": {
+      "Zh_tw": "大埔街-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98721,
+      "PositionLon": 120.20793
+    },
+    "Description": "開山路至建業街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0052",
+    "ParkingSegmentName": {
+      "Zh_tw": "府前路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.989,
+      "PositionLon": 120.20483
+    },
+    "Description": "開山路至南門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0602",
+    "ParkingSegmentName": {
+      "Zh_tw": "林森路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9868,
+      "PositionLon": 120.22301
+    },
+    "Description": "東門路至東寧路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "4002",
+    "ParkingSegmentName": {
+      "Zh_tw": "長和路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.06382,
+      "PositionLon": 120.22549
+    },
+    "Description": "慶和路-長和路一段941巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0592",
+    "ParkingSegmentName": {
+      "Zh_tw": "體育路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97773,
+      "PositionLon": 120.2072
+    },
+    "Description": "健康路至健康路一段133巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0283",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00304,
+      "PositionLon": 120.21869
+    },
+    "Description": "小東路－東豐路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1085",
+    "ParkingSegmentName": {
+      "Zh_tw": "和緯路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00521,
+      "PositionLon": 120.17652
+    },
+    "Description": "武聖路至華平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0463",
+    "ParkingSegmentName": {
+      "Zh_tw": "東豐路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00222,
+      "PositionLon": 120.22444
+    },
+    "Description": "長榮路至林森路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0551",
+    "ParkingSegmentName": {
+      "Zh_tw": "海安路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99079,
+      "PositionLon": 120.19559
+    },
+    "Description": "永華路至府前路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1041",
+    "ParkingSegmentName": {
+      "Zh_tw": "臨安路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00182,
+      "PositionLon": 120.19452
+    },
+    "Description": "民生路至民德路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "7009",
+    "ParkingSegmentName": {
+      "Zh_tw": "歸仁九路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.92825,
+      "PositionLon": 120.29245
+    },
+    "Description": "高發二路-高發三路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0661",
+    "ParkingSegmentName": {
+      "Zh_tw": "東榮街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9914,
+      "PositionLon": 120.21543
+    },
+    "Description": "青年路至東寧路西段",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0444",
+    "ParkingSegmentName": {
+      "Zh_tw": "前鋒路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00575,
+      "PositionLon": 120.21654
+    },
+    "Description": "東豐路至開元路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0458",
+    "ParkingSegmentName": {
+      "Zh_tw": "復國路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00058,
+      "PositionLon": 120.24641
+    },
+    "Description": "復興路87巷至復興路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3161",
+    "ParkingSegmentName": {
+      "Zh_tw": "隋唐街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30739,
+      "PositionLon": 120.30324
+    },
+    "Description": "民治路至金華路二段",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3051",
+    "ParkingSegmentName": {
+      "Zh_tw": "三民路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30725,
+      "PositionLon": 120.31585
+    },
+    "Description": "新營火車站至民權路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0832",
+    "ParkingSegmentName": {
+      "Zh_tw": "淨修街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97492,
+      "PositionLon": 120.23791
+    },
+    "Description": "淨修街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3171",
+    "ParkingSegmentName": {
+      "Zh_tw": "武昌街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30612,
+      "PositionLon": 120.31506
+    },
+    "Description": "中正路至三興街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1601",
+    "ParkingSegmentName": {
+      "Zh_tw": "平實五路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99469,
+      "PositionLon": 120.23461
+    },
+    "Description": "中華東路至後甲一路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0952",
+    "ParkingSegmentName": {
+      "Zh_tw": "水交社路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97766,
+      "PositionLon": 120.20036
+    },
+    "Description": "新興東路至大成路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0962",
+    "ParkingSegmentName": {
+      "Zh_tw": "大林路32巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97614,
+      "PositionLon": 120.21225
+    },
+    "Description": "體育園區內",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0065",
+    "ParkingSegmentName": {
+      "Zh_tw": "民族路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99638,
+      "PositionLon": 120.20394
+    },
+    "Description": "忠義路至永福路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1429",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路92巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00249,
+      "PositionLon": 120.2361
+    },
+    "Description": "中華路至中華路134巷5弄",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1701",
+    "ParkingSegmentName": {
+      "Zh_tw": "後甲一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9935,
+      "PositionLon": 120.23577
+    },
+    "Description": "平實路至小東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3121",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.3052,
+      "PositionLon": 120.31558
+    },
+    "Description": "中正路至信義街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1427",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00845,
+      "PositionLon": 120.2353
+    },
+    "Description": "勝學路至中山東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0133",
+    "ParkingSegmentName": {
+      "Zh_tw": "永華路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9918,
+      "PositionLon": 120.16606
+    },
+    "Description": "中華西路至平豐路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0035",
+    "ParkingSegmentName": {
+      "Zh_tw": "成功路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00319,
+      "PositionLon": 120.19398
+    },
+    "Description": "金華路至西和路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0438",
+    "ParkingSegmentName": {
+      "Zh_tw": "長榮路-8"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01281,
+      "PositionLon": 120.2167
+    },
+    "Description": "長榮地下道至公園路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0302",
+    "ParkingSegmentName": {
+      "Zh_tw": "南門路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98533,
+      "PositionLon": 120.20421
+    },
+    "Description": "府前路至南寧街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "5008",
+    "ParkingSegmentName": {
+      "Zh_tw": "目加溜灣大道"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.1191,
+      "PositionLon": 120.30826
+    },
+    "Description": "善新西路至台1縣",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0392",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98127,
+      "PositionLon": 120.20475
+    },
+    "Description": "法華街至南門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0061",
+    "ParkingSegmentName": {
+      "Zh_tw": "民族路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99466,
+      "PositionLon": 120.209
+    },
+    "Description": "育樂街至中山路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3112",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30811,
+      "PositionLon": 120.3129
+    },
+    "Description": "民權路96號至信義街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1407",
+    "ParkingSegmentName": {
+      "Zh_tw": "東橋七路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02156,
+      "PositionLon": 120.23693
+    },
+    "Description": "中山南路至東橋一路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1225",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02676,
+      "PositionLon": 120.25714
+    },
+    "Description": "中山南路-埔聖街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0821",
+    "ParkingSegmentName": {
+      "Zh_tw": "莊敬路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99778,
+      "PositionLon": 120.23326
+    },
+    "Description": "凱旋路至小東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1155",
+    "ParkingSegmentName": {
+      "Zh_tw": "文成路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01217,
+      "PositionLon": 120.19411
+    },
+    "Description": "文賢路至文成路750巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0044",
+    "ParkingSegmentName": {
+      "Zh_tw": "北門路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00565,
+      "PositionLon": 120.21428
+    },
+    "Description": "公園北路至實踐街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1213",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山南路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02027,
+      "PositionLon": 120.24333
+    },
+    "Description": "中華路至中山路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0026",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99316,
+      "PositionLon": 120.19672
+    },
+    "Description": "國華街至康樂街",
+    "FareDescription": "第一小時20元,後續每小時30元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0758",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕信路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98284,
+      "PositionLon": 120.24517
+    },
+    "Description": "裕信二街-裕文路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0222",
+    "ParkingSegmentName": {
+      "Zh_tw": "永福路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99308,
+      "PositionLon": 120.20111
+    },
+    "Description": "府前路至民生路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0772",
+    "ParkingSegmentName": {
+      "Zh_tw": "東興路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00145,
+      "PositionLon": 120.22839
+    },
+    "Description": "小東路至東豐路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0756",
+    "ParkingSegmentName": {
+      "Zh_tw": "富農街一段188巷26弄"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98146,
+      "PositionLon": 120.23554
+    },
+    "Description": "富農街一段188巷26弄",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1104",
+    "ParkingSegmentName": {
+      "Zh_tw": "武聖路69巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00307,
+      "PositionLon": 120.19022
+    },
+    "Description": "光賢街-武聖路69巷125號",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1081",
+    "ParkingSegmentName": {
+      "Zh_tw": "和緯路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01066,
+      "PositionLon": 120.21107
+    },
+    "Description": "北門路至公園路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1111",
+    "ParkingSegmentName": {
+      "Zh_tw": "安平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.999,
+      "PositionLon": 120.16841
+    },
+    "Description": "中華西路至安北路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0069",
+    "ParkingSegmentName": {
+      "Zh_tw": "民族路-9"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0001,
+      "PositionLon": 120.19252
+    },
+    "Description": "金華路至臨安路",
+    "FareDescription": "第一小時20元,後續每小時30元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0323",
+    "ParkingSegmentName": {
+      "Zh_tw": "金華路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98415,
+      "PositionLon": 120.19176
+    },
+    "Description": "健康路至建南路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1153",
+    "ParkingSegmentName": {
+      "Zh_tw": "文賢一路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00604,
+      "PositionLon": 120.19613
+    },
+    "Description": "和緯路至海安路三段135巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1011",
+    "ParkingSegmentName": {
+      "Zh_tw": "文平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99679,
+      "PositionLon": 120.17929
+    },
+    "Description": "健康路至建平十七街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0273",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99784,
+      "PositionLon": 120.20685
+    },
+    "Description": "民族路至成功路西側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0303",
+    "ParkingSegmentName": {
+      "Zh_tw": "南門路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98276,
+      "PositionLon": 120.20388
+    },
+    "Description": "南寧街至五妃街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1430",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路134巷5弄"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00208,
+      "PositionLon": 120.23639
+    },
+    "Description": "中華路58巷至中華路92巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1181",
+    "ParkingSegmentName": {
+      "Zh_tw": "富北街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99866,
+      "PositionLon": 120.21143
+    },
+    "Description": "火車站圓環至北忠街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0771",
+    "ParkingSegmentName": {
+      "Zh_tw": "東興路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99449,
+      "PositionLon": 120.22964
+    },
+    "Description": "東寧路至小東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2001",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠義街44巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99991,
+      "PositionLon": 120.23761
+    },
+    "Description": "小東路591巷至忠勇街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0182",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠義路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99119,
+      "PositionLon": 120.20267
+    },
+    "Description": "府前路至中正路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1157",
+    "ParkingSegmentName": {
+      "Zh_tw": "文成三路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0159,
+      "PositionLon": 120.20925
+    },
+    "Description": "西門路至育賢街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0701",
+    "ParkingSegmentName": {
+      "Zh_tw": "台南機場-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.94461,
+      "PositionLon": 120.21657
+    },
+    "Description": "空軍基地大門口至航空站",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0921",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇德路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97222,
+      "PositionLon": 120.22756
+    },
+    "Description": "林森路至崇德十七街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1214",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山南路119巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01334,
+      "PositionLon": 120.22943
+    },
+    "Description": "中山南路至中華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0651",
+    "ParkingSegmentName": {
+      "Zh_tw": "育樂街-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99145,
+      "PositionLon": 120.21448
+    },
+    "Description": "青年路至東寧路西段",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "4105",
+    "ParkingSegmentName": {
+      "Zh_tw": "延平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.17015,
+      "PositionLon": 120.17905
+    },
+    "Description": "佳北路-延平路375號",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0391",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98126,
+      "PositionLon": 120.21107
+    },
+    "Description": "大同路至法華街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1453",
+    "ParkingSegmentName": {
+      "Zh_tw": "甲頂路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01977,
+      "PositionLon": 120.21634
+    },
+    "Description": "中正南路-甲頂路175巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0085",
+    "ParkingSegmentName": {
+      "Zh_tw": "民生路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99514,
+      "PositionLon": 120.19722
+    },
+    "Description": "西門路至海安路北側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0361",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門圓環-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99716,
+      "PositionLon": 120.20015
+    },
+    "Description": "西門圓環東北角至東南角",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0941",
+    "ParkingSegmentName": {
+      "Zh_tw": "新興東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97959,
+      "PositionLon": 120.19816
+    },
+    "Description": "西門路至水交社路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1492",
+    "ParkingSegmentName": {
+      "Zh_tw": "文化一街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97814,
+      "PositionLon": 120.23172
+    },
+    "Description": "仁和路至文化六街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0724",
+    "ParkingSegmentName": {
+      "Zh_tw": "仁和路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97601,
+      "PositionLon": 120.23047
+    },
+    "Description": "仁和路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0881",
+    "ParkingSegmentName": {
+      "Zh_tw": "郡平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98854,
+      "PositionLon": 120.17277
+    },
+    "Description": "華平路至育平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0055",
+    "ParkingSegmentName": {
+      "Zh_tw": "府前路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9906,
+      "PositionLon": 120.19711
+    },
+    "Description": "西門路至海安路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0459",
+    "ParkingSegmentName": {
+      "Zh_tw": "復國路87巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00114,
+      "PositionLon": 120.24602
+    },
+    "Description": "復國路87巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0846",
+    "ParkingSegmentName": {
+      "Zh_tw": "東門路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97688,
+      "PositionLon": 120.23499
+    },
+    "Description": "東門路三段226巷-東門路三段242號",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0901",
+    "ParkingSegmentName": {
+      "Zh_tw": "育平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98832,
+      "PositionLon": 120.16661
+    },
+    "Description": "郡平路至永華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1417",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠孝路152巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00542,
+      "PositionLon": 120.24173
+    },
+    "Description": "忠孝路-忠孝路76巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0746",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕和五街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98559,
+      "PositionLon": 120.24645
+    },
+    "Description": "裕和五街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0726",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇善四街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97493,
+      "PositionLon": 120.23021
+    },
+    "Description": "崇善路至仁和路間",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0754",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕信五街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98095,
+      "PositionLon": 120.24663
+    },
+    "Description": "裕信五街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1311",
+    "ParkingSegmentName": {
+      "Zh_tw": "立賢路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00963,
+      "PositionLon": 120.20307
+    },
+    "Description": "西門路至育德路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1410",
+    "ParkingSegmentName": {
+      "Zh_tw": "東橋十街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02495,
+      "PositionLon": 120.23693
+    },
+    "Description": "東橋七路至康橋大道",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1042",
+    "ParkingSegmentName": {
+      "Zh_tw": "臨安路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0027,
+      "PositionLon": 120.19851
+    },
+    "Description": "臨安路2段90巷內",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0955",
+    "ParkingSegmentName": {
+      "Zh_tw": "水交社一街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97831,
+      "PositionLon": 120.2009
+    },
+    "Description": "水交社一街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0792",
+    "ParkingSegmentName": {
+      "Zh_tw": "東平路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99525,
+      "PositionLon": 120.23037
+    },
+    "Description": "中華東路至東興路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0471",
+    "ParkingSegmentName": {
+      "Zh_tw": "環河街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.996,
+      "PositionLon": 120.19269
+    },
+    "Description": "府前路至民生路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0051",
+    "ParkingSegmentName": {
+      "Zh_tw": "府前路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.989,
+      "PositionLon": 120.20816
+    },
+    "Description": "東門圓環至開山路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0059",
+    "ParkingSegmentName": {
+      "Zh_tw": "府前路-9"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99325,
+      "PositionLon": 120.18426
+    },
+    "Description": "中華西路至建平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1312",
+    "ParkingSegmentName": {
+      "Zh_tw": "育德二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01219,
+      "PositionLon": 120.20353
+    },
+    "Description": "立賢路-和緯路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "4005",
+    "ParkingSegmentName": {
+      "Zh_tw": "同安路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.04174,
+      "PositionLon": 120.19166
+    },
+    "Description": "同安路167巷-同安路237巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2004",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠勇街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00052,
+      "PositionLon": 120.23803
+    },
+    "Description": "華興街至忠義街60巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0437",
+    "ParkingSegmentName": {
+      "Zh_tw": "長榮路-7"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0103,
+      "PositionLon": 120.22053
+    },
+    "Description": "長勝路至長榮地下道",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1363",
+    "ParkingSegmentName": {
+      "Zh_tw": "建平十一街-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99439,
+      "PositionLon": 120.18409
+    },
+    "Description": "建平路至府前四街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0521",
+    "ParkingSegmentName": {
+      "Zh_tw": "北忠街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00039,
+      "PositionLon": 120.20618
+    },
+    "Description": "北門路至忠義路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0984",
+    "ParkingSegmentName": {
+      "Zh_tw": "國平北路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.983,
+      "PositionLon": 120.16725
+    },
+    "Description": "國平東路至國平南路(南側)",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0064",
+    "ParkingSegmentName": {
+      "Zh_tw": "民族路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99622,
+      "PositionLon": 120.20436
+    },
+    "Description": "公園路至忠義路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0209",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路-9"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01871,
+      "PositionLon": 120.2126
+    },
+    "Description": "和緯路至正覺街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3071",
+    "ParkingSegmentName": {
+      "Zh_tw": "開元路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30904,
+      "PositionLon": 120.32415
+    },
+    "Description": "新營火車站至東山路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0023",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99264,
+      "PositionLon": 120.19881
+    },
+    "Description": "永福路至西門路南側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "7088",
+    "ParkingSegmentName": {
+      "Zh_tw": "歸仁大道88巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.92753,
+      "PositionLon": 120.28448
+    },
+    "Description": "歸仁大道88巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0223",
+    "ParkingSegmentName": {
+      "Zh_tw": "永福路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.996,
+      "PositionLon": 120.20201
+    },
+    "Description": "民生路至民族路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1341",
+    "ParkingSegmentName": {
+      "Zh_tw": "北園街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01122,
+      "PositionLon": 120.22305
+    },
+    "Description": "北園街87巷至北園街99巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0137",
+    "ParkingSegmentName": {
+      "Zh_tw": "西南榕大道"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98953,
+      "PositionLon": 120.18424
+    },
+    "Description": "永華路二段至南島路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0231",
+    "ParkingSegmentName": {
+      "Zh_tw": "青年路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99214,
+      "PositionLon": 120.20732
+    },
+    "Description": "民生綠園至民權路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0326",
+    "ParkingSegmentName": {
+      "Zh_tw": "金華路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99393,
+      "PositionLon": 120.19346
+    },
+    "Description": "府前路至民生路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1425",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華二路340巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0092,
+      "PositionLon": 120.23106
+    },
+    "Description": "中華二路至中華二路340巷15弄",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0753",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕敬三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98171,
+      "PositionLon": 120.24673
+    },
+    "Description": "裕敬三街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1071",
+    "ParkingSegmentName": {
+      "Zh_tw": "和意路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9884,
+      "PositionLon": 120.19851
+    },
+    "Description": "永福路至西門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1051",
+    "ParkingSegmentName": {
+      "Zh_tw": "慶東街-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99102,
+      "PositionLon": 120.2165
+    },
+    "Description": "東門路至青年路東側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0042",
+    "ParkingSegmentName": {
+      "Zh_tw": "北門路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99405,
+      "PositionLon": 120.2117
+    },
+    "Description": "青年路至民族路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0911",
+    "ParkingSegmentName": {
+      "Zh_tw": "府前四街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99547,
+      "PositionLon": 120.18517
+    },
+    "Description": "府前路至建平十七街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3081",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30615,
+      "PositionLon": 120.32087
+    },
+    "Description": "新營火車站至新營圓環",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3052",
+    "ParkingSegmentName": {
+      "Zh_tw": "三民路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30449,
+      "PositionLon": 120.30797
+    },
+    "Description": "民權路至復興路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1481",
+    "ParkingSegmentName": {
+      "Zh_tw": "文化路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97708,
+      "PositionLon": 120.23235
+    },
+    "Description": "仁和路至東門路三段",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0432",
+    "ParkingSegmentName": {
+      "Zh_tw": "長榮路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9875,
+      "PositionLon": 120.21907
+    },
+    "Description": "東門路至東寧路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0284",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00624,
+      "PositionLon": 120.21861
+    },
+    "Description": "東豐路至開元路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0541",
+    "ParkingSegmentName": {
+      "Zh_tw": "廣慈街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99691,
+      "PositionLon": 120.20706
+    },
+    "Description": "成功路至民族路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0112",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園南路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00228,
+      "PositionLon": 120.20394
+    },
+    "Description": "公園路至臨安路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0423",
+    "ParkingSegmentName": {
+      "Zh_tw": "東寧路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99034,
+      "PositionLon": 120.22722
+    },
+    "Description": "林森路至東興路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1404",
+    "ParkingSegmentName": {
+      "Zh_tw": "東橋一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01944,
+      "PositionLon": 120.23301
+    },
+    "Description": "中山南路至東橋七路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0445",
+    "ParkingSegmentName": {
+      "Zh_tw": "文成一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.014,
+      "PositionLon": 120.20553
+    },
+    "Description": "育德路至育德一街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0251",
+    "ParkingSegmentName": {
+      "Zh_tw": "康樂街-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99544,
+      "PositionLon": 120.19524
+    },
+    "Description": "民生路至中正路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0025",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.993,
+      "PositionLon": 120.19756
+    },
+    "Description": "西門路至國華街",
+    "FareDescription": "第一小時20元,後續每小時30元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1433",
+    "ParkingSegmentName": {
+      "Zh_tw": "華興街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0007,
+      "PositionLon": 120.23534
+    },
+    "Description": "中華路至忠孝路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0576",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇明路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.96669,
+      "PositionLon": 120.22706
+    },
+    "Description": "中華東路至崇德路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0446",
+    "ParkingSegmentName": {
+      "Zh_tw": "文成二路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01503,
+      "PositionLon": 120.20548
+    },
+    "Description": "育德路至育德一街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0261",
+    "ParkingSegmentName": {
+      "Zh_tw": "赤崁街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99895,
+      "PositionLon": 120.2028
+    },
+    "Description": "民族路至成功路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0063",
+    "ParkingSegmentName": {
+      "Zh_tw": "民族路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99563,
+      "PositionLon": 120.20612
+    },
+    "Description": "中山路至公園路北側",
+    "FareDescription": "第一小時20元,後續每小時30元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1423",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝華街37巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00528,
+      "PositionLon": 120.23368
+    },
+    "Description": "勝華街至中華一路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0852",
+    "ParkingSegmentName": {
+      "Zh_tw": "慶平路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99693,
+      "PositionLon": 120.17686
+    },
+    "Description": "文平路至華平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0854",
+    "ParkingSegmentName": {
+      "Zh_tw": "慶平路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99787,
+      "PositionLon": 120.16781
+    },
+    "Description": "國平路至育平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2002",
+    "ParkingSegmentName": {
+      "Zh_tw": "小東路591巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00011,
+      "PositionLon": 120.23756
+    },
+    "Description": "華興街至忠義街44巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0305",
+    "ParkingSegmentName": {
+      "Zh_tw": "南門路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98012,
+      "PositionLon": 120.2036
+    },
+    "Description": "健康路至勞工中心",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0755",
+    "ParkingSegmentName": {
+      "Zh_tw": "富農街一段188巷10弄"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98146,
+      "PositionLon": 120.23516
+    },
+    "Description": "富農街一段188巷10弄",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0762",
+    "ParkingSegmentName": {
+      "Zh_tw": "東光路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99678,
+      "PositionLon": 120.23161
+    },
+    "Description": "東平路至小東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0871",
+    "ParkingSegmentName": {
+      "Zh_tw": "平通路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99288,
+      "PositionLon": 120.17705
+    },
+    "Description": "文平路至永華六街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0456",
+    "ParkingSegmentName": {
+      "Zh_tw": "小東路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99854,
+      "PositionLon": 120.23625
+    },
+    "Description": "中華東路至忠孝路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "5009",
+    "ParkingSegmentName": {
+      "Zh_tw": "善新西路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.12376,
+      "PositionLon": 120.30526
+    },
+    "Description": "目加溜灣大道以北",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0501",
+    "ParkingSegmentName": {
+      "Zh_tw": "慶中街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98357,
+      "PositionLon": 120.20554
+    },
+    "Description": "健康路至樹林街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0184",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠義路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99448,
+      "PositionLon": 120.20334
+    },
+    "Description": "民生路至民族路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1455",
+    "ParkingSegmentName": {
+      "Zh_tw": "美里街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01893,
+      "PositionLon": 120.22028
+    },
+    "Description": "甲頂一街-宇土路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0027",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-7"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99376,
+      "PositionLon": 120.19244
+    },
+    "Description": "康樂街至環河街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0781",
+    "ParkingSegmentName": {
+      "Zh_tw": "東安路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9982,
+      "PositionLon": 120.22726
+    },
+    "Description": "東寧路至東和路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1084",
+    "ParkingSegmentName": {
+      "Zh_tw": "和緯路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00821,
+      "PositionLon": 120.18924
+    },
+    "Description": "文賢路至武聖路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0324",
+    "ParkingSegmentName": {
+      "Zh_tw": "金華路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9875,
+      "PositionLon": 120.1919
+    },
+    "Description": "建南路至永華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1216",
+    "ParkingSegmentName": {
+      "Zh_tw": "中山南路262巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01393,
+      "PositionLon": 120.23441
+    },
+    "Description": "中山南路至五福街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1491",
+    "ParkingSegmentName": {
+      "Zh_tw": "文化二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97646,
+      "PositionLon": 120.23333
+    },
+    "Description": "仁和路至文化三街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0201",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97712,
+      "PositionLon": 120.19777
+    },
+    "Description": "大成路至健康路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1052",
+    "ParkingSegmentName": {
+      "Zh_tw": "慶東街-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99225,
+      "PositionLon": 120.21656
+    },
+    "Description": "青年路至東寧路西側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0841",
+    "ParkingSegmentName": {
+      "Zh_tw": "東門路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98665,
+      "PositionLon": 120.21859
+    },
+    "Description": "東門陸橋至長榮路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1162",
+    "ParkingSegmentName": {
+      "Zh_tw": "東和路57巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99726,
+      "PositionLon": 120.22932
+    },
+    "Description": "東和路57巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0702",
+    "ParkingSegmentName": {
+      "Zh_tw": "台南機場-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.95285,
+      "PositionLon": 120.21665
+    },
+    "Description": "大同路至空軍基地大門",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3191",
+    "ParkingSegmentName": {
+      "Zh_tw": "東學路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.31546,
+      "PositionLon": 120.32565
+    },
+    "Description": "新營區東學路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0335",
+    "ParkingSegmentName": {
+      "Zh_tw": "大同路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.96311,
+      "PositionLon": 120.2169
+    },
+    "Description": "生產路至保仁路間",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1496",
+    "ParkingSegmentName": {
+      "Zh_tw": "文化六街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9748,
+      "PositionLon": 120.23231
+    },
+    "Description": "文化一街至仁和路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1448",
+    "ParkingSegmentName": {
+      "Zh_tw": "小東路647巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00031,
+      "PositionLon": 120.23897
+    },
+    "Description": "中華里兒9公園南西北三側",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1415",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠孝一路160巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00016,
+      "PositionLon": 120.24299
+    },
+    "Description": "忠孝一路160巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0761",
+    "ParkingSegmentName": {
+      "Zh_tw": "東光路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9948,
+      "PositionLon": 120.23141
+    },
+    "Description": "東寧路至東平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0036",
+    "ParkingSegmentName": {
+      "Zh_tw": "成功路22巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99903,
+      "PositionLon": 120.20927
+    },
+    "Description": "成功路22巷(成功路至北忠街)",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3061",
+    "ParkingSegmentName": {
+      "Zh_tw": "新進路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.30411,
+      "PositionLon": 120.32071
+    },
+    "Description": "新營火車站至延平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0111",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園南路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00096,
+      "PositionLon": 120.20896
+    },
+    "Description": "北門路至公園路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0837",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕忠路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.975,
+      "PositionLon": 120.24123
+    },
+    "Description": "中山路至裕忠三街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0057",
+    "ParkingSegmentName": {
+      "Zh_tw": "府前路-7"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99194,
+      "PositionLon": 120.1903
+    },
+    "Description": "金華路至永華一街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1261",
+    "ParkingSegmentName": {
+      "Zh_tw": "富德街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98507,
+      "PositionLon": 120.22325
+    },
+    "Description": "德光街至東門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0101",
+    "ParkingSegmentName": {
+      "Zh_tw": "建業街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98781,
+      "PositionLon": 120.20494
+    },
+    "Description": "開山路至南門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0601",
+    "ParkingSegmentName": {
+      "Zh_tw": "林森路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98524,
+      "PositionLon": 120.22171
+    },
+    "Description": "崇明路至東門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1446",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路541巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01259,
+      "PositionLon": 120.2306
+    },
+    "Description": "中華路至六合路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0034",
+    "ParkingSegmentName": {
+      "Zh_tw": "成功路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00135,
+      "PositionLon": 120.19617
+    },
+    "Description": "西門路至金華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1362",
+    "ParkingSegmentName": {
+      "Zh_tw": "建平路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99605,
+      "PositionLon": 120.18415
+    },
+    "Description": "永華路至慶平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0056",
+    "ParkingSegmentName": {
+      "Zh_tw": "府前路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99131,
+      "PositionLon": 120.19357
+    },
+    "Description": "海安路至金華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1217",
+    "ParkingSegmentName": {
+      "Zh_tw": "開元路212巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00557,
+      "PositionLon": 120.22351
+    },
+    "Description": "林森路至長榮路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0582",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華東路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97463,
+      "PositionLon": 120.22339
+    },
+    "Description": "崇明路至大同路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0722",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇善路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.96835,
+      "PositionLon": 120.23137
+    },
+    "Description": "中華東路至生產路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0398",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康路-8"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98513,
+      "PositionLon": 120.16407
+    },
+    "Description": "建平路至光州路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1603",
+    "ParkingSegmentName": {
+      "Zh_tw": "平實一街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99679,
+      "PositionLon": 120.23499
+    },
+    "Description": "中華東路至後甲一路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0077",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路-7"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99601,
+      "PositionLon": 120.20011
+    },
+    "Description": "永福路至西門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1158",
+    "ParkingSegmentName": {
+      "Zh_tw": "育成路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01624,
+      "PositionLon": 120.20972
+    },
+    "Description": "西門路至育賢街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0205",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99673,
+      "PositionLon": 120.19974
+    },
+    "Description": "民生路至西門圓環",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1447",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路154巷18弄"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0031,
+      "PositionLon": 120.236
+    },
+    "Description": "中華路92巷至中華路154巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0603",
+    "ParkingSegmentName": {
+      "Zh_tw": "林森路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00025,
+      "PositionLon": 120.22463
+    },
+    "Description": "東寧路至小東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0328",
+    "ParkingSegmentName": {
+      "Zh_tw": "金華路-8"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00197,
+      "PositionLon": 120.19622
+    },
+    "Description": "成功路至臨安路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1211",
+    "ParkingSegmentName": {
+      "Zh_tw": "開元路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01074,
+      "PositionLon": 120.22538
+    },
+    "Description": "開元陸橋至林森路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0381",
+    "ParkingSegmentName": {
+      "Zh_tw": "小西門"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99063,
+      "PositionLon": 120.19759
+    },
+    "Description": "小西門圓環",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1406",
+    "ParkingSegmentName": {
+      "Zh_tw": "東橋六街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.02126,
+      "PositionLon": 120.23745
+    },
+    "Description": "東橋一路至東橋九路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0611",
+    "ParkingSegmentName": {
+      "Zh_tw": "府連路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98439,
+      "PositionLon": 120.21746
+    },
+    "Description": "健康路至大同路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2016",
+    "ParkingSegmentName": {
+      "Zh_tw": "小東路477巷28弄"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99945,
+      "PositionLon": 120.23623
+    },
+    "Description": "小東路477巷至忠義街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0185",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠義路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99815,
+      "PositionLon": 120.20486
+    },
+    "Description": "民族路至成功路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2015",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠義街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99876,
+      "PositionLon": 120.2364
+    },
+    "Description": "華興街至小東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0421",
+    "ParkingSegmentName": {
+      "Zh_tw": "東寧路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.992,
+      "PositionLon": 120.22124
+    },
+    "Description": "慶東街至長榮路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0954",
+    "ParkingSegmentName": {
+      "Zh_tw": "興中街63巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97731,
+      "PositionLon": 120.20179
+    },
+    "Description": "南門路至水交社一街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0074",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99399,
+      "PositionLon": 120.20626
+    },
+    "Description": "中山路至公園路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0075",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路-5"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99479,
+      "PositionLon": 120.20382
+    },
+    "Description": "公園路至忠義路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "7015",
+    "ParkingSegmentName": {
+      "Zh_tw": "歸仁十五路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.92354,
+      "PositionLon": 120.29473
+    },
+    "Description": "歸仁大道-高發三路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2008",
+    "ParkingSegmentName": {
+      "Zh_tw": "復華三街90巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01022,
+      "PositionLon": 120.24502
+    },
+    "Description": "復華五街至復華三街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0308",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華南路一段186巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97185,
+      "PositionLon": 120.20978
+    },
+    "Description": "國民路270巷-中華南路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0725",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇善二街82巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97746,
+      "PositionLon": 120.23003
+    },
+    "Description": "崇善二街82巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1461",
+    "ParkingSegmentName": {
+      "Zh_tw": "正南五街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.03636,
+      "PositionLon": 120.23744
+    },
+    "Description": "中正六街至新中街間",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1608",
+    "ParkingSegmentName": {
+      "Zh_tw": "平實八街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99371,
+      "PositionLon": 120.23871
+    },
+    "Description": "後甲二路至裕永路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "4102",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠孝路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.16561,
+      "PositionLon": 120.17533
+    },
+    "Description": "中山路-光復路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1351",
+    "ParkingSegmentName": {
+      "Zh_tw": "永華二街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98908,
+      "PositionLon": 120.18456
+    },
+    "Description": "建康三街至永華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0641",
+    "ParkingSegmentName": {
+      "Zh_tw": "萬昌街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99343,
+      "PositionLon": 120.21077
+    },
+    "Description": "民族路至衛民街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "4104",
+    "ParkingSegmentName": {
+      "Zh_tw": "安西路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.16465,
+      "PositionLon": 120.1712
+    },
+    "Description": "文化路-光華街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0581",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華東路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9932,
+      "PositionLon": 120.234
+    },
+    "Description": "小東路至後甲圓環",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0411",
+    "ParkingSegmentName": {
+      "Zh_tw": "中成路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99775,
+      "PositionLon": 120.20518
+    },
+    "Description": "民族路至成功路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0452",
+    "ParkingSegmentName": {
+      "Zh_tw": "小東路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00075,
+      "PositionLon": 120.22047
+    },
+    "Description": "勝利路至成大側門口",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1291",
+    "ParkingSegmentName": {
+      "Zh_tw": "崇仁街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98406,
+      "PositionLon": 120.22326
+    },
+    "Description": "林森路至德光街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0078",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路-8"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99791,
+      "PositionLon": 120.19402
+    },
+    "Description": "金華路至大新街22巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0835",
+    "ParkingSegmentName": {
+      "Zh_tw": "文心路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97421,
+      "PositionLon": 120.24143
+    },
+    "Description": "文心路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0062",
+    "ParkingSegmentName": {
+      "Zh_tw": "民族路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99556,
+      "PositionLon": 120.20596
+    },
+    "Description": "中山路至公園路南側",
+    "FareDescription": "第一小時20元,後續每小時30元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0213",
+    "ParkingSegmentName": {
+      "Zh_tw": "開山路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98836,
+      "PositionLon": 120.20808
+    },
+    "Description": "府前路至大同路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "7003",
+    "ParkingSegmentName": {
+      "Zh_tw": "綠能三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.92625,
+      "PositionLon": 120.29114
+    },
+    "Description": "歸仁九路-歸仁十一路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0833",
+    "ParkingSegmentName": {
+      "Zh_tw": "文忠路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97451,
+      "PositionLon": 120.23919
+    },
+    "Description": "文忠路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0447",
+    "ParkingSegmentName": {
+      "Zh_tw": "育德路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01487,
+      "PositionLon": 120.20661
+    },
+    "Description": "文成一路至文成二路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0181",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠義路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98241,
+      "PositionLon": 120.20176
+    },
+    "Description": "健康路至府前路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0271",
+    "ParkingSegmentName": {
+      "Zh_tw": "公園路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99547,
+      "PositionLon": 120.20576
+    },
+    "Description": "民生綠園至民族路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1142",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門路四段65巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00784,
+      "PositionLon": 120.20588
+    },
+    "Description": "西門路至育德路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0393",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98146,
+      "PositionLon": 120.20155
+    },
+    "Description": "南門路至西門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "3141",
+    "ParkingSegmentName": {
+      "Zh_tw": "綠川路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.31003,
+      "PositionLon": 120.32305
+    },
+    "Description": "民治東路至大同路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0942",
+    "ParkingSegmentName": {
+      "Zh_tw": "新興東路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97986,
+      "PositionLon": 120.2007
+    },
+    "Description": "水交社路至南門路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1191",
+    "ParkingSegmentName": {
+      "Zh_tw": "安億路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99323,
+      "PositionLon": 120.15753
+    },
+    "Description": "平豐路至光洲路(府平路)",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0331",
+    "ParkingSegmentName": {
+      "Zh_tw": "大同路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98575,
+      "PositionLon": 120.21119
+    },
+    "Description": "東門圓環至開山路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0811",
+    "ParkingSegmentName": {
+      "Zh_tw": "凱旋路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99359,
+      "PositionLon": 120.22573
+    },
+    "Description": "東興路至林森路二段",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0234",
+    "ParkingSegmentName": {
+      "Zh_tw": "青年路-4"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99139,
+      "PositionLon": 120.21474
+    },
+    "Description": "前鋒路至勝利路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0362",
+    "ParkingSegmentName": {
+      "Zh_tw": "西門圓環-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99794,
+      "PositionLon": 120.20006
+    },
+    "Description": "西門圓環西北角至西南角",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0396",
+    "ParkingSegmentName": {
+      "Zh_tw": "健康路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98208,
+      "PositionLon": 120.18701
+    },
+    "Description": "金華路至中華西路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0747",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕文一街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98664,
+      "PositionLon": 120.24632
+    },
+    "Description": "裕信三街-裕信二街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0282",
+    "ParkingSegmentName": {
+      "Zh_tw": "勝利路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00075,
+      "PositionLon": 120.2185
+    },
+    "Description": "大學路至小東路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "2014",
+    "ParkingSegmentName": {
+      "Zh_tw": "中華路10巷"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99984,
+      "PositionLon": 120.23608
+    },
+    "Description": "小東路477巷至忠義街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1414",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠孝一路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.00071,
+      "PositionLon": 120.24101
+    },
+    "Description": "忠孝路-忠孝ㄧ路66巷",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0861",
+    "ParkingSegmentName": {
+      "Zh_tw": "怡平路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99361,
+      "PositionLon": 120.1757
+    },
+    "Description": "建平路至華平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "4101",
+    "ParkingSegmentName": {
+      "Zh_tw": "忠孝東路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.16538,
+      "PositionLon": 120.17834
+    },
+    "Description": "進學路-延平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1365",
+    "ParkingSegmentName": {
+      "Zh_tw": "建平八街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99224,
+      "PositionLon": 120.16771
+    },
+    "Description": "育平路至國平路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1471",
+    "ParkingSegmentName": {
+      "Zh_tw": "大成路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97496,
+      "PositionLon": 120.19209
+    },
+    "Description": "新都路至金華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0433",
+    "ParkingSegmentName": {
+      "Zh_tw": "長榮路-3"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99582,
+      "PositionLon": 120.22184
+    },
+    "Description": "東寧路至大學路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0076",
+    "ParkingSegmentName": {
+      "Zh_tw": "民權路-6"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99531,
+      "PositionLon": 120.20194
+    },
+    "Description": "忠義路至永福路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0931",
+    "ParkingSegmentName": {
+      "Zh_tw": "新興路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97853,
+      "PositionLon": 120.19556
+    },
+    "Description": "西門路至夏林路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0151",
+    "ParkingSegmentName": {
+      "Zh_tw": "樹林街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.9863,
+      "PositionLon": 120.19849
+    },
+    "Description": "大同路至夏林路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1159",
+    "ParkingSegmentName": {
+      "Zh_tw": "文賢三街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.0151,
+      "PositionLon": 120.19811
+    },
+    "Description": "和緯路三段至文成三路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0439",
+    "ParkingSegmentName": {
+      "Zh_tw": "長勝路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01068,
+      "PositionLon": 120.21851
+    },
+    "Description": "長勝路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1121",
+    "ParkingSegmentName": {
+      "Zh_tw": "文南路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98473,
+      "PositionLon": 120.19001
+    },
+    "Description": "健康路至永華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0021",
+    "ParkingSegmentName": {
+      "Zh_tw": "中正路-1"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.99202,
+      "PositionLon": 120.20345
+    },
+    "Description": "民生綠園至忠義路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0932",
+    "ParkingSegmentName": {
+      "Zh_tw": "新興路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97625,
+      "PositionLon": 120.19228
+    },
+    "Description": "夏林路至金華路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "1152",
+    "ParkingSegmentName": {
+      "Zh_tw": "文賢路-2"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 23.01309,
+      "PositionLon": 120.19386
+    },
+    "Description": "文成路至大港街間",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0834",
+    "ParkingSegmentName": {
+      "Zh_tw": "文孝路"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.97322,
+      "PositionLon": 120.23808
+    },
+    "Description": "文孝路",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  },
+  {
+    "ParkingSegmentID": "0742",
+    "ParkingSegmentName": {
+      "Zh_tw": "裕智街"
+    },
+    "RoadSection": {},
+    "ParkingSegmentPosition": {
+      "PositionLat": 22.98625,
+      "PositionLon": 120.24098
+    },
+    "Description": "裕農三街至裕和二街",
+    "FareDescription": "每小時20元",
+    "HasChargingPoint": 0,
+    "City": "Tainan",
+    "CityCode": "TNN"
+  }
+]

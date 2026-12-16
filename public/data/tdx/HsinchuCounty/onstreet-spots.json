@@ -1,0 +1,1562 @@
+[
+  {
+    "ParkingSegmentID": "P03",
+    "ParkingSpotID": "HSQP03",
+    "Position": {
+      "PositionLat": 24.826499,
+      "PositionLon": 121.013663
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2W",
+    "ParkingSpotID": "HSQA2W",
+    "Position": {
+      "PositionLat": 24.813581,
+      "PositionLon": 121.036097
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1H",
+    "ParkingSpotID": "HSQA1H",
+    "Position": {
+      "PositionLat": 24.844111,
+      "PositionLon": 120.999944
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1J",
+    "ParkingSpotID": "HSQA1J",
+    "Position": {
+      "PositionLat": 24.819545,
+      "PositionLon": 121.014061
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "B04",
+    "ParkingSpotID": "HSQB04",
+    "Position": {
+      "PositionLat": 24.903783,
+      "PositionLon": 121.045469
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1S",
+    "ParkingSpotID": "HSQA1S",
+    "Position": {
+      "PositionLat": 24.832323,
+      "PositionLon": 121.00668
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3S",
+    "ParkingSpotID": "HSQA3S",
+    "Position": {
+      "PositionLat": 24.824011,
+      "PositionLon": 121.033029
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4B",
+    "ParkingSpotID": "HSQA4B",
+    "Position": {
+      "PositionLat": 24.815036,
+      "PositionLon": 121.016715
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H17",
+    "ParkingSpotID": "HSQH17",
+    "Position": {
+      "PositionLat": 24.741835,
+      "PositionLon": 121.089618
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0V",
+    "ParkingSpotID": "HSQA0V",
+    "Position": {
+      "PositionLat": 24.830674,
+      "PositionLon": 121.013738
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3B",
+    "ParkingSpotID": "HSQA3B",
+    "Position": {
+      "PositionLat": 24.810722,
+      "PositionLon": 121.029468
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1W",
+    "ParkingSpotID": "HSQA1W",
+    "Position": {
+      "PositionLat": 24.824083,
+      "PositionLon": 121.000561
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0J",
+    "ParkingSpotID": "HSQA0J",
+    "Position": {
+      "PositionLat": 24.8242,
+      "PositionLon": 121.013919
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2Z",
+    "ParkingSpotID": "HSQA2Z",
+    "Position": {
+      "PositionLat": 24.808594,
+      "PositionLon": 121.03436
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2U",
+    "ParkingSpotID": "HSQA2U",
+    "Position": {
+      "PositionLat": 24.810029,
+      "PositionLon": 121.036865
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0L",
+    "ParkingSpotID": "HSQA0L",
+    "Position": {
+      "PositionLat": 24.828977,
+      "PositionLon": 121.006554
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1E",
+    "ParkingSpotID": "HSQA1E",
+    "Position": {
+      "PositionLat": 24.826256,
+      "PositionLon": 121.017388
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "P04",
+    "ParkingSpotID": "HSQP04",
+    "Position": {
+      "PositionLat": 24.825777,
+      "PositionLon": 121.01452
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0X",
+    "ParkingSpotID": "HSQA0X",
+    "Position": {
+      "PositionLat": 24.821018,
+      "PositionLon": 121.025264
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0F",
+    "ParkingSpotID": "HSQA0F",
+    "Position": {
+      "PositionLat": 24.839844,
+      "PositionLon": 121.002749
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "P02",
+    "ParkingSpotID": "HSQP02",
+    "Position": {
+      "PositionLat": 24.827227,
+      "PositionLon": 121.012141
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4M",
+    "ParkingSpotID": "HSQA4M",
+    "Position": {
+      "PositionLat": 24.811637,
+      "PositionLon": 121.020058
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0Q",
+    "ParkingSpotID": "HSQA0Q",
+    "Position": {
+      "PositionLat": 24.821605,
+      "PositionLon": 121.026337
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1D",
+    "ParkingSpotID": "HSQA1D",
+    "Position": {
+      "PositionLat": 24.830982,
+      "PositionLon": 121.020665
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "B09",
+    "ParkingSpotID": "HSQB09",
+    "Position": {
+      "PositionLat": 24.902833,
+      "PositionLon": 121.044356
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H11",
+    "ParkingSpotID": "HSQH11",
+    "Position": {
+      "PositionLat": 24.733893,
+      "PositionLon": 121.095258
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1N",
+    "ParkingSpotID": "HSQA1N",
+    "Position": {
+      "PositionLat": 24.821086,
+      "PositionLon": 121.009844
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0T",
+    "ParkingSpotID": "HSQA0T",
+    "Position": {
+      "PositionLat": 24.825101,
+      "PositionLon": 121.027494
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3G",
+    "ParkingSpotID": "HSQA3G",
+    "Position": {
+      "PositionLat": 24.80531,
+      "PositionLon": 121.036758
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3W",
+    "ParkingSpotID": "HSQA3W",
+    "Position": {
+      "PositionLat": 24.823186,
+      "PositionLon": 121.035038
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0G",
+    "ParkingSpotID": "HSQA0G",
+    "Position": {
+      "PositionLat": 24.839162,
+      "PositionLon": 121.007893
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4U",
+    "ParkingSpotID": "HSQA4U",
+    "Position": {
+      "PositionLat": 24.818869,
+      "PositionLon": 121.026202
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0P",
+    "ParkingSpotID": "HSQA0P",
+    "Position": {
+      "PositionLat": 24.830625,
+      "PositionLon": 121.013632
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H04",
+    "ParkingSpotID": "HSQH04",
+    "Position": {
+      "PositionLat": 24.735779,
+      "PositionLon": 121.093715
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2I",
+    "ParkingSpotID": "HSQA2I",
+    "Position": {
+      "PositionLat": 24.812747,
+      "PositionLon": 121.023885
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1T",
+    "ParkingSpotID": "HSQA1T",
+    "Position": {
+      "PositionLat": 24.820343,
+      "PositionLon": 121.013709
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1I",
+    "ParkingSpotID": "HSQA1I",
+    "Position": {
+      "PositionLat": 24.825929,
+      "PositionLon": 121.003365
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4Q",
+    "ParkingSpotID": "HSQA4Q",
+    "Position": {
+      "PositionLat": 24.836247,
+      "PositionLon": 121.025118
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0M",
+    "ParkingSpotID": "HSQA0M",
+    "Position": {
+      "PositionLat": 24.823847,
+      "PositionLon": 121.012174
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2P",
+    "ParkingSpotID": "HSQA2P",
+    "Position": {
+      "PositionLat": 24.810665,
+      "PositionLon": 121.034023
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2L",
+    "ParkingSpotID": "HSQA2L",
+    "Position": {
+      "PositionLat": 24.808504,
+      "PositionLon": 121.029935
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H14",
+    "ParkingSpotID": "HSQH14",
+    "Position": {
+      "PositionLat": 24.736972,
+      "PositionLon": 121.092339
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2O",
+    "ParkingSpotID": "HSQA2O",
+    "Position": {
+      "PositionLat": 24.81132,
+      "PositionLon": 121.035802
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2N",
+    "ParkingSpotID": "HSQA2N",
+    "Position": {
+      "PositionLat": 24.801815,
+      "PositionLon": 121.042003
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3R",
+    "ParkingSpotID": "HSQA3R",
+    "Position": {
+      "PositionLat": 24.829715,
+      "PositionLon": 121.02757
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1M",
+    "ParkingSpotID": "HSQA1M",
+    "Position": {
+      "PositionLat": 24.822691,
+      "PositionLon": 121.007077
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2M",
+    "ParkingSpotID": "HSQA2M",
+    "Position": {
+      "PositionLat": 24.80359,
+      "PositionLon": 121.037215
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0A",
+    "ParkingSpotID": "HSQA0A",
+    "Position": {
+      "PositionLat": 24.840863,
+      "PositionLon": 120.998817
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "B01",
+    "ParkingSpotID": "HSQB01",
+    "Position": {
+      "PositionLat": 24.903775,
+      "PositionLon": 121.047594
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4G",
+    "ParkingSpotID": "HSQA4G",
+    "Position": {
+      "PositionLat": 24.810324,
+      "PositionLon": 121.031424
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2V",
+    "ParkingSpotID": "HSQA2V",
+    "Position": {
+      "PositionLat": 24.809385,
+      "PositionLon": 121.034634
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H28",
+    "ParkingSpotID": "HSQH28",
+    "Position": {
+      "PositionLat": 24.747601,
+      "PositionLon": 121.079968
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0O",
+    "ParkingSpotID": "HSQA0O",
+    "Position": {
+      "PositionLat": 24.829089,
+      "PositionLon": 121.012983
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4N",
+    "ParkingSpotID": "HSQA4N",
+    "Position": {
+      "PositionLat": 24.834987,
+      "PositionLon": 121.02589
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3V",
+    "ParkingSpotID": "HSQA3V",
+    "Position": {
+      "PositionLat": 24.82366,
+      "PositionLon": 121.034499
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H13",
+    "ParkingSpotID": "HSQH13",
+    "Position": {
+      "PositionLat": 24.729676,
+      "PositionLon": 121.089675
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0W",
+    "ParkingSpotID": "HSQA0W",
+    "Position": {
+      "PositionLat": 24.832925,
+      "PositionLon": 121.015373
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4K",
+    "ParkingSpotID": "HSQA4K",
+    "Position": {
+      "PositionLat": 24.817923,
+      "PositionLon": 121.023011
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0C",
+    "ParkingSpotID": "HSQA0C",
+    "Position": {
+      "PositionLat": 24.835631,
+      "PositionLon": 121.009231
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H08",
+    "ParkingSpotID": "HSQH08",
+    "Position": {
+      "PositionLat": 24.73214,
+      "PositionLon": 121.092905
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3T",
+    "ParkingSpotID": "HSQA3T",
+    "Position": {
+      "PositionLat": 24.819209,
+      "PositionLon": 121.029878
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0B",
+    "ParkingSpotID": "HSQA0B",
+    "Position": {
+      "PositionLat": 24.839572,
+      "PositionLon": 121.004015
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H06",
+    "ParkingSpotID": "HSQH06",
+    "Position": {
+      "PositionLat": 24.723238,
+      "PositionLon": 121.098739
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2R",
+    "ParkingSpotID": "HSQA2R",
+    "Position": {
+      "PositionLat": 24.810171,
+      "PositionLon": 121.038402
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0U",
+    "ParkingSpotID": "HSQA0U",
+    "Position": {
+      "PositionLat": 24.823949,
+      "PositionLon": 121.028681
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2J",
+    "ParkingSpotID": "HSQA2J",
+    "Position": {
+      "PositionLat": 24.812799,
+      "PositionLon": 121.034095
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1A",
+    "ParkingSpotID": "HSQA1A",
+    "Position": {
+      "PositionLat": 24.830411,
+      "PositionLon": 121.008105
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4I",
+    "ParkingSpotID": "HSQA4I",
+    "Position": {
+      "PositionLat": 24.83007,
+      "PositionLon": 121.025544
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4T",
+    "ParkingSpotID": "HSQA4T",
+    "Position": {
+      "PositionLat": 24.829989,
+      "PositionLon": 121.023768
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "B03",
+    "ParkingSpotID": "HSQB03",
+    "Position": {
+      "PositionLat": 24.901986,
+      "PositionLon": 121.047802
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "PD1",
+    "ParkingSpotID": "HSQPD1",
+    "Position": {
+      "PositionLat": 24.828052,
+      "PositionLon": 121.075877
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0S",
+    "ParkingSpotID": "HSQA0S",
+    "Position": {
+      "PositionLat": 24.825662,
+      "PositionLon": 121.026589
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H21",
+    "ParkingSpotID": "HSQH21",
+    "Position": {
+      "PositionLat": 24.738872,
+      "PositionLon": 121.087512
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H15",
+    "ParkingSpotID": "HSQH15",
+    "Position": {
+      "PositionLat": 24.7422,
+      "PositionLon": 121.086748
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3I",
+    "ParkingSpotID": "HSQA3I",
+    "Position": {
+      "PositionLat": 24.822411,
+      "PositionLon": 121.033795
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3Y",
+    "ParkingSpotID": "HSQA3Y",
+    "Position": {
+      "PositionLat": 24.830707,
+      "PositionLon": 121.021411
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0H",
+    "ParkingSpotID": "HSQA0H",
+    "Position": {
+      "PositionLat": 24.828504,
+      "PositionLon": 121.016857
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0K",
+    "ParkingSpotID": "HSQA0K",
+    "Position": {
+      "PositionLat": 24.828458,
+      "PositionLon": 121.010571
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H20",
+    "ParkingSpotID": "HSQH20",
+    "Position": {
+      "PositionLat": 24.733931,
+      "PositionLon": 121.098367
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "B06",
+    "ParkingSpotID": "HSQB06",
+    "Position": {
+      "PositionLat": 24.900364,
+      "PositionLon": 121.046228
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "B07",
+    "ParkingSpotID": "HSQB07",
+    "Position": {
+      "PositionLat": 24.902581,
+      "PositionLon": 121.04528
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3D",
+    "ParkingSpotID": "HSQA3D",
+    "Position": {
+      "PositionLat": 24.811668,
+      "PositionLon": 121.028011
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3E",
+    "ParkingSpotID": "HSQA3E",
+    "Position": {
+      "PositionLat": 24.80656,
+      "PositionLon": 121.031151
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3H",
+    "ParkingSpotID": "HSQA3H",
+    "Position": {
+      "PositionLat": 24.814359,
+      "PositionLon": 121.028673
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H02",
+    "ParkingSpotID": "HSQH02",
+    "Position": {
+      "PositionLat": 24.733251,
+      "PositionLon": 121.100279
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4C",
+    "ParkingSpotID": "HSQA4C",
+    "Position": {
+      "PositionLat": 24.818071,
+      "PositionLon": 121.017362
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3U",
+    "ParkingSpotID": "HSQA3U",
+    "Position": {
+      "PositionLat": 24.8252,
+      "PositionLon": 121.033869
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H09",
+    "ParkingSpotID": "HSQH09",
+    "Position": {
+      "PositionLat": 24.720643,
+      "PositionLon": 121.092496
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1B",
+    "ParkingSpotID": "HSQA1B",
+    "Position": {
+      "PositionLat": 24.831317,
+      "PositionLon": 121.004795
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H19",
+    "ParkingSpotID": "HSQH19",
+    "Position": {
+      "PositionLat": 24.732475,
+      "PositionLon": 121.091541
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "P17",
+    "ParkingSpotID": "HSQP17",
+    "Position": {
+      "PositionLat": 24.827351,
+      "PositionLon": 121.015144
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3O",
+    "ParkingSpotID": "HSQA3O",
+    "Position": {
+      "PositionLat": 24.826632,
+      "PositionLon": 121.02913
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2K",
+    "ParkingSpotID": "HSQA2K",
+    "Position": {
+      "PositionLat": 24.810302,
+      "PositionLon": 121.032912
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H27",
+    "ParkingSpotID": "HSQH27",
+    "Position": {
+      "PositionLat": 24.734527,
+      "PositionLon": 121.090712
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H22",
+    "ParkingSpotID": "HSQH22",
+    "Position": {
+      "PositionLat": 24.737833,
+      "PositionLon": 121.087623
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3A",
+    "ParkingSpotID": "HSQA3A",
+    "Position": {
+      "PositionLat": 24.802211,
+      "PositionLon": 121.042154
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3C",
+    "ParkingSpotID": "HSQA3C",
+    "Position": {
+      "PositionLat": 24.806447,
+      "PositionLon": 121.03148
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1K",
+    "ParkingSpotID": "HSQA1K",
+    "Position": {
+      "PositionLat": 24.827763,
+      "PositionLon": 121.025385
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1V",
+    "ParkingSpotID": "HSQA1V",
+    "Position": {
+      "PositionLat": 24.810263,
+      "PositionLon": 121.021151
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H10",
+    "ParkingSpotID": "HSQH10",
+    "Position": {
+      "PositionLat": 24.745661,
+      "PositionLon": 121.094099
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H12",
+    "ParkingSpotID": "HSQH12",
+    "Position": {
+      "PositionLat": 24.729559,
+      "PositionLon": 121.088707
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H18",
+    "ParkingSpotID": "HSQH18",
+    "Position": {
+      "PositionLat": 24.730743,
+      "PositionLon": 121.094002
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1U",
+    "ParkingSpotID": "HSQA1U",
+    "Position": {
+      "PositionLat": 24.83292,
+      "PositionLon": 121.00189
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1O",
+    "ParkingSpotID": "HSQA1O",
+    "Position": {
+      "PositionLat": 24.820351,
+      "PositionLon": 121.009342
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "B02",
+    "ParkingSpotID": "HSQB02",
+    "Position": {
+      "PositionLat": 24.901714,
+      "PositionLon": 121.048719
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3F",
+    "ParkingSpotID": "HSQA3F",
+    "Position": {
+      "PositionLat": 24.80468,
+      "PositionLon": 121.038717
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3Z",
+    "ParkingSpotID": "HSQA3Z",
+    "Position": {
+      "PositionLat": 24.802806,
+      "PositionLon": 121.039198
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1R",
+    "ParkingSpotID": "HSQA1R",
+    "Position": {
+      "PositionLat": 24.836157,
+      "PositionLon": 121.01941
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3X",
+    "ParkingSpotID": "HSQA3X",
+    "Position": {
+      "PositionLat": 24.829128,
+      "PositionLon": 121.027056
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "B10",
+    "ParkingSpotID": "HSQB10",
+    "Position": {
+      "PositionLat": 24.902979,
+      "PositionLon": 121.045507
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4F",
+    "ParkingSpotID": "HSQA4F",
+    "Position": {
+      "PositionLat": 24.825333,
+      "PositionLon": 121.006921
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0D",
+    "ParkingSpotID": "HSQA0D",
+    "Position": {
+      "PositionLat": 24.838304,
+      "PositionLon": 121.006343
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1C",
+    "ParkingSpotID": "HSQA1C",
+    "Position": {
+      "PositionLat": 24.827275,
+      "PositionLon": 121.003794
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "B05",
+    "ParkingSpotID": "HSQB05",
+    "Position": {
+      "PositionLat": 24.900963,
+      "PositionLon": 121.048261
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "P05",
+    "ParkingSpotID": "HSQP05",
+    "Position": {
+      "PositionLat": 24.827936,
+      "PositionLon": 121.011787
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0E",
+    "ParkingSpotID": "HSQA0E",
+    "Position": {
+      "PositionLat": 24.83315,
+      "PositionLon": 121.013402
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H16",
+    "ParkingSpotID": "HSQH16",
+    "Position": {
+      "PositionLat": 24.739828,
+      "PositionLon": 121.089162
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H05",
+    "ParkingSpotID": "HSQH05",
+    "Position": {
+      "PositionLat": 24.727828,
+      "PositionLon": 121.096026
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1G",
+    "ParkingSpotID": "HSQA1G",
+    "Position": {
+      "PositionLat": 24.82385,
+      "PositionLon": 121.027001
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0I",
+    "ParkingSpotID": "HSQA0I",
+    "Position": {
+      "PositionLat": 24.824226,
+      "PositionLon": 121.011412
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3J",
+    "ParkingSpotID": "HSQA3J",
+    "Position": {
+      "PositionLat": 24.822925,
+      "PositionLon": 121.03331
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H07",
+    "ParkingSpotID": "HSQH07",
+    "Position": {
+      "PositionLat": 24.723612,
+      "PositionLon": 121.095507
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3Q",
+    "ParkingSpotID": "HSQA3Q",
+    "Position": {
+      "PositionLat": 24.827486,
+      "PositionLon": 121.029875
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H26",
+    "ParkingSpotID": "HSQH26",
+    "Position": {
+      "PositionLat": 24.736708,
+      "PositionLon": 121.091841
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0R",
+    "ParkingSpotID": "HSQA0R",
+    "Position": {
+      "PositionLat": 24.822619,
+      "PositionLon": 121.026562
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3L",
+    "ParkingSpotID": "HSQA3L",
+    "Position": {
+      "PositionLat": 24.813813,
+      "PositionLon": 121.018738
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4A",
+    "ParkingSpotID": "HSQA4A",
+    "Position": {
+      "PositionLat": 24.819423,
+      "PositionLon": 121.016098
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4E",
+    "ParkingSpotID": "HSQA4E",
+    "Position": {
+      "PositionLat": 24.831007,
+      "PositionLon": 121.000971
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4J",
+    "ParkingSpotID": "HSQA4J",
+    "Position": {
+      "PositionLat": 24.837391,
+      "PositionLon": 121.019131
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4R",
+    "ParkingSpotID": "HSQA4R",
+    "Position": {
+      "PositionLat": 24.819491,
+      "PositionLon": 121.029156
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2Q",
+    "ParkingSpotID": "HSQA2Q",
+    "Position": {
+      "PositionLat": 24.809497,
+      "PositionLon": 121.036218
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "P01",
+    "ParkingSpotID": "HSQP01",
+    "Position": {
+      "PositionLat": 24.827331,
+      "PositionLon": 121.010967
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2S",
+    "ParkingSpotID": "HSQA2S",
+    "Position": {
+      "PositionLat": 24.807811,
+      "PositionLon": 121.041186
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0Z",
+    "ParkingSpotID": "HSQA0Z",
+    "Position": {
+      "PositionLat": 24.829048,
+      "PositionLon": 121.006744
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1Q",
+    "ParkingSpotID": "HSQA1Q",
+    "Position": {
+      "PositionLat": 24.808754,
+      "PositionLon": 121.032054
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H03",
+    "ParkingSpotID": "HSQH03",
+    "Position": {
+      "PositionLat": 24.736443,
+      "PositionLon": 121.091928
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4O",
+    "ParkingSpotID": "HSQA4O",
+    "Position": {
+      "PositionLat": 24.838813,
+      "PositionLon": 121.025356
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H30",
+    "ParkingSpotID": "HSQH30",
+    "Position": {
+      "PositionLat": 24.734904,
+      "PositionLon": 121.089842
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0Y",
+    "ParkingSpotID": "HSQA0Y",
+    "Position": {
+      "PositionLat": 24.831485,
+      "PositionLon": 121.010623
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4H",
+    "ParkingSpotID": "HSQA4H",
+    "Position": {
+      "PositionLat": 24.833918,
+      "PositionLon": 121.003142
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3M",
+    "ParkingSpotID": "HSQA3M",
+    "Position": {
+      "PositionLat": 24.818966,
+      "PositionLon": 121.024416
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2X",
+    "ParkingSpotID": "HSQA2X",
+    "Position": {
+      "PositionLat": 24.812753,
+      "PositionLon": 121.037985
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H01",
+    "ParkingSpotID": "HSQH01",
+    "Position": {
+      "PositionLat": 24.741579,
+      "PositionLon": 121.090596
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1P",
+    "ParkingSpotID": "HSQA1P",
+    "Position": {
+      "PositionLat": 24.820663,
+      "PositionLon": 121.009558
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3P",
+    "ParkingSpotID": "HSQA3P",
+    "Position": {
+      "PositionLat": 24.826411,
+      "PositionLon": 121.030848
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2Y",
+    "ParkingSpotID": "HSQA2Y",
+    "Position": {
+      "PositionLat": 24.811027,
+      "PositionLon": 121.035617
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4P",
+    "ParkingSpotID": "HSQA4P",
+    "Position": {
+      "PositionLat": 24.838039,
+      "PositionLon": 121.02476
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "B08",
+    "ParkingSpotID": "HSQB08",
+    "Position": {
+      "PositionLat": 24.902517,
+      "PositionLon": 121.044672
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1F",
+    "ParkingSpotID": "HSQA1F",
+    "Position": {
+      "PositionLat": 24.828704,
+      "PositionLon": 121.010038
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "H29",
+    "ParkingSpotID": "HSQH29",
+    "Position": {
+      "PositionLat": 24.746762,
+      "PositionLon": 121.079893
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "P16",
+    "ParkingSpotID": "HSQP16",
+    "Position": {
+      "PositionLat": 24.826509,
+      "PositionLon": 121.014806
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A0N",
+    "ParkingSpotID": "HSQA0N",
+    "Position": {
+      "PositionLat": 24.831686,
+      "PositionLon": 121.015316
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A1L",
+    "ParkingSpotID": "HSQA1L",
+    "Position": {
+      "PositionLat": 24.820048,
+      "PositionLon": 121.012714
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A4D",
+    "ParkingSpotID": "HSQA4D",
+    "Position": {
+      "PositionLat": 24.8131,
+      "PositionLon": 121.021781
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A3N",
+    "ParkingSpotID": "HSQA3N",
+    "Position": {
+      "PositionLat": 24.825708,
+      "PositionLon": 121.01014
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  },
+  {
+    "ParkingSegmentID": "A2T",
+    "ParkingSpotID": "HSQA2T",
+    "Position": {
+      "PositionLat": 24.807461,
+      "PositionLon": 121.04253
+    },
+    "SpaceType": 0,
+    "HasChargingPoint": 0
+  }
+]
