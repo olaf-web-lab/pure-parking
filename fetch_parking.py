@@ -208,25 +208,7 @@ MANIFEST_DATASET_KEYS = {
     "ev-stations.json": "evStations",
     "ev-operators.json": "evOperators",
     "ev-connectors.json": "evConnectors",
-    "ev-Operator.json": "evOperators",
-    "ev-Connector.json": "evConnectors",
 }
-
-COMMON_EV_DATASETS: dict[str, tuple[str, str, str]] = {
-    "EVCommonStations": ("Station", "Stations", "ev-stations.json"),
-    "EVCommonOperators": ("Operator", "Operators", "ev-Operator.json"),
-    "EVCommonConnectors": ("Connector", "Connectors", "ev-Connector.json"),
-}
-
-COMMON_EV_ROUTES = (
-    ("Freeway/ServiceArea", ()),
-    ("Tourism", ()),
-    ("Rail/Station", ("TRA", "TRTC", "TMRT")),
-    ("Ship/Port", ("TIPC",)),
-    ("Air/Airport", ("CAA", "TAC")),
-)
-
-ALL_DATASET_NAMES = (*DATASETS, *COMMON_EV_DATASETS)
 
 
 def _dpapi_transform(data: bytes, *, protect: bool) -> bytes:
@@ -505,24 +487,9 @@ def fetch_dataset(
 
     if city not in supported_cities:
         raise RuntimeError(f"{dataset_name} 未提供 {city} 縣市資料")
-    return fetch_endpoint(
-        access_token,
-        dataset_name,
-        f"{dataset_path}/{quote(city, safe='')}",
-        record_key,
-        city,
-    )
+    endpoint = f"{API_BASE_URL}/{dataset_path}/{quote(city, safe='')}"
+    scope = city
 
-
-def fetch_endpoint(
-    access_token: str,
-    dataset_name: str,
-    endpoint_path: str,
-    record_key: str,
-    scope: str,
-) -> list[dict]:
-    """逐頁取得一個已知 TDX API 端點的資料。"""
-    endpoint = f"{API_BASE_URL}/{endpoint_path}"
     records: list[dict] = []
     skip = 0
     previous_page: str | None = None
@@ -583,45 +550,6 @@ def fetch_endpoint(
     return records
 
 
-def _common_ev_endpoints(category: str) -> tuple[tuple[str, str], ...]:
-    """展開高速公路、觀光、軌道、港口及機場 EV API 路徑。"""
-    endpoints = []
-    for route, route_parameters in COMMON_EV_ROUTES:
-        if not route_parameters:
-            endpoints.append((route, f"EV/{category}/{route}"))
-            continue
-        for parameter_value in route_parameters:
-            scope = f"{route}/{parameter_value}"
-            endpoint_path = (
-                f"EV/{category}/{route}/{quote(parameter_value, safe='')}"
-            )
-            endpoints.append((scope, endpoint_path))
-    return tuple(endpoints)
-
-
-def fetch_common_ev_dataset(
-    access_token: str, dataset_name: str
-) -> list[dict]:
-    """合併指定跨域 EV 資料集的所有官方端點資料。"""
-    try:
-        category, record_key, _ = COMMON_EV_DATASETS[dataset_name]
-    except KeyError:
-        raise RuntimeError(f"不支援跨域資料集：{dataset_name}") from None
-
-    records: list[dict] = []
-    for scope, endpoint_path in _common_ev_endpoints(category):
-        records.extend(
-            fetch_endpoint(
-                access_token,
-                dataset_name,
-                endpoint_path,
-                record_key,
-                scope,
-            )
-        )
-    return records
-
-
 def write_json(output_path: Path, value: object) -> bool:
     """內容不同時以 UTF-8 原子更新 JSON 檔案，回傳是否有更新。"""
     serialized = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode(
@@ -678,42 +606,12 @@ def build_manifest(output_dir: Path) -> dict:
                 "downloadedAt": modified_at,
             }
 
-    common: dict[str, dict[str, str | int | list[str]]] = {}
-    for dataset_name, (category, _, filename) in COMMON_EV_DATASETS.items():
-        data_path = output_dir / "common" / filename
-        if not data_path.is_file():
-            continue
-
-        try:
-            records = json.loads(data_path.read_text(encoding="utf-8"))
-        except (OSError, UnicodeDecodeError, json.JSONDecodeError):
-            raise RuntimeError(f"資料檔無法讀取或不是有效 JSON：{data_path}") from None
-        if not isinstance(records, list) or not all(
-            isinstance(record, dict) for record in records
-        ):
-            raise RuntimeError(f"資料檔格式不是 JSON 物件陣列：{data_path}")
-
-        modified_at = datetime.fromtimestamp(
-            data_path.stat().st_mtime, tz=timezone.utc
-        ).isoformat(timespec="seconds").replace("+00:00", "Z")
-        dataset_key = MANIFEST_DATASET_KEYS[filename]
-        common[dataset_key] = {
-            "file": data_path.relative_to(output_dir).as_posix(),
-            "recordCount": len(records),
-            "downloadedAt": modified_at,
-            "sourceEndpoints": [
-                f"/v1/{endpoint_path}"
-                for _, endpoint_path in _common_ev_endpoints(category)
-            ],
-        }
-
     return {
         "schemaVersion": 1,
         "generatedAt": datetime.now(timezone.utc)
         .isoformat(timespec="seconds")
         .replace("+00:00", "Z"),
         "cities": cities,
-        "common": common,
     }
 
 
@@ -730,8 +628,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--datasets",
         nargs="+",
-        choices=ALL_DATASET_NAMES,
-        help="只抓取指定資料集；省略時抓取所有縣市及跨域停車、充電資料。",
+        choices=tuple(DATASETS),
+        help="只抓取指定資料集；省略時抓取全部停車及充電資料。",
     )
     parser.add_argument(
         "--output-dir",
@@ -757,17 +655,8 @@ def main() -> int:
         client_id, client_secret = get_credentials()
         access_token = get_access_token(client_id, client_secret)
         requested_cities = args.cities or CITIES
-        requested_datasets = args.datasets or ALL_DATASET_NAMES
+        requested_datasets = args.datasets or DATASETS.keys()
         for dataset_name in requested_datasets:
-            if dataset_name in COMMON_EV_DATASETS:
-                _, _, filename = COMMON_EV_DATASETS[dataset_name]
-                records = fetch_common_ev_dataset(access_token, dataset_name)
-                output_path = args.output_dir / "common" / filename
-                updated = write_json(output_path, records)
-                result = "已更新" if updated else "內容未變更"
-                print(f"{output_path}: {len(records)} 筆（{result}）")
-                continue
-
             _, supported_cities, _, filename = DATASETS[dataset_name]
             for city in requested_cities:
                 if city not in supported_cities:
