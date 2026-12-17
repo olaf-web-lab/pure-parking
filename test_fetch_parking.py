@@ -258,6 +258,55 @@ class DatasetTests(unittest.TestCase):
 
         self.assertEqual(records, [{"ConnectorID": "connector-1"}])
 
+    def test_common_ev_endpoints_expand_all_official_scopes(self):
+        endpoints = fetch_parking._common_ev_endpoints("Station")
+
+        self.assertEqual(
+            [endpoint for _, endpoint in endpoints],
+            [
+                "EV/Station/Freeway/ServiceArea",
+                "EV/Station/Tourism",
+                "EV/Station/Rail/Station/TRA",
+                "EV/Station/Rail/Station/TRTC",
+                "EV/Station/Rail/Station/TMRT",
+                "EV/Station/Ship/Port/TIPC",
+                "EV/Station/Air/Airport/CAA",
+                "EV/Station/Air/Airport/TAC",
+            ],
+        )
+
+    def test_common_ev_records_are_merged_from_wrapped_endpoint_responses(self):
+        requests = []
+        record_keys = {
+            "Station": "Stations",
+            "Operator": "Operators",
+            "Connector": "Connectors",
+        }
+
+        def fake_urlopen(request, timeout):
+            path = urlsplit(request.full_url).path
+            requests.append(path)
+            category = path.split("/EV/", 1)[1].split("/", 1)[0]
+            return CredentialTests.Response(
+                {record_keys[category]: [{"source": path}]}
+            )
+
+        with patch.object(fetch_parking, "urlopen", side_effect=fake_urlopen):
+            records = fetch_parking.fetch_common_ev_dataset(
+                "token", "EVCommonStations"
+            )
+
+        expected_endpoints = fetch_parking._common_ev_endpoints("Station")
+        self.assertEqual(len(records), 8)
+        self.assertEqual(
+            requests,
+            [
+                f"/api/basic/v1/{endpoint}"
+                for _, endpoint in expected_endpoints
+            ],
+        )
+        self.assertEqual([record["source"] for record in records], requests)
+
     def test_wrapped_records_are_extracted_and_paginated(self):
         requests = []
         pages = iter(
@@ -351,7 +400,9 @@ class DatasetTests(unittest.TestCase):
                 fetch_parking, "get_access_token", return_value="token"
             ), patch.object(
                 fetch_parking, "fetch_dataset", return_value=[]
-            ) as fetch_dataset:
+            ) as fetch_dataset, patch.object(
+                fetch_parking, "fetch_common_ev_dataset", return_value=[]
+            ) as fetch_common_ev_dataset:
                 self.assertEqual(fetch_parking.main(), 0)
 
             self.assertEqual(
@@ -371,6 +422,14 @@ class DatasetTests(unittest.TestCase):
                 ],
             )
             self.assertEqual(
+                fetch_common_ev_dataset.call_args_list,
+                [
+                    call("token", "EVCommonStations"),
+                    call("token", "EVCommonOperators"),
+                    call("token", "EVCommonConnectors"),
+                ],
+            )
+            self.assertEqual(
                 sorted(
                     path.relative_to(temporary_directory).as_posix()
                     for path in Path(temporary_directory).rglob("*.json")
@@ -387,6 +446,9 @@ class DatasetTests(unittest.TestCase):
                     "Taipei/offstreet-carparks.json",
                     "Taipei/onstreet-segments.json",
                     "Taipei/onstreet-spots.json",
+                    "common/ev-Connector.json",
+                    "common/ev-Operator.json",
+                    "common/ev-stations.json",
                     "manifest.json",
                 ],
             )
@@ -403,6 +465,10 @@ class DatasetTests(unittest.TestCase):
             self.assertEqual(
                 manifest["cities"]["Taipei"]["evConnectors"]["file"],
                 "Taipei/ev-connectors.json",
+            )
+            self.assertEqual(
+                manifest["common"]["evOperators"]["file"],
+                "common/ev-Operator.json",
             )
 
     def test_selected_dataset_downloads_only_requested_dataset(self):
@@ -432,6 +498,42 @@ class DatasetTests(unittest.TestCase):
                 (Path(temporary_directory) / "Taipei" / "ev-stations.json").is_file()
             )
 
+    def test_selected_common_dataset_writes_to_common_directory(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            with patch(
+                "sys.argv",
+                [
+                    "fetch_parking.py",
+                    "--cities",
+                    "Taipei",
+                    "--datasets",
+                    "EVCommonStations",
+                    "--output-dir",
+                    temporary_directory,
+                ],
+            ), patch.object(
+                fetch_parking, "get_credentials", return_value=("id", "secret")
+            ), patch.object(
+                fetch_parking, "get_access_token", return_value="token"
+            ), patch.object(
+                fetch_parking, "fetch_common_ev_dataset", return_value=[]
+            ) as fetch_common_ev_dataset, patch.object(
+                fetch_parking, "fetch_dataset"
+            ) as fetch_dataset:
+                self.assertEqual(fetch_parking.main(), 0)
+
+            fetch_common_ev_dataset.assert_called_once_with(
+                "token", "EVCommonStations"
+            )
+            fetch_dataset.assert_not_called()
+            self.assertTrue(
+                (
+                    Path(temporary_directory)
+                    / "common"
+                    / "ev-stations.json"
+                ).is_file()
+            )
+
     def test_manifest_records_paths_counts_and_file_timestamps(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             output_dir = Path(temporary_directory)
@@ -441,6 +543,12 @@ class DatasetTests(unittest.TestCase):
                 [{"ParkingSpotID": "one"}, {"ParkingSpotID": "two"}],
             )
             os.utime(data_path, (1765900000, 1765900000))
+            common_path = output_dir / "common" / "ev-Operator.json"
+            fetch_parking.write_json(
+                common_path,
+                [{"OperatorID": "operator-one"}],
+            )
+            os.utime(common_path, (1765900000, 1765900000))
 
             manifest = fetch_parking.build_manifest(output_dir)
 
@@ -452,6 +560,24 @@ class DatasetTests(unittest.TestCase):
                 "file": "Taipei/onstreet-spots.json",
                 "recordCount": 2,
                 "downloadedAt": "2025-12-16T15:46:40Z",
+            },
+        )
+        self.assertEqual(
+            manifest["common"]["evOperators"],
+            {
+                "file": "common/ev-Operator.json",
+                "recordCount": 1,
+                "downloadedAt": "2025-12-16T15:46:40Z",
+                "sourceEndpoints": [
+                    "/v1/EV/Operator/Freeway/ServiceArea",
+                    "/v1/EV/Operator/Tourism",
+                    "/v1/EV/Operator/Rail/Station/TRA",
+                    "/v1/EV/Operator/Rail/Station/TRTC",
+                    "/v1/EV/Operator/Rail/Station/TMRT",
+                    "/v1/EV/Operator/Ship/Port/TIPC",
+                    "/v1/EV/Operator/Air/Airport/CAA",
+                    "/v1/EV/Operator/Air/Airport/TAC",
+                ],
             },
         )
 

@@ -1,0 +1,5720 @@
+[
+  {
+    "StationID": "85051710-S516",
+    "StationName": {
+      "Zh_tw": "關廟服務區北站"
+    },
+    "Description": "○訂閱用戶享充電75折:平日離峰、假日全時段適用-○採時間電價計費-全天候開放-〇同規格滿,充電上限85%",
+    "OperatorID": "85051710",
+    "OperationType": 2,
+    "PositionLat": 22.928742,
+    "PositionLon": 120.353057,
+    "Spaces": 6,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 3
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "〇離峰費率：週一～週五21:00~隔日14:59、六日全時段，每度10元&nbsp;<div>〇尖峰費率：週一至週五15:00~20:59，每度12.5元&nbsp;</div><div>〇車廠優惠費率方案與上述優惠共享&nbsp;<br>「啟動前請確認車輛已到位並完成插槍。若因誤觸啟動導致非本人車輛充電，相關扣費恕不退還。」</div>",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道3號",
+        "ServiceArea": "關廟服務區北站"
+      }
+    },
+    "Telephone": "06-5551535"
+  },
+  {
+    "StationID": "85051710-S574",
+    "StationName": {
+      "Zh_tw": "關廟服務區南站"
+    },
+    "Description": "○訂閱用戶享充電75折:平日離峰、假日全時段適用-○採時間電價計費-全天候開放-〇同規格滿,充電上限85%",
+    "OperatorID": "85051710",
+    "OperationType": 2,
+    "PositionLat": 22.929591,
+    "PositionLon": 120.350028,
+    "Spaces": 6,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 3
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "〇離峰費率：週一～週五21:00~隔日14:59、六日全時段，每度10元&nbsp;<div>〇尖峰費率：週一至週五15:00~20:59，每度12.5元&nbsp;</div><div>〇車廠優惠費率方案與上述優惠共享&nbsp;<br>「啟動前請確認車輛已到位並完成插槍。若因誤觸啟動導致非本人車輛充電，相關扣費恕不退還。」</div>",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道3號",
+        "ServiceArea": "關廟服務區南站"
+      }
+    },
+    "Telephone": "06-5552573"
+  },
+  {
+    "StationID": "85051710-S575",
+    "StationName": {
+      "Zh_tw": "南投服務區"
+    },
+    "Description": "○本站訂閱用戶享充電優惠：平日離峰、假日全時段皆適用-○採時間電價計費-全天候開放-〇同規格滿,充電上限85%",
+    "OperatorID": "85051710",
+    "OperationType": 1,
+    "PositionLat": 23.899386,
+    "PositionLon": 120.710624,
+    "Spaces": 10,
+    "ChargingPoints": 5,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 5
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "〇離峰費率：週一～週五21:00~隔日14:59、六日全時段，每度10元&nbsp;<div>〇尖峰費率：週一至週五15:00~20:59，每度12.5元&nbsp;</div><div>〇車廠優惠費率方案與上述優惠共享&nbsp;<br>「啟動前請確認車輛已到位並完成插槍。若因誤觸啟動導致非本人車輛充電，相關扣費恕不退還。」</div>",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道3號",
+        "ServiceArea": "南投服務區"
+      }
+    },
+    "Telephone": "04-92205910"
+  },
+  {
+    "StationID": "85051710-S576",
+    "StationName": {
+      "Zh_tw": "東草屯休息站"
+    },
+    "Description": "○本站訂閱用戶享充電優惠：平日離峰、假日全時段皆適用-全天候開放-〇同規格滿,充電上限85%",
+    "OperatorID": "85051710",
+    "OperationType": 3,
+    "PositionLat": 24.005359,
+    "PositionLon": 120.731383,
+    "Spaces": 6,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 3
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "每小時30元",
+    "ChargingRate": "〇離峰費率：週一～週五21:00~隔日14:59、六日全時段，每度10元&nbsp;<div>〇尖峰費率：週一至週五15:00~20:59，每度12.5元&nbsp;</div><div>〇車廠優惠費率方案與上述優惠共享&nbsp;<br>「啟動前請確認車輛已到位並完成插槍。若因誤觸啟動導致非本人車輛充電，相關扣費恕不退還。」</div>",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道6號",
+        "ServiceArea": "東草屯休息站"
+      }
+    },
+    "Telephone": "06-6020889"
+  },
+  {
+    "StationID": "85051710-S577",
+    "StationName": {
+      "Zh_tw": "中壢服務區"
+    },
+    "Description": "○本站訂閱用戶享充電優惠：平日離峰、假日全時段皆適用-○採時間電價計費-全天候開放-〇同規格滿,充電上限85%",
+    "OperatorID": "85051710",
+    "OperationType": 2,
+    "PositionLat": 25.003756,
+    "PositionLon": 121.252377,
+    "Spaces": 10,
+    "ChargingPoints": 5,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 5
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "〇離峰費率：週一～週五21:00~隔日14:59、六日全時段，每度10元&nbsp;<div>〇尖峰費率：週一至週五15:00~20:59，每度12.5元&nbsp;</div><div>〇車廠優惠費率方案與上述優惠共享&nbsp;<br>「啟動前請確認車輛已到位並完成插槍。若因誤觸啟動導致非本人車輛充電，相關扣費恕不退還。」</div>",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "中壢服務區"
+      }
+    },
+    "Telephone": "03-4630781"
+  },
+  {
+    "StationID": "85051710-S578",
+    "StationName": {
+      "Zh_tw": "西湖服務區北站"
+    },
+    "Description": "○本站訂閱用戶享充電優惠：平日離峰、假日全時段皆適用-○採時間電價計費-全天候開放-〇同規格滿,充電上限85%",
+    "OperatorID": "85051710",
+    "OperationType": 2,
+    "PositionLat": 24.564812,
+    "PositionLon": 120.76106,
+    "Spaces": 8,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 4
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 4
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "〇離峰費率：週一～週五21:00~隔日14:59、六日全時段，每度10元&nbsp;<div>〇尖峰費率：週一至週五15:00~20:59，每度12.5元&nbsp;</div><div>〇車廠優惠費率方案與上述優惠共享&nbsp;<br>「啟動前請確認車輛已到位並完成插槍。若因誤觸啟動導致非本人車輛充電，相關扣費恕不退還。」</div>",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道3號",
+        "ServiceArea": "西湖服務區北站"
+      }
+    },
+    "Telephone": "03-7920585"
+  },
+  {
+    "StationID": "85051710-S579",
+    "StationName": {
+      "Zh_tw": "西湖服務區南站"
+    },
+    "Description": "○本站訂閱用戶享充電優惠：平日離峰、假日全時段皆適用-○採時間電價計費-全天候開放-〇同規格滿,充電上限85%",
+    "OperatorID": "85051710",
+    "OperationType": 2,
+    "PositionLat": 24.565528,
+    "PositionLon": 120.758833,
+    "Spaces": 8,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 4
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 4
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "〇離峰費率：週一～週五21:00~隔日14:59、六日全時段，每度10元&nbsp;<div>〇尖峰費率：週一至週五15:00~20:59，每度12.5元&nbsp;</div><div>〇車廠優惠費率方案與上述優惠共享&nbsp;<br>「啟動前請確認車輛已到位並完成插槍。若因誤觸啟動導致非本人車輛充電，相關扣費恕不退還。」</div>",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道3號",
+        "ServiceArea": "西湖服務區南站"
+      }
+    },
+    "Telephone": "03-7920585"
+  },
+  {
+    "StationID": "33029464-S0303",
+    "StationName": {
+      "Zh_tw": "湖口服務區南站"
+    },
+    "Description": "小型車停車區，近駕駛人休息室",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 24.85738,
+    "PositionLon": 121.00878,
+    "Spaces": 7,
+    "ChargingPoints": 7,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 4,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區9.8元/度電 優惠費率依各平台實際公告為主;TESLA超級充電座11元/度電；iParking 會員 9.8元/度電",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "湖口服務區南站"
+      },
+      "Address": {
+        "City": "新竹縣",
+        "Town": "湖口鄉",
+        "Road": "鳳山村國強街",
+        "Lane": "1巷",
+        "Alley": "",
+        "No": "8號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0304",
+    "StationName": {
+      "Zh_tw": "湖口服務區北站"
+    },
+    "Description": "小型車停車區，近盥洗室",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 24.86091,
+    "PositionLon": 121.01,
+    "Spaces": 7,
+    "ChargingPoints": 7,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 4,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區9.8元/度電 優惠費率依各平台實際公告為主;TESLA超級充電座11元/度電；iParking 會員 9.8元/度電",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "湖口服務區北站"
+      },
+      "Address": {
+        "City": "新竹縣",
+        "Town": "湖口鄉",
+        "Road": "鳳山村榮光路",
+        "Lane": "",
+        "Alley": "",
+        "No": "158號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0305",
+    "StationName": {
+      "Zh_tw": "清水服務區"
+    },
+    "Description": "小型車停車A區",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 24.28122,
+    "PositionLon": 120.60199,
+    "Spaces": 11,
+    "ChargingPoints": 11,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 4
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 4
+      },
+      {
+        "Type": 4,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區9.8元/度電 優惠費率依各平台實際公告為主;TESLA超級充電座11元/度電；iParking 會員 9.8元/度電",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道3號",
+        "ServiceArea": "清水服務區"
+      },
+      "Address": {
+        "City": "台中市",
+        "Town": "清水區",
+        "Road": "吳厝里七鄰吳厝二街",
+        "Lane": "",
+        "Alley": "",
+        "No": "87號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0306",
+    "StationName": {
+      "Zh_tw": "東山服務區"
+    },
+    "Description": "小型車停車區，近中油加油站",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 23.28652,
+    "PositionLon": 120.39633,
+    "Spaces": 7,
+    "ChargingPoints": 7,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 4,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區9.8元/度電 優惠費率依各平台實際公告為主;TESLA超級充電座11元/度電；iParking 會員 9.8元/度電",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道3號",
+        "ServiceArea": "東山服務區"
+      },
+      "Address": {
+        "City": "台南市",
+        "Town": "東山區",
+        "Road": "枋子林",
+        "Lane": "",
+        "Alley": "",
+        "No": "74之6號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0322",
+    "StationName": {
+      "Zh_tw": "關西服務區"
+    },
+    "Description": "小型車停車 I 區，現場備有一支CCS1轉TPC轉接頭；大貨車停車區 (供小型車充電)",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 24.80027,
+    "PositionLon": 121.19225,
+    "Spaces": 10,
+    "ChargingPoints": 10,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 5
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區10元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道3號",
+        "ServiceArea": "關西服務區"
+      },
+      "Address": {
+        "City": "新竹縣",
+        "Town": "關西鎮",
+        "Road": "東安里上三屯",
+        "Lane": "",
+        "Alley": "",
+        "No": "14號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0324",
+    "StationName": {
+      "Zh_tw": "泰安服務區 南向"
+    },
+    "Description": "大貨車停車H區 (供小型車充電)，現場備有一支CCS1轉TPC轉接頭",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 24.32973,
+    "PositionLon": 120.71107,
+    "Spaces": 10,
+    "ChargingPoints": 10,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 5
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區10元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "泰安服務區 南向"
+      },
+      "Address": {
+        "City": "台中市",
+        "Town": "后里區",
+        "Road": "安眉路",
+        "Lane": "",
+        "Alley": "",
+        "No": "113號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0325",
+    "StationName": {
+      "Zh_tw": "泰安服務區 北向"
+    },
+    "Description": "小型車停車區，近國道公路警察局，現場備有一支CCS1轉TPC轉接頭。駛入服務區第一個小叉路右轉即可進入充電站",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 24.32792,
+    "PositionLon": 120.7156,
+    "Spaces": 10,
+    "ChargingPoints": 10,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 5
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區10元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "泰安服務區 北向"
+      },
+      "Address": {
+        "City": "台中市",
+        "Town": "后里區",
+        "Road": "月眉里九甲七路",
+        "Lane": "",
+        "Alley": "",
+        "No": "400號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0326",
+    "StationName": {
+      "Zh_tw": "蘇澳服務區"
+    },
+    "Description": "小型車停車 I 區，現場備有一支CCS1轉TPC轉接頭",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 24.62156,
+    "PositionLon": 121.8171,
+    "Spaces": 4,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區10元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道5號",
+        "ServiceArea": "蘇澳服務區"
+      },
+      "Address": {
+        "City": "宜蘭縣",
+        "Town": "蘇澳鎮",
+        "Road": "新城里蘇新路",
+        "Lane": "",
+        "Alley": "",
+        "No": "81號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0327",
+    "StationName": {
+      "Zh_tw": "仁德服務區南向"
+    },
+    "Description": "小型車停車區，現場備有一支CCS1轉TPC轉接頭。駛入服務區第一個小叉路右轉即可進入充電站",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 22.90633,
+    "PositionLon": 120.26489,
+    "Spaces": 6,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 3
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區10元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "仁德服務區南向"
+      },
+      "Address": {
+        "City": "台南市",
+        "Town": "仁德區",
+        "Road": "中洲路",
+        "Lane": "1巷",
+        "Alley": "",
+        "No": "220號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0328",
+    "StationName": {
+      "Zh_tw": "仁德服務區北向"
+    },
+    "Description": "小型車停車區，現場備有一支CCS1轉TPC轉接頭，近星巴克咖啡",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 22.90612,
+    "PositionLon": 120.26638,
+    "Spaces": 4,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區10元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "仁德服務區北向"
+      },
+      "Address": {
+        "City": "台南市",
+        "Town": "仁德區",
+        "Road": "中洲路",
+        "Lane": "1巷",
+        "Alley": "",
+        "No": "200號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0329",
+    "StationName": {
+      "Zh_tw": "石碇服務區(國5)"
+    },
+    "Description": "小型車停車 A 區，靠近服務區出口。現場備有一支CCS1轉TPC轉接頭",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 25.00872,
+    "PositionLon": 121.64493,
+    "Spaces": 6,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 3
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區9.2元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道5號",
+        "ServiceArea": "石碇服務區(國5)"
+      },
+      "Address": {
+        "City": "新北市",
+        "Town": "石碇區",
+        "Road": "豐林里文山路一段",
+        "Lane": "",
+        "Alley": "",
+        "No": "6號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0330",
+    "StationName": {
+      "Zh_tw": "古坑服務區(國3)"
+    },
+    "Description": "小型車停車 H 區，現場備有一支CCS1轉TPC轉接頭",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 23.60937,
+    "PositionLon": 120.54606,
+    "Spaces": 4,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區9.2元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道3號",
+        "ServiceArea": "古坑服務區(國3)"
+      },
+      "Address": {
+        "City": "雲林縣",
+        "Town": "古坑鄉",
+        "Road": "崁腳村五鄰新興",
+        "Lane": "",
+        "Alley": "",
+        "No": "100號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0331",
+    "StationName": {
+      "Zh_tw": "西螺服務區 北向(國1)"
+    },
+    "Description": "小型車停車 C 區，現場備有一支CCS1轉TPC轉接頭",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 23.78955,
+    "PositionLon": 120.47914,
+    "Spaces": 8,
+    "ChargingPoints": 8,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 4
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 4
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區9.2元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "西螺服務區 北向(國1)"
+      },
+      "Address": {
+        "City": "雲林縣",
+        "Town": "西螺鎮",
+        "Road": "振興里",
+        "Lane": "",
+        "Alley": "",
+        "No": "2號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0332",
+    "StationName": {
+      "Zh_tw": "西螺服務區 南向(國1)"
+    },
+    "Description": "小型車停車 C 區，現場備有一支CCS1轉TPC轉接頭",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 23.78851,
+    "PositionLon": 120.47802,
+    "Spaces": 6,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 3
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區9.2元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "西螺服務區 南向(國1)"
+      },
+      "Address": {
+        "City": "雲林縣",
+        "Town": "西螺鎮",
+        "Road": "振興里",
+        "Lane": "",
+        "Alley": "",
+        "No": "1號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0333",
+    "StationName": {
+      "Zh_tw": "新營服務區 北向(國1)"
+    },
+    "Description": "大型車停車 E 區，大小型車都可以停車充電",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 23.33898,
+    "PositionLon": 120.31324,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區9.2元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "新營服務區 北向(國1)"
+      },
+      "Address": {
+        "City": "台南市",
+        "Town": "後壁區",
+        "Road": "竹新里新厝",
+        "Lane": "",
+        "Alley": "",
+        "No": "72號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "33029464-S0334",
+    "StationName": {
+      "Zh_tw": "新營服務區 南向(國1)"
+    },
+    "Description": "大型車停車 E 區，大小型車都可以停車充電",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 23.34076,
+    "PositionLon": 120.31127,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "iCharging公告費率12元/度電 高速公路服務區9.2元/度電 優惠費率依各平台實際公告為主",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道1號",
+        "ServiceArea": "新營服務區 南向(國1)"
+      },
+      "Address": {
+        "City": "台南市",
+        "Town": "後壁區",
+        "Road": "竹新里新厝",
+        "Lane": "",
+        "Alley": "",
+        "No": "69號"
+      }
+    },
+    "Telephone": "0800-600-098"
+  },
+  {
+    "StationID": "42861108-Sa7e32b36-8f7c-45a0-a29e-75a66b183218",
+    "StationName": {
+      "Zh_tw": "新竹－湖口服務區北向",
+      "En": "Hsinchu, Hukou - Service Area (Northbound)"
+    },
+    "Description": "充電格位數3",
+    "OperatorID": "42861108",
+    "OperationType": 3,
+    "PositionLat": 24.86227,
+    "PositionLon": 121.01258,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 4,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "費用詳情請查詢TESLA站點",
+    "ChargingRate": "計度/一般時段/00:00-24:00/11 元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "新竹榮光路158號"
+      }
+    },
+    "Telephone": "0809007518"
+  },
+  {
+    "StationID": "42861108-S095e56a6-3457-4c43-bb06-716e235ff917",
+    "StationName": {
+      "Zh_tw": "新竹－湖口服務區南向",
+      "En": "Hsinchu, Hukou - Service Area (Southbound)"
+    },
+    "Description": "充電格位數3",
+    "OperatorID": "42861108",
+    "OperationType": 3,
+    "PositionLat": 24.85785,
+    "PositionLon": 121.00849,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 4,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "費用詳情請查詢TESLA站點",
+    "ChargingRate": "計度/一般時段/00:00-24:00/11 元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "新竹國強街８號"
+      }
+    },
+    "Telephone": "0809007518"
+  },
+  {
+    "StationID": "42861108-S9a24169f-6502-4a50-8b83-91d66b1987d6",
+    "StationName": {
+      "Zh_tw": "臺南－東山服務區",
+      "En": "Tainan, Dongshan - Service Area"
+    },
+    "Description": "充電格位數3",
+    "OperatorID": "42861108",
+    "OperationType": 3,
+    "PositionLat": 23.28461,
+    "PositionLon": 120.39856,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 4,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "費用詳情請查詢TESLA站點",
+    "ChargingRate": "計度/一般時段/00:00-24:00/11 元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "臺南枋子林74-6號"
+      }
+    },
+    "Telephone": "0809007518"
+  },
+  {
+    "StationID": "42861108-S2e072e4c-bf91-4ab5-9ff9-051341a0c043",
+    "StationName": {
+      "Zh_tw": "臺中－清水服務區",
+      "En": "Taichung, Qingshui - Service Area"
+    },
+    "Description": "充電格位數3",
+    "OperatorID": "42861108",
+    "OperationType": 3,
+    "PositionLat": 24.28139,
+    "PositionLon": 120.60206,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 4,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "費用詳情請查詢TESLA站點",
+    "ChargingRate": "計度/一般時段/00:00-24:00/11 元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "臺中吳厝二街89號"
+      }
+    },
+    "Telephone": "0809007518"
+  },
+  {
+    "StationID": "89132567-S0002",
+    "StationName": {
+      "Zh_tw": "Acon-eco台南井仔腳鹽田站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "井仔腳停車場",
+    "OperatorID": "89132567",
+    "OperationType": 2,
+    "PositionLat": 23.25938,
+    "PositionLon": 120.10868,
+    "Geometry": "POLYGON ((120.108 23.259, 120.109 23.259, 120.109 23.259, 120.108 23.259, 120.108 23.259))",
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7*24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/8元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場操作說明告示",
+    "PhotoURLs": [
+      "https://ev-acon.lifeplus.tw/image/tainanyenten.jpg"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "井仔腳停車場"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0003",
+    "StationName": {
+      "Zh_tw": "Acon-eco台南北門遊客中心站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "北門遊客中心，慢速充電每度8元，快速充電每度11元",
+    "OperatorID": "89132567",
+    "OperationType": 2,
+    "PositionLat": 23.26588,
+    "PositionLon": 120.12319,
+    "Geometry": "POLYGON ((120.123 23.266, 120.123 23.266, 120.123 23.266, 120.123 23.266, 120.123 23.266))",
+    "Spaces": 2,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7*24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/8元每度, 計度/11元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場操作說明告示",
+    "PhotoURLs": [
+      "https://ev-acon.lifeplus.tw/image/tainanbamen.jpg"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "北門第一停車場"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0004",
+    "StationName": {
+      "Zh_tw": "Acon-eco雲林口湖遊客中心站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "口湖遊客中心",
+    "OperatorID": "89132567",
+    "OperationType": 2,
+    "PositionLat": 23.54848,
+    "PositionLon": 120.18193,
+    "Geometry": "POLYGON ((120.182 23.548, 120.182 23.548, 120.182 23.548, 120.182 23.548, 120.182 23.548))",
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7*24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/8元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場操作說明告示",
+    "PhotoURLs": [
+      "https://ev-acon.lifeplus.tw/image/yunlincohu.jpg"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "口湖遊客中心"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "85051710-S86",
+    "StationName": {
+      "Zh_tw": "嘉義太平雲梯遊客中心"
+    },
+    "Description": "全天候開放，停車收費依場域規定，使用完請放回角錐",
+    "OperatorID": "85051710",
+    "OperationType": 3,
+    "PositionLat": 23.5597178,
+    "PositionLon": 120.5997986,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      },
+      {
+        "Type": 6,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/50元每小時",
+    "ChargingRate": "計時/每1分鐘1.00元;計時/每1分鐘1.00元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "嘉義縣",
+        "Town": "梅山鄉",
+        "Road": "太平村下坑仔"
+      },
+      "Place": {
+        "POI": "嘉義太平雲梯遊客中心"
+      },
+      "Address": {
+        "City": "嘉義縣",
+        "Town": "梅山鄉",
+        "Road": "太平村下坑仔",
+        "No": "5號"
+      }
+    },
+    "Telephone": "05-2571215"
+  },
+  {
+    "StationID": "85051710-S450",
+    "StationName": {
+      "Zh_tw": "阿里山文峰遊客中心"
+    },
+    "Description": "全天候開放",
+    "OperatorID": "85051710",
+    "OperationType": 3,
+    "PositionLat": 23.516481,
+    "PositionLon": 120.594155,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計時/每1分鐘1.00元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "嘉義縣",
+        "Town": "竹崎鄉",
+        "Road": "文峰村溪洲仔"
+      },
+      "Place": {
+        "POI": "阿里山文峰遊客中心"
+      },
+      "Address": {
+        "City": "嘉義縣",
+        "Town": "竹崎鄉",
+        "Road": "文峰村溪洲仔",
+        "No": "22號"
+      }
+    },
+    "Telephone": "05-2617212"
+  },
+  {
+    "StationID": "85051710-S79",
+    "StationName": {
+      "Zh_tw": "花蓮鯉魚潭遊客中心"
+    },
+    "Description": "全天候開放，使用完請放回角錐",
+    "OperatorID": "85051710",
+    "OperationType": 2,
+    "PositionLat": 23.9351446,
+    "PositionLon": 121.5073922,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計時/每1分鐘0.93元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "花蓮縣",
+        "Town": "壽豐鄉",
+        "Road": "池南村環潭北路"
+      },
+      "Place": {
+        "POI": "花蓮鯉魚潭遊客中心"
+      },
+      "Address": {
+        "City": "花蓮縣",
+        "Town": "壽豐鄉",
+        "Road": "池南村環潭北路",
+        "No": "100號"
+      }
+    },
+    "Telephone": "03-8641691"
+  },
+  {
+    "StationID": "85051710-S319",
+    "StationName": {
+      "Zh_tw": "嘉義旺萊山愛情大草原"
+    },
+    "Description": "24H開放，使用完請放回角錐",
+    "OperatorID": "85051710",
+    "OperationType": 3,
+    "PositionLat": 23.4428724,
+    "PositionLon": 120.5909371,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計時/每1分鐘1.00元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "嘉義縣",
+        "Town": "番路鄉",
+        "Road": "觸口村車埕7鄰"
+      },
+      "Place": {
+        "POI": "嘉義旺萊山愛情大草原"
+      },
+      "Address": {
+        "City": "嘉義縣",
+        "Town": "番路鄉",
+        "Road": "觸口村車埕7鄰",
+        "No": "15號"
+      }
+    },
+    "Telephone": "05-2591585"
+  },
+  {
+    "StationID": "85051710-S449",
+    "StationName": {
+      "Zh_tw": "阿里山圓潭生態園區"
+    },
+    "Description": "全天候開放，依場域規定繳費",
+    "OperatorID": "85051710",
+    "OperationType": 3,
+    "PositionLat": 23.529283,
+    "PositionLon": 120.659482,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "每小時50元",
+    "ChargingRate": "計時/每1分鐘1.00元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "嘉義縣",
+        "Town": "竹崎鄉",
+        "Road": "仁壽村交力坪"
+      },
+      "Place": {
+        "POI": "阿里山圓潭生態園區"
+      },
+      "Address": {
+        "City": "嘉義縣",
+        "Town": "竹崎鄉",
+        "Road": "仁壽村交力坪",
+        "No": "86之1號"
+      }
+    },
+    "Telephone": " 05-2593900"
+  },
+  {
+    "StationID": "91162849-SA028001",
+    "StationName": {
+      "Zh_tw": "福隆停車場"
+    },
+    "Description": "充電車位2格，充電樁1座",
+    "OperatorID": "91162849",
+    "OperationType": 1,
+    "PositionLat": 25.017236,
+    "PositionLon": 121.944215,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 4,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24 小時",
+    "ParkingRate": "平日1小時20元,假日1小時40元",
+    "ChargingRate": "計度/固定/10元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "新北市",
+        "Town": "貢寮",
+        "Road": "興隆街24之1號旁"
+      }
+    },
+    "Telephone": "02-2499-1912"
+  },
+  {
+    "StationID": "60242679-S0006",
+    "StationName": {
+      "Zh_tw": "日月潭向山遊客中心站"
+    },
+    "Description": "充電車位 4 個,充電樁 3 座,CCS2*1、CCS1*1、J1772*2",
+    "OperatorID": "60242679",
+    "OperationType": 2,
+    "PositionLat": 23.85164,
+    "PositionLon": 120.901785,
+    "Spaces": 4,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "充電停車費：免費",
+    "ChargingRate": "AC:計度/固定/10.00元每度;DC:計度/固定/13.00元每度",
+    "Floors": "1",
+    "PhotoURLs": [
+      "https://begin.co2asset.com.tw/apis/file/download?fileName=S__43352076-fotor-20231208164010_1757920302190.jpg"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "魚池鄉",
+        "Road": "中山路"
+      },
+      "Place": {
+        "POI": "中山路599號"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "魚池鄉",
+        "Road": "中山路",
+        "No": "599號"
+      }
+    },
+    "Telephone": "0800-888-116"
+  },
+  {
+    "StationID": "60242679-S0013",
+    "StationName": {
+      "Zh_tw": "埔里遊客中心站"
+    },
+    "Description": "充電車位 4 個,充電樁 1 座,CCS2*2、CCS1*2",
+    "OperatorID": "60242679",
+    "OperationType": 3,
+    "PositionLat": 23.969677,
+    "PositionLon": 120.929871,
+    "Spaces": 4,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "充電停車費：免費",
+    "ChargingRate": "AC:免費;DC:計度/尖峰/10.00元每度,計度/低峰/6.20元每度,計度/平峰/6.20元每度,計度/优惠/6.20元每度",
+    "Floors": "1",
+    "PhotoURLs": [
+      "https://begin.co2asset.com.tw/apis/file/download?fileName=埔里補字圖_1757920497480.jpg"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "中山路四段"
+      },
+      "Place": {
+        "POI": "中山路四段191號"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "中山路四段",
+        "No": "191號"
+      }
+    },
+    "Telephone": "0800-888-116"
+  },
+  {
+    "StationID": "60242679-S0014",
+    "StationName": {
+      "Zh_tw": "伊達邵遊客中心站"
+    },
+    "Description": "充電車位 2 個,充電樁 1 座,CCS2*1、CCS1*1",
+    "OperatorID": "60242679",
+    "OperationType": 3,
+    "PositionLat": 23.848655,
+    "PositionLon": 120.929858,
+    "Spaces": 2,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "充電停車費：免費",
+    "ChargingRate": "AC:免費;DC:計度/固定/13.00元每度",
+    "Floors": "1",
+    "PhotoURLs": [
+      "https://begin.co2asset.com.tw/apis/file/download?fileName=伊達紹_1757920453478.jpg"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "魚池鄉",
+        "Road": "文化街"
+      },
+      "Place": {
+        "POI": "文化街127號"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "魚池鄉",
+        "Road": "文化街",
+        "No": "127號"
+      }
+    },
+    "Telephone": "0800-888-116"
+  },
+  {
+    "StationID": "85051710-S66",
+    "StationName": {
+      "Zh_tw": "官田遊客中心"
+    },
+    "Description": "開放時間請參考園區公告，使用完請放回角錐",
+    "OperatorID": "85051710",
+    "OperationType": 1,
+    "PositionLat": 23.1885287,
+    "PositionLon": 120.3362082,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計時/每1分鐘0.93元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "台南市",
+        "Town": "官田區",
+        "Road": "福田路"
+      },
+      "Place": {
+        "POI": "官田遊客中心"
+      },
+      "Address": {
+        "City": "台南市",
+        "Town": "官田區",
+        "Road": "福田路",
+        "No": "99號"
+      }
+    },
+    "Telephone": "06-6900399"
+  },
+  {
+    "StationID": "92629181-SA047101",
+    "StationName": {
+      "Zh_tw": "龍洞灣第一停車場"
+    },
+    "Description": "臨停收費標準",
+    "OperatorID": "92629181",
+    "OperationType": 1,
+    "PositionLat": 25.116627,
+    "PositionLon": 121.914973,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24 小時",
+    "ParkingRate": "平日1小時20元,假日1小時40元",
+    "ChargingRate": "計度/固定/10元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "新北市",
+        "Town": "貢寮區",
+        "Road": "龍洞街63-8號旁空地停車場"
+      }
+    },
+    "Telephone": "02-2499-1912"
+  },
+  {
+    "StationID": "85051710-S59",
+    "StationName": {
+      "Zh_tw": "關子嶺嶺頂公園停車場"
+    },
+    "Description": "全天候開放，使用完請放回角錐",
+    "OperatorID": "85051710",
+    "OperationType": 1,
+    "PositionLat": 23.3381209,
+    "PositionLon": 120.5035702,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "計次/每日/50元每次",
+    "ChargingRate": "計時/每1分鐘0.93元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "台南市",
+        "Town": "白河區",
+        "Road": "關嶺里"
+      },
+      "Place": {
+        "POI": "關子嶺嶺頂公園停車場"
+      },
+      "Address": {
+        "City": "台南市",
+        "Town": "白河區",
+        "Road": "關嶺里",
+        "No": "28-3號"
+      }
+    },
+    "Telephone": "06-6020889"
+  },
+  {
+    "StationID": "85051710-S68",
+    "StationName": {
+      "Zh_tw": "八田與一紀念園區"
+    },
+    "Description": "全天候開放，使用完請放回角錐",
+    "OperatorID": "85051710",
+    "OperationType": 1,
+    "PositionLat": 23.2139395,
+    "PositionLon": 120.364171,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "每小時50元",
+    "ChargingRate": "計時/每1分鐘0.93元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "台南市",
+        "Town": "官田區",
+        "Road": "嘉南里"
+      },
+      "Place": {
+        "POI": "八田與一紀念園區"
+      },
+      "Address": {
+        "City": "台南市",
+        "Town": "官田區",
+        "Road": "嘉南里",
+        "No": "66號"
+      }
+    },
+    "Telephone": "06-6982103"
+  },
+  {
+    "StationID": "89132567-S0078",
+    "StationName": {
+      "Zh_tw": "Acon-eco台南南鯤鯓第二停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "台南南鯤鯓第二停車場",
+    "OperatorID": "89132567",
+    "OperationType": 2,
+    "PositionLat": 23.28875,
+    "PositionLon": 120.98333,
+    "Geometry": "POLYGON ((120.98333 23.28875, 120.98333 23.28875, 120.98333 23.28875, 120.98333 23.28875))",
+    "Spaces": 7,
+    "ChargingPoints": 7,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 7
+      }
+    ],
+    "ServiceTime": "7*24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/8元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場操作說明告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=9a85666a-b7f3-4861-9e41-761de0e3cc97"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "南鯤鯓第二停車場 "
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0079",
+    "StationName": {
+      "Zh_tw": "Acon-eco台南七股遊客中心站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "台南七股遊客中心，慢速充電每度8元，快速充電每度11元",
+    "OperatorID": "89132567",
+    "OperationType": 2,
+    "PositionLat": 23.15429,
+    "PositionLon": 120.1035,
+    "Geometry": "POLYGON ((120.1035 23.15429, 120.1035 23.15429, 120.1035 23.15429, 120.1035 23.15429))",
+    "Spaces": 5,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "7*24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/8元每度, 計度/11元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場操作說明告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=756b3e0f-0a75-4795-b789-960aa44fb978"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "七股遊客中心"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "77185188-S98",
+    "StationName": {
+      "Zh_tw": "二崁遊憩區停車場 evbar"
+    },
+    "Description": "星期一：00:00～23:59\n星期二：00:00～23:59\n星期三：00:00～23:59\n星期四：00:00～23:59\n星期五：00:00～23:59\n星期六：00:00～23:59\n星期日：00:00～23:59。停車費率：免費。充電樁數目：1，CCS1數量：1，CCS2數量：1",
+    "OperatorID": "77185188",
+    "OperationType": 3,
+    "PositionLat": 23.60564177310558,
+    "PositionLon": 119.51791210656842,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "星期一：00:00～23:59\n星期二：00:00～23:59\n星期三：00:00～23:59\n星期四：00:00～23",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/尖峰/09:00-23:59/12.00 元每度, 計度/尖峰/06:00-11:00/12.00 元每度, 計度/尖峰/",
+    "Floors": "二崁村1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "澎湖縣",
+        "Town": "西嶼鄉",
+        "Road": "0",
+        "Lane": "0",
+        "Alley": "0",
+        "No": "0"
+      }
+    },
+    "Telephone": "02-22559610"
+  },
+  {
+    "StationID": "77185188-S109",
+    "StationName": {
+      "Zh_tw": "澎湖遊客中心停車場 evbar"
+    },
+    "Description": "星期一：00:00～23:59\n星期二：00:00～23:59\n星期三：00:00～23:59\n星期四：00:00～23:59\n星期五：00:00～23:59\n星期六：00:00～23:59\n星期日：00:00～23:59。停車費率：免費。充電樁數目：1，CCS1數量：1，CCS2數量：1",
+    "OperatorID": "77185188",
+    "OperationType": 3,
+    "PositionLat": 23.5554842,
+    "PositionLon": 119.6069937,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "星期一：00:00～23:59\n星期二：00:00～23:59\n星期三：00:00～23:59\n星期四：00:00～23",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/尖峰/09:00-23:59/12.00 元每度, 計度/尖峰/06:00-11:00/12.00 元每度, 計度/尖峰/",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "澎湖縣",
+        "Town": "馬公市",
+        "Road": "0",
+        "Lane": "0",
+        "Alley": "0",
+        "No": "171號"
+      }
+    },
+    "Telephone": "02-22559610"
+  },
+  {
+    "StationID": "09522368-S117",
+    "StationName": {
+      "Zh_tw": "白河區觀專2停車場 evbar"
+    },
+    "Description": "星期一：00:00～23:59\n星期二：00:00～23:59\n星期三：00:00～23:59\n星期四：00:00～23:59\n星期五：00:00～23:59\n星期六：00:00～23:59\n星期日：00:00～23:59。停車費率：免費。充電樁數目：2，CCS1數量：2，CCS2數量：2",
+    "OperatorID": "09522368",
+    "OperationType": 2,
+    "PositionLat": 23.3365488,
+    "PositionLon": 120.5048322,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "星期一：00:00～23:59\n星期二：00:00～23:59\n星期三：00:00～23:59\n星期四：00:00～23",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/尖峰/09:00-23:59/13.50 元每度, 計度/尖峰/06:00-11:00/13.50 元每度, 計度/尖峰/",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "台南市",
+        "Town": "白河區",
+        "Road": "溫泉段",
+        "Lane": "0",
+        "Alley": "0",
+        "No": "546-0"
+      }
+    },
+    "Telephone": "02-22559610"
+  },
+  {
+    "StationID": "12953431-S00001",
+    "StationName": {
+      "Zh_tw": "参山國家風景區芬園古生物奇幻樂園停車場",
+      "En": "Tri Mountain National Scenic Area"
+    },
+    "Description": "120KW一座雙槍",
+    "OperatorID": "12953431",
+    "OperationType": 2,
+    "PositionLat": 24.00317,
+    "PositionLon": 120.62663,
+    "Spaces": 2,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7*24小時",
+    "ParkingRate": "0元",
+    "ChargingRate": "計度/離峰/00:00-15:00/8元每度,計度/尖峰/15:00-22:00/12元每度,計度/離峰/22:00-24:00/8元每度",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "彰化縣",
+        "Town": "芬園鄉",
+        "Road": "中山路",
+        "No": "167號"
+      }
+    },
+    "Telephone": "(02)2600-0809"
+  },
+  {
+    "StationID": "85051710-S422",
+    "StationName": {
+      "Zh_tw": "朝霧碼頭停車處"
+    },
+    "Description": "全天候開放，依場域規定繳費",
+    "OperatorID": "85051710",
+    "OperationType": 3,
+    "PositionLat": 23.8679159,
+    "PositionLon": 120.9162001,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "計時/每日/40 元每小時/每日最高/300元每日",
+    "ChargingRate": "計時/每1分鐘1.00元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "魚池鄉",
+        "Road": "水社段"
+      },
+      "Place": {
+        "POI": "日月潭朝霧碼頭停車場"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "魚池鄉",
+        "Road": "水社段",
+        "No": "542之1"
+      }
+    },
+    "Telephone": "0933437237"
+  },
+  {
+    "StationID": "53703514-S4137",
+    "StationName": {
+      "Zh_tw": "YES多元綠動 梨山賓館"
+    },
+    "Description": "充電車位 3 格，充電樁 3 座，SAE_J1772*3，位於 1 樓層之 14420、14421、14422 停車格，皆為慢速充電規格",
+    "OperatorID": "53703514",
+    "OperationType": 1,
+    "PositionLat": 24.254354,
+    "PositionLon": 121.250885,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7*24 小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/固定/10元每度",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/4048e58a-8d01-48f7-9f22-cd172eceed2c"
+    ],
+    "Location": {
+      "Address": {
+        "City": "臺中市",
+        "Town": "和平區",
+        "Road": "中正路",
+        "No": "91號"
+      }
+    },
+    "Telephone": "02-55900599"
+  },
+  {
+    "StationID": "53703514-S8014",
+    "StationName": {
+      "Zh_tw": "YES裕捷能源 大鵬灣濱灣碼頭 (原-丹堤咖啡大鵬灣店)"
+    },
+    "Description": "充電車位 3 格，充電樁 3 座，SAE_J1772*3，位於 1 樓層之 1、2、3 停車格，皆為慢速充電規格",
+    "OperatorID": "53703514",
+    "OperationType": 2,
+    "PositionLat": 22.438395,
+    "PositionLon": 120.47402,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7*24 小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計分/1元每分",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/70fb7788-2059-4735-8750-ecff5d3abbe3"
+    ],
+    "Location": {
+      "Address": {
+        "City": "屏東縣",
+        "Town": "東港鎮",
+        "Road": "大鵬灣環灣道路五段",
+        "No": "50號"
+      }
+    },
+    "Telephone": "02-55905599"
+  },
+  {
+    "StationID": "53703514-S8016",
+    "StationName": {
+      "Zh_tw": "YES裕捷能源 鵬灣跨海大橋下 (紅樹林濕地公園)"
+    },
+    "Description": "充電車位 2 格，充電樁 2 座，SAE_J1772*2，位於 1 樓層之 1、2 停車格，皆為慢速充電規格",
+    "OperatorID": "53703514",
+    "OperationType": 2,
+    "PositionLat": 22.450113,
+    "PositionLon": 120.45443,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7*24 小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計分/1元每分",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/dfa19a14-1b07-4cc5-946d-9bda51e2799d"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "鵬灣跨海大橋下"
+      }
+    },
+    "Telephone": "02-55900599"
+  },
+  {
+    "StationID": "53703514-S8017",
+    "StationName": {
+      "Zh_tw": "YES裕捷能源 大鵬灣遊客中心"
+    },
+    "Description": "充電車位 3 格，充電樁 3 座，SAE_J1772*3，位於 1 樓層之 1、2、3 停車格，皆為慢速充電規格",
+    "OperatorID": "53703514",
+    "OperationType": 2,
+    "PositionLat": 22.45745,
+    "PositionLon": 120.47929,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7*24 小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計分/1元每分",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/150b07d8-6592-4e4c-9401-3447f1bdfa38"
+    ],
+    "Location": {
+      "Address": {
+        "City": "屏東縣",
+        "Town": "東港鎮",
+        "Road": "大潭路",
+        "No": "169號"
+      }
+    },
+    "Telephone": "02-55900599"
+  },
+  {
+    "StationID": "20255830-S110",
+    "StationName": {
+      "Zh_tw": "大鵬灣遊客中心 evbar"
+    },
+    "Description": "星期一：00:00～23:59\n星期二：00:00～23:59\n星期三：00:00～23:59\n星期四：00:00～23:59\n星期五：00:00～23:59\n星期六：00:00～23:59\n星期日：00:00～23:59。停車費率：免費。充電樁數目：1，CCS1數量：1，CCS2數量：1",
+    "OperatorID": "20255830",
+    "OperationType": 3,
+    "PositionLat": 22.45645278435259,
+    "PositionLon": 120.4787996072051,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "星期一：00:00～23:59\n星期二：00:00～23:59\n星期三：00:00～23:59\n星期四：00:00～23",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/尖峰/16:00-22:00/13.50 元每度, 計度/尖峰/15:00-21:00/13.50 元每度, 計度/離峰/",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "屏東縣",
+        "Town": "東港鎮",
+        "Road": "大潭路",
+        "Lane": "0",
+        "Alley": "0",
+        "No": "169號"
+      }
+    },
+    "Telephone": "02-22559610"
+  },
+  {
+    "StationID": "20255830-S111",
+    "StationName": {
+      "Zh_tw": "濱灣碼頭 evbar"
+    },
+    "Description": "星期一：00:00～23:59\n星期二：00:00～23:59\n星期三：00:00～23:59\n星期四：00:00～23:59\n星期五：00:00～23:59\n星期六：00:00～23:59\n星期日：00:00～23:59。停車費率：免費。充電樁數目：1，CCS1數量：1，CCS2數量：1",
+    "OperatorID": "20255830",
+    "OperationType": 3,
+    "PositionLat": 22.4387136,
+    "PositionLon": 120.4705345,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "星期一：00:00～23:59\n星期二：00:00～23:59\n星期三：00:00～23:59\n星期四：00:00～23",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/尖峰/16:00-22:00/13.50 元每度, 計度/尖峰/15:00-21:00/13.50 元每度, 計度/離峰/",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "屏東縣",
+        "Town": "東港鎮",
+        "Road": "大鵬灣環灣道路",
+        "Lane": "0",
+        "Alley": "0",
+        "No": "0"
+      }
+    },
+    "Telephone": "02-22559610"
+  },
+  {
+    "StationID": "89132567-S0139",
+    "StationName": {
+      "Zh_tw": "Acon-eco新北金山中角灣站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率 平日/60元/每次, 停車費率 假日/120元/每次",
+    "OperatorID": "89132567",
+    "OperationType": 1,
+    "PositionLat": 25.2392,
+    "PositionLon": 121.63303,
+    "Geometry": "POLYGON ((121.63303 25.2392, 121.63303 25.2392, 121.63303 25.2392, 121.63303 25.2392))",
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7*24小時",
+    "ParkingRate": "計次/平日/60元/每次, 計次/假日/120元/每次",
+    "ChargingRate": "計度/8元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場操作說明告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=35ec0ab8-1595-47ae-ac30-c918d14f630c"
+    ],
+    "Location": {
+      "Address": {
+        "City": "新北市",
+        "Town": "金山區",
+        "Road": "海興路",
+        "No": "180之3"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0140",
+    "StationName": {
+      "Zh_tw": "Acon-eco新北三芝淺水灣站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數5格，停車費率 每日/100元/每次",
+    "OperatorID": "89132567",
+    "OperationType": 1,
+    "PositionLat": 25.2515,
+    "PositionLon": 121.47035,
+    "Geometry": "POLYGON ((121.47035 25.2515, 121.47035 25.2515, 121.47035 25.2515, 121.47035 25.2515))",
+    "Spaces": 5,
+    "ChargingPoints": 5,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "7*24小時",
+    "ParkingRate": "計次/每日/100元/每次",
+    "ChargingRate": "計度/8元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場操作說明告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=52a55eec-d95b-4831-89fa-77650ce4abac"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "淺水灣停車場"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "97179430-S173",
+    "StationName": {
+      "Zh_tw": "花東縱谷風管處_安通鐵馬驛站",
+      "En": "Antongbike"
+    },
+    "Description": "本站目前共有1樁240kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 1,
+    "PositionLat": 23.29751087380318,
+    "PositionLon": 121.33265930395171,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度 /固定 /9元 DC 240kW每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "花蓮縣",
+        "Town": "富里鄉",
+        "Road": "吳江村",
+        "No": "安通1號"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S174",
+    "StationName": {
+      "Zh_tw": "花東縱谷風管處_羅山遊憩區",
+      "En": "Loushan"
+    },
+    "Description": "本站目前共有1樁240kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 1,
+    "PositionLat": 23.2018896,
+    "PositionLon": 121.2754922,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度 /固定 /9元 DC 240kW每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "花蓮縣",
+        "Town": "富里鄉",
+        "Road": "9鄰",
+        "No": "東湖39號"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S175",
+    "StationName": {
+      "Zh_tw": "花東縱谷風管處_鯉魚潭潭南停車場",
+      "En": "LiyuLake"
+    },
+    "Description": "本站目前共有2樁240kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 1,
+    "PositionLat": 23.924375,
+    "PositionLon": 121.506061,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "TBD",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "花蓮縣壽豐鄉鯉魚潭南"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S172",
+    "StationName": {
+      "Zh_tw": "花東縱谷風管處_鳳林遊憩區",
+      "En": "Fenglin"
+    },
+    "Description": "本站目前共有2樁240kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 1,
+    "PositionLat": 23.696986,
+    "PositionLon": 121.410122,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "TBD",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "花蓮縣",
+        "Town": "鳳林鎮",
+        "Road": "忠一路",
+        "No": "100-1"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "95350717-SA0653011",
+    "StationName": {
+      "Zh_tw": "南投車埕營業所"
+    },
+    "Description": "充電車位3格，充電裝3座",
+    "OperatorID": "95350717",
+    "OperationType": 1,
+    "PositionLat": 23.83036,
+    "PositionLon": 120.86703,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/每日/100元當次",
+    "ChargingRate": "計度/固定/10元每度",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "水里鄉",
+        "Road": "民權巷"
+      },
+      "Place": {
+        "POI": "118號旁"
+      }
+    },
+    "Telephone": "04-8362301"
+  },
+  {
+    "StationID": "89132567-S0151",
+    "StationName": {
+      "Zh_tw": "Acon-eco基隆和平島站1",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率 平日/50元/每次, 停車費率 假日/50元/每小時, 營業時間 08:00至18:00",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 25.1616,
+    "PositionLon": 121.76402,
+    "Geometry": "POLYGON ((121.76402 25.1616, 121.76402 25.1616, 121.76402 25.1616, 121.76402 25.1616))",
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/08:00–18:00",
+    "ParkingRate": "計次/平日/50元/每次, 計時/假日/50元/每小時",
+    "ChargingRate": "計度/8元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場操作說明告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=c6c409d2-bcdb-4591-8502-05fe95abfb28"
+    ],
+    "Location": {
+      "Address": {
+        "City": "基隆市",
+        "Town": "中正區",
+        "Road": "平一路",
+        "No": "360號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0152",
+    "StationName": {
+      "Zh_tw": "Acon-eco基隆和平島站2",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數4格，停車費率 平日/50元/每次, 停車費率 假日/50元/每小時, 營業時間 08:00至18:00",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 25.1616,
+    "PositionLon": 121.76402,
+    "Geometry": "POLYGON ((121.76402 25.1616, 121.76402 25.1616, 121.76402 25.1616, 121.76402 25.1616))",
+    "Spaces": 4,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 4
+      }
+    ],
+    "ServiceTime": "每日/08:00–18:00",
+    "ParkingRate": "計次/平日/50元/每次, 計時/假日/50元/每小時",
+    "ChargingRate": "計度/8元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場操作說明告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=e59fd383-423e-4932-90fe-9600fb6ea6d5"
+    ],
+    "Location": {
+      "Address": {
+        "City": "基隆市",
+        "Town": "中正區",
+        "Road": "平一路",
+        "No": "360號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "80394033-SYES-02091",
+    "StationName": {
+      "Zh_tw": "日月潭纜車站停車場"
+    },
+    "Description": "無",
+    "OperatorID": "80394033",
+    "OperationType": 1,
+    "PositionLat": 23.85221,
+    "PositionLon": 120.93496,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "9:30~18:00",
+    "ParkingRate": "150元/次",
+    "ChargingRate": "保時捷充電0費用，其他車種200元/次",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "南投縣",
+        "Town": "魚池鄉",
+        "Road": "日月村中正路",
+        "No": "102號"
+      }
+    },
+    "Telephone": "04-92850666"
+  },
+  {
+    "StationID": "50965513-SPJL3809001",
+    "StationName": {
+      "Zh_tw": "伊達邵中正停車場",
+      "En": "Idashao Zhongzheng Parking Lot"
+    },
+    "Description": "慢充，充電格位數5，需使用車車電充APP",
+    "OperatorID": "50965513",
+    "OperationType": 3,
+    "PositionLat": 23.8460979,
+    "PositionLon": 120.9320221,
+    "Spaces": 5,
+    "ChargingPoints": 5,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "24小時/每日/00:00-24:00",
+    "ParkingRate": "計時/平日/每小時50元,計時/假日/每小時60元(平日$25元/半小時，$50元/1小時，假日$30元/半小時，$60元/1小時)",
+    "ChargingRate": "計度/00:00-24:00/每度9元",
+    "Floors": "1",
+    "PhotoURLs": [
+      "https://chargeserver.chacha-charging.com.tw/upload/img/20251001/68dce4112911.jpg"
+    ],
+    "Location": {
+      "Address": {
+        "City": "南投縣",
+        "Town": "魚池鄉",
+        "Road": "中正路",
+        "No": "325號"
+      }
+    },
+    "Telephone": "(02)8912-1051"
+  },
+  {
+    "StationID": "61395992-SA0750011",
+    "StationName": {
+      "Zh_tw": "瑞芳鼻頭港"
+    },
+    "Description": "鼻頭港服務區內停車場",
+    "OperatorID": "61395992",
+    "OperationType": 1,
+    "PositionLat": 25.123856,
+    "PositionLon": 121.91249,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 4,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "24H",
+    "ParkingRate": "1度10元",
+    "ChargingRate": "1度10元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "北部濱海公路",
+        "ServiceArea": "鼻頭港服務區"
+      }
+    },
+    "Telephone": "0227888750"
+  },
+  {
+    "StationID": "89132567-S0159",
+    "StationName": {
+      "Zh_tw": "Acon-eco新北觀音山站 ",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數4格，停車費率 免費，快速充電每度10元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 25.1295,
+    "PositionLon": 121.41806,
+    "Geometry": "POLYGON ((121.41806 25.1295, 121.41806 25.1295, 121.41806 25.1295, 121.41806 25.1295))",
+    "Spaces": 4,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7*24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/10元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場操作說明告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=3e9e148a-2530-4ef9-b2d7-4e20a1bab734"
+    ],
+    "Location": {
+      "Address": {
+        "City": "新北市",
+        "Town": "五股區",
+        "Road": "凌雲路三段",
+        "No": "130號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "50965513-SP5P3404001",
+    "StationName": {
+      "Zh_tw": "港口里停車場",
+      "En": "Gangkou Li Parking Lot"
+    },
+    "Description": "慢充，充電格位數1，需使用車車電充APP",
+    "OperatorID": "50965513",
+    "OperationType": 1,
+    "PositionLat": 24.8732,
+    "PositionLon": 121.83913,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/平日/15元每半小時，計時/假日/20元每半小時",
+    "ChargingRate": "計度/00:00-24:00/慢充，每度0元",
+    "Floors": "1",
+    "PhotoURLs": [
+      "https://chargeserver.chacha-charging.com.tw/upload/img/20261108/6af00fe51e0e.jpg"
+    ],
+    "Location": {
+      "Address": {
+        "City": "宜蘭縣",
+        "Town": "頭城鎮",
+        "Road": "港口路",
+        "No": "92-1號"
+      }
+    },
+    "Telephone": "(02)8912-1051"
+  },
+  {
+    "StationID": "12681939-SPSS_HB162",
+    "StationName": {
+      "Zh_tw": "城市車旅斗六站前"
+    },
+    "Description": "充電費率每度10元，充電插頭J1772",
+    "OperatorID": "12681939",
+    "OperationType": 1,
+    "PositionLat": 23.7125,
+    "PositionLon": 120.54293,
+    "Spaces": 4,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      },
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/每日/20元每小時",
+    "ChargingRate": "計時/每度電10元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "雲林縣",
+        "Town": "斗六市",
+        "Road": "民生路",
+        "No": "243"
+      }
+    },
+    "Telephone": "02-22697887"
+  },
+  {
+    "StationID": "24963309-Svivi_4",
+    "StationName": {
+      "Zh_tw": "榮帝岡山停五停車場"
+    },
+    "Description": "無",
+    "OperatorID": "24963309",
+    "OperationType": 3,
+    "PositionLat": 22.79322,
+    "PositionLon": 120.29782,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "24H",
+    "ParkingRate": "40",
+    "ChargingRate": "慢充每分鐘0.5元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "高雄市",
+        "Town": "岡山區",
+        "Road": "岡燕路31巷",
+        "No": "25-26號"
+      }
+    },
+    "Telephone": "02-22697887"
+  },
+  {
+    "StationID": "00877167-SA0706011",
+    "StationName": {
+      "Zh_tw": "俥亭三民長明停車場"
+    },
+    "Description": "20元/半小時  當日最高120元",
+    "OperatorID": "00877167",
+    "OperationType": 3,
+    "PositionLat": 22.6381,
+    "PositionLon": 120.31223,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/每日/40元每小時",
+    "ChargingRate": "10元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "高雄市三民區長明街19之2號對面旁空地停車場"
+      }
+    },
+    "Telephone": "07  236-1908"
+  },
+  {
+    "StationID": "92489610-SB034501",
+    "StationName": {
+      "Zh_tw": "屏東東側法定停車場"
+    },
+    "Description": "充電車位3格",
+    "OperatorID": "92489610",
+    "OperationType": 1,
+    "PositionLat": 22.6685392,
+    "PositionLon": 120.4885466,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "平假日/計時/15元/每半小時",
+    "ChargingRate": "計度/固定/10元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "屏東縣",
+        "Town": "屏東市",
+        "Road": "公勇路",
+        "No": "62號旁空地停車場"
+      }
+    },
+    "Telephone": "087320543"
+  },
+  {
+    "StationID": "60928767-SC0191011",
+    "StationName": {
+      "Zh_tw": "斗六車站"
+    },
+    "Description": "充電樁車格共3槍",
+    "OperatorID": "60928767",
+    "OperationType": 2,
+    "PositionLat": 23.7121096,
+    "PositionLon": 120.5414544,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 1,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 1,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "半小時15元",
+    "ChargingRate": "每度10元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "斗六車站"
+      }
+    },
+    "Telephone": "05-5353311"
+  },
+  {
+    "StationID": "94580142-SC005901",
+    "StationName": {
+      "Zh_tw": "美術館停車場"
+    },
+    "Description": "充電車格1格",
+    "OperatorID": "94580142",
+    "OperationType": 1,
+    "PositionLat": 22.65418,
+    "PositionLon": 120.28163,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/每日/30元每小時  每日/80元12小時",
+    "ChargingRate": "計度/固定/10元每度",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "高雄市",
+        "Town": "鼓山區",
+        "Road": "翠華路267號"
+      },
+      "Place": {
+        "POI": "(台鐵美術館站)停車場"
+      }
+    },
+    "Telephone": "075314002"
+  },
+  {
+    "StationID": "60826620-SA0699011",
+    "StationName": {
+      "Zh_tw": "員林穀倉"
+    },
+    "Description": "充電車位2格，充電樁2座",
+    "OperatorID": "60826620",
+    "OperationType": 3,
+    "PositionLat": 23.962454,
+    "PositionLon": 120.569426,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "平日，每半小時15元 上限100元/12小時，假日，每半小時20元 上限100元/12小時",
+    "ChargingRate": "計度/固定/10元每度",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "彰化縣",
+        "Town": "員林市",
+        "Road": "靜修路"
+      }
+    },
+    "Telephone": "04-8362301"
+  },
+  {
+    "StationID": "53703514-S2211",
+    "StationName": {
+      "Zh_tw": "YES樹林車站C區停車場"
+    },
+    "Description": "充電費率AC每度9元。充電插頭J-1772。充電格位數3",
+    "OperatorID": "53703514",
+    "OperationType": 1,
+    "PositionLat": 24.989961,
+    "PositionLon": 121.423302,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7*24 小時",
+    "ParkingRate": "計時/平日/40元每小時/每日最高/280元每日, 計時/假日/50元每小時/每日最高/280元每日",
+    "ChargingRate": "計度/固定/9元每度",
+    "Floors": "1",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/e4d71cba-5fd9-4c09-ab66-9cffca443046",
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/dfdf837c-4159-45d6-a899-eda4081dd8d0",
+      "https://warehouse.car-plus.com.tw/charging/location/20240220/5bf2f6f0-d9c5-462f-8d7e-80d72c15304c",
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/6aa3933e-a9ec-4243-bb32-2a6d19796093"
+    ],
+    "Location": {
+      "Address": {
+        "City": "新北市",
+        "Town": "樹林區",
+        "Road": "育英街2巷",
+        "No": "21號"
+      }
+    },
+    "Telephone": ""
+  },
+  {
+    "StationID": "53703514-S2212",
+    "StationName": {
+      "Zh_tw": "YES板橋火車站"
+    },
+    "Description": "充電費率DC每度11元/AC每度9元。充電插頭CCS1/CCS2/J-1772。充電格位數19",
+    "OperatorID": "53703514",
+    "OperationType": 1,
+    "PositionLat": 25.0154,
+    "PositionLon": 121.46421,
+    "Spaces": 19,
+    "ChargingPoints": 15,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 4
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 4
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 11
+      }
+    ],
+    "ServiceTime": "7*24 小時",
+    "ParkingRate": "計時/每日/40元每小時/每日最高/300元每日",
+    "ChargingRate": "計度/固定/11元每度, 計度/固定/9元每度",
+    "Floors": "B2",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/2ea58927-c081-44d3-847a-db2396aba762",
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/fee2e59e-165c-41dc-90a3-692722d9d302",
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/4de7e301-ca08-417c-b4c5-f0f3c6b80408",
+      "https://warehouse.car-plus.com.tw/charging/location/20240517/bc996269-1b3e-4a55-8383-3f316c7e55f9"
+    ],
+    "Location": {
+      "Address": {
+        "City": "新北市",
+        "Town": "板橋區",
+        "Road": "縣民大道二段",
+        "No": "7號"
+      }
+    },
+    "Telephone": ""
+  },
+  {
+    "StationID": "28652185-SKMS001",
+    "StationName": {
+      "Zh_tw": "高雄車站南側地下法定停車場"
+    },
+    "Description": "充電費率每度15元，充電插頭CCS1，充電格位數6充電車位6格、充電樁3座、位於BMF樓層之88~91、139-140停車格為快速充電規格。；充電費率每度10元，充電插頭J1772，充電格位數8充電車位8格，充電樁8座，位於BMF樓層層之92-95、141-144停車格，皆為慢速充電規格。",
+    "OperatorID": "28652185",
+    "OperationType": 1,
+    "PositionLat": 22.63857,
+    "PositionLon": 120.30169,
+    "Spaces": 14,
+    "ChargingPoints": 11,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 6
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 8
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/每日/40元每小時/每日最高/240元每日",
+    "ChargingRate": "計度/固定/慢充10元每度/快充15元每度",
+    "Floors": "BMF",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "高雄火車站"
+      },
+      "Address": {
+        "City": "高雄市",
+        "Town": "三民區",
+        "Road": "建國二路",
+        "No": "318號"
+      }
+    },
+    "Telephone": "02-27995656"
+  },
+  {
+    "StationID": "85051710-S91",
+    "StationName": {
+      "Zh_tw": "桃園路停站前停車場"
+    },
+    "Description": "○本站訂閱用戶享充電優惠：平日離峰、假日全時段皆適用-○適用星晴費率，採時間電價計費-全天候開放，大同路上7-ELEVEn 大權門市或新光三越有廁所",
+    "OperatorID": "85051710",
+    "OperationType": 1,
+    "PositionLat": 24.9886357,
+    "PositionLon": 121.3107304,
+    "Spaces": 5,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "計時/每日/50元每小時",
+    "ChargingRate": "○星晴電價(非夏季):週一至週五21:00〜隔日14:59、週六00:00〜06:59,每度6.5元○尖峰費率(非夏季):週一至週五15:00〜20:59,每度14.9元<br>○假日費費率(週六週日與國定假日):假日首日00:00〜06:59,適用星晴電價,其餘採假日費率每度8.4元計算<br>○車廠優惠費率方案與上述優惠共享&nbsp;<br><br>「啟動前請確認車輛已到位並完成插槍。若因誤觸啟動導致非本人車輛充電，相關扣費恕不退還。」&nbsp;;計時/每1分鐘0.88元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "桃園市",
+        "Town": "桃園區",
+        "Road": "大同路"
+      },
+      "Address": {
+        "City": "桃園市",
+        "Town": "桃園區",
+        "Road": "大同路",
+        "No": "77號"
+      }
+    },
+    "Telephone": "03-3692758"
+  },
+  {
+    "StationID": "90016138-SG001",
+    "StationName": {
+      "Zh_tw": "臺鐵礁溪站前停車場",
+      "En": "Lemon Power parking lot in front of Jiaoxi Station of Taiwan Railway"
+    },
+    "Description": "充電車位 3 格，充電樁 3 座， CCS1/CCS2*1,J1772*2，位於平面停車場:16、17、18停車格，",
+    "OperatorID": "90016138",
+    "OperationType": 3,
+    "PositionLat": 24.82667,
+    "PositionLon": 121.77486,
+    "Geometry": "Polygon((121.774892 24.826922, 121.775085 24.826805, 121.774431 24.826402, 121.774672 24.826231, 121.774892 24.826922))",
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/平日/15元每半小時/每日最高/150元每日,計時/假日/20元每半小時",
+    "ChargingRate": "計度/固定/10元每度",
+    "Floors": "1",
+    "PhotoURLs": [
+      "https://photos.plugshare.com/photos/1314454.png"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "臺鐵礁溪站前停車場"
+      },
+      "Address": {
+        "City": "宜蘭縣",
+        "Town": "礁溪鎮",
+        "Road": "溫泉路",
+        "No": "1號"
+      }
+    },
+    "Telephone": "03-9881311#502"
+  },
+  {
+    "StationID": "90016138-SG002",
+    "StationName": {
+      "Zh_tw": "宜蘭停七停車場",
+      "En": "Lemon Power Yilan Tingqi Station Parking Lot"
+    },
+    "Description": "充電車位 3 格，充電樁 3 座， CCS1/CCS2*1,J1772*2，位於平面停車場:16、17、18停車格，",
+    "OperatorID": "90016138",
+    "OperationType": 3,
+    "PositionLat": 24.75738,
+    "PositionLon": 121.75625,
+    "Geometry": "Polygon((24.753980,121.756328 24.753770,121.757009 24.753108,121.756677 24.753254,121.756001))",
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/平日/20元每半小時/每日最高/160元每日,計時/假日/25元每半小時/每日最高/220元每日",
+    "ChargingRate": "計度/固定/10元每度",
+    "Floors": "1",
+    "PhotoURLs": [
+      "https://photos.plugshare.com/photos/1314454.png"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "宜蘭停七停車場"
+      },
+      "Address": {
+        "City": "宜蘭縣",
+        "Town": "宜蘭市",
+        "Road": "宜興路一段",
+        "No": "159號"
+      }
+    },
+    "Telephone": "03-9881311#502"
+  },
+  {
+    "StationID": "42861108-S4006011",
+    "StationName": {
+      "Zh_tw": "彰化－員林超級充電站"
+    },
+    "Description": "",
+    "OperatorID": "42861108",
+    "OperationType": 1,
+    "PositionLat": 23.95655,
+    "PositionLon": 120.56966,
+    "Spaces": 6,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 4,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 4
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "計時/平日/30元每小時，計時/假日/40元每小時",
+    "ChargingRate": "計度/浮動/8元每度",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "員林火車站停車場"
+      },
+      "Address": {
+        "City": "彰化縣",
+        "Town": "員林市",
+        "Road": "光復街",
+        "No": "13號"
+      }
+    },
+    "Telephone": "0809-007-518"
+  },
+  {
+    "StationID": "90807408-SCSD02531",
+    "StationName": {
+      "Zh_tw": "永發左營高鐵後站停車場"
+    },
+    "Description": "停車位:5 充電樁數量:5 停車費:20元/半小時 費率:計度/固定/8元每度 樓層:1F",
+    "OperatorID": "90807408",
+    "OperationType": 1,
+    "PositionLat": 22.68661,
+    "PositionLon": 120.305506,
+    "Spaces": 5,
+    "ChargingPoints": 5,
+    "Connectors": [
+      {
+        "Type": 6,
+        "Power": 1,
+        "Quantity": 2
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "20元/半小時",
+    "ChargingRate": "計度/固定/8元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "高雄市",
+        "Town": "左營區",
+        "Road": "站前北路",
+        "No": "1號"
+      }
+    },
+    "Telephone": "0800-885-150"
+  },
+  {
+    "StationID": "90807408-SCSD03226",
+    "StationName": {
+      "Zh_tw": "歐特儀股份有限公司鳳山車站地下法定停車場"
+    },
+    "Description": "停車位:10 充電樁數量:10 停車費:平日40/H，上限200元。 假日50/H，上限250元。 費率:計度/固定/8元每度 樓層:B2",
+    "OperatorID": "90807408",
+    "OperationType": 3,
+    "PositionLat": 22.631588,
+    "PositionLon": 120.35498,
+    "Spaces": 10,
+    "ChargingPoints": 10,
+    "Connectors": [
+      {
+        "Type": 6,
+        "Power": 1,
+        "Quantity": 5
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "平日40/H，上限200元。 假日50/H，上限250元。",
+    "ChargingRate": "計度/固定/8元每度",
+    "Floors": "B2",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "高雄市",
+        "Town": "鳳山區",
+        "Road": "曹公路",
+        "No": "137號B2"
+      }
+    },
+    "Telephone": "0800-885-150"
+  },
+  {
+    "StationID": "89132567-S0006",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中豐原停0停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.25948,
+    "PositionLon": 120.72707,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=addfd3aa-dca5-459b-9ed0-463c90fb0928"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "豐原區",
+        "Road": "東北街與圓環北路二段交叉口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0007",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中豐原停1&2停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.24977,
+    "PositionLon": 120.72077,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=d2b91f05-9ab1-4284-9d70-2c4e62be44cc"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "豐原區",
+        "Road": "博愛街南陽路口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0008",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中豐原停4停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 10 元，假日 每半小時 15 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.24634,
+    "PositionLon": 120.71752,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=395f1318-1a11-4568-bc1b-45a1a156f25b"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "豐原區",
+        "Road": "田心路一段與博愛街交叉口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0009",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中栗林停5停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 10 元，假日 每半小時 15 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.24461,
+    "PositionLon": 120.71575,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/20元每小時, 計時/假日/30元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=9ac9a9e9-0473-42a3-b9e0-50483c02a0bb"
+    ],
+    "Location": {
+      "Address": {
+        "City": "台中市",
+        "Town": "豐原區",
+        "Road": "圓環東路",
+        "No": "88號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0010",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中栗林停6停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 10 元，假日 每半小時 15 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.2394,
+    "PositionLon": 120.71245,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/20元每小時, 計時/假日/30元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=f9750ce2-8599-496c-b4ea-a572ed98e4a4"
+    ],
+    "Location": {
+      "Address": {
+        "City": "台中市",
+        "Town": "豐原區",
+        "Road": "豐南街",
+        "No": "26-1號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0011",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中栗林停7停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 10 元，假日 每半小時 15 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.2297,
+    "PositionLon": 120.70881,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/20元每小時, 計時/假日/30元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=aedf6fc7-aab4-4cb8-bf04-4b6d1f0ab9c2"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "潭子區",
+        "Road": "中山路三段與祥和路交叉口(北側)"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0012",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中栗林停8停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 10 元，假日 每半小時 15 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.22602,
+    "PositionLon": 120.70817,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/20元每小時, 計時/假日/30元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=60e0909a-fe2b-4267-9111-773be6bef241"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "潭子區",
+        "Road": "中山路三段祥和路口(南側)"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0013",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中潭子停9停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.21568,
+    "PositionLon": 120.70609,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/20元每小時, 計時/假日/30元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=f453465d-be86-41d0-941d-84b15946350d"
+    ],
+    "Location": {
+      "Address": {
+        "City": "台中市",
+        "Town": "潭子區",
+        "Road": "福潭路",
+        "No": "940號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0014",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中潭子停10停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.21009,
+    "PositionLon": 120.70566,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=20527c28-e03d-4b9b-ada2-c9ef2abea567"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "潭子區",
+        "Road": "中山路二段與潭子街一段交叉口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0015",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中潭子停11停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.20752,
+    "PositionLon": 120.70524,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=8cf89ee8-a280-402a-af91-6fc8456ee1ed"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "潭子區",
+        "Road": "中山路二段與圓通南路交叉口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0016",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中頭家厝停12停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.20228,
+    "PositionLon": 120.70496,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=aa75fc38-bba3-4ecf-9869-49cc10b4332f"
+    ],
+    "Location": {
+      "Address": {
+        "City": "台中市",
+        "Town": "潭子區",
+        "Road": "(福仁里)大新路",
+        "No": "117號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0017",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中頭家厝停13停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.20103,
+    "PositionLon": 120.70478,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=05b80929-28a4-4d8d-a267-5137800f2c09"
+    ],
+    "Location": {
+      "Address": {
+        "City": "台中市",
+        "Town": "潭子區",
+        "Road": "(頭家東里)中山路一段",
+        "Lane": "386巷",
+        "Alley": "3弄",
+        "No": "2號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0018",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中頭家厝停14停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.19153,
+    "PositionLon": 120.70325,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=e05d7715-af61-46be-ae20-2dd46b5ad6db"
+    ],
+    "Location": {
+      "Address": {
+        "City": "台中市",
+        "Town": "潭子區",
+        "Road": "中興路",
+        "No": "88號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0019",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中頭家厝停15停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.19065,
+    "PositionLon": 120.70322,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=a269bd9f-80fa-4b64-8732-ba2a1574044b"
+    ],
+    "Location": {
+      "Address": {
+        "City": "台中市",
+        "Town": "潭子區",
+        "Road": "中興路",
+        "No": "77號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0020",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中松竹停17停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.17045,
+    "PositionLon": 120.70065,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/20元每小時, 計時/假日/30元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=6feb2806-2652-4403-b3dd-e5f90a5d06de"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "北屯區",
+        "Road": "東山路一段53巷口旁"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0021",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中太原停18停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.16871,
+    "PositionLon": 120.70052,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=34ffc942-2513-4ea6-b16a-393880d02992"
+    ],
+    "Location": {
+      "Address": {
+        "City": "台中市",
+        "Town": "北屯區",
+        "Road": "東光路",
+        "No": "858號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0022",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中太原停20停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.16065,
+    "PositionLon": 120.69936,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=546a10be-6f7b-4d1a-99de-a274b4b0fbf8"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "北區",
+        "Road": "天祥街與東光路交叉口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0023",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中精武停21停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.15239,
+    "PositionLon": 120.69827,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=6745ae5c-1f4d-45c7-b9fd-0f83def3f1c9"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "北區",
+        "Road": "東光路與東光一街交叉口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0024",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中精武停22停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.14705,
+    "PositionLon": 120.69763,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=0655a384-ac31-4aae-8485-d1f9e75e52cb"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "東區",
+        "Road": "十甲路與東光路交叉口(北側)"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0025",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中精武停23停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.14446,
+    "PositionLon": 120.69715,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=88f26e4c-24f4-4605-8a4c-ae8a2a702ff1"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "東區",
+        "Road": "十甲路與東光路交叉口(南側)"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0026",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中精武停24停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.14247,
+    "PositionLon": 120.69647,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=e42b431c-983d-449b-8726-5593682aaba9"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "東區",
+        "Road": "自由路四段與東光路交叉口(南側)"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0027",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中台中停25停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.14075,
+    "PositionLon": 120.69476,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=0248022a-3e48-4845-b5c7-1921ae881fd3"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "東區",
+        "Road": "復興東路與建成路交叉口(南側)"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0028",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中五權停26-1停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.13237,
+    "PositionLon": 120.67504,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=1ea400c2-e508-4852-b081-d40d1bebe156"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "南區",
+        "Road": "建國南路三段公理街口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0029",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中五權停26-2停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.13087,
+    "PositionLon": 120.6714,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=31827b3b-e570-4fb8-9149-d10a772ae2b1"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "南區",
+        "Road": "建國南路三段新華街口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0030",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中五權停28停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.1262,
+    "PositionLon": 120.66033,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=f03281e8-00e8-4f45-9652-a1517b66f1aa"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "南區",
+        "Road": "建國南路二段與柳川東路交叉口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0031",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中大慶停29停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.12467,
+    "PositionLon": 120.65727,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=3ff74329-f9a3-4270-a453-34ad40225fee"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "南區",
+        "Road": "建國南路一段與西川一路交叉口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0032",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中大慶停30停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數2格，停車費率平日 每半小時 15 元，假日 每半小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.12176,
+    "PositionLon": 120.6526,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/平日/30元每小時, 計時/假日/40元每小時",
+    "ChargingRate": "計度/固定/8 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=0135c3a4-95d1-47fe-b73d-b505ac991d53"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "台中市",
+        "Town": "南區",
+        "Road": "建國南路一段德富路口"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0036",
+    "StationName": {
+      "Zh_tw": "Acon-eco台中台鐵新烏日站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數15格，停車費率每小時 30 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 24.11205,
+    "PositionLon": 120.61602,
+    "Spaces": 15,
+    "ChargingPoints": 15,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 13
+      },
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/每日/30 元每小時",
+    "ChargingRate": "計度/固定/8 元每度, 計度/固定/10 元每度",
+    "Floors": "B1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "建置中"
+    ],
+    "Location": {
+      "Address": {
+        "City": "台中市",
+        "Town": "烏日區",
+        "Road": "高鐵東一路",
+        "No": "26號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0106",
+    "StationName": {
+      "Zh_tw": "傳忠岡山站停車場",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數1格，停車費率 每日/30元/每小時",
+    "OperatorID": "89132567",
+    "OperationType": 1,
+    "PositionLat": 22.79243,
+    "PositionLon": 120.29926,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/每日/30元/每小時",
+    "ChargingRate": "計度/固定/8元每度",
+    "Floors": "1",
+    "UsageRestriction": "以現場告示",
+    "PhotoURLs": [
+      "https://backend.acon-eco.com/api/File?id=6626b256-3bff-4db5-a188-d716e4637fa8"
+    ],
+    "Location": {
+      "CityRoad": {
+        "City": "高雄市",
+        "Town": "岡山區",
+        "Road": "\n          "
+      },
+      "Place": {
+        "POI": "部分土地 (高雄岡山火車站前方平面停車場)"
+      },
+      "Address": {
+        "City": "高雄市",
+        "Town": "岡山區",
+        "Road": "後紅段",
+        "No": "313-77、313-78地號"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "24450981-S92",
+    "StationName": {
+      "Zh_tw": "宜舍鳳山站前停車場 evbar"
+    },
+    "Description": "7x24 小時。停車費率：免費。充電樁數目：3，J1772數量：2，Type2數量：1",
+    "OperatorID": "24450981",
+    "OperationType": 1,
+    "PositionLat": 22.63117020056018,
+    "PositionLon": 120.35980081349342,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      },
+      {
+        "Type": 6,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24 小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/尖峰/09:00-23:59/8.00 元每度, 計度/尖峰/06:00-11:00/8.00 元每度, 計度/尖峰/14:00-23:59/8.00 元每度, 計度/離峰/23:59-09:00/6.00 元每度, 計度/離峰/23:59-06:00/6.00 元每度, 計度/離峰/11:00-14:00/6.00 元每度, 計度/離峰/00:00-23:59/6.00 元每度, 計度/離峰/00:00-23:59/6.00 元每度, 計度/離峰/00:00-23:59/6.00 元每度, 計度/離峰/00:00-23:59/6.00 元每度",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "高雄市",
+        "Town": "鳳山區",
+        "Road": "和平路",
+        "No": "23號"
+      }
+    },
+    "Telephone": "02-22559610"
+  },
+  {
+    "StationID": "80304384-S97",
+    "StationName": {
+      "Zh_tw": "彰化車站場 evbar"
+    },
+    "Description": "7x24 小時。停車費率：計時/每日/60 元每小時。充電樁數目：6，CCS1數量：1，CCS2數量：1，J1772數量：5",
+    "OperatorID": "80304384",
+    "OperationType": 3,
+    "PositionLat": 24.08089444598193,
+    "PositionLon": 120.53808312074166,
+    "Spaces": 6,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "7x24 小時",
+    "ParkingRate": "計時/每日/60 元每小時",
+    "ChargingRate": "計度/尖峰/09:00-23:59/8.00 元每度, 計度/尖峰/06:00-11:00/8.00 元每度, 計度/尖峰/14:00-23:59/8.00 元每度, 計度/離峰/23:59-09:00/6.00 元每度, 計度/離峰/23:59-06:00/6.00 元每度, 計度/離峰/11:00-14:00/6.00 元每度, 計度/離峰/00:00-23:59/6.00 元每度, 計度/離峰/00:00-23:59/6.00 元每度, 計度/離峰/00:00-23:59/6.00 元每度, 計度/離峰/00:00-23:59/6.00 元每度",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "彰化縣",
+        "Town": "彰化市",
+        "Road": "三民路",
+        "No": "1號"
+      }
+    },
+    "Telephone": "02-22559610"
+  },
+  {
+    "StationID": "33029464-STP6650001",
+    "StationName": {
+      "Zh_tw": "捷運芝山站"
+    },
+    "Description": "充電車位5格，充電樁5座",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 25.10303,
+    "PositionLon": 121.52261,
+    "Spaces": 5,
+    "ChargingPoints": 5,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "每1小時0元",
+    "ChargingRate": "計度/固定/5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "台北市",
+        "Town": "士林區",
+        "Road": "福國路",
+        "Lane": "",
+        "Alley": "",
+        "No": "70號"
+      }
+    },
+    "Telephone": "02-26550818"
+  },
+  {
+    "StationID": "33029464-STP6750001",
+    "StationName": {
+      "Zh_tw": "捷運忠義站"
+    },
+    "Description": "充電車位1格，充電樁1座",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 25.13102,
+    "PositionLon": 121.47319,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "每1小時0元",
+    "ChargingRate": "計度/固定/5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "台北市",
+        "Town": "北投區",
+        "Road": "中央北路",
+        "Lane": "",
+        "Alley": "",
+        "No": "4段301號"
+      }
+    },
+    "Telephone": "02-26550818"
+  },
+  {
+    "StationID": "33029464-STP6800001",
+    "StationName": {
+      "Zh_tw": "捷運唭哩岸站"
+    },
+    "Description": "充電車位1格，充電樁1座",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 25.12094,
+    "PositionLon": 121.5062,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "每1小時0元",
+    "ChargingRate": "計度/固定/5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "台北市",
+        "Town": "北投區",
+        "Road": "東華街",
+        "Lane": "",
+        "Alley": "",
+        "No": "2段301號"
+      }
+    },
+    "Telephone": "02-26550818"
+  },
+  {
+    "StationID": "33029464-STP6810001",
+    "StationName": {
+      "Zh_tw": "捷運石牌站"
+    },
+    "Description": "充電車位1格，充電樁1座",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 25.11385,
+    "PositionLon": 121.51607,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "每1小時0元",
+    "ChargingRate": "計度/固定/5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "台北市",
+        "Town": "北投區",
+        "Road": "石牌路",
+        "Lane": "",
+        "Alley": "",
+        "No": "1段200號"
+      }
+    },
+    "Telephone": "02-26550818"
+  },
+  {
+    "StationID": "33029464-STP6780001",
+    "StationName": {
+      "Zh_tw": "捷運北投站"
+    },
+    "Description": "充電車位2格，充電樁2座",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 25.13177,
+    "PositionLon": 121.49853,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "每1小時0元",
+    "ChargingRate": "計度/固定/5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "台北市",
+        "Town": "北投區",
+        "Road": "光明路",
+        "Lane": "",
+        "Alley": "",
+        "No": "1號"
+      }
+    },
+    "Telephone": "02-26550818"
+  },
+  {
+    "StationID": "33029464-STP6770001",
+    "StationName": {
+      "Zh_tw": "捷運新北投站"
+    },
+    "Description": "充電車位1格，充電樁1座",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 25.13699,
+    "PositionLon": 121.5022,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "每1小時0元",
+    "ChargingRate": "計度/固定/5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "台北市",
+        "Town": "北投區",
+        "Road": "大業路",
+        "Lane": "",
+        "Alley": "",
+        "No": "700號"
+      }
+    },
+    "Telephone": "02-26550818"
+  },
+  {
+    "StationID": "33029464-STP6660001",
+    "StationName": {
+      "Zh_tw": "捷運士林站"
+    },
+    "Description": "充電車位2格，充電樁2座",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 25.08461,
+    "PositionLon": 121.52476,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "每1小時0元",
+    "ChargingRate": "計度/固定/5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "台北市",
+        "Town": "士林區",
+        "Road": "福德路",
+        "Lane": "",
+        "Alley": "",
+        "No": "1號"
+      }
+    },
+    "Telephone": "02-26550818"
+  },
+  {
+    "StationID": "33029464-STP6720001",
+    "StationName": {
+      "Zh_tw": "捷運內湖機廠站"
+    },
+    "Description": "充電車位8格，充電樁8座",
+    "OperatorID": "33029464",
+    "OperationType": 1,
+    "PositionLat": 25.06126,
+    "PositionLon": 121.61812,
+    "Spaces": 8,
+    "ChargingPoints": 8,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 8
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "每1小時0元",
+    "ChargingRate": "計度/固定/5元每度",
+    "Floors": "3F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "台北市",
+        "Town": "南港區",
+        "Road": "經貿一路",
+        "Lane": "",
+        "Alley": "",
+        "No": "265號3~5F"
+      }
+    },
+    "Telephone": "02-26550818"
+  },
+  {
+    "StationID": "28114216-S121",
+    "StationName": {
+      "Zh_tw": "正好停-迴龍站停車場"
+    },
+    "Description": "充電車位5格，充電樁5座",
+    "OperatorID": "28114216",
+    "OperationType": 1,
+    "PositionLat": 25.02295601,
+    "PositionLon": 121.41312305,
+    "Spaces": 5,
+    "ChargingPoints": 5,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/每日(06~24)/30元每小時/每日最高/150元每日,計時/每日(00~06)/10元每小時/每日最高/150元每日",
+    "ChargingRate": "計度/固定/8.00元每度",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "242新北市",
+        "Town": "新莊區",
+        "Road": "中正路",
+        "No": "758號"
+      }
+    },
+    "Telephone": "03-5775036"
+  },
+  {
+    "StationID": "28114216-S122",
+    "StationName": {
+      "Zh_tw": "正好停-永寧站停車場"
+    },
+    "Description": "充電車位5格，充電樁5座",
+    "OperatorID": "28114216",
+    "OperationType": 1,
+    "PositionLat": 24.96587904,
+    "PositionLon": 121.43627187,
+    "Spaces": 5,
+    "ChargingPoints": 5,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/每日(06~24)/20元每小時/每日最高/200元每日,計時/每日(00~06)/10元每小時/每日最高/200元每日",
+    "ChargingRate": "計度/固定/8.00元每度",
+    "Floors": "1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "236新北市",
+        "Town": "土城區",
+        "Road": "承天路",
+        "No": "7號"
+      }
+    },
+    "Telephone": "03-5775036"
+  },
+  {
+    "StationID": "28114216-S136",
+    "StationName": {
+      "Zh_tw": "正好停-頂埔站停車場"
+    },
+    "Description": "充電車位2格，充電樁2座",
+    "OperatorID": "28114216",
+    "OperationType": 1,
+    "PositionLat": 24.959082,
+    "PositionLon": 121.41982,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/每日(06~22)/20元每小時/每日最高/200元每日,計時/每日(22~06)/10元每小時/每日最高/200元每日",
+    "ChargingRate": "計度/固定/8.00元每度",
+    "Floors": "B1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "236新北市",
+        "Town": "土城區",
+        "Road": "中央路四段"
+      }
+    },
+    "Telephone": "03-5775036"
+  },
+  {
+    "StationID": "28114216-S137",
+    "StationName": {
+      "Zh_tw": "正好停-海山站停車場"
+    },
+    "Description": "充電車位2格，充電樁2座",
+    "OperatorID": "28114216",
+    "OperationType": 1,
+    "PositionLat": 24.987399,
+    "PositionLon": 121.449154,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/平日(06~22)/40元每小時/每日最高/180元每日,計時/平日(22~06)/20元每小時/每日最高/180元每日,計時/假日(06~22)/40元每小時/每日最高/200元每日,計時/假日(22~06)/20元每小時/每日最高/200元每日",
+    "ChargingRate": "計度/固定/8.00元每度",
+    "Floors": "B2",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "236新北市",
+        "Town": "土城區",
+        "Road": "海山路",
+        "No": "39號"
+      }
+    },
+    "Telephone": "03-5775036"
+  },
+  {
+    "StationID": "90807408-SCSD02723",
+    "StationName": {
+      "Zh_tw": "歐特儀_捷運木柵站轉乘停車場"
+    },
+    "Description": "停車位:3 充電樁數量:3 停車費:20元/時(06點~22點)，10元/時(22點~06點) 費率:計度/固定/8元每度 樓層:B1",
+    "OperatorID": "90807408",
+    "OperationType": 1,
+    "PositionLat": 24.998052,
+    "PositionLon": 121.573167,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 6,
+        "Power": 1,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "20元/時(06點~22點)，10元/時(22點~06點)",
+    "ChargingRate": "計度/固定/8元每度",
+    "Floors": "B1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "臺北市",
+        "Town": "文山區",
+        "Road": "木柵路四段",
+        "No": "135號B1"
+      }
+    },
+    "Telephone": "0800-885-150",
+    "Reference": {
+      "CarPark": {
+        "CarParkID": "7918"
+      }
+    }
+  },
+  {
+    "StationID": "90807408-SCSD02724",
+    "StationName": {
+      "Zh_tw": "歐特儀_捷運新店站轉乘停車場"
+    },
+    "Description": "停車位:5 充電樁數量:5 停車費:平日30元/時(06點~22點)，20元/時(22點~06點)；假日30元/時(06點~11點)，40元/時(11點~22點)，20元/時(22點~06點) 費率:計度/固定/8元每度 樓層:B3",
+    "OperatorID": "90807408",
+    "OperationType": 1,
+    "PositionLat": 24.956991,
+    "PositionLon": 121.537433,
+    "Spaces": 5,
+    "ChargingPoints": 5,
+    "Connectors": [
+      {
+        "Type": 6,
+        "Power": 1,
+        "Quantity": 3
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "平日30元/時(06點~22點)，20元/時(22點~06點)；假日30元/時(06點~11點)，40元/時(11點~22點)，20元/時(22點~06點)",
+    "ChargingRate": "計度/固定/8元每度",
+    "Floors": "B3",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "新北市",
+        "Town": "新店區",
+        "Road": "北宜路一段",
+        "No": "2號B3"
+      }
+    },
+    "Telephone": "0800-885-150"
+  },
+  {
+    "StationID": "90807408-SCSD02725",
+    "StationName": {
+      "Zh_tw": "歐特儀_捷運南勢角站轉乘停車場"
+    },
+    "Description": "停車位:7 充電樁數量:7 停車費:平日30元/時(06點~24點)，假日40元/時(06點~24點)，不分平假日10元/時(00點~06點) 費率:計度/固定/8元每度 樓層:B1",
+    "OperatorID": "90807408",
+    "OperationType": 1,
+    "PositionLat": 24.990708,
+    "PositionLon": 121.508413,
+    "Spaces": 7,
+    "ChargingPoints": 7,
+    "Connectors": [
+      {
+        "Type": 6,
+        "Power": 1,
+        "Quantity": 3
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 4
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "平日30元/時(06點~24點)，假日40元/時(06點~24點)，不分平假日10元/時(00點~06點)",
+    "ChargingRate": "計度/固定/8元每度",
+    "Floors": "B1",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "新北市",
+        "Town": "中和區",
+        "Road": "和平街",
+        "No": "19-2號旁B1"
+      }
+    },
+    "Telephone": "0800-885-150"
+  },
+  {
+    "StationID": "28746466-S1",
+    "StationName": {
+      "Zh_tw": "舊社站備援行控大樓停車場"
+    },
+    "Description": "充電車位4格，位於B2-B5，接口類型:SAE J1772",
+    "OperatorID": "28746466",
+    "OperationType": 1,
+    "PositionLat": 24.1829,
+    "PositionLon": 120.7077,
+    "Spaces": 1,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 4
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "第1小時20元，第2小時起40元/時，採累進費率",
+    "ChargingRate": "不收費",
+    "Floors": "B2",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "台中捷運舊社站地下停車場B2層"
+      }
+    },
+    "Telephone": "0900255005",
+    "Reference": {
+      "CarPark": {
+        "CarParkID": "TMRTG003"
+      }
+    }
+  },
+  {
+    "StationID": "89132567-S0048",
+    "StationName": {
+      "Zh_tw": "Acon-eco嘉義布袋港遊客中心停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數7格，停車費率每小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 23.37541,
+    "PositionLon": 120.13545,
+    "Spaces": 7,
+    "ChargingPoints": 7,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 7
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/每日/20 元每小時",
+    "ChargingRate": "計度/固定/0 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "建置中"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "嘉義縣布袋鎮布袋國內商港"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "89132567-S0049",
+    "StationName": {
+      "Zh_tw": "Acon-eco嘉義布袋港第三停車場站",
+      "En": "AconElectricEnergyStation"
+    },
+    "Description": "充電格數4格，停車費率每小時 20 元",
+    "OperatorID": "89132567",
+    "OperationType": 3,
+    "PositionLat": 23.37541,
+    "PositionLon": 120.13545,
+    "Spaces": 4,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 4
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/每日/20 元每小時",
+    "ChargingRate": "計度/固定/0 元每度",
+    "Floors": "1",
+    "UsageRestriction": "依現場告示",
+    "PhotoURLs": [
+      "建置中"
+    ],
+    "Location": {
+      "Place": {
+        "POI": "嘉義縣布袋鎮布袋國內商港"
+      }
+    },
+    "Telephone": "0800-868885"
+  },
+  {
+    "StationID": "90807408-SCSD02585",
+    "StationName": {
+      "Zh_tw": "台中港旅客服務中心停車場"
+    },
+    "Description": "停車位:11 充電樁數量:11 停車費:免費 費率:計度/固定/11元每度,計度/固定/7元每度 樓層:1F",
+    "OperatorID": "90807408",
+    "OperationType": 3,
+    "PositionLat": 24.260513,
+    "PositionLon": 120.521866,
+    "Spaces": 11,
+    "ChargingPoints": 11,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 4
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 4
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/固定/11元每度,計度/固定/7元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "臺中市",
+        "Town": "梧棲區",
+        "Road": "中二路一段",
+        "No": "9號"
+      }
+    },
+    "Telephone": "0800-885-150"
+  },
+  {
+    "StationID": "97054570-Sqba_1",
+    "StationName": {
+      "Zh_tw": "花蓮港行政大樓停車場"
+    },
+    "Description": "AC*6，CCS1*1，CCS2*1",
+    "OperatorID": "97054570",
+    "OperationType": 2,
+    "PositionLat": 23.98067,
+    "PositionLon": 121.62044,
+    "Spaces": 8,
+    "ChargingPoints": 8,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 12
+      },
+      {
+        "Type": 1,
+        "Power": 1,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "24H",
+    "ParkingRate": "免費",
+    "ChargingRate": "週一至週五 16-22 每度13.5 元 ， 其餘時間每度6.5元",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "花蓮縣",
+        "Town": "花蓮市",
+        "Road": "海岸路",
+        "No": "66號"
+      }
+    },
+    "Telephone": "03-5836006"
+  },
+  {
+    "StationID": "42861108-S407685",
+    "StationName": {
+      "Zh_tw": "Kaohsiung, Lingya - Port Cruise Terminal"
+    },
+    "Description": "3",
+    "OperatorID": "42861108",
+    "OperationType": 1,
+    "PositionLat": 22.61059,
+    "PositionLon": 120.295,
+    "Spaces": 3,
+    "ChargingPoints": 0,
+    "Connectors": [],
+    "ServiceTime": "00:00~24:00",
+    "ParkingRate": "計時/30每小時/當日上限150元，隔日另計",
+    "ChargingRate": "最高15每度",
+    "Floors": "B1",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "高雄港旅運中心"
+      }
+    },
+    "Telephone": "0809007518"
+  },
+  {
+    "StationID": "93285972-S11281",
+    "StationName": {
+      "Zh_tw": "正好停股份有限公司旅運中心站"
+    },
+    "Description": "充電車位x格",
+    "OperatorID": "93285972",
+    "OperationType": 1,
+    "PositionLat": 23.0,
+    "PositionLon": 121.0,
+    "Spaces": 8,
+    "ChargingPoints": 8,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 8
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "平日15元/半小時",
+    "ChargingRate": "免費",
+    "Floors": "B1",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "高雄港旅運中心"
+      },
+      "Address": {
+        "City": "高雄市",
+        "Town": "苓雅區",
+        "Road": "海邊路",
+        "No": "5"
+      }
+    },
+    "Telephone": "075360258"
+  },
+  {
+    "StationID": "85051710-S510",
+    "StationName": {
+      "Zh_tw": "台南航空站停車場"
+    },
+    "Description": "[公告] 2026/12/15(二) 20:00~2026/12/16(三) 05:00進行電力設備檢驗作業,場域暫停服務。【開放時段】(實際開放時間請依APP為準)=====================================開放時間：05:30~19:30，停車費依場域規定繳費，緩衝時間15分鐘 ",
+    "OperatorID": "85051710",
+    "OperationType": 3,
+    "PositionLat": 22.947557,
+    "PositionLon": 120.216277,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "每日/07:00~19:00",
+    "ParkingRate": "(1)0.5小時內免費(2)0.5小時後按累計計費，每小時30元(3)每24小時每次最高收費上限240元",
+    "ChargingRate": "計時/每1分鐘1.00元",
+    "Floors": "B1",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "台南市",
+        "Town": "南區",
+        "Road": "機場路"
+      },
+      "Address": {
+        "City": "台南市",
+        "Town": "南區",
+        "Road": "機場路",
+        "No": "775號"
+      }
+    },
+    "Telephone": "0800-015-525"
+  },
+  {
+    "StationID": "12994664-S001",
+    "StationName": {
+      "Zh_tw": "豐年機場停車場"
+    },
+    "Description": "充電車位5格,充電樁5座皆位於平面(CCS1、chademo、TYPE2各1座,J1772 2座",
+    "OperatorID": "12994664",
+    "OperationType": 1,
+    "PositionLat": 22.75554,
+    "PositionLon": 121.10761,
+    "Spaces": 5,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 6,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 3,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時:20元/30分鐘 (前30分鐘不計費，逾30分鐘未滿1小時以1小時計費(40元)) (每日收費最高240元)",
+    "ChargingRate": "CCS1及chademo每度電10元,J1772及TYPE2每度電7.5元",
+    "Floors": "平面",
+    "PhotoURLs": [],
+    "Location": {
+      "Address": {
+        "City": "臺東縣",
+        "Town": "臺東市",
+        "Road": "民航路",
+        "No": "1100"
+      }
+    },
+    "Telephone": "0800885150",
+    "Reference": {
+      "CarPark": {
+        "CarParkID": "RCFN01"
+      }
+    }
+  },
+  {
+    "StationID": "80682490-STSA03",
+    "StationName": {
+      "Zh_tw": "臺北國際航空站第3號停車場"
+    },
+    "Description": "充電車格位2格，充電樁2座，位於1樓",
+    "OperatorID": "80682490",
+    "OperationType": 1,
+    "PositionLat": 25.06328,
+    "PositionLon": 121.55325,
+    "Spaces": 2,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 254,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/尖峰/08:00-21:00/每小時40元；離峰/21:00-隔日08:00/每小時10元",
+    "ChargingRate": "尚未收費",
+    "Floors": "1樓",
+    "UsageRestriction": "限充1小時",
+    "PhotoURLs": [],
+    "Location": {
+      "Place": {
+        "POI": "松山區敦化北路407號"
+      }
+    },
+    "Telephone": "0287703427",
+    "Reference": {
+      "CarPark": {
+        "CarParkID": "tsa003"
+      }
+    }
+  },
+  {
+    "StationID": "72743754-SB0003",
+    "StationName": {
+      "Zh_tw": "桃園機場第二航廈4號停車場"
+    },
+    "Description": "充電格31格,充電樁31座,CCS*10,J1772*12,位於1F樓層之A07.A08.A09.A10.A11.A12.A13.A14.A15.A16.A17.A18.A19.A20.A21.A22.B01.B02.B03.B04.B05.B06 B2樓層之D10.D11.D12.D13快充10座.慢充16座",
+    "OperatorID": "72743754",
+    "OperationType": 2,
+    "PositionLat": 25.07560409537009,
+    "PositionLon": 121.23153925321311,
+    "Spaces": 31,
+    "ChargingPoints": 21,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 16
+      },
+      {
+        "Type": 1,
+        "Power": 1,
+        "Quantity": 5
+      },
+      {
+        "Type": 2,
+        "Power": 1,
+        "Quantity": 5
+      }
+    ],
+    "ServiceTime": "24小時",
+    "ParkingRate": "計時/每日/第一小時30元後每半小時20元/每日最高/490元每日",
+    "ChargingRate": "計度/快充/12元每度;計度/慢充/8元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "Freeway": {
+        "Road": "國道二號",
+        "ServiceArea": "桃園國際機場"
+      },
+      "CityRoad": {
+        "City": "桃園市",
+        "Town": "大園區",
+        "Road": "航站南路9號"
+      },
+      "Place": {
+        "POI": "桃園機場第二航廈停車場"
+      },
+      "Address": {
+        "City": "桃園市",
+        "Town": "大園區",
+        "Road": "航站南路",
+        "No": "9號"
+      }
+    },
+    "Telephone": "03-393-2415",
+    "Reference": {
+      "CarPark": {
+        "CarParkID": "TAC00004"
+      }
+    }
+  }
+]

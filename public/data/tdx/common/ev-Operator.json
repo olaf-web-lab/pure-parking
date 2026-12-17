@@ -1,0 +1,646 @@
+[
+  {
+    "OperatorID": "85051710",
+    "OperatorName": {
+      "Zh_tw": "源點科技股份有限公司"
+    },
+    "Telephone": "06-6020889",
+    "Address": "臺南市歸仁區高發二路360號B406",
+    "WebURL": "https://www.evoasis.com.tw",
+    "LogoURL": "https://evoasis.s3.ap-northeast-1.amazonaws.com/Notification/evoasis_logo.png",
+    "BAN": "85051710"
+  },
+  {
+    "OperatorID": "33029464",
+    "OperatorName": {
+      "Zh_tw": "中興電工機械股份有限公司"
+    },
+    "Telephone": "02-26551518",
+    "Address": "臺北市南港區三重路19之5號2樓",
+    "WebURL": "https://www.icharging.com.tw/tw",
+    "LogoURL": "https://www.icharging.com.tw/upload/admin/202210221638450.svg",
+    "BAN": "33029464"
+  },
+  {
+    "OperatorID": "42861108",
+    "OperatorName": {
+      "Zh_tw": "特斯拉",
+      "En": "Tesla"
+    },
+    "Telephone": "0809007518",
+    "Address": "臺北市內湖區民權東路六段11巷6號 (西側廠區)",
+    "WebURL": "https://www.tesla.com/zh_tw",
+    "LogoURL": "https://www.tesla.com/zh_tw",
+    "BAN": "42861108"
+  },
+  {
+    "OperatorID": "89132567",
+    "OperatorName": {
+      "Zh_tw": "連展電能",
+      "En": "ACON ECO"
+    },
+    "Telephone": "02-29175598",
+    "Address": "新北市新店區寶興路45巷9弄2號",
+    "WebURL": "https://www.acon-eco.com",
+    "LogoURL": "https://ev-acon.lifeplus.tw/logo/languan.png",
+    "TsAndCsURL": "https://www.acon-eco.com",
+    "BAN": "89132567"
+  },
+  {
+    "OperatorID": "85051710",
+    "OperatorName": {
+      "Zh_tw": "源點科技股份有限公司"
+    },
+    "Telephone": "06-6020889",
+    "Address": "臺南市歸仁區高發二路360號B406",
+    "WebURL": "https://www.evoasis.com.tw",
+    "LogoURL": "https://evoasis.s3.ap-northeast-1.amazonaws.com/Notification/evoasis_logo.png",
+    "BAN": "85051710"
+  },
+  {
+    "OperatorID": "36757401",
+    "OperatorName": {
+      "Zh_tw": "台灣國際開發事業",
+      "En": "TIDC"
+    },
+    "Telephone": "089-357718",
+    "Address": "台東市松江路一段500號台東市富岡段146-4地號等35筆地號",
+    "WebURL": "https://www.greenparking.com.tw/",
+    "LogoURL": "https://evpic.greenparking.com.tw/Logos/TIDC_EV_LOGO.svg",
+    "BAN": "36757401"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "TsAndCsURL": "https://www.evalue.com.tw/about_privacy",
+    "BAN": "90807408"
+  },
+  {
+    "OperatorID": "92629181",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車股份有限公司"
+    },
+    "Telephone": "02-2499-1912",
+    "Address": "新北市貢寮區龍洞街63-8號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "92629181"
+  },
+  {
+    "OperatorID": "91162849",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司"
+    },
+    "Telephone": "02-2499-1912",
+    "Address": "新北市貢寮區興隆街24之1號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "91162849"
+  },
+  {
+    "OperatorID": "60242679",
+    "OperatorName": {
+      "Zh_tw": "台灣碳資產股份有限公司"
+    },
+    "Telephone": "04-2254-0209 #202",
+    "Address": "台中市西屯區朝富路213號24樓之7",
+    "WebURL": "https://www.co2asset.com.tw",
+    "LogoURL": "https://begin.co2asset.com.tw/apis/file/download?fileName=logo_1731405381314.png",
+    "TsAndCsURL": "https://pv.co2asset.com.tw",
+    "BAN": "60242679"
+  },
+  {
+    "OperatorID": "77185188",
+    "OperatorName": {
+      "Zh_tw": "交通部觀光署澎湖國家風景區管理處"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣澎湖縣馬公市光華里171號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://pse.is/8jmwk6",
+    "BAN": "77185188"
+  },
+  {
+    "OperatorID": "20255830",
+    "OperatorName": {
+      "Zh_tw": "交通部觀光署大鵬灣國家風景管理處"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣屏東縣東港鎮大鵬灣環灣道路1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://pse.is/8jmwk6",
+    "BAN": "20255830"
+  },
+  {
+    "OperatorID": "09522368",
+    "OperatorName": {
+      "Zh_tw": "交通部觀光署西拉雅國家風景區管理處"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣台南市白河區溫泉段546-0地號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "09522368"
+  },
+  {
+    "OperatorID": "24298945",
+    "OperatorName": {
+      "Zh_tw": "銪利興業有限公司"
+    },
+    "Telephone": "02-22504586",
+    "Address": "新北市板橋區雙十路二段47巷19號2樓",
+    "WebURL": "https://acarspace.com.tw",
+    "LogoURL": "https://acarspace.com.tw/assets/img/logo.png",
+    "BAN": "24298945"
+  },
+  {
+    "OperatorID": "34237757",
+    "OperatorName": {
+      "Zh_tw": "成祥交通有限公司"
+    },
+    "Telephone": "02-22504586",
+    "Address": "新北市板橋區雙十路二段47巷19號2樓",
+    "WebURL": "https://acarspace.com.tw",
+    "LogoURL": "https://images.1111.com.tw/oad/71953846.jpg",
+    "BAN": "34237757"
+  },
+  {
+    "OperatorID": "12953431",
+    "OperatorName": {
+      "Zh_tw": "鈺誠科技股份有限公司",
+      "En": "PARADIGM"
+    },
+    "Telephone": "(02)2600-0809",
+    "Address": "新北市林口區文化二路一段266號21樓之4",
+    "WebURL": "https://www.ai-rider.com/contact-us/?lang=en",
+    "LogoURL": "https://www.ai-rider.com/?lang=en",
+    "BAN": "12953431"
+  },
+  {
+    "OperatorID": "53703514",
+    "OperatorName": {
+      "Zh_tw": "裕電俥電股份有限公司",
+      "En": "YES Charging"
+    },
+    "Telephone": "02-55900599",
+    "Address": "新北市新店區中興路三段3號9樓",
+    "WebURL": "https://www.yes-charging.com.tw/",
+    "LogoURL": "https://lirp.cdn-website.com/5e0252b7/dms3rep/multi/opt/4-1920w.png",
+    "BAN": "53703514"
+  },
+  {
+    "OperatorID": "24788035",
+    "OperatorName": {
+      "Zh_tw": "飛象資訊"
+    },
+    "Telephone": "02-22559610",
+    "Address": "新北市板橋區文化路二段331號5樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://evbar.flyelephant.com.tw/packages/flyelephant/img/logo.png",
+    "BAN": "24788035"
+  },
+  {
+    "OperatorID": "97179430",
+    "OperatorName": {
+      "Zh_tw": "遠傳電信股份有限公司",
+      "En": "Far EasTone"
+    },
+    "Telephone": "0809-080-080",
+    "Address": "臺北市內湖區瑞光路468號",
+    "WebURL": "https://www.fetnet.net/content/cbu/tw/index.html",
+    "LogoURL": "https://evcharge.fetnet.net/webapp/img/fet_logo_2.960c6e4f.jpg",
+    "BAN": "97179430"
+  },
+  {
+    "OperatorID": "95350717",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司南投車埕營業所",
+      "En": "You Parking"
+    },
+    "Telephone": "04-8362301",
+    "Address": "南投縣 水里鄉車埕村民權巷 118號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://images.1111.com.tw/oad/51582775萬.jpg",
+    "BAN": "95350717"
+  },
+  {
+    "OperatorID": "80394033",
+    "OperatorName": {
+      "Zh_tw": "日月潭纜車股份有限公司"
+    },
+    "Telephone": "04-92850666",
+    "Address": "南投縣魚池鄉日月村中正路102號",
+    "WebURL": "https://www.ropeway.com.tw/",
+    "LogoURL": "https://www.ropeway.com.tw/Templates/C106069/images/all/ftlogo.png",
+    "BAN": "80394033"
+  },
+  {
+    "OperatorID": "50965513",
+    "OperatorName": {
+      "Zh_tw": "承翊系統整合股份有限公司"
+    },
+    "Telephone": "02-87683696#307",
+    "Address": "桃園市桃園區大興路290巷33號12樓",
+    "WebURL": "https://www.chacha-charging.com/index",
+    "LogoURL": "https://www.chacha-charging.com/userfiles/images/LOGO.jpg",
+    "TsAndCsURL": "https://www.chacha-charging.com/portfolio",
+    "BAN": "50965513"
+  },
+  {
+    "OperatorID": "61395992",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司"
+    },
+    "Telephone": "0800-021-111",
+    "Address": "台北市南港區忠孝東路六段66號1樓",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61395992"
+  },
+  {
+    "OperatorID": "12681939",
+    "OperatorName": {
+      "Zh_tw": "阜爾運通股份有限公司",
+      "En": "PSS"
+    },
+    "Telephone": "02-22488958",
+    "Address": "新北市中和區中山路二段327巷10號4樓",
+    "WebURL": "https://pss-group.com/",
+    "LogoURL": "https://pss-group.com/images/layout/logo.svg",
+    "BAN": "12681939"
+  },
+  {
+    "OperatorID": "24963309",
+    "OperatorName": {
+      "Zh_tw": "榮帝科技股份有限公司",
+      "En": "ViVi"
+    },
+    "Telephone": "02-25683773",
+    "Address": "台北市中山區長安東路一段18號7樓708室",
+    "WebURL": "https://vivi-park.com/",
+    "LogoURL": "https://vivi-park.com/images/headlogo_05.png",
+    "BAN": "24963309"
+  },
+  {
+    "OperatorID": "00877167",
+    "OperatorName": {
+      "Zh_tw": "俥亭三民長明停車場"
+    },
+    "Telephone": "07  236-1908",
+    "Address": "高雄市三民區長明街19之2號對面旁空地停車場",
+    "WebURL": "http://www.youparking.com.tw",
+    "LogoURL": "http://www.youparking.com.tw",
+    "BAN": "00877167"
+  },
+  {
+    "OperatorID": "92489610",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司屏東東側法定停車場"
+    },
+    "Telephone": "08-7320543",
+    "Address": "屏東市建國里公勇路62號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "92489610"
+  },
+  {
+    "OperatorID": "60928767",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司斗六車站營業所"
+    },
+    "Telephone": "05-5353311",
+    "Address": "雲林縣斗六市信義里民生路243號旁",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://pcc.youparking.com.tw/parkingservice/static/img/pcc_logo.c197b15b.png",
+    "BAN": "60928767"
+  },
+  {
+    "OperatorID": "94580142",
+    "OperatorName": {
+      "Zh_tw": "宜舍美術館營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市鼓山區翠華路267號(台鐵美術館站)停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94580142"
+  },
+  {
+    "OperatorID": "60826620",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司員林穀倉營業所",
+      "En": "You Parking"
+    },
+    "Telephone": "04-8362301",
+    "Address": "彰化縣員林市靜修路50號旁橋下空間",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://images.1111.com.tw/oad/51582775萬.jpg",
+    "BAN": "60826620"
+  },
+  {
+    "OperatorID": "53703514",
+    "OperatorName": {
+      "Zh_tw": "裕電俥電股份有限公司",
+      "En": "YES Charging Service Co., LTD."
+    },
+    "Telephone": "02-55900599",
+    "Address": "新北市新店區中興路三段3號9樓",
+    "WebURL": "https://www.yes-charging.com.tw/",
+    "LogoURL": "https://lirp.cdn-website.com/5e0252b7/dms3rep/multi/opt/4-1920w.png",
+    "TsAndCsURL": "",
+    "BAN": "53703514"
+  },
+  {
+    "OperatorID": "28652185",
+    "OperatorName": {
+      "Zh_tw": "正好停股份有限公司"
+    },
+    "Telephone": "02-27995656",
+    "Address": "臺北市內湖區內湖路1段246號3樓",
+    "WebURL": "https://www.facebook.com/jrp27995657/?locale=zh_TW",
+    "LogoURL": "https://www.facebook.com/jrp27995657/?locale=zh_TW",
+    "BAN": "28652185"
+  },
+  {
+    "OperatorID": "85051710",
+    "OperatorName": {
+      "Zh_tw": "源點科技股份有限公司"
+    },
+    "Telephone": "06-6020889",
+    "Address": "臺南市歸仁區高發二路360號B406",
+    "WebURL": "https://www.evoasis.com.tw",
+    "LogoURL": "https://evoasis.s3.ap-northeast-1.amazonaws.com/Notification/evoasis_logo.png",
+    "BAN": "85051710"
+  },
+  {
+    "OperatorID": "90016138",
+    "OperatorName": {
+      "Zh_tw": "檸檬動能股份有限公司",
+      "En": " LEMON POWER INTERNATIONAL CO., LTD."
+    },
+    "Telephone": "02-77292389",
+    "Address": "臺北市大安區光復南路102號14樓",
+    "WebURL": "http://www.qtek.com.tw/",
+    "LogoURL": "http://www.qtek.com.tw/one-page/images/canvasone-dark.png",
+    "TsAndCsURL": "http://www.qtek.com.tw/",
+    "BAN": "90016138"
+  },
+  {
+    "OperatorID": "28906575",
+    "OperatorName": {
+      "Zh_tw": "金卯事業有限公司",
+      "En": "JIN MAO Enterprise LTD."
+    },
+    "Telephone": "03-9568886",
+    "Address": "宜蘭縣五結鄉協和村公園路311巷19號1樓",
+    "WebURL": "http://www.qtek.com.tw/",
+    "LogoURL": "https://img.onl/OHiz6T",
+    "TsAndCsURL": "http://www.qtek.com.tw/",
+    "BAN": "28906575"
+  },
+  {
+    "OperatorID": "42861108",
+    "OperatorName": {
+      "Zh_tw": "台灣特斯拉汽車有限公司",
+      "En": "TESLA MOTORS TAIWAN LIMITED"
+    },
+    "Telephone": "02-66103896",
+    "Address": "台北市內湖區民權東路六段11巷6號",
+    "WebURL": "https://www.tesla.com/zh_tw",
+    "LogoURL": "https://www.tesla.com/themes/custom/tesla_frontend/assets/favicons/apple-touch-icon-144x144.png",
+    "TsAndCsURL": "https://www.tesla.com/zh_tw/legal",
+    "BAN": "42861108"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能科技股份有限公司",
+      "En": "Fortune Electric Value Company Limited"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "TsAndCsURL": "https://www.evalue.com.tw/about_privacy",
+    "BAN": "90807408"
+  },
+  {
+    "OperatorID": "89132567",
+    "OperatorName": {
+      "Zh_tw": "連展電能科技股份有限公司",
+      "En": "Acon Electric Energy CO.LTD"
+    },
+    "Telephone": "02-29175598",
+    "Address": "新北市新店區寶興路45巷9弄2號",
+    "WebURL": "https://www.acon-eco.com",
+    "LogoURL": "https://ev-acon.lifeplus.tw/logo/languan.png",
+    "TsAndCsURL": "https://www.acon-eco.com",
+    "BAN": "89132567"
+  },
+  {
+    "OperatorID": "24450981",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣高雄市鳳山區和平路23號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "24450981"
+  },
+  {
+    "OperatorID": "80304384",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣彰化縣彰化市三民路1號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "80304384"
+  },
+  {
+    "OperatorID": "33029464",
+    "OperatorName": {
+      "Zh_tw": "中興電工機械股份有限公司"
+    },
+    "Telephone": "02-26550818",
+    "Address": "台北市南港區三重路19-5號2樓",
+    "WebURL": "https://www.dodohome.com.tw/index.aspx",
+    "LogoURL": "https://www.dodohome.com.tw/images/logo.png",
+    "BAN": "33029464"
+  },
+  {
+    "OperatorID": "28371994",
+    "OperatorName": {
+      "Zh_tw": "寶盛國際股份有限公司"
+    },
+    "Telephone": "02-26550818",
+    "Address": "台北市南港區三重路19-5號2樓",
+    "WebURL": "https://www.dodohome.com.tw/index.aspx",
+    "LogoURL": "https://www.dodohome.com.tw/images/logo.png",
+    "BAN": "28371994"
+  },
+  {
+    "OperatorID": "28114216",
+    "OperatorName": {
+      "Zh_tw": "創玖科技股份有限公司",
+      "En": "InnoKnight"
+    },
+    "Telephone": "03-5775036",
+    "Address": "新竹市新竹科學園區力行一路1號1A2-A01",
+    "WebURL": "https://www.innoknight.com",
+    "LogoURL": "https://static.wixstatic.com/media/c705a6_bfdda222586e4e6ab8d9ead3a6156784~mv2.png/v1/fill/w_116,h_48,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c705a6_bfdda222586e4e6ab8d9ead3a6156784~mv2.png",
+    "TsAndCsURL": "https://www.innoknight.com",
+    "BAN": "28114216"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能科技股份有限公司",
+      "En": "Fortune Electric Value Company Limited"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "TsAndCsURL": "https://www.evalue.com.tw/about_privacy",
+    "BAN": "90807408"
+  },
+  {
+    "OperatorID": "28746466",
+    "OperatorName": {
+      "Zh_tw": "金富翌有限公司",
+      "En": "KING FAVOR INTERNATIONAL CO., LTD"
+    },
+    "Telephone": "04-7289777",
+    "Address": "彰化縣彰化市泰和路2段415巷66號",
+    "WebURL": "https://www.facebook.com/people/%E9%87%91%E5%AF%8C%E7%BF%8C%E5%81%9C%E8%BB%8A%E4%BA%8B%E6%A5%AD/100064204627891/",
+    "LogoURL": "待更新",
+    "BAN": "28746466"
+  },
+  {
+    "OperatorID": "89132567",
+    "OperatorName": {
+      "Zh_tw": "連展電能科技股份有限公司",
+      "En": "Acon Electric Energy CO.LTD"
+    },
+    "Telephone": "02-29175598",
+    "Address": "新北市新店區寶興路45巷9弄2號",
+    "WebURL": "https://www.acon-eco.com",
+    "LogoURL": "https://ev-acon.lifeplus.tw/logo/languan.png",
+    "TsAndCsURL": "https://www.acon-eco.com",
+    "BAN": "89132567"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能科技股份有限公司",
+      "En": "Fortune Electric Value Company Limited"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "TsAndCsURL": "https://www.evalue.com.tw/about_privacy",
+    "BAN": "90807408"
+  },
+  {
+    "OperatorID": "97054570",
+    "OperatorName": {
+      "Zh_tw": "禾澄工程有限公司"
+    },
+    "Telephone": "03-5763136",
+    "Address": "新竹縣寶山鄉新城村7鄰寶新路二段355號1樓",
+    "WebURL": "https://www.gochabar.com/",
+    "LogoURL": "https://www.gochabar.com/img/GCB-log.png",
+    "BAN": "97054570"
+  },
+  {
+    "OperatorID": "42861108",
+    "OperatorName": {
+      "Zh_tw": "台灣特斯拉汽車有限公司",
+      "En": "TESLA"
+    },
+    "Telephone": "0809007518",
+    "Address": "臺北市內湖區民權東路6段11巷6號",
+    "WebURL": "無",
+    "LogoURL": "無",
+    "BAN": "42861108"
+  },
+  {
+    "OperatorID": "93285972",
+    "OperatorName": {
+      "Zh_tw": "正好停股份有限公司旅運中心站"
+    },
+    "Telephone": "075360258",
+    "Address": "高雄市苓雅區海邊路５號",
+    "WebURL": "https://www.facebook.com/jrp27995657/",
+    "LogoURL": "https://scontent.fkhh1-1.fna.fbcdn.net/v/t39.30808-6/309508305_550185510239704_7443953262098114149_n.png",
+    "BAN": "93285972"
+  },
+  {
+    "OperatorID": "85051710",
+    "OperatorName": {
+      "Zh_tw": "源點科技股份有限公司"
+    },
+    "Telephone": "06-6020889",
+    "Address": "臺南市歸仁區高發二路360號B406",
+    "WebURL": "https://www.evoasis.com.tw",
+    "LogoURL": "https://evoasis.s3.ap-northeast-1.amazonaws.com/Notification/evoasis_logo.png",
+    "BAN": "85051710"
+  },
+  {
+    "OperatorID": "12994664",
+    "OperatorName": {
+      "Zh_tw": "汶宏企業有限公司",
+      "En": "Winhome"
+    },
+    "Telephone": "08-8350557",
+    "Address": "屏東縣新園鄉鹽埔村中正路176號",
+    "WebURL": "無",
+    "LogoURL": "無",
+    "TsAndCsURL": "無",
+    "BAN": "12994664"
+  },
+  {
+    "OperatorID": "80682490",
+    "OperatorName": {
+      "Zh_tw": "歐特儀股份有限公司"
+    },
+    "Telephone": "0227057716",
+    "Address": "台北市中正區仁愛路二段99號5樓",
+    "WebURL": "https://www.altob.com.tw/",
+    "LogoURL": "https://www.altob.com.tw/",
+    "BAN": "80682490"
+  },
+  {
+    "OperatorID": "97100722",
+    "OperatorName": {
+      "Zh_tw": "龍昌大樓機電管理顧問股份有限公司"
+    },
+    "Telephone": "0939625625",
+    "Address": "台南市南區機場路775號B1旅客停車場",
+    "WebURL": "www.pss-group.com",
+    "LogoURL": "www.pss-group.com",
+    "TsAndCsURL": "www.pss-group.com",
+    "BAN": "97100722"
+  },
+  {
+    "OperatorID": "72743754",
+    "OperatorName": {
+      "Zh_tw": "桃園國際機場第二航廈4號停車場"
+    },
+    "Telephone": "03-393-2415",
+    "Address": "桃園市大園區航站南路9號",
+    "WebURL": "https://www.youparking.com.tw/index.php",
+    "LogoURL": "https://www.youparking.com.tw/index.php",
+    "BAN": "72743754"
+  }
+]

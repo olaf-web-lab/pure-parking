@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T13:01:03Z",
+  "generatedAt": "2026-12-17T13:26:35Z",
   "cities": {
     "Taipei": {
       "offstreetCarParks": {
@@ -560,6 +560,53 @@
         "recordCount": 2,
         "downloadedAt": "2026-12-16T14:10:11Z"
       }
+    }
+  },
+  "common": {
+    "evStations": {
+      "file": "common/ev-stations.json",
+      "recordCount": 143,
+      "downloadedAt": "2026-12-17T13:23:00Z",
+      "sourceEndpoints": [
+        "/v1/EV/Station/Freeway/ServiceArea",
+        "/v1/EV/Station/Tourism",
+        "/v1/EV/Station/Rail/Station/TRA",
+        "/v1/EV/Station/Rail/Station/TRTC",
+        "/v1/EV/Station/Rail/Station/TMRT",
+        "/v1/EV/Station/Ship/Port/TIPC",
+        "/v1/EV/Station/Air/Airport/CAA",
+        "/v1/EV/Station/Air/Airport/TAC"
+      ]
+    },
+    "evOperators": {
+      "file": "common/ev-Operator.json",
+      "recordCount": 55,
+      "downloadedAt": "2026-12-17T13:25:02Z",
+      "sourceEndpoints": [
+        "/v1/EV/Operator/Freeway/ServiceArea",
+        "/v1/EV/Operator/Tourism",
+        "/v1/EV/Operator/Rail/Station/TRA",
+        "/v1/EV/Operator/Rail/Station/TRTC",
+        "/v1/EV/Operator/Rail/Station/TMRT",
+        "/v1/EV/Operator/Ship/Port/TIPC",
+        "/v1/EV/Operator/Air/Airport/CAA",
+        "/v1/EV/Operator/Air/Airport/TAC"
+      ]
+    },
+    "evConnectors": {
+      "file": "common/ev-Connector.json",
+      "recordCount": 589,
+      "downloadedAt": "2026-12-17T13:26:03Z",
+      "sourceEndpoints": [
+        "/v1/EV/Connector/Freeway/ServiceArea",
+        "/v1/EV/Connector/Tourism",
+        "/v1/EV/Connector/Rail/Station/TRA",
+        "/v1/EV/Connector/Rail/Station/TRTC",
+        "/v1/EV/Connector/Rail/Station/TMRT",
+        "/v1/EV/Connector/Ship/Port/TIPC",
+        "/v1/EV/Connector/Air/Airport/CAA",
+        "/v1/EV/Connector/Air/Airport/TAC"
+      ]
     }
   }
 }
