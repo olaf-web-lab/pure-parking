@@ -1,0 +1,250 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-17T12:00:05Z",
+  "cities": {
+    "Taipei": {
+      "offstreetCarParks": {
+        "file": "Taipei/offstreet-carparks.json",
+        "recordCount": 0,
+        "downloadedAt": "2026-12-16T14:06:02Z"
+      },
+      "onstreetSegments": {
+        "file": "Taipei/onstreet-segments.json",
+        "recordCount": 2397,
+        "downloadedAt": "2026-12-16T14:10:12Z"
+      },
+      "onstreetSpots": {
+        "file": "Taipei/onstreet-spots.json",
+        "recordCount": 40879,
+        "downloadedAt": "2026-12-16T14:21:01Z"
+      }
+    },
+    "NewTaipei": {
+      "onstreetSegments": {
+        "file": "NewTaipei/onstreet-segments.json",
+        "recordCount": 616,
+        "downloadedAt": "2026-12-16T14:11:01Z"
+      },
+      "onstreetSpots": {
+        "file": "NewTaipei/onstreet-spots.json",
+        "recordCount": 21487,
+        "downloadedAt": "2026-12-16T14:25:04Z"
+      }
+    },
+    "Taoyuan": {
+      "offstreetCarParks": {
+        "file": "Taoyuan/offstreet-carparks.json",
+        "recordCount": 154,
+        "downloadedAt": "2026-12-16T14:06:02Z"
+      },
+      "onstreetSegments": {
+        "file": "Taoyuan/onstreet-segments.json",
+        "recordCount": 1016,
+        "downloadedAt": "2026-12-16T14:11:01Z"
+      }
+    },
+    "Taichung": {
+      "offstreetCarParks": {
+        "file": "Taichung/offstreet-carparks.json",
+        "recordCount": 1201,
+        "downloadedAt": "2026-12-16T14:06:03Z"
+      },
+      "onstreetSegments": {
+        "file": "Taichung/onstreet-segments.json",
+        "recordCount": 866,
+        "downloadedAt": "2026-12-16T14:11:02Z"
+      },
+      "onstreetSpots": {
+        "file": "Taichung/onstreet-spots.json",
+        "recordCount": 7721,
+        "downloadedAt": "2026-12-16T14:27:02Z"
+      }
+    },
+    "Tainan": {
+      "offstreetCarParks": {
+        "file": "Tainan/offstreet-carparks.json",
+        "recordCount": 110,
+        "downloadedAt": "2026-12-16T14:06:03Z"
+      },
+      "onstreetSegments": {
+        "file": "Tainan/onstreet-segments.json",
+        "recordCount": 485,
+        "downloadedAt": "2026-12-16T14:11:02Z"
+      },
+      "onstreetSpots": {
+        "file": "Tainan/onstreet-spots.json",
+        "recordCount": 14550,
+        "downloadedAt": "2026-12-16T14:30:01Z"
+      }
+    },
+    "Kaohsiung": {
+      "offstreetCarParks": {
+        "file": "Kaohsiung/offstreet-carparks.json",
+        "recordCount": 753,
+        "downloadedAt": "2026-12-16T14:07:00Z"
+      },
+      "onstreetSegments": {
+        "file": "Kaohsiung/onstreet-segments.json",
+        "recordCount": 1199,
+        "downloadedAt": "2026-12-16T14:12:00Z"
+      },
+      "onstreetSpots": {
+        "file": "Kaohsiung/onstreet-spots.json",
+        "recordCount": 43773,
+        "downloadedAt": "2026-12-16T14:39:01Z"
+      }
+    },
+    "Keelung": {
+      "offstreetCarParks": {
+        "file": "Keelung/offstreet-carparks.json",
+        "recordCount": 40,
+        "downloadedAt": "2026-12-16T14:07:02Z"
+      }
+    },
+    "Hsinchu": {
+      "offstreetCarParks": {
+        "file": "Hsinchu/offstreet-carparks.json",
+        "recordCount": 24,
+        "downloadedAt": "2026-12-16T14:07:02Z"
+      }
+    },
+    "HsinchuCounty": {
+      "offstreetCarParks": {
+        "file": "HsinchuCounty/offstreet-carparks.json",
+        "recordCount": 39,
+        "downloadedAt": "2026-12-16T14:07:02Z"
+      },
+      "onstreetSegments": {
+        "file": "HsinchuCounty/onstreet-segments.json",
+        "recordCount": 156,
+        "downloadedAt": "2026-12-16T14:12:01Z"
+      },
+      "onstreetSpots": {
+        "file": "HsinchuCounty/onstreet-spots.json",
+        "recordCount": 156,
+        "downloadedAt": "2026-12-16T14:39:01Z"
+      }
+    },
+    "MiaoliCounty": {
+      "offstreetCarParks": {
+        "file": "MiaoliCounty/offstreet-carparks.json",
+        "recordCount": 104,
+        "downloadedAt": "2026-12-16T14:07:03Z"
+      }
+    },
+    "ChanghuaCounty": {
+      "offstreetCarParks": {
+        "file": "ChanghuaCounty/offstreet-carparks.json",
+        "recordCount": 166,
+        "downloadedAt": "2026-12-16T14:08:02Z"
+      },
+      "onstreetSegments": {
+        "file": "ChanghuaCounty/onstreet-segments.json",
+        "recordCount": 129,
+        "downloadedAt": "2026-12-16T14:12:01Z"
+      }
+    },
+    "NantouCounty": {
+      "offstreetCarParks": {
+        "file": "NantouCounty/offstreet-carparks.json",
+        "recordCount": 80,
+        "downloadedAt": "2026-12-16T14:08:02Z"
+      }
+    },
+    "YunlinCounty": {
+      "offstreetCarParks": {
+        "file": "YunlinCounty/offstreet-carparks.json",
+        "recordCount": 4,
+        "downloadedAt": "2026-12-16T14:08:02Z"
+      }
+    },
+    "ChiayiCounty": {
+      "offstreetCarParks": {
+        "file": "ChiayiCounty/offstreet-carparks.json",
+        "recordCount": 51,
+        "downloadedAt": "2026-12-16T14:08:02Z"
+      }
+    },
+    "Chiayi": {
+      "offstreetCarParks": {
+        "file": "Chiayi/offstreet-carparks.json",
+        "recordCount": 30,
+        "downloadedAt": "2026-12-16T14:08:03Z"
+      }
+    },
+    "PingtungCounty": {
+      "offstreetCarParks": {
+        "file": "PingtungCounty/offstreet-carparks.json",
+        "recordCount": 20,
+        "downloadedAt": "2026-12-16T14:09:00Z"
+      },
+      "onstreetSegments": {
+        "file": "PingtungCounty/onstreet-segments.json",
+        "recordCount": 62,
+        "downloadedAt": "2026-12-16T14:12:03Z"
+      },
+      "onstreetSpots": {
+        "file": "PingtungCounty/onstreet-spots.json",
+        "recordCount": 1967,
+        "downloadedAt": "2026-12-16T14:39:03Z"
+      }
+    },
+    "YilanCounty": {
+      "offstreetCarParks": {
+        "file": "YilanCounty/offstreet-carparks.json",
+        "recordCount": 79,
+        "downloadedAt": "2026-12-16T14:09:02Z"
+      }
+    },
+    "HualienCounty": {
+      "offstreetCarParks": {
+        "file": "HualienCounty/offstreet-carparks.json",
+        "recordCount": 83,
+        "downloadedAt": "2026-12-16T14:09:02Z"
+      },
+      "onstreetSegments": {
+        "file": "HualienCounty/onstreet-segments.json",
+        "recordCount": 13,
+        "downloadedAt": "2026-12-16T14:13:00Z"
+      },
+      "onstreetSpots": {
+        "file": "HualienCounty/onstreet-spots.json",
+        "recordCount": 0,
+        "downloadedAt": "2026-12-16T14:40:01Z"
+      }
+    },
+    "TaitungCounty": {
+      "offstreetCarParks": {
+        "file": "TaitungCounty/offstreet-carparks.json",
+        "recordCount": 4,
+        "downloadedAt": "2026-12-16T14:09:03Z"
+      }
+    },
+    "PenghuCounty": {
+      "offstreetCarParks": {
+        "file": "PenghuCounty/offstreet-carparks.json",
+        "recordCount": 3,
+        "downloadedAt": "2026-12-16T14:09:03Z"
+      },
+      "onstreetSegments": {
+        "file": "PenghuCounty/onstreet-segments.json",
+        "recordCount": 62,
+        "downloadedAt": "2026-12-16T14:13:00Z"
+      }
+    },
+    "KinmenCounty": {
+      "offstreetCarParks": {
+        "file": "KinmenCounty/offstreet-carparks.json",
+        "recordCount": 5,
+        "downloadedAt": "2026-12-16T14:10:11Z"
+      }
+    },
+    "LienchiangCounty": {
+      "offstreetCarParks": {
+        "file": "LienchiangCounty/offstreet-carparks.json",
+        "recordCount": 2,
+        "downloadedAt": "2026-12-16T14:10:11Z"
+      }
+    }
+  }
+}
