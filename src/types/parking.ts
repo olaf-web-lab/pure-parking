@@ -27,6 +27,7 @@ export interface ParkingSpotFacilities {
   charging?: boolean;
   women?: boolean;
   disabled?: boolean;
+  truck?: boolean;
 }
 
 export interface ParkingSpotItem {
@@ -44,6 +45,8 @@ export interface ParkingSpotItem {
   updatedAt: string | null;
   isStatic?: boolean;
   facilities?: ParkingSpotFacilities;
+  availableFacilities?: ParkingSpotFacilities;
+  unavailableFacilities?: ParkingSpotFacilities;
 }
 
 export interface CityOption {
@@ -132,3 +135,40 @@ export interface OnStreetViewportResponse {
     fetchedAt: string;
   };
 }
+
+export interface EvConnectorSummary {
+  connectorType: string;
+  label: string;
+  ratedPowerKW: number | null;
+  currentType: string | null;
+  quantity?: number | null;
+}
+
+export interface EvChargingStationItem {
+  id: string;
+  name: string;
+  brandName: string | null;
+  address: string;
+  lat: number;
+  lng: number;
+  distanceMeters: number;
+  chargingAvailabilityId: string | null;
+  connectors: EvConnectorSummary[];
+  chargingRate?: string | null;
+  parkingRate?: string | null;
+  serviceTime?: string | null;
+  floors?: string | null;
+  totalSpaces?: number | null;
+}
+
+export interface EvChargingStationsResponse {
+  stations: EvChargingStationItem[];
+  meta: {
+    source: 'tdx-static' | 'tomtom';
+    attribution: string;
+    cached: boolean;
+    fetchedAt: string;
+    radiusMeters: number;
+  };
+}
+

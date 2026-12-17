@@ -8,6 +8,7 @@ import {
   Navigation,
   PlayCircle,
   RefreshCw,
+  Truck,
   Zap,
 } from 'lucide-react';
 import {
@@ -421,7 +422,8 @@ export function ParkingBottomSheet({
                             </h3>
                             {(spot.facilities?.charging ||
                               spot.facilities?.women ||
-                              spot.facilities?.disabled) && (
+                              spot.facilities?.disabled ||
+                              spot.facilities?.truck) && (
                               <span className="inline-flex items-center gap-1 shrink-0">
                                 {spot.facilities?.charging && (
                                   <span
@@ -448,6 +450,15 @@ export function ParkingBottomSheet({
                                     className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-sky-50 text-sky-700 border border-sky-200/80"
                                   >
                                     <Accessibility className="w-3 h-3" />
+                                  </span>
+                                )}
+                                {spot.facilities?.truck && (
+                                  <span
+                                    title="貨車車位"
+                                    aria-label="有貨車車位"
+                                    className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-amber-50 text-amber-700 border border-amber-200/80"
+                                  >
+                                    <Truck className="w-3 h-3" />
                                   </span>
                                 )}
                               </span>

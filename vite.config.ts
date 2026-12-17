@@ -68,8 +68,37 @@ export default defineConfig(() => {
         },
         workbox: {
           globPatterns: ['**/*.{js,css,html,ico,png,svg,woff,woff2}'],
-          navigateFallbackDenylist: [/^\/api\//],
+          navigateFallbackDenylist: [/^\/api\//, /^\/data\/tdx\//],
           runtimeCaching: [
+            {
+              urlPattern: /\/data\/tdx\/manifest\.json$/i,
+              handler: 'NetworkFirst',
+              options: {
+                cacheName: 'tdx-static-manifest-cache-v1',
+                networkTimeoutSeconds: 4,
+                expiration: {
+                  maxEntries: 5,
+                  maxAgeSeconds: 60 * 60 * 24,
+                },
+                cacheableResponse: {
+                  statuses: [200],
+                },
+              },
+            },
+            {
+              urlPattern: /\/data\/tdx\/(?!manifest\.json$).+\.json$/i,
+              handler: 'StaleWhileRevalidate',
+              options: {
+                cacheName: 'tdx-static-json-cache-v1',
+                expiration: {
+                  maxEntries: 80,
+                  maxAgeSeconds: 60 * 60 * 24 * 7,
+                },
+                cacheableResponse: {
+                  statuses: [200],
+                },
+              },
+            },
             {
               urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
               handler: 'CacheFirst',
@@ -100,15 +129,16 @@ export default defineConfig(() => {
             },
             {
               urlPattern: /\/api\/tiles\/nlsc\/.*/i,
-              handler: 'CacheFirst',
+              handler: 'NetworkFirst',
               options: {
-                cacheName: 'nlsc-map-tiles-cache',
+                cacheName: 'nlsc-map-tiles-cache-v2',
+                networkTimeoutSeconds: 6,
                 expiration: {
                   maxEntries: 400,
                   maxAgeSeconds: 60 * 60 * 24 * 7,
                 },
                 cacheableResponse: {
-                  statuses: [0, 200],
+                  statuses: [200],
                 },
               },
             },

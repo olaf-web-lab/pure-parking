@@ -67,7 +67,7 @@ if (!self.define) {
     });
   };
 }
-define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
+define(['./workbox-13942bd7'], (function (workbox) { 'use strict';
 
   self.skipWaiting();
   workbox.clientsClaim();
@@ -90,7 +90,7 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "revision": "514e5b20f70b193d092a50931737cee7"
   }, {
     "url": "index.html",
-    "revision": "c6c45a05487a4d1e1f248fd7b75cbc97"
+    "revision": "0914be2322e43624b1df49f60ecf7fc4"
   }, {
     "url": "favicon.ico",
     "revision": "bb636d9d8922d7e19224ee902fd7f25b"
@@ -101,16 +101,16 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
     "url": "assets/workbox-window.prod.es5-Bd17z0YL.js",
     "revision": null
   }, {
-    "url": "assets/web-BWPAhqsg.js",
+    "url": "assets/web-F5PfOwOf.js",
     "revision": null
   }, {
-    "url": "assets/web-B0s1apX-.js",
+    "url": "assets/web-B8eTEjib.js",
     "revision": null
   }, {
-    "url": "assets/index-CuMhnCne.js",
+    "url": "assets/index-DS2QH6TX.css",
     "revision": null
   }, {
-    "url": "assets/index-BJLPExWD.css",
+    "url": "assets/index-Bh0JOzoh.js",
     "revision": null
   }, {
     "url": "apple-touch-icon.png",
@@ -133,8 +133,27 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
   }], {});
   workbox.cleanupOutdatedCaches();
   workbox.registerRoute(new workbox.NavigationRoute(workbox.createHandlerBoundToURL("index.html"), {
-    denylist: [/^\/api\//]
+    denylist: [/^\/api\//, /^\/data\/tdx\//]
   }));
+  workbox.registerRoute(/\/data\/tdx\/manifest\.json$/i, new workbox.NetworkFirst({
+    "cacheName": "tdx-static-manifest-cache-v1",
+    "networkTimeoutSeconds": 4,
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 5,
+      maxAgeSeconds: 86400
+    }), new workbox.CacheableResponsePlugin({
+      statuses: [200]
+    })]
+  }), 'GET');
+  workbox.registerRoute(/\/data\/tdx\/(?!manifest\.json$).+\.json$/i, new workbox.StaleWhileRevalidate({
+    "cacheName": "tdx-static-json-cache-v1",
+    plugins: [new workbox.ExpirationPlugin({
+      maxEntries: 80,
+      maxAgeSeconds: 604800
+    }), new workbox.CacheableResponsePlugin({
+      statuses: [200]
+    })]
+  }), 'GET');
   workbox.registerRoute(/^https:\/\/fonts\.googleapis\.com\/.*/i, new workbox.CacheFirst({
     "cacheName": "google-fonts-cache",
     plugins: [new workbox.ExpirationPlugin({
@@ -153,13 +172,14 @@ define(['./workbox-afac4cd2'], (function (workbox) { 'use strict';
       statuses: [0, 200]
     })]
   }), 'GET');
-  workbox.registerRoute(/\/api\/tiles\/nlsc\/.*/i, new workbox.CacheFirst({
-    "cacheName": "nlsc-map-tiles-cache",
+  workbox.registerRoute(/\/api\/tiles\/nlsc\/.*/i, new workbox.NetworkFirst({
+    "cacheName": "nlsc-map-tiles-cache-v2",
+    "networkTimeoutSeconds": 6,
     plugins: [new workbox.ExpirationPlugin({
       maxEntries: 400,
       maxAgeSeconds: 604800
     }), new workbox.CacheableResponsePlugin({
-      statuses: [0, 200]
+      statuses: [200]
     })]
   }), 'GET');
 

@@ -14,8 +14,11 @@ import { isCapacitorNative } from '../lib/api';
 
 const AD_DURATION_SECONDS = 5;
 
+export type RewardedAdPurpose = 'parking-quota';
+
 interface AdMobRewardedModalProps {
   isOpen: boolean;
+  purpose?: RewardedAdPurpose;
   onClose: () => void;
   onRewardEarned: () => void;
   onAdError?: (errorMessage: string) => void;
@@ -23,13 +26,38 @@ interface AdMobRewardedModalProps {
 
 type NativeAdState = 'loading' | 'cancelled';
 
+const PURPOSE_COPY: Record<
+  RewardedAdPurpose,
+  {
+    nativeLoadingDesc: string;
+    nativeCancelledDesc: string;
+    webCompletedTitle: string;
+    webCompletedDesc: string;
+    webPlayingDesc: string;
+    earlyExitConfirm: string;
+    claimButtonLabel: string;
+  }
+> = {
+  'parking-quota': {
+    nativeLoadingDesc: '完整觀看廣告後，將自動重置 10 次即時車位重新整理額度。',
+    nativeCancelledDesc: '需要完整觀看獎勵式廣告，才能重置 10 次重新整理次數。',
+    webCompletedTitle: '廣告觀看完成！已解鎖重置獎勵',
+    webCompletedDesc: '感謝觀看！點擊下方按鈕即可立即重置 10 次地圖重新整理額度。',
+    webPlayingDesc: '完整觀看 5 秒後即可免費重置 10 次即時車位重新整理次數。',
+    earlyExitConfirm: '提前關閉廣告將不會重置重新整理次數，確定要放棄獎勵嗎？',
+    claimButtonLabel: '領取獎勵並重置為 10 次',
+  },
+};
+
 export function AdMobRewardedModal({
   isOpen,
+  purpose = 'parking-quota',
   onClose,
   onRewardEarned,
   onAdError,
 }: AdMobRewardedModalProps) {
   const isNative = isCapacitorNative();
+  const copy = PURPOSE_COPY[purpose];
 
   const [secondsLeft, setSecondsLeft] = useState(AD_DURATION_SECONDS);
   const [confirmEarlyExit, setConfirmEarlyExit] = useState(false);
@@ -127,7 +155,7 @@ export function AdMobRewardedModal({
                 <div className="space-y-1">
                   <p className="text-sm font-bold text-white">正在載入獎勵式廣告…</p>
                   <p className="text-xs text-slate-300">
-                    完整觀看廣告後，將自動重置 10 次即時車位重新整理額度。
+                    {copy.nativeLoadingDesc}
                   </p>
                 </div>
               </div>
@@ -139,7 +167,7 @@ export function AdMobRewardedModal({
                 <div className="space-y-1">
                   <p className="text-sm font-bold text-white">尚未完成觀看廣告</p>
                   <p className="text-xs text-slate-300 leading-relaxed">
-                    需要完整觀看獎勵式廣告，才能重置 10 次重新整理次數。
+                    {copy.nativeCancelledDesc}
                   </p>
                 </div>
 
@@ -233,13 +261,13 @@ export function AdMobRewardedModal({
             </div>
             <p className="text-sm font-bold text-white">
               {isCompleted
-                ? '廣告觀看完成！已解鎖重置獎勵'
+                ? copy.webCompletedTitle
                 : '獎勵式廣告播放中…'}
             </p>
             <p className="text-xs text-blue-100 leading-relaxed">
               {isCompleted
-                ? '感謝觀看！點擊下方按鈕即可立即重置 10 次地圖重新整理額度。'
-                : '完整觀看 5 秒後即可免費重置 10 次即時車位重新整理次數。'}
+                ? copy.webCompletedDesc
+                : copy.webPlayingDesc}
             </p>
           </div>
 
@@ -260,7 +288,7 @@ export function AdMobRewardedModal({
           {confirmEarlyExit && !isCompleted ? (
             <div className="p-3 rounded-2xl bg-amber-500/15 border border-amber-400/40 space-y-2">
               <p className="text-xs text-amber-200 font-medium">
-                提前關閉廣告將不會重置重新整理次數，確定要放棄獎勵嗎？
+                {copy.earlyExitConfirm}
               </p>
               <div className="flex items-center gap-2">
                 <button
@@ -292,7 +320,7 @@ export function AdMobRewardedModal({
               <Sparkles className="w-4 h-4" />
               <span>
                 {isCompleted
-                  ? '領取獎勵並重置為 10 次'
+                  ? copy.claimButtonLabel
                   : `請稍候 ${secondsLeft} 秒…`}
               </span>
             </button>

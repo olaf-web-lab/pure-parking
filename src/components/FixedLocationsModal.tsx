@@ -10,7 +10,11 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
-import { inferNearestTaiwanCity, TAIWAN_CITIES } from '../data/taiwanLocations';
+import {
+  inferNearestTaiwanCity,
+  resolveTaiwanCity,
+  TAIWAN_CITIES,
+} from '../data/taiwanLocations';
 import { getCurrentGpsPosition } from '../lib/geolocation';
 import type { LandmarkPreset } from '../types/parking';
 
@@ -60,10 +64,12 @@ export function FixedLocationsModal({
   const [editingLabel, setEditingLabel] = useState('');
   const lastAppliedPickedNonceRef = useRef<number | null>(null);
   const wasOpenRef = useRef(false);
+  const resolveCitySeqRef = useRef(0);
 
   useEffect(() => {
     if (!isOpen) {
       wasOpenRef.current = false;
+      resolveCitySeqRef.current += 1;
       return;
     }
     const justOpened = !wasOpenRef.current;
@@ -79,6 +85,14 @@ export function FixedLocationsModal({
       }
       setCoordSourceLabel('地圖點選位置');
       setFormError(null);
+
+      const seq = ++resolveCitySeqRef.current;
+      void resolveTaiwanCity(pickedCoordinate.lat, pickedCoordinate.lng, { timeoutMs: 1000 }).then(
+        (resolved) => {
+          if (seq !== resolveCitySeqRef.current || !resolved) return;
+          setCityCode(resolved.code);
+        }
+      );
       return;
     }
 
@@ -91,6 +105,15 @@ export function FixedLocationsModal({
         setCoordSourceLabel(`${inferred.nameZh}目前位置`);
       }
       setFormError(null);
+
+      const seq = ++resolveCitySeqRef.current;
+      void resolveTaiwanCity(currentMapCenter.lat, currentMapCenter.lng, { timeoutMs: 1000 }).then(
+        (resolved) => {
+          if (seq !== resolveCitySeqRef.current || !resolved) return;
+          setCityCode(resolved.code);
+          setCoordSourceLabel(`${resolved.nameZh}目前位置`);
+        }
+      );
     }
   }, [isOpen, pickedCoordinate, currentMapCenter.lat, currentMapCenter.lng]);
 
@@ -103,10 +126,12 @@ export function FixedLocationsModal({
     }
     setGpsLoading(true);
     setFormError(null);
+    const seq = ++resolveCitySeqRef.current;
     void getCurrentGpsPosition()
-      .then(({ lat, lng }) => {
+      .then(async ({ lat, lng }) => {
+        const inferred = await resolveTaiwanCity(lat, lng, { timeoutMs: 1200 });
+        if (seq !== resolveCitySeqRef.current) return;
         setGpsLoading(false);
-        const inferred = inferNearestTaiwanCity(lat, lng);
         if (!inferred) {
           setFormError('目前 GPS 位置不在台灣本島／離島範圍內。');
           return;
@@ -117,12 +142,14 @@ export function FixedLocationsModal({
         setCoordSourceLabel('目前 GPS 座標');
       })
       .catch(() => {
+        if (seq !== resolveCitySeqRef.current) return;
         setGpsLoading(false);
         setFormError('無法取得 GPS 定位權限，請改用「地圖點選」。');
       });
   }
 
   function handleCitySelectChange(nextCode: string) {
+    resolveCitySeqRef.current += 1;
     setCityCode(nextCode);
     const found = TAIWAN_CITIES.find((c) => c.code === nextCode);
     if (found && coordSourceLabel !== '地圖點選位置' && coordSourceLabel !== '目前 GPS 座標') {

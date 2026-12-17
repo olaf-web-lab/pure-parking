@@ -16,6 +16,7 @@ import {
   clientRequestJson,
   extractCookiePairsFromSetCookie,
 } from './directHttp';
+import { loadClientTdxOffStreetCarParks } from './tdxStaticJson';
 
 interface CacheEntry<T> {
   data: T;
@@ -42,7 +43,8 @@ function normalizeFacilities(
   if (fac.charging) out.charging = true;
   if (fac.women) out.women = true;
   if (fac.disabled) out.disabled = true;
-  return out.charging || out.women || out.disabled ? out : undefined;
+  if (fac.truck) out.truck = true;
+  return out.charging || out.women || out.disabled || out.truck ? out : undefined;
 }
 
 function mergeFacilities(
@@ -54,8 +56,9 @@ function mergeFacilities(
     if (item.charging) merged.charging = true;
     if (item.women) merged.women = true;
     if (item.disabled) merged.disabled = true;
+    if (item.truck) merged.truck = true;
   }
-  return merged.charging || merged.women || merged.disabled ? merged : undefined;
+  return merged.charging || merged.women || merged.disabled || merged.truck ? merged : undefined;
 }
 
 function detectFacilitiesFromTexts(
@@ -72,7 +75,7 @@ function detectFacilitiesFromTexts(
     ) && !/(?:無充電|不提供充電|未設充電)/.test(joined);
 
   const women =
-    /(?:婦幼|婦女|孕婦|親子(?:車位|車格|專用|優先)|育有六歲以下)/.test(joined) &&
+    /(?:婦幼|婦女|孕婦|孕兒|親子(?:車位|車格|專用|優先)|育有六歲以下)/.test(joined) &&
     !/(?:無婦幼|未設婦幼)/.test(joined);
 
   const disabled =
@@ -80,7 +83,12 @@ function detectFacilitiesFromTexts(
       joined
     );
 
-  return normalizeFacilities({ charging, women, disabled });
+  const truck =
+    /(?:大貨車|小貨車|貨車|裝卸貨|卸貨(?:車位|車格|專用|區)|大型車(?:車位|車格|停車位))/.test(
+      joined
+    ) && !/(?:禁停貨車|貨車禁停|禁止大?貨車|限小型車)/.test(joined);
+
+  return normalizeFacilities({ charging, women, disabled, truck });
 }
 
 function normalizeTaiwanLocalIso(raw?: string | null): string | null {
@@ -178,7 +186,7 @@ async function fetchCityNlscLandmarksDirect(city: string): Promise<NlscParkingLa
         Accept: 'text/html, */*; q=0.01',
       },
       body,
-      timeoutMs: 12000,
+      timeoutMs: 5000,
     });
 
     if (!resp.ok || (!resp.text.includes('flytopos') && !resp.text.includes('地標檢索共'))) {
@@ -978,6 +986,8 @@ interface ParsedChLot {
   fareDescription: string;
   updatedAt: string | null;
   facilities?: ParkingSpotFacilities;
+  availableFacilities?: ParkingSpotFacilities;
+  unavailableFacilities?: ParkingSpotFacilities;
 }
 
 interface ParsedChSmartStall {
@@ -1057,6 +1067,15 @@ async function fetchChanghuaLotsDirect(forceRefresh = false): Promise<ParsedChLo
       let chHasWomen = false;
       let chHasDisabled = false;
       let chHasCharging = false;
+      let chHasTruck = false;
+      let chAvailWomen = false;
+      let chAvailDisabled = false;
+      let chAvailCharging = false;
+      let chAvailTruck = false;
+      let chZeroWomen = false;
+      let chZeroDisabled = false;
+      let chZeroCharging = false;
+      let chZeroTruck = false;
       if (Array.isArray(row.parkingAvailabilities)) {
         for (const av of row.parkingAvailabilities as Array<Record<string, unknown>>) {
           const st = Number(av.spaceType);
@@ -1064,10 +1083,26 @@ async function fetchChanghuaLotsDirect(forceRefresh = false): Promise<ParsedChLo
           const nAvail = Number(av.availableSpaces);
           const hasAny =
             (Number.isFinite(nTotal) && nTotal > 0) || (Number.isFinite(nAvail) && nAvail > 0);
+          const hasAvail = Number.isFinite(nAvail) && nAvail > 0;
+          const isExplicitZero =
+            Number.isFinite(nTotal) && nTotal > 0 && Number.isFinite(nAvail) && nAvail === 0;
           if (hasAny) {
             if (st === 7 || st === 8) chHasWomen = true;
             if (st === 9) chHasDisabled = true;
             if (st === 11) chHasCharging = true;
+            if (st === 6 || st === 14) chHasTruck = true;
+          }
+          if (hasAvail) {
+            if (st === 7 || st === 8) chAvailWomen = true;
+            if (st === 9) chAvailDisabled = true;
+            if (st === 11) chAvailCharging = true;
+            if (st === 6 || st === 14) chAvailTruck = true;
+          }
+          if (isExplicitZero) {
+            if (st === 7 || st === 8) chZeroWomen = true;
+            if (st === 9) chZeroDisabled = true;
+            if (st === 11) chZeroCharging = true;
+            if (st === 6 || st === 14) chZeroTruck = true;
           }
           if (!CHANGHUA_CAR_SPACE_TYPES.has(st)) continue;
           if (Number.isFinite(nTotal) && nTotal > 0) carTotal += nTotal;
@@ -1118,13 +1153,26 @@ async function fetchChanghuaLotsDirect(forceRefresh = false): Promise<ParsedChLo
           fareDescription,
           updatedAt,
           facilities: mergeFacilities(
-            { charging: chHasCharging, women: chHasWomen, disabled: chHasDisabled },
+            { charging: chHasCharging, women: chHasWomen, disabled: chHasDisabled, truck: chHasTruck },
             detectFacilitiesFromTexts(
+              name,
               row.description as string | undefined,
               fareDesc,
               row.specialOfferDescription as string | undefined
             )
           ),
+          availableFacilities: normalizeFacilities({
+            charging: chAvailCharging,
+            women: chAvailWomen,
+            disabled: chAvailDisabled,
+            truck: chAvailTruck,
+          }),
+          unavailableFacilities: normalizeFacilities({
+            charging: chHasCharging && !chAvailCharging && chZeroCharging,
+            women: chHasWomen && !chAvailWomen && chZeroWomen,
+            disabled: chHasDisabled && !chAvailDisabled && chZeroDisabled,
+            truck: chHasTruck && !chAvailTruck && chZeroTruck,
+          }),
         });
       }
     }
@@ -1343,6 +1391,8 @@ interface ParsedHsinchuLot {
   serviceStatus: string;
   updatedAt: string | null;
   facilities?: ParkingSpotFacilities;
+  availableFacilities?: ParkingSpotFacilities;
+  unavailableFacilities?: ParkingSpotFacilities;
 }
 
 interface ParsedHsinchuStall {
@@ -1355,6 +1405,7 @@ interface ParsedHsinchuStall {
   status: 'available' | 'occupied' | 'unknown';
   statusLabel: string;
   isRestricted: boolean;
+  isLoading: boolean;
   fareDescription: string;
   updatedAt: string | null;
 }
@@ -1509,6 +1560,23 @@ async function fetchHsinchuPassDirect(
         const lotId = parkNo || `${itemLat.toFixed(5)}-${itemLng.toFixed(5)}`;
         if (!rawName) continue;
 
+        const hcFacilities = mergeFacilities(
+          {
+            charging:
+              Number(detail.free_qty_ecar) > 0 || Boolean(String(detail.ev_info ?? '').trim()),
+            women: Number(detail.free_qty_cw) > 0,
+            disabled: Number(detail.free_qty_dis) > 0,
+          },
+          detectFacilitiesFromTexts(rawName, detail.info as string | undefined, rateCar)
+        );
+        const isHcExplicitZero = (val: unknown, present?: boolean) =>
+          Boolean(present) &&
+          val !== null &&
+          val !== undefined &&
+          String(val).trim() !== '' &&
+          Number.isFinite(Number(val)) &&
+          Number(val) === 0;
+
         offById.set(lotId, {
           id: lotId,
           name: rawName,
@@ -1520,15 +1588,17 @@ async function fetchHsinchuPassDirect(
           fareDescription: fareParts.join(' · ') || '依新竹市停車場公告費率計費',
           serviceStatus: statusText || '營業中',
           updatedAt,
-          facilities: mergeFacilities(
-            {
-              charging:
-                Number(detail.free_qty_ecar) > 0 || Boolean(String(detail.ev_info ?? '').trim()),
-              women: Number(detail.free_qty_cw) > 0,
-              disabled: Number(detail.free_qty_dis) > 0,
-            },
-            detectFacilitiesFromTexts(detail.info as string | undefined, rateCar)
-          ),
+          facilities: hcFacilities,
+          availableFacilities: normalizeFacilities({
+            charging: Number(detail.free_qty_ecar) > 0,
+            women: Number(detail.free_qty_cw) > 0,
+            disabled: Number(detail.free_qty_dis) > 0,
+          }),
+          unavailableFacilities: normalizeFacilities({
+            charging: isHcExplicitZero(detail.free_qty_ecar, hcFacilities?.charging),
+            women: isHcExplicitZero(detail.free_qty_cw, hcFacilities?.women),
+            disabled: isHcExplicitZero(detail.free_qty_dis, hcFacilities?.disabled),
+          }),
         });
       } else if (itemType === 'OnStreet') {
         const cleaned = rawName.replace(/^智-/, '').replace(/\s+/g, ' ').trim();
@@ -1575,6 +1645,7 @@ async function fetchHsinchuPassDirect(
           status,
           statusLabel,
           isRestricted,
+          isLoading,
           fareDescription: rateCar || '依新竹市路邊停車公告費率計費',
           updatedAt,
         });
@@ -1623,6 +1694,8 @@ interface ParsedTcLotDetail {
   fareDescription: string;
   updatedAt: string | null;
   facilities?: ParkingSpotFacilities;
+  availableFacilities?: ParkingSpotFacilities;
+  unavailableFacilities?: ParkingSpotFacilities;
 }
 
 interface ParsedTcStreetStall {
@@ -1780,6 +1853,8 @@ async function fetchTaichungLotDetailsDirect(ids: string[]): Promise<ParsedTcLot
       const updatedAt =
         typeof row.Updatetime === 'string' && row.Updatetime.trim() ? row.Updatetime.trim() : null;
 
+      const evTotalNum = Number(row.EvTotal);
+      const evAvailNum = Number(row.AvailableEv);
       const parsedLot: ParsedTcLotDetail = {
         id,
         name,
@@ -1793,17 +1868,31 @@ async function fetchTaichungLotDetailsDirect(ids: string[]): Promise<ParsedTcLot
         facilities: mergeFacilities(
           {
             charging:
-              Number(row.EvTotal) > 0 ||
-              Number(row.AvailableEv) > 0 ||
+              evTotalNum > 0 ||
+              evAvailNum > 0 ||
               Boolean(String(row.ChargingSpec ?? '').trim()) ||
               Boolean(String(row.EVChargingRate ?? '').trim()),
           },
           detectFacilitiesFromTexts(
+            name,
             row.Description as string | undefined,
             payEx,
             row.AlertMessage as string | undefined
           )
         ),
+        availableFacilities: normalizeFacilities({
+          charging: evAvailNum > 0,
+        }),
+        unavailableFacilities: normalizeFacilities({
+          charging:
+            Number.isFinite(evTotalNum) &&
+            evTotalNum > 0 &&
+            row.AvailableEv !== null &&
+            row.AvailableEv !== undefined &&
+            String(row.AvailableEv).trim() !== '' &&
+            Number.isFinite(evAvailNum) &&
+            evAvailNum === 0,
+        }),
       };
       tcLotDetailCache.set(id, { data: parsedLot, expiresAt: batchExpiry });
       results.push(parsedLot);
@@ -2386,8 +2475,20 @@ async function fetchYilanOffStreetDirect(lat: number, lng: number): Promise<Park
             Number(row.TotalEVSpaces) > 0 ||
             Number(row.AvailableEVSpaces) > 0,
         },
-        detectFacilitiesFromTexts(n, w, ex)
+        detectFacilitiesFromTexts(name, n, w, ex)
       ),
+      availableFacilities: normalizeFacilities({
+        charging: Number(row.AvailableEVSpaces) > 0,
+      }),
+      unavailableFacilities: normalizeFacilities({
+        charging:
+          Number(row.TotalEVSpaces) > 0 &&
+          row.AvailableEVSpaces !== null &&
+          row.AvailableEVSpaces !== undefined &&
+          String(row.AvailableEVSpaces).trim() !== '' &&
+          Number.isFinite(Number(row.AvailableEVSpaces)) &&
+          Number(row.AvailableEVSpaces) === 0,
+      }),
     });
   }
   return Array.from(byId.values());
@@ -3007,6 +3108,7 @@ interface TainanRawParking {
   parking_space_car_women?: number | string | null;
   parking_space_car_disabled?: number | string | null;
   parking_space_car_charge?: number | string | null;
+  parking_space_big?: number | string | null;
   charge_rate?: string | null;
   charge_time?: string | null;
   uptime?: string | null;
@@ -3155,8 +3257,9 @@ async function fetchTainanParkingsDirect(
           charging: Number(row.parking_space_car_charge) > 0,
           women: Number(row.parking_space_car_women) > 0,
           disabled: Number(row.parking_space_car_disabled) > 0,
+          truck: Number(row.parking_space_big) > 0,
         },
-        detectFacilitiesFromTexts(chargeRate)
+        detectFacilitiesFromTexts(name, chargeRate)
       );
 
       if (!byId.has(id)) {
@@ -3823,42 +3926,6 @@ interface TaipeiDirectRawPark {
 let taipeiDirectSession: TaipeiDirectSession | null = null;
 const taipeiDirectParksCache = new Map<string, CacheEntry<TaipeiDirectRawPark[]>>();
 
-function parseTaipeiWktPaths(wkt: unknown): {
-  paths: Array<Array<{ lat: number; lng: number }>>;
-  isPolygon: boolean;
-} {
-  if (typeof wkt !== 'string') return { paths: [], isPolygon: false };
-  const trimmed = wkt.trim();
-  const upper = trimmed.toUpperCase();
-  const isPolygon = upper.startsWith('POLYGON') || upper.startsWith('MULTIPOLYGON');
-  const ringMatches = [...trimmed.matchAll(/\(([^()]+)\)/g)];
-  const paths: Array<Array<{ lat: number; lng: number }>> = [];
-
-  for (const rm of ringMatches) {
-    const pts: Array<{ lat: number; lng: number }> = [];
-    for (const pair of rm[1].split(',')) {
-      const nums = pair.trim().split(/\s+/);
-      if (nums.length < 2) continue;
-      const lng = Number(nums[0]);
-      const lat = Number(nums[1]);
-      if (
-        Number.isFinite(lat) &&
-        Number.isFinite(lng) &&
-        lat >= 18 &&
-        lat <= 28 &&
-        lng >= 117 &&
-        lng <= 125
-      ) {
-        pts.push({ lat, lng });
-      }
-    }
-    if (pts.length > 0) {
-      paths.push(pts);
-    }
-  }
-  return { paths, isPolygon };
-}
-
 async function fetchTaipeiSessionDirect(forceRefresh = false): Promise<TaipeiDirectSession> {
   if (!forceRefresh && taipeiDirectSession && taipeiDirectSession.expiresAt > Date.now()) {
     return taipeiDirectSession;
@@ -3895,7 +3962,7 @@ async function fetchTaipeiSessionDirect(forceRefresh = false): Promise<TaipeiDir
 async function fetchTaipeiParksDirect(
   lon: number,
   lat: number,
-  selectType: 1 | 3 | 5,
+  selectType: 1 | 5,
   forceRefresh = false
 ): Promise<TaipeiDirectRawPark[]> {
   const cacheKey = `${selectType}:${lon.toFixed(3)}:${lat.toFixed(3)}`;
@@ -3969,10 +4036,22 @@ export async function tryFetchDirectNearestParking(params: {
   const nlscPromise = wantOffStreet
     ? fetchCityNlscLandmarksDirect(city).catch(() => [] as NlscParkingLandmark[])
     : Promise.resolve([] as NlscParkingLandmark[]);
+  const waitNlscFast = async (hasOfficialSpots: boolean): Promise<NlscParkingLandmark[]> => {
+    if (!wantOffStreet) return [];
+    const cached = nlscLandmarksCache.get(city);
+    if (cached) return cached;
+    if (!hasOfficialSpots) return nlscPromise;
+    return Promise.race([
+      nlscPromise,
+      new Promise<NlscParkingLandmark[]>((resolve) => {
+        window.setTimeout(() => resolve([]), 700);
+      }),
+    ]);
+  };
 
   try {
     if (city === 'Taipei') {
-      const [offRows, onRows, onSegRows] = await Promise.all([
+      const [offRows, onRows] = await Promise.all([
         wantOffStreet
           ? fetchTaipeiParksDirect(lng, lat, 1, forceRefresh)
           : Promise.resolve([] as TaipeiDirectRawPark[]),
@@ -3981,14 +4060,17 @@ export async function tryFetchDirectNearestParking(params: {
               () => [] as TaipeiDirectRawPark[]
             )
           : Promise.resolve([] as TaipeiDirectRawPark[]),
-        wantOnStreet
-          ? fetchTaipeiParksDirect(lng, lat, 3, forceRefresh).catch(
-              () => [] as TaipeiDirectRawPark[]
-            )
-          : Promise.resolve([] as TaipeiDirectRawPark[]),
       ]);
 
       const mergedById = new Map<string, ParkingSpotItem>();
+
+      const isTaipeiExplicitZero = (val: unknown, hasTotal: boolean) =>
+        hasTotal &&
+        val !== null &&
+        val !== undefined &&
+        String(val).trim() !== '' &&
+        Number.isFinite(Number(val)) &&
+        Number(val) === 0;
 
       if (wantOffStreet) {
         for (const item of offRows) {
@@ -4011,21 +4093,32 @@ export async function tryFetchDirectNearestParking(params: {
             continue;
           }
 
+          const hasChTotal =
+            Number(item.chargeStationTotalNum) > 0 ||
+            (Array.isArray(item.chargingCarInfo) && item.chargingCarInfo.length > 0);
+          const hasWoTotal = Number(item.pregnancy_First) > 0;
+          const hasDisTotal = Number(item.handicap_First) > 0;
+
           const facilities = mergeFacilities(
             {
-              charging:
-                Number(item.chargeStationTotalNum) > 0 ||
-                Number(item.chargeStation) > 0 ||
-                (Array.isArray(item.chargingCarInfo) && item.chargingCarInfo.length > 0),
-              women:
-                Number(item.pregnancy_First) > 0 ||
-                Number(item.pregnancy_FirstRemainderNum) > 0,
-              disabled:
-                Number(item.handicap_First) > 0 ||
-                Number(item.handicap_FirstRemainderNum) > 0,
+              charging: hasChTotal || Number(item.chargeStation) > 0,
+              women: hasWoTotal || Number(item.pregnancy_FirstRemainderNum) > 0,
+              disabled: hasDisTotal || Number(item.handicap_FirstRemainderNum) > 0,
             },
-            detectFacilitiesFromTexts(item.payex, item.remark, item.remarkBm)
+            detectFacilitiesFromTexts(parkName, item.payex, item.remark, item.remarkBm)
           );
+
+          const availableFacilities = normalizeFacilities({
+            charging: Number(item.chargeStation) > 0,
+            women: Number(item.pregnancy_FirstRemainderNum) > 0,
+            disabled: Number(item.handicap_FirstRemainderNum) > 0,
+          });
+
+          const unavailableFacilities = normalizeFacilities({
+            charging: isTaipeiExplicitZero(item.chargeStation, hasChTotal),
+            women: isTaipeiExplicitZero(item.pregnancy_FirstRemainderNum, hasWoTotal),
+            disabled: isTaipeiExplicitZero(item.handicap_FirstRemainderNum, hasDisTotal),
+          });
 
           const spotId = `tpe-off-${parkId}`;
           const existing = mergedById.get(spotId);
@@ -4045,6 +4138,8 @@ export async function tryFetchDirectNearestParking(params: {
               serviceStatus: String(item.operationType ?? '').trim() || '營業中',
               updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
               facilities,
+              availableFacilities,
+              unavailableFacilities,
             });
           }
         }
@@ -4061,11 +4156,25 @@ export async function tryFetchDirectNearestParking(params: {
             hasCharging: boolean;
             hasWomen: boolean;
             hasDisabled: boolean;
+            hasTruck: boolean;
+            availCharging: boolean;
+            availWomen: boolean;
+            availDisabled: boolean;
+            availTruck: boolean;
+            occCharging: boolean;
+            occWomen: boolean;
+            occDisabled: boolean;
+            occTruck: boolean;
+            unkCharging: boolean;
+            unkWomen: boolean;
+            unkDisabled: boolean;
+            unkTruck: boolean;
           }
         >();
 
         for (const item of onRows) {
-          if (String(item.remark ?? '').trim() === '設備調整中') continue;
+          const remarkStr = String(item.remark ?? '').trim();
+          if (remarkStr === '設備調整中') continue;
           const streetName = String(item.parkName ?? '').trim();
           const itemLat = Number(item.lat);
           const itemLng = Number(item.lon);
@@ -4089,16 +4198,40 @@ export async function tryFetchDirectNearestParking(params: {
               hasCharging: false,
               hasWomen: false,
               hasDisabled: false,
+              hasTruck: false,
+              availCharging: false,
+              availWomen: false,
+              availDisabled: false,
+              availTruck: false,
+              occCharging: false,
+              occWomen: false,
+              occDisabled: false,
+              occTruck: false,
+              unkCharging: false,
+              unkWomen: false,
+              unkDisabled: false,
+              unkTruck: false,
             };
             streetGroups.set(streetName, group);
           }
           group.totalCount += 1;
-          if (Number(item.chargeStationTotalNum) > 0) group.hasCharging = true;
-          if (Number(item.pregnancy_First) > 0) group.hasWomen = true;
-          if (Number(item.handicap_First) > 0) group.hasDisabled = true;
+          const stallCharging = Number(item.chargeStationTotalNum) > 0;
+          const stallWomen = Number(item.pregnancy_First) > 0;
+          const stallDisabled = Number(item.handicap_First) > 0;
+          const stallTextFac = detectFacilitiesFromTexts(streetName, payex, item.remark, item.remarkBm);
+          const stallTruck = Boolean(stallTextFac?.truck);
 
-          if (item.remark === '目前空格') {
+          if (stallCharging) group.hasCharging = true;
+          if (stallWomen) group.hasWomen = true;
+          if (stallDisabled) group.hasDisabled = true;
+          if (stallTruck) group.hasTruck = true;
+
+          if (remarkStr === '目前空格') {
             group.availableCount += 1;
+            if (stallCharging) group.availCharging = true;
+            if (stallWomen) group.availWomen = true;
+            if (stallDisabled) group.availDisabled = true;
+            if (stallTruck) group.availTruck = true;
             const dist = haversineMeters(lat, lng, itemLat, itemLng);
             if (!group.nearestOpen || dist < group.nearestOpen.dist) {
               group.nearestOpen = {
@@ -4108,13 +4241,21 @@ export async function tryFetchDirectNearestParking(params: {
                 updatedAt: item.deviceUpdateTime ?? item.udt ?? null,
               };
             }
+          } else if (remarkStr === '目前有車停放') {
+            if (stallCharging) group.occCharging = true;
+            if (stallWomen) group.occWomen = true;
+            if (stallDisabled) group.occDisabled = true;
+            if (stallTruck) group.occTruck = true;
+          } else {
+            if (stallCharging) group.unkCharging = true;
+            if (stallWomen) group.unkWomen = true;
+            if (stallDisabled) group.unkDisabled = true;
+            if (stallTruck) group.unkTruck = true;
           }
         }
 
-        const coveredStreetNames = new Set<string>();
         for (const [streetName, group] of streetGroups.entries()) {
           if (group.availableCount <= 0 || !group.nearestOpen) continue;
-          coveredStreetNames.add(streetName);
           const spotId = `tpe-on-${streetName}`;
           mergedById.set(spotId, {
             id: spotId,
@@ -4133,105 +4274,25 @@ export async function tryFetchDirectNearestParking(params: {
               charging: group.hasCharging,
               women: group.hasWomen,
               disabled: group.hasDisabled,
+              truck: group.hasTruck,
+            }),
+            availableFacilities: normalizeFacilities({
+              charging: group.availCharging,
+              women: group.availWomen,
+              disabled: group.availDisabled,
+              truck: group.availTruck,
+            }),
+            unavailableFacilities: normalizeFacilities({
+              charging: group.hasCharging && !group.availCharging && group.occCharging && !group.unkCharging,
+              women: group.hasWomen && !group.availWomen && group.occWomen && !group.unkWomen,
+              disabled: group.hasDisabled && !group.availDisabled && group.occDisabled && !group.unkDisabled,
+              truck: group.hasTruck && !group.availTruck && group.occTruck && !group.unkTruck,
             }),
           });
         }
-
-        const staticSegCandidates: ParkingSpotItem[] = [];
-        let liveSegAdded = 0;
-
-        for (const item of onSegRows) {
-          const parkId = String(item.parkId ?? '').trim();
-          const streetName = String(item.parkName ?? '').trim();
-          const itemLat = Number(item.lat);
-          const itemLng = Number(item.lon);
-          if (
-            !parkId ||
-            !streetName ||
-            coveredStreetNames.has(streetName) ||
-            !Number.isFinite(itemLat) ||
-            !Number.isFinite(itemLng)
-          ) {
-            continue;
-          }
-
-          const total = Number(item.carTotalNum);
-          const avail = Number(item.carRemainderNum);
-          const payex = String(item.payex ?? '').trim();
-          const servicetime = String(item.servicetime ?? '').trim();
-          const fareDesc = payex
-            ? servicetime
-              ? `${payex} (${servicetime})`
-              : payex
-            : '依路段公告費率計費';
-          const facilities = mergeFacilities(
-            {
-              charging:
-                Number(item.chargeStationTotalNum) > 0 || Number(item.chargeStation) > 0,
-              women:
-                Number(item.pregnancy_First) > 0 ||
-                Number(item.pregnancy_FirstRemainderNum) > 0,
-              disabled:
-                Number(item.handicap_First) > 0 ||
-                Number(item.handicap_FirstRemainderNum) > 0,
-            },
-            detectFacilitiesFromTexts(payex, item.remark, item.remarkBm)
-          );
-
-          const spotId = `tpe-on-${parkId}`;
-          const dist = haversineMeters(lat, lng, itemLat, itemLng);
-          const validTotal = Number.isFinite(total) && total > 0 ? total : null;
-
-          if (Number.isFinite(avail) && avail > 0 && (!validTotal || avail <= validTotal)) {
-            const existing = mergedById.get(spotId);
-            if (!existing || avail > existing.availableSpaces) {
-              mergedById.set(spotId, {
-                id: spotId,
-                name: streetName,
-                type: 'onstreet',
-                address: `台北市 ${streetName}`,
-                lat: itemLat,
-                lng: itemLng,
-                distanceMeters: dist,
-                availableSpaces: avail,
-                totalSpaces: validTotal,
-                fareDescription: fareDesc,
-                serviceStatus: '即時空位（半小時推估）',
-                updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
-                facilities,
-              });
-              liveSegAdded += 1;
-            }
-          } else if (validTotal !== null && validTotal > 0 && avail !== 0) {
-            staticSegCandidates.push({
-              id: spotId,
-              name: streetName,
-              type: 'onstreet',
-              address: `台北市 ${streetName}`,
-              lat: itemLat,
-              lng: itemLng,
-              distanceMeters: dist,
-              availableSpaces: 0,
-              totalSpaces: validTotal,
-              fareDescription: fareDesc,
-              serviceStatus: '依現場為準（非感測路段）',
-              updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
-              isStatic: true,
-              facilities,
-            });
-          }
-        }
-
-        if (coveredStreetNames.size === 0 && liveSegAdded === 0) {
-          for (const staticSeg of staticSegCandidates) {
-            if (!mergedById.has(staticSeg.id)) {
-              mergedById.set(staticSeg.id, staticSeg);
-            }
-          }
-        }
       }
 
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -4242,8 +4303,8 @@ export async function tryFetchDirectNearestParking(params: {
           city,
           filter,
           totalOffStreetWithData: offRows.length,
-          totalOnStreetWithData: Math.max(onRows.length, onSegRows.length),
-          onStreetAvailableInCity: !wantOnStreet || onRows.length > 0 || onSegRows.length > 0,
+          totalOnStreetWithData: onRows.length,
+          onStreetAvailableInCity: !wantOnStreet || onRows.length > 0,
           dataSource: 'itaipeiparking',
           fetchedAt: new Date().toISOString(),
         },
@@ -4302,10 +4363,23 @@ export async function tryFetchDirectNearestParking(params: {
             hasCharging: boolean;
             hasWomen: boolean;
             hasDisabled: boolean;
+            hasTruck: boolean;
+            availCharging: boolean;
+            availWomen: boolean;
+            availDisabled: boolean;
+            availTruck: boolean;
+            occCharging: boolean;
+            occWomen: boolean;
+            occDisabled: boolean;
+            occTruck: boolean;
+            unkCharging: boolean;
+            unkWomen: boolean;
+            unkDisabled: boolean;
+            unkTruck: boolean;
           }
         >();
         for (const stall of smartStalls) {
-          if (stall.spaceType === '計程車格' || stall.spaceType === '大型車格') continue;
+          if (stall.spaceType === '計程車格') continue;
           let group = roadGroups.get(stall.roadKey);
           if (!group) {
             group = {
@@ -4317,14 +4391,59 @@ export async function tryFetchDirectNearestParking(params: {
               hasCharging: false,
               hasWomen: false,
               hasDisabled: false,
+              hasTruck: false,
+              availCharging: false,
+              availWomen: false,
+              availDisabled: false,
+              availTruck: false,
+              occCharging: false,
+              occWomen: false,
+              occDisabled: false,
+              occTruck: false,
+              unkCharging: false,
+              unkWomen: false,
+              unkDisabled: false,
+              unkTruck: false,
             };
             roadGroups.set(stall.roadKey, group);
           }
+          const isOpen = stall.upflag === 2;
+          const isOcc = stall.upflag === 1;
+          const isTruckStall =
+            stall.spaceType.includes('卸貨') ||
+            stall.spaceType.includes('貨車') ||
+            stall.spaceType.includes('大型車');
+          if (isTruckStall) {
+            group.hasTruck = true;
+            if (isOpen) group.availTruck = true;
+            else if (isOcc) group.occTruck = true;
+            else group.unkTruck = true;
+            continue;
+          }
           group.totalCount += 1;
-          if (stall.spaceType.includes('身障')) group.hasDisabled = true;
-          if (stall.spaceType.includes('婦幼') || stall.spaceType.includes('婦女')) group.hasWomen = true;
-          if (stall.spaceType.includes('充電')) group.hasCharging = true;
-          if (stall.upflag === 2) {
+          if (stall.spaceType.includes('身障')) {
+            group.hasDisabled = true;
+            if (isOpen) group.availDisabled = true;
+            else if (isOcc) group.occDisabled = true;
+            else group.unkDisabled = true;
+          }
+          if (
+            stall.spaceType.includes('婦幼') ||
+            stall.spaceType.includes('婦女') ||
+            stall.spaceType.includes('孕兒')
+          ) {
+            group.hasWomen = true;
+            if (isOpen) group.availWomen = true;
+            else if (isOcc) group.occWomen = true;
+            else group.unkWomen = true;
+          }
+          if (stall.spaceType.includes('充電') || stall.spaceType.includes('電動')) {
+            group.hasCharging = true;
+            if (isOpen) group.availCharging = true;
+            else if (isOcc) group.occCharging = true;
+            else group.unkCharging = true;
+          }
+          if (isOpen) {
             group.availableCount += 1;
             const dist = haversineMeters(lat, lng, stall.lat, stall.lng);
             if (!group.nearestOpen || dist < group.nearestOpen.dist) {
@@ -4351,12 +4470,25 @@ export async function tryFetchDirectNearestParking(params: {
               charging: group.hasCharging,
               women: group.hasWomen,
               disabled: group.hasDisabled,
+              truck: group.hasTruck,
+            }),
+            availableFacilities: normalizeFacilities({
+              charging: group.availCharging,
+              women: group.availWomen,
+              disabled: group.availDisabled,
+              truck: group.availTruck,
+            }),
+            unavailableFacilities: normalizeFacilities({
+              charging: group.hasCharging && !group.availCharging && group.occCharging && !group.unkCharging,
+              women: group.hasWomen && !group.availWomen && group.occWomen && !group.unkWomen,
+              disabled: group.hasDisabled && !group.availDisabled && group.occDisabled && !group.unkDisabled,
+              truck: group.hasTruck && !group.availTruck && group.occTruck && !group.unkTruck,
             }),
           });
         }
       }
 
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -4408,12 +4540,40 @@ export async function tryFetchDirectNearestParking(params: {
           let nonLoadingStallCount = 0;
           let hasDisabled = false;
           let hasWomen = false;
+          let hasTruck = false;
+          let availDisabled = false;
+          let availWomen = false;
+          let availTruck = false;
+          let occDisabled = false;
+          let occWomen = false;
+          let occTruck = false;
+          let unkDisabled = false;
+          let unkWomen = false;
+          let unkTruck = false;
           for (const stall of road.stalls) {
-            if (stall.gdType === '03') continue;
-            if (stall.gdType === '02') hasDisabled = true;
-            if (stall.gdType === '05') hasWomen = true;
+            const isOpen = stall.status === 'available';
+            const isOcc = stall.status === 'occupied';
+            if (stall.gdType === '03') {
+              hasTruck = true;
+              if (isOpen) availTruck = true;
+              else if (isOcc) occTruck = true;
+              else unkTruck = true;
+              continue;
+            }
+            if (stall.gdType === '02') {
+              hasDisabled = true;
+              if (isOpen) availDisabled = true;
+              else if (isOcc) occDisabled = true;
+              else unkDisabled = true;
+            }
+            if (stall.gdType === '05') {
+              hasWomen = true;
+              if (isOpen) availWomen = true;
+              else if (isOcc) occWomen = true;
+              else unkWomen = true;
+            }
             nonLoadingStallCount += 1;
-            if (stall.status === 'available') {
+            if (isOpen) {
               availableCount += 1;
               const dist = haversineMeters(lat, lng, stall.lat, stall.lng);
               if (!nearestOpen || dist < nearestOpen.dist) {
@@ -4447,11 +4607,25 @@ export async function tryFetchDirectNearestParking(params: {
             fareDescription: road.fareDescription,
             serviceStatus: '即時空位',
             updatedAt: road.updatedAt,
-            facilities: normalizeFacilities({ disabled: hasDisabled, women: hasWomen }),
+            facilities: normalizeFacilities({
+              disabled: hasDisabled,
+              women: hasWomen,
+              truck: hasTruck,
+            }),
+            availableFacilities: normalizeFacilities({
+              disabled: availDisabled,
+              women: availWomen,
+              truck: availTruck,
+            }),
+            unavailableFacilities: normalizeFacilities({
+              disabled: hasDisabled && !availDisabled && occDisabled && !unkDisabled,
+              women: hasWomen && !availWomen && occWomen && !unkWomen,
+              truck: hasTruck && !availTruck && occTruck && !unkTruck,
+            }),
           });
         }
       }
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -4492,6 +4666,8 @@ export async function tryFetchDirectNearestParking(params: {
             serviceStatus: '營業中',
             updatedAt: lot.updatedAt,
             facilities: lot.facilities,
+            availableFacilities: lot.availableFacilities,
+            unavailableFacilities: lot.unavailableFacilities,
           });
         }
       }
@@ -4507,6 +4683,19 @@ export async function tryFetchDirectNearestParking(params: {
             hasCharging: boolean;
             hasWomen: boolean;
             hasDisabled: boolean;
+            hasTruck: boolean;
+            availCharging: boolean;
+            availWomen: boolean;
+            availDisabled: boolean;
+            availTruck: boolean;
+            occCharging: boolean;
+            occWomen: boolean;
+            occDisabled: boolean;
+            occTruck: boolean;
+            unkCharging: boolean;
+            unkWomen: boolean;
+            unkDisabled: boolean;
+            unkTruck: boolean;
           }
         >();
         for (const stall of smartStalls) {
@@ -4521,14 +4710,51 @@ export async function tryFetchDirectNearestParking(params: {
               hasCharging: false,
               hasWomen: false,
               hasDisabled: false,
+              hasTruck: false,
+              availCharging: false,
+              availWomen: false,
+              availDisabled: false,
+              availTruck: false,
+              occCharging: false,
+              occWomen: false,
+              occDisabled: false,
+              occTruck: false,
+              unkCharging: false,
+              unkWomen: false,
+              unkDisabled: false,
+              unkTruck: false,
             };
             roadGroups.set(stall.roadName, group);
           }
+          const isOpen = stall.status === 'available';
+          const isOcc = stall.status === 'occupied';
+          if (stall.spaceTypeCode === '2') {
+            group.hasTruck = true;
+            if (isOpen) group.availTruck = true;
+            else if (isOcc) group.occTruck = true;
+            else group.unkTruck = true;
+            continue;
+          }
           group.totalCount += 1;
-          if (stall.spaceTypeCode === '3') group.hasDisabled = true;
-          if (stall.spaceTypeCode === '4') group.hasWomen = true;
-          if (stall.spaceTypeCode === '5') group.hasCharging = true;
-          if (stall.status === 'available') {
+          if (stall.spaceTypeCode === '3') {
+            group.hasDisabled = true;
+            if (isOpen) group.availDisabled = true;
+            else if (isOcc) group.occDisabled = true;
+            else group.unkDisabled = true;
+          }
+          if (stall.spaceTypeCode === '4') {
+            group.hasWomen = true;
+            if (isOpen) group.availWomen = true;
+            else if (isOcc) group.occWomen = true;
+            else group.unkWomen = true;
+          }
+          if (stall.spaceTypeCode === '5') {
+            group.hasCharging = true;
+            if (isOpen) group.availCharging = true;
+            else if (isOcc) group.occCharging = true;
+            else group.unkCharging = true;
+          }
+          if (isOpen) {
             group.availableCount += 1;
             const dist = haversineMeters(lat, lng, stall.lat, stall.lng);
             if (!group.nearestOpen || dist < group.nearestOpen.dist) {
@@ -4555,11 +4781,24 @@ export async function tryFetchDirectNearestParking(params: {
               charging: group.hasCharging,
               women: group.hasWomen,
               disabled: group.hasDisabled,
+              truck: group.hasTruck,
+            }),
+            availableFacilities: normalizeFacilities({
+              charging: group.availCharging,
+              women: group.availWomen,
+              disabled: group.availDisabled,
+              truck: group.availTruck,
+            }),
+            unavailableFacilities: normalizeFacilities({
+              charging: group.hasCharging && !group.availCharging && group.occCharging && !group.unkCharging,
+              women: group.hasWomen && !group.availWomen && group.occWomen && !group.unkWomen,
+              disabled: group.hasDisabled && !group.availDisabled && group.occDisabled && !group.unkDisabled,
+              truck: group.hasTruck && !group.availTruck && group.occTruck && !group.unkTruck,
             }),
           });
         }
       }
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -4598,6 +4837,8 @@ export async function tryFetchDirectNearestParking(params: {
             serviceStatus: lot.serviceStatus,
             updatedAt: lot.updatedAt,
             facilities: lot.facilities,
+            availableFacilities: lot.availableFacilities,
+            unavailableFacilities: lot.unavailableFacilities,
           });
         }
       }
@@ -4608,23 +4849,38 @@ export async function tryFetchDirectNearestParking(params: {
             segmentName: string;
             totalCount: number;
             availableCount: number;
+            hasTruck: boolean;
+            availTruck: boolean;
+            occTruck: boolean;
+            unkTruck: boolean;
             nearestOpen: { lat: number; lng: number; dist: number; updatedAt: string | null } | null;
             fareDescription: string;
           }
         >();
         for (const stall of snapshot.onStreetStalls) {
-          if (stall.isRestricted) continue;
           let group = roadGroups.get(stall.segmentName);
           if (!group) {
             group = {
               segmentName: stall.segmentName,
               totalCount: 0,
               availableCount: 0,
+              hasTruck: false,
+              availTruck: false,
+              occTruck: false,
+              unkTruck: false,
               nearestOpen: null,
               fareDescription: stall.fareDescription,
             };
             roadGroups.set(stall.segmentName, group);
           }
+          if (stall.isLoading) {
+            group.hasTruck = true;
+            if (stall.status === 'available') group.availTruck = true;
+            else if (stall.status === 'occupied') group.occTruck = true;
+            else group.unkTruck = true;
+            continue;
+          }
+          if (stall.isRestricted) continue;
           group.totalCount += 1;
           if (stall.status === 'available') {
             group.availableCount += 1;
@@ -4649,10 +4905,15 @@ export async function tryFetchDirectNearestParking(params: {
             fareDescription: group.fareDescription,
             serviceStatus: '即時空位',
             updatedAt: group.nearestOpen.updatedAt,
+            facilities: normalizeFacilities({ truck: group.hasTruck }),
+            availableFacilities: normalizeFacilities({ truck: group.availTruck }),
+            unavailableFacilities: normalizeFacilities({
+              truck: group.hasTruck && !group.availTruck && group.occTruck && !group.unkTruck,
+            }),
           });
         }
       }
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -4700,6 +4961,8 @@ export async function tryFetchDirectNearestParking(params: {
             serviceStatus: '營業中',
             updatedAt: lot.updatedAt,
             facilities: lot.facilities,
+            availableFacilities: lot.availableFacilities,
+            unavailableFacilities: lot.unavailableFacilities,
           });
         }
       }
@@ -4712,11 +4975,14 @@ export async function tryFetchDirectNearestParking(params: {
             availableCount: number;
             hasDisabled: boolean;
             hasWomen: boolean;
+            hasTruck: boolean;
+            availDisabled: boolean;
+            availWomen: boolean;
+            availTruck: boolean;
             nearestOpen: { lat: number; lng: number; dist: number; psId: string } | null;
           }
         >();
         for (const stall of streetStalls) {
-          if (stall.psType === '2') continue;
           let g = secGroups.get(stall.sectionId);
           if (!g) {
             g = {
@@ -4725,14 +4991,30 @@ export async function tryFetchDirectNearestParking(params: {
               availableCount: 0,
               hasDisabled: false,
               hasWomen: false,
+              hasTruck: false,
+              availDisabled: false,
+              availWomen: false,
+              availTruck: false,
               nearestOpen: null,
             };
             secGroups.set(stall.sectionId, g);
           }
+          const isOpen = stall.status === 0;
+          if (stall.psType === '2') {
+            g.hasTruck = true;
+            if (isOpen) g.availTruck = true;
+            continue;
+          }
           g.totalCount += 1;
-          if (stall.psType === '1') g.hasDisabled = true;
-          if (stall.psType === '4') g.hasWomen = true;
-          if (stall.status === 0) {
+          if (stall.psType === '1') {
+            g.hasDisabled = true;
+            if (isOpen) g.availDisabled = true;
+          }
+          if (stall.psType === '4') {
+            g.hasWomen = true;
+            if (isOpen) g.availWomen = true;
+          }
+          if (isOpen) {
             g.availableCount += 1;
             const dist = haversineMeters(lat, lng, stall.lat, stall.lng);
             if (!g.nearestOpen || dist < g.nearestOpen.dist) {
@@ -4759,6 +5041,10 @@ export async function tryFetchDirectNearestParking(params: {
             availableCount: number;
             hasDisabled: boolean;
             hasWomen: boolean;
+            hasTruck: boolean;
+            availDisabled: boolean;
+            availWomen: boolean;
+            availTruck: boolean;
             nearestOpen: { lat: number; lng: number; dist: number; updatedAt: string | null };
             fareDescription: string;
           }
@@ -4776,6 +5062,10 @@ export async function tryFetchDirectNearestParking(params: {
               availableCount: sec.availableCount,
               hasDisabled: sec.hasDisabled,
               hasWomen: sec.hasWomen,
+              hasTruck: sec.hasTruck,
+              availDisabled: sec.availDisabled,
+              availWomen: sec.availWomen,
+              availTruck: sec.availTruck,
               nearestOpen: {
                 lat: sec.nearestOpen.lat,
                 lng: sec.nearestOpen.lng,
@@ -4789,6 +5079,10 @@ export async function tryFetchDirectNearestParking(params: {
             existing.availableCount += sec.availableCount;
             if (sec.hasDisabled) existing.hasDisabled = true;
             if (sec.hasWomen) existing.hasWomen = true;
+            if (sec.hasTruck) existing.hasTruck = true;
+            if (sec.availDisabled) existing.availDisabled = true;
+            if (sec.availWomen) existing.availWomen = true;
+            if (sec.availTruck) existing.availTruck = true;
             if (sec.nearestOpen.dist < existing.nearestOpen.dist) {
               existing.nearestOpen = {
                 lat: sec.nearestOpen.lat,
@@ -4813,11 +5107,25 @@ export async function tryFetchDirectNearestParking(params: {
             fareDescription: g.fareDescription,
             serviceStatus: '即時空位',
             updatedAt: g.nearestOpen.updatedAt,
-            facilities: normalizeFacilities({ disabled: g.hasDisabled, women: g.hasWomen }),
+            facilities: normalizeFacilities({
+              disabled: g.hasDisabled,
+              women: g.hasWomen,
+              truck: g.hasTruck,
+            }),
+            availableFacilities: normalizeFacilities({
+              disabled: g.availDisabled,
+              women: g.availWomen,
+              truck: g.availTruck,
+            }),
+            unavailableFacilities: normalizeFacilities({
+              disabled: g.hasDisabled && !g.availDisabled,
+              women: g.hasWomen && !g.availWomen,
+              truck: g.hasTruck && !g.availTruck,
+            }),
           });
         }
       }
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -4858,7 +5166,7 @@ export async function tryFetchDirectNearestParking(params: {
             serviceStatus: '靜態資料(依現場為主)',
             updatedAt: null,
             isStatic: true,
-            facilities: detectFacilitiesFromTexts(lot.fareDescription),
+            facilities: detectFacilitiesFromTexts(lot.name, lot.fareDescription),
           });
         }
       }
@@ -4872,6 +5180,19 @@ export async function tryFetchDirectNearestParking(params: {
             hasCharging: boolean;
             hasWomen: boolean;
             hasDisabled: boolean;
+            hasTruck: boolean;
+            availCharging: boolean;
+            availWomen: boolean;
+            availDisabled: boolean;
+            availTruck: boolean;
+            occCharging: boolean;
+            occWomen: boolean;
+            occDisabled: boolean;
+            occTruck: boolean;
+            unkCharging: boolean;
+            unkWomen: boolean;
+            unkDisabled: boolean;
+            unkTruck: boolean;
             nearestOpen: { lat: number; lng: number; dist: number; updatedAt: string | null } | null;
           }
         >();
@@ -4885,15 +5206,52 @@ export async function tryFetchDirectNearestParking(params: {
               hasCharging: false,
               hasWomen: false,
               hasDisabled: false,
+              hasTruck: false,
+              availCharging: false,
+              availWomen: false,
+              availDisabled: false,
+              availTruck: false,
+              occCharging: false,
+              occWomen: false,
+              occDisabled: false,
+              occTruck: false,
+              unkCharging: false,
+              unkWomen: false,
+              unkDisabled: false,
+              unkTruck: false,
               nearestOpen: null,
             };
             smartGroups.set(stall.segmentName, g);
           }
+          const isOpen = stall.status === 'available';
+          const isOcc = stall.status === 'occupied';
+          if (stall.spaceType === '2' || /卸貨|貨車/.test(stall.spaceType)) {
+            g.hasTruck = true;
+            if (isOpen) g.availTruck = true;
+            else if (isOcc) g.occTruck = true;
+            else g.unkTruck = true;
+            continue;
+          }
           g.totalCount += 1;
-          if (stall.spaceType === '3' || /身障/.test(stall.spaceType)) g.hasDisabled = true;
-          if (stall.spaceType === '4' || /婦幼|婦女|親子/.test(stall.spaceType)) g.hasWomen = true;
-          if (stall.spaceType === '5' || /充電/.test(stall.spaceType)) g.hasCharging = true;
-          if (stall.status === 'available') {
+          if (stall.spaceType === '3' || /身障/.test(stall.spaceType)) {
+            g.hasDisabled = true;
+            if (isOpen) g.availDisabled = true;
+            else if (isOcc) g.occDisabled = true;
+            else g.unkDisabled = true;
+          }
+          if (stall.spaceType === '4' || /婦幼|婦女|親子/.test(stall.spaceType)) {
+            g.hasWomen = true;
+            if (isOpen) g.availWomen = true;
+            else if (isOcc) g.occWomen = true;
+            else g.unkWomen = true;
+          }
+          if (stall.spaceType === '5' || /充電|電動/.test(stall.spaceType)) {
+            g.hasCharging = true;
+            if (isOpen) g.availCharging = true;
+            else if (isOcc) g.occCharging = true;
+            else g.unkCharging = true;
+          }
+          if (isOpen) {
             g.availableCount += 1;
             const dist = haversineMeters(lat, lng, stall.lat, stall.lng);
             if (!g.nearestOpen || dist < g.nearestOpen.dist) {
@@ -4923,6 +5281,19 @@ export async function tryFetchDirectNearestParking(params: {
               charging: g.hasCharging,
               women: g.hasWomen,
               disabled: g.hasDisabled,
+              truck: g.hasTruck,
+            }),
+            availableFacilities: normalizeFacilities({
+              charging: g.availCharging,
+              women: g.availWomen,
+              disabled: g.availDisabled,
+              truck: g.availTruck,
+            }),
+            unavailableFacilities: normalizeFacilities({
+              charging: g.hasCharging && !g.availCharging && g.occCharging && !g.unkCharging,
+              women: g.hasWomen && !g.availWomen && g.occWomen && !g.unkWomen,
+              disabled: g.hasDisabled && !g.availDisabled && g.occDisabled && !g.unkDisabled,
+              truck: g.hasTruck && !g.availTruck && g.occTruck && !g.unkTruck,
             }),
           });
         }
@@ -4945,7 +5316,7 @@ export async function tryFetchDirectNearestParking(params: {
           });
         }
       }
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -4985,7 +5356,7 @@ export async function tryFetchDirectNearestParking(params: {
         ...s,
         distanceMeters: haversineMeters(lat, lng, s.lat, s.lng),
       }));
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -5044,7 +5415,7 @@ export async function tryFetchDirectNearestParking(params: {
           });
         }
       }
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -5081,7 +5452,7 @@ export async function tryFetchDirectNearestParking(params: {
         };
       }
       const lots = await fetchTaitungLotsDirect(lat, lng);
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -5117,7 +5488,7 @@ export async function tryFetchDirectNearestParking(params: {
         };
       }
       const lots = await fetchMatsuLotsDirect(lat, lng);
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -5137,10 +5508,8 @@ export async function tryFetchDirectNearestParking(params: {
     }
 
     if (city === 'NewTaipei') {
-      const [ntpcStaticOffStreet, ntpcSnapshot] = await Promise.all([
-        wantOffStreet
-          ? fetchNtpcStaticOffStreetLotsDirect()
-          : Promise.resolve([] as ParsedNtpcStaticLot[]),
+      const [localTdxNtpcOff, ntpcSnapshot] = await Promise.all([
+        wantOffStreet ? loadClientTdxOffStreetCarParks('NewTaipei') : Promise.resolve(null),
         wantOnStreet
           ? fetchNtpcOnStreetStallsDirect(forceRefresh)
           : Promise.resolve({
@@ -5149,6 +5518,12 @@ export async function tryFetchDirectNearestParking(params: {
               fetchedAtMs: Date.now(),
             }),
       ]);
+      const ntpcStaticOffStreet =
+        wantOffStreet
+          ? localTdxNtpcOff && localTdxNtpcOff.length > 0
+            ? localTdxNtpcOff
+            : await fetchNtpcStaticOffStreetLotsDirect()
+          : ([] as ParsedNtpcStaticLot[]);
       const ntpcStalls = ntpcSnapshot.stalls;
       const mergedById = new Map<string, ParkingSpotItem>();
 
@@ -5178,6 +5553,21 @@ export async function tryFetchDirectNearestParking(params: {
 
       if (wantOnStreet) {
         const disabledRoadKeys = new Set<string>();
+        const availDisabledRoadKeys = new Set<string>();
+        const occDisabledRoadKeys = new Set<string>();
+        const unkDisabledRoadKeys = new Set<string>();
+        const womenRoadKeys = new Set<string>();
+        const availWomenRoadKeys = new Set<string>();
+        const occWomenRoadKeys = new Set<string>();
+        const unkWomenRoadKeys = new Set<string>();
+        const chargingRoadKeys = new Set<string>();
+        const availChargingRoadKeys = new Set<string>();
+        const occChargingRoadKeys = new Set<string>();
+        const unkChargingRoadKeys = new Set<string>();
+        const truckRoadKeys = new Set<string>();
+        const availTruckRoadKeys = new Set<string>();
+        const occTruckRoadKeys = new Set<string>();
+        const unkTruckRoadKeys = new Set<string>();
         const roadGroups = new Map<
           string,
           {
@@ -5191,8 +5581,34 @@ export async function tryFetchDirectNearestParking(params: {
 
         for (const s of ntpcStalls) {
           if (s.parkingstatus === '5') continue;
+          const isOpen = s.parkingstatus === '2';
+          const isOcc = s.parkingstatus === '1';
           if (s.name.includes('身心障礙')) {
             disabledRoadKeys.add(s.roadKey);
+            if (isOpen) availDisabledRoadKeys.add(s.roadKey);
+            else if (isOcc) occDisabledRoadKeys.add(s.roadKey);
+            else unkDisabledRoadKeys.add(s.roadKey);
+            continue;
+          }
+          if (s.name.includes('婦幼') || s.name.includes('婦女') || s.name.includes('親子') || s.name.includes('孕')) {
+            womenRoadKeys.add(s.roadKey);
+            if (isOpen) availWomenRoadKeys.add(s.roadKey);
+            else if (isOcc) occWomenRoadKeys.add(s.roadKey);
+            else unkWomenRoadKeys.add(s.roadKey);
+            continue;
+          }
+          if (s.name.includes('充電') || s.name.includes('電動')) {
+            chargingRoadKeys.add(s.roadKey);
+            if (isOpen) availChargingRoadKeys.add(s.roadKey);
+            else if (isOcc) occChargingRoadKeys.add(s.roadKey);
+            else unkChargingRoadKeys.add(s.roadKey);
+            continue;
+          }
+          if (s.name.includes('裝卸貨') || s.name.includes('卸貨') || s.name.includes('貨車') || s.name.includes('大型車')) {
+            truckRoadKeys.add(s.roadKey);
+            if (isOpen) availTruckRoadKeys.add(s.roadKey);
+            else if (isOcc) occTruckRoadKeys.add(s.roadKey);
+            else unkTruckRoadKeys.add(s.roadKey);
             continue;
           }
           if (s.name !== '汽車停車位') {
@@ -5210,7 +5626,7 @@ export async function tryFetchDirectNearestParking(params: {
             roadGroups.set(s.roadKey, group);
           }
           group.totalCount += 1;
-          if (s.parkingstatus === '2') {
+          if (isOpen) {
             group.availableCount += 1;
             const dist = haversineMeters(lat, lng, s.lat, s.lng);
             if (!group.nearestOpen || dist < group.nearestOpen.dist) {
@@ -5236,12 +5652,45 @@ export async function tryFetchDirectNearestParking(params: {
             serviceStatus: '即時空位',
             updatedAt: ntpcSnapshot.fetchedAt,
             isStatic: false,
-            facilities: disabledRoadKeys.has(roadKey) ? { disabled: true } : undefined,
+            facilities: normalizeFacilities({
+              charging: chargingRoadKeys.has(roadKey),
+              women: womenRoadKeys.has(roadKey),
+              disabled: disabledRoadKeys.has(roadKey),
+              truck: truckRoadKeys.has(roadKey),
+            }),
+            availableFacilities: normalizeFacilities({
+              charging: availChargingRoadKeys.has(roadKey),
+              women: availWomenRoadKeys.has(roadKey),
+              disabled: availDisabledRoadKeys.has(roadKey),
+              truck: availTruckRoadKeys.has(roadKey),
+            }),
+            unavailableFacilities: normalizeFacilities({
+              charging:
+                chargingRoadKeys.has(roadKey) &&
+                !availChargingRoadKeys.has(roadKey) &&
+                occChargingRoadKeys.has(roadKey) &&
+                !unkChargingRoadKeys.has(roadKey),
+              women:
+                womenRoadKeys.has(roadKey) &&
+                !availWomenRoadKeys.has(roadKey) &&
+                occWomenRoadKeys.has(roadKey) &&
+                !unkWomenRoadKeys.has(roadKey),
+              disabled:
+                disabledRoadKeys.has(roadKey) &&
+                !availDisabledRoadKeys.has(roadKey) &&
+                occDisabledRoadKeys.has(roadKey) &&
+                !unkDisabledRoadKeys.has(roadKey),
+              truck:
+                truckRoadKeys.has(roadKey) &&
+                !availTruckRoadKeys.has(roadKey) &&
+                occTruckRoadKeys.has(roadKey) &&
+                !unkTruckRoadKeys.has(roadKey),
+            }),
           });
         }
       }
 
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       const fallbackDataMode: ParkingDataMode =
         filter === 'onstreet'
           ? 'realtime'
@@ -5320,7 +5769,7 @@ export async function tryFetchDirectNearestParking(params: {
         }
       }
 
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -5371,7 +5820,7 @@ export async function tryFetchDirectNearestParking(params: {
         updatedAt: lot.updatedAt,
         isStatic: false,
       }));
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -5424,7 +5873,7 @@ export async function tryFetchDirectNearestParking(params: {
         isStatic: true,
         facilities: detectFacilitiesFromTexts(lot.fareDescription),
       }));
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -5477,7 +5926,7 @@ export async function tryFetchDirectNearestParking(params: {
         isStatic: true,
         facilities: detectFacilitiesFromTexts(lot.fareDescription),
       }));
-      const nlscLandmarks = await nlscPromise;
+      const nlscLandmarks = await waitNlscFast(true);
       return computeFusedNearestPayload({
         lat,
         lng,
@@ -5562,14 +6011,9 @@ export async function tryFetchDirectOnStreetViewport(params: {
 
   try {
     if (city === 'Taipei') {
-      const [rows, segmentRows] = await Promise.all([
-        fetchTaipeiParksDirect(centerLng, centerLat, 5, forceRefresh).catch(
-          () => [] as TaipeiDirectRawPark[]
-        ),
-        fetchTaipeiParksDirect(centerLng, centerLat, 3, forceRefresh).catch(
-          () => [] as TaipeiDirectRawPark[]
-        ),
-      ]);
+      const rows = await fetchTaipeiParksDirect(centerLng, centerLat, 5, forceRefresh).catch(
+        () => [] as TaipeiDirectRawPark[]
+      );
       if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
 
       const candidates: Array<{
@@ -5643,86 +6087,14 @@ export async function tryFetchDirectOnStreetViewport(params: {
         });
       }
 
-      const segCandidates: Array<{
-        dist: number;
-        item: TaipeiDirectRawPark;
-        lat: number;
-        lng: number;
-        paths: Array<Array<{ lat: number; lng: number }>>;
-        isPolygon: boolean;
-      }> = [];
-
-      for (const item of segmentRows) {
-        const itemLat = Number(item.lat);
-        const itemLng = Number(item.lon);
-        const wktInfo = parseTaipeiWktPaths(item.wkt);
-        const paths =
-          wktInfo.paths.length > 0
-            ? wktInfo.paths
-            : Number.isFinite(itemLat) && Number.isFinite(itemLng)
-              ? [[{ lat: itemLat, lng: itemLng }]]
-              : [];
-        if (paths.length === 0) continue;
-
-        const refLat = Number.isFinite(itemLat) ? itemLat : paths[0][0].lat;
-        const refLng = Number.isFinite(itemLng) ? itemLng : paths[0][0].lng;
-        const inBox =
-          (refLat >= minLat && refLat <= maxLat && refLng >= minLng && refLng <= maxLng) ||
-          paths.some((ring) =>
-            ring.some(
-              (pt) => pt.lat >= minLat && pt.lat <= maxLat && pt.lng >= minLng && pt.lng <= maxLng
-            )
-          );
-        if (!inBox) continue;
-
-        segCandidates.push({
-          dist: haversineMeters(centerLat, centerLng, refLat, refLng),
-          item,
-          lat: refLat,
-          lng: refLng,
-          paths,
-          isPolygon: wktInfo.isPolygon,
-        });
-      }
-      segCandidates.sort((a, b) => a.dist - b.dist);
-
-      const segments: OnStreetSegmentGeometryItem[] = [];
-      const seenSegIds = new Set<string>();
-      for (const cand of segCandidates) {
-        if (segments.length >= 120) break;
-        const { item } = cand;
-        const parkId = String(item.parkId ?? '').trim();
-        const streetName = String(item.parkName ?? '').trim() || '台北市路邊停車路段';
-        const segId = parkId || streetName;
-        if (seenSegIds.has(segId)) continue;
-        seenSegIds.add(segId);
-
-        const total = Number(item.carTotalNum);
-        const avail = Number(item.carRemainderNum);
-        const payex = String(item.payex ?? '').trim();
-        const servicetime = String(item.servicetime ?? '').trim();
-        segments.push({
-          id: segId,
-          name: streetName,
-          paths: cand.paths,
-          availableSpaces: Number.isFinite(avail) && avail >= 0 ? avail : null,
-          totalSpaces: Number.isFinite(total) && total > 0 ? total : null,
-          fareDescription: payex
-            ? servicetime
-              ? `${payex} (${servicetime})`
-              : payex
-            : '依路段公告費率計費',
-        });
-      }
-
       return {
-        segments,
+        segments: [],
         stalls,
         meta: {
           city,
           hasSpotCoordinates: stalls.length > 0,
           dataSource: 'itaipeiparking',
-          isStatic: stalls.length === 0 && !segments.some((s) => s.availableSpaces !== null),
+          isStatic: stalls.length === 0,
           fetchedAt: new Date().toISOString(),
         },
       };

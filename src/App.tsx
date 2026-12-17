@@ -11,14 +11,26 @@ import { ReportIssueModal } from './components/ReportIssueModal';
 import { reportAdPlaybackIssue } from './lib/admob';
 import { apiUrl } from './lib/api';
 import { tryFetchDirectNearestParking } from './lib/directParking';
+import {
+  prefetchTdxStaticManifest,
+  tryBuildClientStaticTdxNearestResponse,
+} from './lib/tdxStaticJson';
+import {
+  clearEvLimitReachedLocally,
+  fetchEvStationStatus,
+  isEvLimitReachedLocallyToday,
+  markEvLimitReachedLocallyToday,
+  reportEvLimitIssueOnce,
+} from './lib/evStations';
 import { getCurrentGpsPosition } from './lib/geolocation';
 import {
-  inferNearestTaiwanCity,
   LANDMARK_PRESETS,
+  resolveTaiwanCity,
   TAIWAN_CITIES,
 } from './data/taiwanLocations';
 import type {
   ActiveRouteSummary,
+  EvChargingStationItem,
   LandmarkPreset,
   NearestParkingResponse,
   OnStreetStallItem,
@@ -132,6 +144,8 @@ export default function App() {
     nonce: number;
   } | null>(null);
   const [adModalOpen, setAdModalOpen] = useState(false);
+  const [evLimitReached, setEvLimitReached] = useState<boolean>(isEvLimitReachedLocallyToday);
+  const [evResetNonce, setEvResetNonce] = useState(0);
 
   const [gpsNotice, setGpsNotice] = useState<string | null>(null);
   const [filter, setFilter] = useState<ParkingFilterType>('all');
@@ -225,22 +239,40 @@ export default function App() {
           };
 
           if (resp.status === 401 && serverPayload.code === 'TDX_CREDENTIALS_MISSING') {
-            setSpotsError(
-              '此縣市目前未配置 TDX 服務金鑰，請選擇台北市、新北市、基隆市、桃園市、新竹市、新竹縣、台中市、彰化縣、南投縣、雲林縣、嘉義市、嘉義縣、台南市、高雄市、宜蘭縣、台東縣或連江縣。'
-            );
-            setSpots([]);
-            setSelectedSpot(null);
-            return;
-          }
-
-          if (!resp.ok) {
-            if (directPayload) {
-              payload = directPayload;
+            const staticTdxPayload = await tryBuildClientStaticTdxNearestResponse({
+              lat,
+              lng,
+              city: cityCode,
+              filter: activeFilter,
+            });
+            if (staticTdxPayload) {
+              payload = staticTdxPayload;
             } else {
-              setSpotsError(serverPayload.error || '無法取得即時停車位資料。');
+              setSpotsError(
+                '此縣市目前未配置 TDX 服務金鑰，請選擇台北市、新北市、基隆市、桃園市、新竹市、新竹縣、台中市、彰化縣、南投縣、雲林縣、嘉義市、嘉義縣、台南市、高雄市、宜蘭縣、台東縣或連江縣。'
+              );
               setSpots([]);
               setSelectedSpot(null);
               return;
+            }
+          } else if (!resp.ok) {
+            if (directPayload) {
+              payload = directPayload;
+            } else {
+              const staticTdxPayload = await tryBuildClientStaticTdxNearestResponse({
+                lat,
+                lng,
+                city: cityCode,
+                filter: activeFilter,
+              });
+              if (staticTdxPayload) {
+                payload = staticTdxPayload;
+              } else {
+                setSpotsError(serverPayload.error || '無法取得即時停車位資料。');
+                setSpots([]);
+                setSelectedSpot(null);
+                return;
+              }
             }
           } else {
             payload = serverPayload;
@@ -313,7 +345,22 @@ export default function App() {
           return list[0] ?? null;
         });
       } catch {
-        setSpotsError('網路連線異常，無法取得即時停車位資料。');
+        const staticTdxPayload = await tryBuildClientStaticTdxNearestResponse({
+          lat,
+          lng,
+          city: cityCode,
+          filter: activeFilter,
+        }).catch(() => null);
+        if (staticTdxPayload) {
+          setSpots(staticTdxPayload.spots);
+          setOnStreetAvailableInCity(staticTdxPayload.meta.onStreetAvailableInCity);
+          setNlscSupplemented(false);
+          setDataSource('tdx');
+          setDataMode('static');
+          setSelectedSpot(staticTdxPayload.spots[0] ?? null);
+        } else {
+          setSpotsError('網路連線異常，無法取得即時停車位資料。');
+        }
       } finally {
         setLoadingSpots(false);
       }
@@ -337,6 +384,7 @@ export default function App() {
       setActiveStepIndex(0);
       setOrigin(nextOrigin);
       setOriginNonce((n) => n + 1);
+      setEvResetNonce((n) => n + 1);
       setActiveQueryLocation({
         lat: nextOrigin.lat,
         lng: nextOrigin.lng,
@@ -375,10 +423,11 @@ export default function App() {
       }
 
       setGpsNotice('正在取得 GPS 定位…');
-      void getCurrentGpsPosition()
-        .then(({ lat, lng }) => {
+      void getCurrentGpsPosition({ initialLaunch: isInitialLaunch })
+        .then(async ({ lat, lng }) => {
           if (isInitialLaunch && skipInitialAutoGpsRef.current) return;
-          const nearestCity = inferNearestTaiwanCity(lat, lng);
+          const nearestCity = await resolveTaiwanCity(lat, lng, { timeoutMs: 1200 });
+          if (isInitialLaunch && skipInitialAutoGpsRef.current) return;
           if (!nearestCity) {
             if (isInitialLaunch) {
               fallbackToCustom(`目前 GPS 位置不在台灣服務範圍內，已定位於「${customFallback.label}」`);
@@ -411,6 +460,7 @@ export default function App() {
   );
 
   useEffect(() => {
+    prefetchTdxStaticManifest();
     requestGpsLocation({ isInitialLaunch: true });
   }, [requestGpsLocation]);
 
@@ -427,6 +477,45 @@ export default function App() {
   const currentCityNameZh = useMemo(() => {
     return TAIWAN_CITIES.find((c) => c.code === activeQueryLocation.cityCode)?.nameZh ?? '台北市';
   }, [activeQueryLocation.cityCode]);
+
+  const handleEvLimitReached = useCallback(
+    (issueAlreadyReported: boolean, coords?: { lat: number; lng: number }) => {
+      markEvLimitReachedLocallyToday();
+      setEvLimitReached(true);
+      if (!issueAlreadyReported) {
+        void reportEvLimitIssueOnce({
+          cityName: currentCityNameZh,
+          cityCode: activeQueryLocation.cityCode,
+          originLabel: origin.label,
+          lat: coords?.lat ?? currentMapCenter.lat,
+          lng: coords?.lng ?? currentMapCenter.lng,
+          reason: 'TomTom 充電站每日額度已達上限',
+        });
+      }
+    },
+    [currentCityNameZh, activeQueryLocation.cityCode, origin.label, currentMapCenter.lat, currentMapCenter.lng]
+  );
+
+  useEffect(() => {
+    let active = true;
+    void fetchEvStationStatus()
+      .then((status) => {
+        if (!active) return;
+        if (status.limitReached) {
+          handleEvLimitReached(status.issueReported);
+        } else {
+          clearEvLimitReachedLocally();
+          setEvLimitReached(false);
+        }
+      })
+      .catch(() => {
+        // Ignore transient status fetch failures on startup
+      });
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   function handleSelectPreset(preset: LandmarkPreset) {
     skipInitialAutoGpsRef.current = true;
@@ -496,26 +585,17 @@ export default function App() {
     });
   }
 
+  function openRewardedAd() {
+    setAdModalOpen(true);
+  }
+
   async function handleManualRefresh(
     center: { lat: number; lng: number }
   ): Promise<{ lat: number; lng: number; cityCode: string } | null> {
-    setLoadingSpots(true);
-    setSpotsError(null);
+    const targetLat = center.lat;
+    const targetLng = center.lng;
 
-    let targetLat = center.lat;
-    let targetLng = center.lng;
-    let resolvedViaGps = false;
-
-    try {
-      const gpsPos = await getCurrentGpsPosition();
-      targetLat = gpsPos.lat;
-      targetLng = gpsPos.lng;
-      resolvedViaGps = true;
-    } catch {
-      // No GPS signal available; fall back to current map center coordinates
-    }
-
-    const detectedCity = inferNearestTaiwanCity(targetLat, targetLng);
+    const detectedCity = await resolveTaiwanCity(targetLat, targetLng, { timeoutMs: 850 });
     if (!detectedCity) {
       setSpotsError('此地點超出服務範圍');
       setGpsNotice('此地點超出服務範圍');
@@ -531,30 +611,16 @@ export default function App() {
     if (!isStaticTarget) {
       if (refreshRemaining <= 0) {
         setLoadingSpots(false);
-        setAdModalOpen(true);
+        openRewardedAd();
         return null;
       }
       setRefreshRemaining((prev) => Math.max(0, prev - 1));
     }
 
+    setLoadingSpots(true);
+    setSpotsError(null);
     setGpsNotice(null);
-    if (resolvedViaGps) {
-      skipInitialAutoGpsRef.current = true;
-      skipNextOriginEffectFetchRef.current = true;
-      setIsNavigating(false);
-      setRouteSummary(null);
-      setActiveStepIndex(0);
-      setOrigin({
-        lat: targetLat,
-        lng: targetLng,
-        label: '目前位置 (GPS)',
-        cityCode: targetCity,
-        presetId: 'gps',
-      });
-      setOriginNonce((n) => n + 1);
-    } else {
-      setOrigin((prev) => (prev.cityCode === targetCity ? prev : { ...prev, cityCode: targetCity }));
-    }
+    setOrigin((prev) => (prev.cityCode === targetCity ? prev : { ...prev, cityCode: targetCity }));
 
     setActiveQueryLocation({
       lat: targetLat,
@@ -569,12 +635,16 @@ export default function App() {
     void handleManualRefresh(currentMapCenter);
   }
 
-  function handleRewardEarned() {
+  function completeRewardedAdAction() {
     setRefreshRemaining(MAX_REFRESH_COUNT);
   }
 
+  function handleRewardEarned() {
+    completeRewardedAdAction();
+  }
+
   function handleAdPlaybackError(errorMessage: string) {
-    setRefreshRemaining(MAX_REFRESH_COUNT);
+    completeRewardedAdAction();
     setAdModalOpen(false);
     void reportAdPlaybackIssue({
       errorMessage,
@@ -621,6 +691,35 @@ export default function App() {
       updatedAt: stall.updatedAt ?? null,
     };
     setSelectedSpot(stallSpot);
+    setActiveStepIndex(0);
+    setRouteError(null);
+    setIsNavigating(true);
+  }
+
+  function handleNavigateToEvStation(station: EvChargingStationItem) {
+    const connectorSummary =
+      station.connectors.length > 0
+        ? station.connectors
+            .map((c) => `${c.label}${c.ratedPowerKW ? ` ${c.ratedPowerKW}kW` : ''}`)
+            .join('、')
+        : '依現場充電設備規格為主';
+    const evSpot: ParkingSpotItem = {
+      id: station.id,
+      name: station.name,
+      type: 'offstreet',
+      address: station.address,
+      lat: station.lat,
+      lng: station.lng,
+      distanceMeters: Math.round(haversineMeters(origin.lat, origin.lng, station.lat, station.lng)),
+      availableSpaces: 0,
+      totalSpaces: null,
+      fareDescription: `充電接頭：${connectorSummary}`,
+      serviceStatus: '電動車充電站（TomTom 站點）',
+      updatedAt: null,
+      isStatic: true,
+      facilities: { charging: true },
+    };
+    setSelectedSpot(evSpot);
     setActiveStepIndex(0);
     setRouteError(null);
     setIsNavigating(true);
@@ -752,6 +851,7 @@ export default function App() {
             spotSelectNonce={spotSelectNonce}
             onSelectSpot={handleUserSelectSpot}
             onNavigateToStall={handleNavigateToStall}
+            onNavigateToEvStation={handleNavigateToEvStation}
             isNavigating={isNavigating}
             activeStepLocation={
               activeStepIndex > 0
@@ -770,7 +870,10 @@ export default function App() {
             refreshRemaining={refreshRemaining}
             maxRefreshCount={MAX_REFRESH_COUNT}
             dataMode={dataMode}
-            onOpenAdModal={() => setAdModalOpen(true)}
+            onOpenAdModal={openRewardedAd}
+            evLimitReached={evLimitReached}
+            evResetNonce={evResetNonce}
+            onEvLimitReached={handleEvLimitReached}
             isPickingLocation={isPickingLocation}
             onPickLocation={(lat, lng) => {
               setIsPickingLocation(false);
@@ -826,7 +929,7 @@ export default function App() {
             nlscSupplemented={nlscSupplemented}
             refreshRemaining={refreshRemaining}
             maxRefreshCount={MAX_REFRESH_COUNT}
-            onWatchAdReset={() => setAdModalOpen(true)}
+            onWatchAdReset={openRewardedAd}
           />
         ) : null}
 
@@ -850,6 +953,7 @@ export default function App() {
 
         <AdMobRewardedModal
           isOpen={adModalOpen}
+          purpose="parking-quota"
           onClose={() => setAdModalOpen(false)}
           onRewardEarned={handleRewardEarned}
           onAdError={handleAdPlaybackError}

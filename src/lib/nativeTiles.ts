@@ -76,6 +76,10 @@ async function fetchImageDataUrl(
       return null;
     }
 
+    if (readHeaderIgnoreCase(resp.headers, 'x-blocked')) {
+      return null;
+    }
+
     const rawCt = readHeaderIgnoreCase(resp.headers, 'content-type');
     const mimeType = rawCt.split(';')[0].trim().toLowerCase();
     if (mimeType && !mimeType.startsWith('image/')) {
@@ -154,20 +158,6 @@ export async function fetchNativeTileDataUrl(
     }
 
     if (layerName === 'EMAP') {
-      const osmUrl = `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
-      const osmDataUrl = await fetchImageDataUrl(
-        osmUrl,
-        {
-          'User-Agent': 'ParkPulseTW/1.0 (https://parkpulse.tw)',
-          Accept: 'image/png,image/*;q=0.8',
-        },
-        7500
-      );
-      if (osmDataUrl) {
-        setCachedTile(cacheKey, osmDataUrl, 10 * 60 * 1000);
-        return osmDataUrl;
-      }
-
       const cartoUrl = `https://basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}.png`;
       const cartoDataUrl = await fetchImageDataUrl(
         cartoUrl,
@@ -180,6 +170,20 @@ export async function fetchNativeTileDataUrl(
       if (cartoDataUrl) {
         setCachedTile(cacheKey, cartoDataUrl, 10 * 60 * 1000);
         return cartoDataUrl;
+      }
+
+      const osmUrl = `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
+      const osmDataUrl = await fetchImageDataUrl(
+        osmUrl,
+        {
+          'User-Agent': 'ParkPulseTW/1.0 (+https://parkpulse.tw)',
+          Accept: 'image/png,image/*;q=0.8',
+        },
+        7500
+      );
+      if (osmDataUrl) {
+        setCachedTile(cacheKey, osmDataUrl, 10 * 60 * 1000);
+        return osmDataUrl;
       }
     }
 

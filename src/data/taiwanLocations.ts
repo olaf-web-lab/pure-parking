@@ -1,4 +1,6 @@
+import { clientHttpRequest } from '../lib/directHttp';
 import type { CityOption, LandmarkPreset } from '../types/parking';
+import countyPolygonsRaw from './taiwanCountyPolygons.json';
 
 export const TAIWAN_CITIES: CityOption[] = [
   { code: 'Taipei', nameZh: '台北市', center: { lat: 25.0478, lng: 121.517 } },
@@ -185,14 +187,106 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
   return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
+interface CountyPolygonEntry {
+  code: string;
+  bbox: [number, number, number, number];
+  polys: number[][][];
+}
+
+const COUNTY_POLYGONS = countyPolygonsRaw as CountyPolygonEntry[];
+
+const NLSC_CTY_CODE_TO_CITY_CODE: Record<string, string> = {
+  A: 'Taipei',
+  B: 'Taichung',
+  C: 'Keelung',
+  D: 'Tainan',
+  E: 'Kaohsiung',
+  F: 'NewTaipei',
+  G: 'YilanCounty',
+  H: 'Taoyuan',
+  I: 'Chiayi',
+  J: 'HsinchuCounty',
+  K: 'MiaoliCounty',
+  M: 'NantouCounty',
+  N: 'ChanghuaCounty',
+  O: 'Hsinchu',
+  P: 'YunlinCounty',
+  Q: 'ChiayiCounty',
+  T: 'PingtungCounty',
+  U: 'HualienCounty',
+  V: 'TaitungCounty',
+  W: 'KinmenCounty',
+  X: 'PenghuCounty',
+  Z: 'LienchiangCounty',
+};
+
+const CITY_BY_CODE = new Map<string, CityOption>(TAIWAN_CITIES.map((c) => [c.code, c]));
+const CITY_BY_NORMALIZED_ZH = new Map<string, CityOption>(
+  TAIWAN_CITIES.map((c) => [c.nameZh.replace(/台/g, '臺'), c])
+);
+
+function pointInFlatRing(lng: number, lat: number, flat: number[]): boolean {
+  let inside = false;
+  for (let i = 0, j = flat.length - 2; i < flat.length; j = i, i += 2) {
+    const xi = flat[i];
+    const yi = flat[i + 1];
+    const xj = flat[j];
+    const yj = flat[j + 1];
+    const intersect =
+      yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi;
+    if (intersect) inside = !inside;
+  }
+  return inside;
+}
+
+function inferTaiwanCityFromPolygons(lat: number, lng: number): CityOption | null {
+  for (const county of COUNTY_POLYGONS) {
+    const [minLng, minLat, maxLng, maxLat] = county.bbox;
+    if (lng < minLng || lng > maxLng || lat < minLat || lat > maxLat) {
+      continue;
+    }
+    for (const rings of county.polys) {
+      if (rings.length === 0 || !pointInFlatRing(lng, lat, rings[0])) {
+        continue;
+      }
+      let inHole = false;
+      for (let h = 1; h < rings.length; h += 1) {
+        if (pointInFlatRing(lng, lat, rings[h])) {
+          inHole = true;
+          break;
+        }
+      }
+      if (!inHole) {
+        return CITY_BY_CODE.get(county.code) ?? null;
+      }
+    }
+  }
+  return null;
+}
+
+function isWithinTaiwanBounds(lat: number, lng: number): boolean {
+  return (
+    Number.isFinite(lat) &&
+    Number.isFinite(lng) &&
+    lat >= 21.8 &&
+    lat <= 26.45 &&
+    lng >= 118.1 &&
+    lng <= 122.15
+  );
+}
+
 export function inferNearestTaiwanCity(lat: number, lng: number): CityOption | null {
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
+  if (!isWithinTaiwanBounds(lat, lng)) {
     return null;
   }
-  // Rough outer bounding box covering Taiwan main island + Penghu, Kinmen, and Lienchiang
-  if (lat < 21.8 || lat > 26.45 || lng < 118.1 || lng > 122.15) {
-    return null;
+
+  // Primary local check: 22-county simplified administrative polygons
+  const polygonMatch = inferTaiwanCityFromPolygons(lat, lng);
+  if (polygonMatch) {
+    return polygonMatch;
   }
+
+  // Fallback for river bridges, coastal harbors, or piers just outside polygon edges
   let bestAnchor = CITY_BOUNDARY_ANCHORS[0];
   let bestDistKm = Infinity;
   for (const anchor of CITY_BOUNDARY_ANCHORS) {
@@ -209,11 +303,117 @@ export function inferNearestTaiwanCity(lat: number, lng: number): CityOption | n
         ? 48
         : bestAnchor.code === 'LienchiangCounty'
           ? 65
-          : 90;
+          : 25;
   if (bestDistKm > maxAllowedKm) {
     return null;
   }
-  return TAIWAN_CITIES.find((c) => c.code === bestAnchor.code) ?? null;
+  return CITY_BY_CODE.get(bestAnchor.code) ?? null;
+}
+
+const NLSC_POINT_QUERY_BASE = 'https://api.nlsc.gov.tw/other/TownVillagePointQuery';
+const NLSC_CITY_CACHE_TTL_MS = 30 * 60 * 1000;
+const NLSC_CITY_MISS_TTL_MS = 5 * 60 * 1000;
+
+interface NlscCityCacheEntry {
+  city: CityOption | null;
+  expiresAt: number;
+}
+
+const nlscCityCache = new Map<string, NlscCityCacheEntry>();
+const nlscCityInFlight = new Map<string, Promise<CityOption | null>>();
+
+function parseNlscPointQueryCity(xmlText: string): CityOption | null {
+  if (!xmlText || xmlText.includes('<error>')) {
+    return null;
+  }
+  const codeMatch = xmlText.match(/<ctyCode>\s*([A-Z])\s*<\/ctyCode>/i);
+  if (codeMatch) {
+    const cityCode = NLSC_CTY_CODE_TO_CITY_CODE[codeMatch[1].toUpperCase()];
+    if (cityCode) {
+      const found = CITY_BY_CODE.get(cityCode);
+      if (found) return found;
+    }
+  }
+  const nameMatch = xmlText.match(/<ctyName>\s*([^<]+?)\s*<\/ctyName>/i);
+  if (nameMatch) {
+    const normalized = nameMatch[1].trim().replace(/台/g, '臺');
+    const found = CITY_BY_NORMALIZED_ZH.get(normalized);
+    if (found) return found;
+  }
+  return null;
+}
+
+/**
+ * Resolves the Taiwan city/county for a coordinate using NLSC's official
+ * TownVillagePointQuery service as primary source, with local 22-county
+ * polygon boundary matching as fast/offline fallback.
+ */
+export async function resolveTaiwanCity(
+  lat: number,
+  lng: number,
+  options?: { timeoutMs?: number }
+): Promise<CityOption | null> {
+  if (!isWithinTaiwanBounds(lat, lng)) {
+    return null;
+  }
+
+  const localFallback = inferNearestTaiwanCity(lat, lng);
+  const cacheKey = `${lat.toFixed(4)},${lng.toFixed(4)}`;
+  const now = Date.now();
+  const cached = nlscCityCache.get(cacheKey);
+  if (cached && cached.expiresAt > now) {
+    return cached.city ?? localFallback;
+  }
+
+  const inFlight = nlscCityInFlight.get(cacheKey);
+  if (inFlight) {
+    return inFlight;
+  }
+
+  const timeoutMs = options?.timeoutMs ?? 900;
+  const promise = (async (): Promise<CityOption | null> => {
+    try {
+      const url = `${NLSC_POINT_QUERY_BASE}/${lng.toFixed(6)}/${lat.toFixed(6)}/4326`;
+      const resp = await clientHttpRequest({
+        url,
+        method: 'GET',
+        headers: {
+          Accept: 'application/xml, text/xml, */*; q=0.8',
+        },
+        timeoutMs,
+      });
+
+      if (resp.ok) {
+        const nlscCity = parseNlscPointQueryCity(resp.text);
+        if (nlscCity) {
+          if (nlscCityCache.size > 400) {
+            nlscCityCache.clear();
+          }
+          nlscCityCache.set(cacheKey, {
+            city: nlscCity,
+            expiresAt: Date.now() + NLSC_CITY_CACHE_TTL_MS,
+          });
+          return nlscCity;
+        }
+        if (resp.text.includes('NO_LAND')) {
+          nlscCityCache.set(cacheKey, {
+            city: null,
+            expiresAt: Date.now() + NLSC_CITY_MISS_TTL_MS,
+          });
+        }
+      }
+    } catch {
+      // Network timeout/offline: fall back seamlessly to local 22-county polygon boundaries
+    }
+    return localFallback;
+  })();
+
+  nlscCityInFlight.set(cacheKey, promise);
+  try {
+    return await promise;
+  } finally {
+    nlscCityInFlight.delete(cacheKey);
+  }
 }
 
 export function formatUpdatedAt(raw: string | null | undefined): string | null {

@@ -10,7 +10,7 @@
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
-    "android:sync": "npm run build && npx cap sync android",
+    "android:sync": "npm run build && npx cap sync android && node -e \"require('node:fs').rmSync('android/app/src/main/assets/public/data/tdx', { recursive: true, force: true })\"",
     "android:open": "npx cap open android"
   },
   "dependencies": {

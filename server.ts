@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -50,15 +51,567 @@ interface CacheEntry<T> {
   expiresAt: number;
 }
 
-const staticOffStreetCache = new Map<string, CacheEntry<ParsedStaticCarPark[]>>();
+interface StaticFileCacheEntry<T> {
+  data: T;
+  expiresAt: number;
+  sourcePath?: string;
+  sourceMtimeMs?: number;
+  remoteBaseUrl?: string;
+  remoteVersionToken?: string | null;
+  remoteCheckedAt?: number;
+}
+
+const staticOffStreetCache = new Map<string, StaticFileCacheEntry<ParsedStaticCarPark[]>>();
 const availOffStreetCache = new Map<string, CacheEntry<ParsedOffStreetAvail[]>>();
-const staticOnStreetCache = new Map<string, CacheEntry<ParsedStaticSegment[]>>();
+const staticOnStreetCache = new Map<string, StaticFileCacheEntry<ParsedStaticSegment[]>>();
 const availOnStreetCache = new Map<string, CacheEntry<ParsedOnStreetAvail[]>>();
-const staticOnStreetSpotsCache = new Map<string, CacheEntry<ParsedStaticSpot[]>>();
+const staticOnStreetSpotsCache = new Map<string, StaticFileCacheEntry<ParsedStaticSpot[]>>();
 const availOnStreetSpotsCache = new Map<
   string,
   CacheEntry<Map<string, { status: number; updatedAt: string | null }>>
 >();
+
+type LocalTdxStaticFilename =
+  | 'offstreet-carparks.json'
+  | 'onstreet-segments.json'
+  | 'onstreet-spots.json'
+  | 'ev-stations.json'
+  | 'ev-operators.json'
+  | 'ev-connectors.json'
+  | 'ev-Operator.json'
+  | 'ev-Connector.json';
+
+const ALLOWED_TDX_STATIC_FILENAMES = new Set<string>([
+  'offstreet-carparks.json',
+  'onstreet-segments.json',
+  'onstreet-spots.json',
+  'ev-stations.json',
+  'ev-operators.json',
+  'ev-connectors.json',
+  'ev-Operator.json',
+  'ev-Connector.json',
+]);
+
+function isAllowedTdxStaticScope(scope: string): boolean {
+  return scope === 'common' || ALLOWED_CITIES.has(scope);
+}
+
+const REMOTE_TDX_MANIFEST_TTL_MS = 10 * 60 * 1000;
+const REMOTE_TDX_MANIFEST_FAILURE_TTL_MS = 60 * 1000;
+const REMOTE_TDX_MANIFEST_TIMEOUT_MS = 4500;
+const REMOTE_TDX_JSON_TIMEOUT_MS = 12000;
+
+interface ServerRemoteManifestCache {
+  baseUrl: string;
+  manifest: Record<string, unknown> | null;
+  etag: string | null;
+  fetchedAt: number;
+  ok: boolean;
+}
+
+let serverRemoteManifestCache: ServerRemoteManifestCache | null = null;
+let serverRemoteManifestInFlight: Promise<ServerRemoteManifestCache> | null = null;
+
+function getRemoteTdxStaticBaseUrl(): string | null {
+  const raw =
+    process.env.TDX_STATIC_BASE_URL?.trim() ||
+    process.env.VITE_TDX_STATIC_BASE_URL?.trim() ||
+    '';
+  if (!raw || !/^https?:\/\//i.test(raw)) return null;
+  return raw.replace(/\/+$/, '').replace(/\/manifest\.json$/i, '');
+}
+
+function extractServerManifestVersionFromObj(obj: Record<string, unknown>): string | null {
+  const primaryKeys = [
+    'sha256',
+    'sha1',
+    'md5',
+    'hash',
+    'checksum',
+    'etag',
+    'version',
+    'buildId',
+    'build_id',
+    'revision',
+  ];
+  for (const key of primaryKeys) {
+    const val = obj[key];
+    if (typeof val === 'string' && val.trim()) return val.trim();
+    if (typeof val === 'number' && Number.isFinite(val)) return String(val);
+  }
+  const timeKeys = [
+    'downloadedAt',
+    'downloaded_at',
+    'updatedAt',
+    'updated_at',
+    'generatedAt',
+    'generated_at',
+    'lastModified',
+    'last_modified',
+    'mtime',
+    'mtimeMs',
+    'timestamp',
+    'date',
+  ];
+  const parts: string[] = [];
+  for (const key of timeKeys) {
+    const val = obj[key];
+    if (typeof val === 'string' && val.trim()) {
+      parts.push(val.trim());
+      break;
+    }
+    if (typeof val === 'number' && Number.isFinite(val)) {
+      parts.push(String(val));
+      break;
+    }
+  }
+  const sizeVal =
+    obj.recordCount ?? obj.record_count ?? obj.size ?? obj.bytes ?? obj.fileSize ?? obj.count ?? obj.records;
+  if (typeof sizeVal === 'number' && Number.isFinite(sizeVal)) {
+    parts.push(String(sizeVal));
+  }
+  return parts.length > 0 ? parts.join(':') : null;
+}
+
+function extractServerManifestEntry(entry: unknown): {
+  exists: boolean;
+  versionToken: string | null;
+  relativePath?: string;
+} {
+  if (entry === false || entry === null) return { exists: false, versionToken: null };
+  if (typeof entry === 'string' && entry.trim()) return { exists: true, versionToken: entry.trim() };
+  if (typeof entry === 'number' && Number.isFinite(entry)) {
+    return { exists: true, versionToken: String(entry) };
+  }
+  if (entry && typeof entry === 'object' && !Array.isArray(entry)) {
+    const obj = entry as Record<string, unknown>;
+    const recordCount = obj.recordCount ?? obj.record_count;
+    if (
+      obj.exists === false ||
+      obj.available === false ||
+      obj.ok === false ||
+      recordCount === 0
+    ) {
+      return { exists: false, versionToken: null };
+    }
+    const rawPath = obj.path ?? obj.file ?? obj.url;
+    const relativePath =
+      typeof rawPath === 'string' && rawPath.trim() && !/^https?:\/\//i.test(rawPath.trim())
+        ? rawPath.trim().replace(/^\/+/, '').replace(/^data\/tdx\//i, '')
+        : undefined;
+    return {
+      exists: true,
+      versionToken: extractServerManifestVersionFromObj(obj),
+      relativePath,
+    };
+  }
+  return { exists: true, versionToken: null };
+}
+
+function getServerFilenameAliases(filename: LocalTdxStaticFilename): string[] {
+  const stem = filename.replace(/\.json$/i, '');
+  if (filename === 'offstreet-carparks.json') {
+    return [
+      filename,
+      stem,
+      'offstreetCarParks',
+      'offStreetCarParks',
+      'offstreetCarparks',
+      'offstreet',
+      'offStreet',
+      'carparks',
+      'carParks',
+      'CarParks',
+    ];
+  }
+  if (filename === 'onstreet-segments.json') {
+    return [
+      filename,
+      stem,
+      'onstreetSegments',
+      'onStreetSegments',
+      'segments',
+      'ParkingSegments',
+      'onstreet_segments',
+    ];
+  }
+  if (filename === 'onstreet-spots.json') {
+    return [
+      filename,
+      stem,
+      'onstreetSpots',
+      'onStreetSpots',
+      'spots',
+      'ParkingSpots',
+      'CurbParkingSpots',
+      'onstreet_spots',
+    ];
+  }
+  if (filename === 'ev-stations.json') {
+    return [filename, stem, 'evStations', 'stations', 'Stations'];
+  }
+  if (filename === 'ev-operators.json' || filename === 'ev-Operator.json') {
+    return [
+      'ev-operators.json',
+      'ev-Operator.json',
+      'ev-operators',
+      'ev-Operator',
+      'evOperators',
+      'operators',
+      'Operators',
+    ];
+  }
+  return [
+    'ev-connectors.json',
+    'ev-Connector.json',
+    'ev-connectors',
+    'ev-Connector',
+    'evConnectors',
+    'connectors',
+    'Connectors',
+  ];
+}
+
+function resolveServerManifestFileInfo(
+  manifest: Record<string, unknown> | null,
+  manifestEtag: string | null,
+  city: string,
+  filename: LocalTdxStaticFilename
+): { exists: boolean; versionToken: string | null; relativePath?: string } {
+  if (!manifest) return { exists: true, versionToken: manifestEtag };
+  const globalVersion = extractServerManifestVersionFromObj(manifest) ?? manifestEtag;
+  const aliases = getServerFilenameAliases(filename);
+  const pathCandidates = [
+    `${city}/${filename}`,
+    `data/tdx/${city}/${filename}`,
+    `/${city}/${filename}`,
+    `/data/tdx/${city}/${filename}`,
+  ];
+
+  for (const container of [manifest.files, manifest.datasets, manifest]) {
+    if (container && typeof container === 'object' && !Array.isArray(container)) {
+      const rec = container as Record<string, unknown>;
+      for (const pathKey of pathCandidates) {
+        if (pathKey in rec) {
+          const parsed = extractServerManifestEntry(rec[pathKey]);
+          return {
+            exists: parsed.exists,
+            versionToken: parsed.versionToken ?? globalVersion,
+            relativePath: parsed.relativePath,
+          };
+        }
+      }
+    }
+  }
+
+  for (const container of [manifest.files, manifest.datasets, manifest.items]) {
+    if (!Array.isArray(container)) continue;
+    for (const item of container) {
+      if (!item || typeof item !== 'object') continue;
+      const obj = item as Record<string, unknown>;
+      const itemPath = String(obj.path ?? obj.file ?? obj.url ?? '').replace(/\\/g, '/');
+      const itemCity = String(obj.city ?? obj.City ?? '').trim();
+      const itemFile = String(obj.filename ?? obj.file ?? obj.name ?? obj.type ?? '').trim();
+      if (
+        itemPath.endsWith(`/${city}/${filename}`) ||
+        itemPath === `${city}/${filename}` ||
+        (itemCity === city && aliases.includes(itemFile))
+      ) {
+        const parsed = extractServerManifestEntry(obj);
+        return {
+          exists: parsed.exists,
+          versionToken: parsed.versionToken ?? globalVersion,
+          relativePath: parsed.relativePath,
+        };
+      }
+    }
+  }
+
+  const scopeContainers =
+    city === 'common'
+      ? [manifest, manifest.cities, manifest.data, manifest.byCity]
+      : [manifest.cities, manifest.data, manifest.byCity, manifest];
+
+  for (const container of scopeContainers) {
+    if (!container || typeof container !== 'object' || Array.isArray(container)) continue;
+    const cityRec = (container as Record<string, unknown>)[city];
+    if (!cityRec) continue;
+    if (typeof cityRec === 'string' || typeof cityRec === 'number') {
+      return { exists: true, versionToken: String(cityRec) };
+    }
+    if (cityRec && typeof cityRec === 'object' && !Array.isArray(cityRec)) {
+      const cityObj = cityRec as Record<string, unknown>;
+      const cityVersion = extractServerManifestVersionFromObj(cityObj) ?? globalVersion;
+      const nestedFiles =
+        cityObj.files && typeof cityObj.files === 'object' && !Array.isArray(cityObj.files)
+          ? (cityObj.files as Record<string, unknown>)
+          : null;
+      const lowerLookup = (rec: Record<string, unknown> | null, keyList: string[]): unknown => {
+        if (!rec) return undefined;
+        for (const key of keyList) {
+          if (key in rec) return rec[key];
+        }
+        const lowerSet = new Set(keyList.map((k) => k.toLowerCase()));
+        for (const [k, v] of Object.entries(rec)) {
+          if (lowerSet.has(k.toLowerCase())) return v;
+        }
+        return undefined;
+      };
+
+      const matchedNested = lowerLookup(nestedFiles, aliases);
+      if (matchedNested !== undefined) {
+        const parsed = extractServerManifestEntry(matchedNested);
+        return {
+          exists: parsed.exists,
+          versionToken: parsed.versionToken ?? cityVersion,
+          relativePath: parsed.relativePath,
+        };
+      }
+
+      const matchedDirect = lowerLookup(cityObj, aliases);
+      if (matchedDirect !== undefined) {
+        const parsed = extractServerManifestEntry(matchedDirect);
+        return {
+          exists: parsed.exists,
+          versionToken: parsed.versionToken ?? cityVersion,
+          relativePath: parsed.relativePath,
+        };
+      }
+
+      const allKnownAliases = new Set(
+        [
+          ...getServerFilenameAliases('offstreet-carparks.json'),
+          ...getServerFilenameAliases('onstreet-segments.json'),
+          ...getServerFilenameAliases('onstreet-spots.json'),
+          ...getServerFilenameAliases('ev-stations.json'),
+          ...getServerFilenameAliases('ev-operators.json'),
+          ...getServerFilenameAliases('ev-connectors.json'),
+        ].map((k) => k.toLowerCase())
+      );
+      const sourceObj = nestedFiles ?? cityObj;
+      const hasAnyDatasetKey = Object.keys(sourceObj).some((k) =>
+        allKnownAliases.has(k.toLowerCase())
+      );
+      if (hasAnyDatasetKey) {
+        return { exists: false, versionToken: null };
+      }
+
+      return { exists: true, versionToken: cityVersion };
+    }
+  }
+
+  return { exists: true, versionToken: globalVersion };
+}
+
+async function fetchServerRemoteManifest(baseUrl: string): Promise<ServerRemoteManifestCache> {
+  if (serverRemoteManifestCache && serverRemoteManifestCache.baseUrl === baseUrl) {
+    const ttl = serverRemoteManifestCache.ok
+      ? REMOTE_TDX_MANIFEST_TTL_MS
+      : REMOTE_TDX_MANIFEST_FAILURE_TTL_MS;
+    if (Date.now() - serverRemoteManifestCache.fetchedAt < ttl) {
+      return serverRemoteManifestCache;
+    }
+  }
+  if (serverRemoteManifestInFlight) return serverRemoteManifestInFlight;
+
+  const promise = (async (): Promise<ServerRemoteManifestCache> => {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REMOTE_TDX_MANIFEST_TIMEOUT_MS);
+    try {
+      const resp = await fetch(`${baseUrl}/manifest.json`, {
+        headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' },
+        signal: controller.signal,
+      });
+      if (!resp.ok) {
+        const entry: ServerRemoteManifestCache = {
+          baseUrl,
+          manifest: null,
+          etag: null,
+          fetchedAt: Date.now(),
+          ok: false,
+        };
+        serverRemoteManifestCache = entry;
+        return entry;
+      }
+      const raw = await resp.text();
+      const trimmed = raw.trimStart();
+      if (!trimmed || trimmed.startsWith('<')) {
+        const entry: ServerRemoteManifestCache = {
+          baseUrl,
+          manifest: null,
+          etag: null,
+          fetchedAt: Date.now(),
+          ok: false,
+        };
+        serverRemoteManifestCache = entry;
+        return entry;
+      }
+      const parsed = JSON.parse(raw) as unknown;
+      const manifestObj =
+        parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+          ? (parsed as Record<string, unknown>)
+          : null;
+      const entry: ServerRemoteManifestCache = {
+        baseUrl,
+        manifest: manifestObj,
+        etag: resp.headers.get('etag') || resp.headers.get('last-modified') || null,
+        fetchedAt: Date.now(),
+        ok: Boolean(manifestObj),
+      };
+      serverRemoteManifestCache = entry;
+      return entry;
+    } catch {
+      const fallback: ServerRemoteManifestCache =
+        serverRemoteManifestCache && serverRemoteManifestCache.baseUrl === baseUrl
+          ? { ...serverRemoteManifestCache, fetchedAt: Date.now(), ok: false }
+          : { baseUrl, manifest: null, etag: null, fetchedAt: Date.now(), ok: false };
+      serverRemoteManifestCache = fallback;
+      return fallback;
+    } finally {
+      clearTimeout(timer);
+    }
+  })();
+
+  serverRemoteManifestInFlight = promise;
+  try {
+    return await promise;
+  } finally {
+    serverRemoteManifestInFlight = null;
+  }
+}
+
+async function readRemoteTdxStaticJson(
+  city: string,
+  filename: LocalTdxStaticFilename,
+  currentVersionToken?: string | null
+): Promise<
+  | { status: 'unchanged'; baseUrl: string; versionToken: string | null }
+  | { status: 'updated'; baseUrl: string; versionToken: string | null; payload: unknown }
+  | { status: 'unavailable' }
+> {
+  if (!isAllowedTdxStaticScope(city)) return { status: 'unavailable' };
+  const baseUrl = getRemoteTdxStaticBaseUrl();
+  if (!baseUrl) return { status: 'unavailable' };
+
+  const manifestCache = await fetchServerRemoteManifest(baseUrl);
+  const fileInfo = resolveServerManifestFileInfo(
+    manifestCache.manifest,
+    manifestCache.etag,
+    city,
+    filename
+  );
+  if (!fileInfo.exists) {
+    return { status: 'unavailable' };
+  }
+
+  if (
+    currentVersionToken &&
+    fileInfo.versionToken &&
+    fileInfo.versionToken === currentVersionToken
+  ) {
+    return {
+      status: 'unchanged',
+      baseUrl,
+      versionToken: fileInfo.versionToken,
+    };
+  }
+
+  const candidateRelPaths: string[] = [];
+  if (fileInfo.relativePath) {
+    candidateRelPaths.push(fileInfo.relativePath);
+  } else if (city === 'common' && filename === 'ev-operators.json') {
+    candidateRelPaths.push('common/ev-Operator.json', 'common/ev-operators.json');
+  } else if (city === 'common' && filename === 'ev-connectors.json') {
+    candidateRelPaths.push('common/ev-Connector.json', 'common/ev-connectors.json');
+  } else {
+    candidateRelPaths.push(`${encodeURIComponent(city)}/${filename}`);
+  }
+  const versionQuery = fileInfo.versionToken
+    ? `?v=${encodeURIComponent(fileInfo.versionToken)}`
+    : '';
+
+  for (const relPath of candidateRelPaths) {
+    const url = `${baseUrl}/${relPath}${versionQuery}`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REMOTE_TDX_JSON_TIMEOUT_MS);
+    try {
+      const resp = await fetch(url, {
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      if (!resp.ok) continue;
+      const raw = await resp.text();
+      const trimmed = raw.trimStart();
+      if (!trimmed || trimmed.startsWith('<')) continue;
+      const payload = JSON.parse(raw) as unknown;
+      const effectiveVersion =
+        fileInfo.versionToken ?? resp.headers.get('etag') ?? resp.headers.get('last-modified') ?? null;
+      return {
+        status: 'updated',
+        baseUrl,
+        versionToken: effectiveVersion,
+        payload,
+      };
+    } catch {
+      // Try next candidate path
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return { status: 'unavailable' };
+}
+
+async function resolveLocalTdxStaticFile(
+  city: string,
+  filename: LocalTdxStaticFilename
+): Promise<{ filePath: string; mtimeMs: number } | null> {
+  if (!isAllowedTdxStaticScope(city)) return null;
+  const candidateRoots = [
+    path.join(__dirname, 'public', 'data', 'tdx'),
+    path.join(process.cwd(), 'public', 'data', 'tdx'),
+    path.join(__dirname, 'dist', 'data', 'tdx'),
+    path.join(process.cwd(), 'dist', 'data', 'tdx'),
+  ];
+  const candidateFilenames: string[] = [filename];
+  if (city === 'common' && filename === 'ev-operators.json') {
+    candidateFilenames.unshift('ev-Operator.json');
+  } else if (city === 'common' && filename === 'ev-connectors.json') {
+    candidateFilenames.unshift('ev-Connector.json');
+  }
+  const seen = new Set<string>();
+  for (const root of candidateRoots) {
+    for (const candidateName of candidateFilenames) {
+      const filePath = path.join(root, city, candidateName);
+      if (seen.has(filePath)) continue;
+      seen.add(filePath);
+      try {
+        const stat = await fs.stat(filePath);
+        if (stat.isFile() && stat.size > 0) {
+          return { filePath, mtimeMs: stat.mtimeMs };
+        }
+      } catch {
+        // File not present in this directory; check next candidate
+      }
+    }
+  }
+  return null;
+}
+
+async function readLocalTdxStaticJson(
+  city: string,
+  filename: LocalTdxStaticFilename
+): Promise<{ payload: unknown; filePath: string; mtimeMs: number } | null> {
+  const located = await resolveLocalTdxStaticFile(city, filename);
+  if (!located) return null;
+  try {
+    const raw = await fs.readFile(located.filePath, 'utf-8');
+    if (!raw.trim()) return null;
+    const payload = JSON.parse(raw) as unknown;
+    return { payload, filePath: located.filePath, mtimeMs: located.mtimeMs };
+  } catch {
+    return null;
+  }
+}
 
 const ITAIPEI_BASE = 'https://itaipeiparking.pma.gov.taipei';
 
@@ -66,6 +619,7 @@ interface ParkingFacilities {
   charging?: boolean;
   women?: boolean;
   disabled?: boolean;
+  truck?: boolean;
 }
 
 function normalizeFacilities(fac?: ParkingFacilities | null): ParkingFacilities | undefined {
@@ -74,7 +628,8 @@ function normalizeFacilities(fac?: ParkingFacilities | null): ParkingFacilities 
   if (fac.charging) out.charging = true;
   if (fac.women) out.women = true;
   if (fac.disabled) out.disabled = true;
-  return out.charging || out.women || out.disabled ? out : undefined;
+  if (fac.truck) out.truck = true;
+  return out.charging || out.women || out.disabled || out.truck ? out : undefined;
 }
 
 function mergeFacilities(...items: Array<ParkingFacilities | undefined | null>): ParkingFacilities | undefined {
@@ -84,8 +639,9 @@ function mergeFacilities(...items: Array<ParkingFacilities | undefined | null>):
     if (item.charging) merged.charging = true;
     if (item.women) merged.women = true;
     if (item.disabled) merged.disabled = true;
+    if (item.truck) merged.truck = true;
   }
-  return merged.charging || merged.women || merged.disabled ? merged : undefined;
+  return merged.charging || merged.women || merged.disabled || merged.truck ? merged : undefined;
 }
 
 function detectFacilitiesFromTexts(...texts: Array<string | null | undefined>): ParkingFacilities | undefined {
@@ -100,7 +656,7 @@ function detectFacilitiesFromTexts(...texts: Array<string | null | undefined>): 
     ) && !/(?:無充電|不提供充電|未設充電)/.test(joined);
 
   const women =
-    /(?:婦幼|婦女|孕婦|親子(?:車位|車格|專用|優先)|育有六歲以下)/.test(joined) &&
+    /(?:婦幼|婦女|孕婦|孕兒|親子(?:車位|車格|專用|優先)|育有六歲以下)/.test(joined) &&
     !/(?:無婦幼|未設婦幼)/.test(joined);
 
   const disabled =
@@ -108,7 +664,12 @@ function detectFacilitiesFromTexts(...texts: Array<string | null | undefined>): 
       joined
     );
 
-  return normalizeFacilities({ charging, women, disabled });
+  const truck =
+    /(?:大貨車|小貨車|貨車|裝卸貨|卸貨(?:車位|車格|專用|區)|大型車(?:車位|車格|停車位))/.test(
+      joined
+    ) && !/(?:禁停貨車|貨車禁停|禁止大?貨車|限小型車)/.test(joined);
+
+  return normalizeFacilities({ charging, women, disabled, truck });
 }
 
 interface TaipeiSession {
@@ -194,7 +755,7 @@ async function getTaipeiSession(forceRefresh = false): Promise<TaipeiSession> {
 async function fetchTaipeiParks(
   lon: number,
   lat: number,
-  selectType: 1 | 3 | 5
+  selectType: 1 | 5
 ): Promise<TaipeiRawPark[]> {
   const cacheKey = `${selectType}:${lon.toFixed(3)}:${lat.toFixed(3)}`;
   const cached = taipeiParksCache.get(cacheKey);
@@ -291,12 +852,12 @@ interface NtpcStallsSnapshot {
 }
 
 let ntpcStallsCache: CacheEntry<NtpcStallsSnapshot> | null = null;
+let ntpcStallsLastGood: { data: NtpcStallsSnapshot; cachedAt: number } | null = null;
 let ntpcInFlight: Promise<NtpcStallsSnapshot> | null = null;
 
-async function fetchNtpcOnStreetStalls(): Promise<NtpcStallsSnapshot> {
-  if (ntpcStallsCache && ntpcStallsCache.expiresAt > Date.now()) {
-    return ntpcStallsCache.data;
-  }
+const NTPC_STALE_MAX_AGE_MS = 4 * 60 * 1000;
+
+async function loadNtpcOnStreetStallsFresh(): Promise<NtpcStallsSnapshot> {
   if (ntpcInFlight) {
     return ntpcInFlight;
   }
@@ -305,7 +866,7 @@ async function fetchNtpcOnStreetStalls(): Promise<NtpcStallsSnapshot> {
     const pageSize = 10000;
     const fetchPage = async (page: number): Promise<NtpcRawStall[]> => {
       const resp = await fetch(`${NTPC_ONSTREET_DATASET_URL}?page=${page}&size=${pageSize}`, {
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(10000),
         headers: {
           Accept: 'application/json',
           'User-Agent': 'ParkPulseTW/1.0',
@@ -389,9 +950,14 @@ async function fetchNtpcOnStreetStalls(): Promise<NtpcStallsSnapshot> {
       fetchedAt: new Date().toISOString(),
     };
     if (parsed.length > 0) {
+      const now = Date.now();
       ntpcStallsCache = {
         data: snapshot,
-        expiresAt: Date.now() + 60 * 1000,
+        expiresAt: now + 90 * 1000,
+      };
+      ntpcStallsLastGood = {
+        data: snapshot,
+        cachedAt: now,
       };
     }
     return snapshot;
@@ -404,6 +970,25 @@ async function fetchNtpcOnStreetStalls(): Promise<NtpcStallsSnapshot> {
   }
 }
 
+async function fetchNtpcOnStreetStalls(): Promise<NtpcStallsSnapshot> {
+  const now = Date.now();
+  if (ntpcStallsCache && ntpcStallsCache.expiresAt > now) {
+    return ntpcStallsCache.data;
+  }
+  if (ntpcStallsLastGood && now - ntpcStallsLastGood.cachedAt < NTPC_STALE_MAX_AGE_MS) {
+    void loadNtpcOnStreetStallsFresh().catch(() => {});
+    return ntpcStallsLastGood.data;
+  }
+  try {
+    return await loadNtpcOnStreetStallsFresh();
+  } catch (err) {
+    if (ntpcStallsLastGood) {
+      return ntpcStallsLastGood.data;
+    }
+    throw err;
+  }
+}
+
 const TAINAN_BASE = 'https://parkmap.tainan.gov.tw';
 
 interface TainanRawParking {
@@ -413,6 +998,7 @@ interface TainanRawParking {
   parking_address?: string | null;
   parking_coordinate?: string | null;
   parking_space_car?: number | string | null;
+  parking_space_big?: number | string | null;
   parking_space_instant?: number | string | null;
   parking_space_car_women?: number | string | null;
   parking_space_car_disabled?: number | string | null;
@@ -566,8 +1152,9 @@ async function fetchTainanParkings(): Promise<ParsedTainanParking[]> {
           charging: Number(row.parking_space_car_charge) > 0,
           women: Number(row.parking_space_car_women) > 0,
           disabled: Number(row.parking_space_car_disabled) > 0,
+          truck: Number(row.parking_space_big) > 0,
         },
-        detectFacilitiesFromTexts(chargeRate)
+        detectFacilitiesFromTexts(name, chargeRate)
       );
 
       if (!byId.has(id)) {
@@ -1189,6 +1776,8 @@ interface ParsedChParkingLot {
   fareDescription: string;
   updatedAt: string | null;
   facilities?: ParkingFacilities;
+  availableFacilities?: ParkingFacilities;
+  unavailableFacilities?: ParkingFacilities;
 }
 
 interface ChRawSmartFacility {
@@ -1309,6 +1898,15 @@ async function fetchChanghuaLots(): Promise<ParsedChParkingLot[]> {
       let chHasWomen = false;
       let chHasDisabled = false;
       let chHasCharging = false;
+      let chHasTruck = false;
+      let chAvailWomen = false;
+      let chAvailDisabled = false;
+      let chAvailCharging = false;
+      let chAvailTruck = false;
+      let chZeroWomen = false;
+      let chZeroDisabled = false;
+      let chZeroCharging = false;
+      let chZeroTruck = false;
       if (Array.isArray(row.parkingAvailabilities)) {
         for (const av of row.parkingAvailabilities) {
           const st = Number(av.spaceType);
@@ -1317,10 +1915,26 @@ async function fetchChanghuaLots(): Promise<ParsedChParkingLot[]> {
           const hasAny =
             (Number.isFinite(nTotal) && nTotal > 0) ||
             (Number.isFinite(nAvail) && nAvail > 0);
+          const hasAvail = Number.isFinite(nAvail) && nAvail > 0;
+          const isConfirmedZero =
+            Number.isFinite(nTotal) && nTotal > 0 && Number.isFinite(nAvail) && nAvail === 0;
           if (hasAny) {
             if (st === 7 || st === 8) chHasWomen = true;
             if (st === 9) chHasDisabled = true;
             if (st === 11) chHasCharging = true;
+            if (st === 6 || st === 14) chHasTruck = true;
+          }
+          if (hasAvail) {
+            if (st === 7 || st === 8) chAvailWomen = true;
+            if (st === 9) chAvailDisabled = true;
+            if (st === 11) chAvailCharging = true;
+            if (st === 6 || st === 14) chAvailTruck = true;
+          }
+          if (isConfirmedZero) {
+            if (st === 7 || st === 8) chZeroWomen = true;
+            if (st === 9) chZeroDisabled = true;
+            if (st === 11) chZeroCharging = true;
+            if (st === 6 || st === 14) chZeroTruck = true;
           }
           if (!CHANGHUA_CAR_SPACE_TYPES.has(st)) continue;
           if (Number.isFinite(nTotal) && nTotal > 0) {
@@ -1369,13 +1983,29 @@ async function fetchChanghuaLots(): Promise<ParsedChParkingLot[]> {
           charging: chHasCharging,
           women: chHasWomen,
           disabled: chHasDisabled,
+          truck: chHasTruck,
         },
         detectFacilitiesFromTexts(
+          name,
           row.description,
           fareDesc,
           row.specialOfferDescription
         )
       );
+
+      const availableFacilities = normalizeFacilities({
+        charging: chAvailCharging,
+        women: chAvailWomen,
+        disabled: chAvailDisabled,
+        truck: chAvailTruck,
+      });
+
+      const unavailableFacilities = normalizeFacilities({
+        charging: chHasCharging && !chAvailCharging && chZeroCharging,
+        women: chHasWomen && !chAvailWomen && chZeroWomen,
+        disabled: chHasDisabled && !chAvailDisabled && chZeroDisabled,
+        truck: chHasTruck && !chAvailTruck && chZeroTruck,
+      });
 
       if (!byId.has(id)) {
         byId.set(id, {
@@ -1389,6 +2019,8 @@ async function fetchChanghuaLots(): Promise<ParsedChParkingLot[]> {
           fareDescription,
           updatedAt,
           facilities,
+          availableFacilities,
+          unavailableFacilities,
         });
       }
     }
@@ -1655,6 +2287,8 @@ interface ParsedTaichungLotDetail {
   fareDescription: string;
   updatedAt: string | null;
   facilities?: ParkingFacilities;
+  availableFacilities?: ParkingFacilities;
+  unavailableFacilities?: ParkingFacilities;
 }
 
 interface TaichungRawStreetStall {
@@ -1859,8 +2493,24 @@ async function fetchTaichungLotDetails(ids: string[]): Promise<ParsedTaichungLot
             Boolean((row.ChargingSpec ?? '').trim()) ||
             Boolean((row.EVChargingRate ?? '').trim()),
         },
-        detectFacilitiesFromTexts(row.Description, payEx, row.AlertMessage)
+        detectFacilitiesFromTexts(name, row.Description, payEx, row.AlertMessage)
       );
+
+      const evTotalNum = Number(row.EvTotal);
+      const evAvailNum = Number(row.AvailableEv);
+      const availableFacilities = normalizeFacilities({
+        charging: evAvailNum > 0,
+      });
+      const unavailableFacilities = normalizeFacilities({
+        charging:
+          Number.isFinite(evTotalNum) &&
+          evTotalNum > 0 &&
+          row.AvailableEv !== null &&
+          row.AvailableEv !== undefined &&
+          String(row.AvailableEv).trim() !== '' &&
+          Number.isFinite(evAvailNum) &&
+          evAvailNum === 0,
+      });
 
       const parsedLot: ParsedTaichungLotDetail = {
         id,
@@ -1873,6 +2523,8 @@ async function fetchTaichungLotDetails(ids: string[]): Promise<ParsedTaichungLot
         fareDescription,
         updatedAt,
         facilities,
+        availableFacilities,
+        unavailableFacilities,
       };
       taichungLotDetailCache.set(id, { data: parsedLot, expiresAt: batchExpiry });
       results.push(parsedLot);
@@ -2582,14 +3234,14 @@ async function fetchNtpcStaticOffStreetLots(): Promise<ParsedStaticCarPark[]> {
     const byId = new Map<string, ParsedStaticCarPark>();
     const pageSize = 1000;
 
-    for (let page = 0; page < 5; page += 1) {
+    const fetchStaticPage = async (page: number) => {
       const url = `https://data.ntpc.gov.tw/api/datasets/b1464ef0-9c7c-4a6f-abf7-6bdf32847e68/json?page=${page}&size=${pageSize}`;
       const resp = await fetch(url, {
         headers: {
           Accept: 'application/json',
           'User-Agent': 'ParkPulseTW/1.0',
         },
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(8000),
       });
       const rawText = await resp.text();
       if (rawText.trimStart().startsWith('<')) {
@@ -2598,7 +3250,6 @@ async function fetchNtpcStaticOffStreetLots(): Promise<ParsedStaticCarPark[]> {
       if (!resp.ok) {
         throw new Error(`新北市靜態停車場服務回應錯誤 (${resp.status})`);
       }
-
       const rows = JSON.parse(rawText) as Array<{
         ID?: string;
         AREA?: string;
@@ -2611,48 +3262,57 @@ async function fetchNtpcStaticOffStreetLots(): Promise<ParsedStaticCarPark[]> {
         TW97Y?: string | number;
         TOTALCAR?: string | number;
       }>;
-      if (!Array.isArray(rows) || rows.length === 0) break;
+      return Array.isArray(rows) ? rows : [];
+    };
 
-      for (const row of rows) {
-        if (!row || typeof row !== 'object') continue;
-        const coords = twd97ToWgs84(Number(row.TW97X), Number(row.TW97Y));
-        if (
-          !coords ||
-          coords.lat < 24.65 ||
-          coords.lat > 25.35 ||
-          coords.lng < 121.25 ||
-          coords.lng > 122.05
-        ) {
-          continue;
-        }
-        const id = (row.ID ?? '').toString().trim() || `${coords.lat.toFixed(5)}-${coords.lng.toFixed(5)}`;
-        const name = (row.NAME ?? '').trim();
-        if (!name) continue;
-        const area = (row.AREA ?? '').trim();
-        const address = (row.ADDRESS ?? '').trim() || (area ? `新北市${area}` : '新北市');
-        const totalRaw = Number(row.TOTALCAR);
-        const totalSpaces =
-          Number.isFinite(totalRaw) && totalRaw > 0 ? Math.floor(totalRaw) : null;
-        const pay = (row.PAYEX ?? '').trim();
-        const hours = (row.SERVICETIME ?? '').trim();
-        const fareDescription =
-          pay || (hours ? `營業時間 ${hours}，依現場公告費率計費` : '依新北市公有停車場公告費率計費');
-
-        if (!byId.has(id)) {
-          byId.set(id, {
-            id,
-            name,
-            address,
-            lat: coords.lat,
-            lng: coords.lng,
-            totalSpaces,
-            fareDescription,
-            facilities: detectFacilitiesFromTexts(row.PAYEX, row.SUMMARY),
-          });
-        }
+    const initialPages = await Promise.all([0, 1].map((p) => fetchStaticPage(p)));
+    const allRows = [...initialPages[0], ...initialPages[1]];
+    if (initialPages[1].length === pageSize) {
+      for (let page = 2; page < 5; page += 1) {
+        const extra = await fetchStaticPage(page);
+        if (extra.length === 0) break;
+        allRows.push(...extra);
+        if (extra.length < pageSize) break;
       }
+    }
 
-      if (rows.length < pageSize) break;
+    for (const row of allRows) {
+      if (!row || typeof row !== 'object') continue;
+      const coords = twd97ToWgs84(Number(row.TW97X), Number(row.TW97Y));
+      if (
+        !coords ||
+        coords.lat < 24.65 ||
+        coords.lat > 25.35 ||
+        coords.lng < 121.25 ||
+        coords.lng > 122.05
+      ) {
+        continue;
+      }
+      const id = (row.ID ?? '').toString().trim() || `${coords.lat.toFixed(5)}-${coords.lng.toFixed(5)}`;
+      const name = (row.NAME ?? '').trim();
+      if (!name) continue;
+      const area = (row.AREA ?? '').trim();
+      const address = (row.ADDRESS ?? '').trim() || (area ? `新北市${area}` : '新北市');
+      const totalRaw = Number(row.TOTALCAR);
+      const totalSpaces =
+        Number.isFinite(totalRaw) && totalRaw > 0 ? Math.floor(totalRaw) : null;
+      const pay = (row.PAYEX ?? '').trim();
+      const hours = (row.SERVICETIME ?? '').trim();
+      const fareDescription =
+        pay || (hours ? `營業時間 ${hours}，依現場公告費率計費` : '依新北市公有停車場公告費率計費');
+
+      if (!byId.has(id)) {
+        byId.set(id, {
+          id,
+          name,
+          address,
+          lat: coords.lat,
+          lng: coords.lng,
+          totalSpaces,
+          fareDescription,
+          facilities: detectFacilitiesFromTexts(row.PAYEX, row.SUMMARY),
+        });
+      }
     }
 
     const parsed = Array.from(byId.values());
@@ -2684,6 +3344,8 @@ interface ParsedHsinchuOffStreetLot {
   serviceStatus: string;
   updatedAt: string | null;
   facilities?: ParkingFacilities;
+  availableFacilities?: ParkingFacilities;
+  unavailableFacilities?: ParkingFacilities;
 }
 
 interface ParsedHsinchuOnStreetStall {
@@ -2696,6 +3358,7 @@ interface ParsedHsinchuOnStreetStall {
   status: 'available' | 'occupied' | 'unknown';
   statusLabel: string;
   isRestricted: boolean;
+  isLoading: boolean;
   fareDescription: string;
   updatedAt: string | null;
 }
@@ -2925,8 +3588,23 @@ async function fetchHsinchuPassParking(
             women: Number(detail.free_qty_cw) > 0,
             disabled: Number(detail.free_qty_dis) > 0,
           },
-          detectFacilitiesFromTexts(detail.info, rateCar)
+          detectFacilitiesFromTexts(rawName, detail.info, rateCar)
         );
+
+        const availableFacilities = normalizeFacilities({
+          charging: Number(detail.free_qty_ecar) > 0,
+          women: Number(detail.free_qty_cw) > 0,
+          disabled: Number(detail.free_qty_dis) > 0,
+        });
+
+        const isHcExplicitZero = (val: number | null | undefined, present?: boolean) =>
+          Boolean(present) && val !== null && val !== undefined && Number.isFinite(Number(val)) && Number(val) === 0;
+
+        const unavailableFacilities = normalizeFacilities({
+          charging: isHcExplicitZero(detail.free_qty_ecar, facilities?.charging),
+          women: isHcExplicitZero(detail.free_qty_cw, facilities?.women),
+          disabled: isHcExplicitZero(detail.free_qty_dis, facilities?.disabled),
+        });
 
         offById.set(lotId, {
           id: lotId,
@@ -2940,6 +3618,8 @@ async function fetchHsinchuPassParking(
           serviceStatus: statusText || '營業中',
           updatedAt,
           facilities,
+          availableFacilities,
+          unavailableFacilities,
         });
       } else if (itemType === 'OnStreet') {
         const cleaned = rawName.replace(/^智-/, '').replace(/\s+/g, ' ').trim();
@@ -2989,6 +3669,7 @@ async function fetchHsinchuPassParking(
           status,
           statusLabel,
           isRestricted,
+          isLoading,
           fareDescription: rateCar || '依新竹市路邊停車公告費率計費',
           updatedAt,
         });
@@ -3037,14 +3718,10 @@ interface ParsedKeelungLot {
 const KEELUNG_PARKING_URL =
   'https://e-traffic.klcg.gov.tw/cptapi/another/api/ParkingRemainingInfo?$format=json&$token=FFFFFFFF-FFFF-FFFF-FFFF-FFFFFFFFFFFF';
 let keelungParkingCache: CacheEntry<ParsedKeelungLot[]> | null = null;
-let keelungParkingLastGood: ParsedKeelungLot[] | null = null;
+let keelungParkingLastGood: { data: ParsedKeelungLot[]; cachedAt: number } | null = null;
 let keelungParkingInFlight: Promise<ParsedKeelungLot[]> | null = null;
 
-async function fetchKeelungParkingLots(): Promise<ParsedKeelungLot[]> {
-  const now = Date.now();
-  if (keelungParkingCache && keelungParkingCache.expiresAt > now) {
-    return keelungParkingCache.data;
-  }
+async function loadKeelungParkingLotsFresh(): Promise<ParsedKeelungLot[]> {
   if (keelungParkingInFlight) {
     return keelungParkingInFlight;
   }
@@ -3052,7 +3729,9 @@ async function fetchKeelungParkingLots(): Promise<ParsedKeelungLot[]> {
   keelungParkingInFlight = (async (): Promise<ParsedKeelungLot[]> => {
     let rawText = '';
     let lastErr: unknown = null;
+    const startedAt = Date.now();
     for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (attempt > 0 && Date.now() - startedAt > 3500) break;
       try {
         const resp = await fetch(KEELUNG_PARKING_URL, {
           headers: {
@@ -3060,7 +3739,7 @@ async function fetchKeelungParkingLots(): Promise<ParsedKeelungLot[]> {
             Referer: 'https://e-traffic.klcg.gov.tw/KeelungTraffic/',
             'User-Agent': 'ParkPulseTW/1.0',
           },
-          signal: AbortSignal.timeout(18000),
+          signal: AbortSignal.timeout(6500),
         });
         const text = await resp.text();
         if (text.trimStart().startsWith('<')) {
@@ -3077,8 +3756,8 @@ async function fetchKeelungParkingLots(): Promise<ParsedKeelungLot[]> {
       }
     }
     if (!rawText) {
-      if (keelungParkingLastGood && keelungParkingLastGood.length > 0) {
-        return keelungParkingLastGood;
+      if (keelungParkingLastGood && keelungParkingLastGood.data.length > 0) {
+        return keelungParkingLastGood.data;
       }
       throw lastErr instanceof Error ? lastErr : new Error('基隆市即時交通資訊網連線逾時');
     }
@@ -3157,10 +3836,11 @@ async function fetchKeelungParkingLots(): Promise<ParsedKeelungLot[]> {
 
     const parsed = Array.from(byId.values());
     if (parsed.length > 0) {
-      keelungParkingLastGood = parsed;
+      const now = Date.now();
+      keelungParkingLastGood = { data: parsed, cachedAt: now };
       keelungParkingCache = {
         data: parsed,
-        expiresAt: Date.now() + 30 * 1000,
+        expiresAt: now + 60 * 1000,
       };
     }
     return parsed;
@@ -3171,6 +3851,18 @@ async function fetchKeelungParkingLots(): Promise<ParsedKeelungLot[]> {
   } finally {
     keelungParkingInFlight = null;
   }
+}
+
+async function fetchKeelungParkingLots(): Promise<ParsedKeelungLot[]> {
+  const now = Date.now();
+  if (keelungParkingCache && keelungParkingCache.expiresAt > now) {
+    return keelungParkingCache.data;
+  }
+  if (keelungParkingLastGood && now - keelungParkingLastGood.cachedAt < 5 * 60 * 1000) {
+    void loadKeelungParkingLotsFresh().catch(() => {});
+    return keelungParkingLastGood.data;
+  }
+  return loadKeelungParkingLotsFresh();
 }
 
 // ==========================================
@@ -3190,14 +3882,10 @@ interface ParsedChiayiLot {
 
 const CHIAYI_PARKING_URL = 'https://iparking.chiayi.gov.tw/car/open';
 let chiayiParkingCache: CacheEntry<ParsedChiayiLot[]> | null = null;
-let chiayiParkingLastGood: ParsedChiayiLot[] | null = null;
+let chiayiParkingLastGood: { data: ParsedChiayiLot[]; cachedAt: number } | null = null;
 let chiayiParkingInFlight: Promise<ParsedChiayiLot[]> | null = null;
 
-async function fetchChiayiParkingLots(): Promise<ParsedChiayiLot[]> {
-  const now = Date.now();
-  if (chiayiParkingCache && chiayiParkingCache.expiresAt > now) {
-    return chiayiParkingCache.data;
-  }
+async function loadChiayiParkingLotsFresh(): Promise<ParsedChiayiLot[]> {
   if (chiayiParkingInFlight) {
     return chiayiParkingInFlight;
   }
@@ -3205,14 +3893,16 @@ async function fetchChiayiParkingLots(): Promise<ParsedChiayiLot[]> {
   chiayiParkingInFlight = (async (): Promise<ParsedChiayiLot[]> => {
     let html = '';
     let lastErr: unknown = null;
+    const startedAt = Date.now();
     for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (attempt > 0 && Date.now() - startedAt > 3500) break;
       try {
         const resp = await fetch(CHIAYI_PARKING_URL, {
           headers: {
             Accept: 'text/html,application/xhtml+xml',
             'User-Agent': 'ParkPulseTW/1.0',
           },
-          signal: AbortSignal.timeout(15000),
+          signal: AbortSignal.timeout(6500),
         });
         if (!resp.ok) {
           throw new Error(`嘉義市智慧停車雲端平台回應錯誤 (${resp.status})`);
@@ -3225,8 +3915,8 @@ async function fetchChiayiParkingLots(): Promise<ParsedChiayiLot[]> {
       }
     }
     if (!html) {
-      if (chiayiParkingLastGood && chiayiParkingLastGood.length > 0) {
-        return chiayiParkingLastGood;
+      if (chiayiParkingLastGood && chiayiParkingLastGood.data.length > 0) {
+        return chiayiParkingLastGood.data;
       }
       throw lastErr instanceof Error ? lastErr : new Error('嘉義市智慧停車雲端平台連線逾時');
     }
@@ -3313,10 +4003,11 @@ async function fetchChiayiParkingLots(): Promise<ParsedChiayiLot[]> {
 
     const parsed = Array.from(byName.values());
     if (parsed.length > 0) {
-      chiayiParkingLastGood = parsed;
+      const now = Date.now();
+      chiayiParkingLastGood = { data: parsed, cachedAt: now };
       chiayiParkingCache = {
         data: parsed,
-        expiresAt: Date.now() + 30 * 1000,
+        expiresAt: now + 60 * 1000,
       };
     }
     return parsed;
@@ -3327,6 +4018,18 @@ async function fetchChiayiParkingLots(): Promise<ParsedChiayiLot[]> {
   } finally {
     chiayiParkingInFlight = null;
   }
+}
+
+async function fetchChiayiParkingLots(): Promise<ParsedChiayiLot[]> {
+  const now = Date.now();
+  if (chiayiParkingCache && chiayiParkingCache.expiresAt > now) {
+    return chiayiParkingCache.data;
+  }
+  if (chiayiParkingLastGood && now - chiayiParkingLastGood.cachedAt < 5 * 60 * 1000) {
+    void loadChiayiParkingLotsFresh().catch(() => {});
+    return chiayiParkingLastGood.data;
+  }
+  return loadChiayiParkingLotsFresh();
 }
 
 // ==========================================
@@ -3702,6 +4405,8 @@ interface YilanOffStreetLot {
   updatedAt: string | null;
   isStatic: boolean;
   facilities?: ParkingFacilities;
+  availableFacilities?: ParkingFacilities;
+  unavailableFacilities?: ParkingFacilities;
 }
 
 interface YilanOnStreetStall {
@@ -3827,8 +4532,24 @@ async function fetchYilanOffStreetLots(lat = 24.7509, lng = 121.7582): Promise<Y
             Number(row.TotalEVSpaces) > 0 ||
             Number(row.AvailableEVSpaces) > 0,
         },
-        detectFacilitiesFromTexts(row.sNpay, row.sWpay, row.PayEX)
+        detectFacilitiesFromTexts(name, row.sNpay, row.sWpay, row.PayEX)
       );
+
+      const totalEvNum = Number(row.TotalEVSpaces);
+      const availEvNum = Number(row.AvailableEVSpaces);
+      const availableFacilities = normalizeFacilities({
+        charging: availEvNum > 0,
+      });
+      const unavailableFacilities = normalizeFacilities({
+        charging:
+          Number.isFinite(totalEvNum) &&
+          totalEvNum > 0 &&
+          row.AvailableEVSpaces !== null &&
+          row.AvailableEVSpaces !== undefined &&
+          String(row.AvailableEVSpaces).trim() !== '' &&
+          Number.isFinite(availEvNum) &&
+          availEvNum === 0,
+      });
 
       byId.set(id, {
         id,
@@ -3843,6 +4564,8 @@ async function fetchYilanOffStreetLots(lat = 24.7509, lng = 121.7582): Promise<Y
         updatedAt: hasRealtime ? normalizeTaiwanLocalIso(row.Updatetime) : null,
         isStatic: !hasRealtime,
         facilities,
+        availableFacilities,
+        unavailableFacilities,
       });
     }
 
@@ -4167,7 +4890,7 @@ async function fetchNantouStaticData(): Promise<NantouStaticData> {
           'User-Agent': 'ParkPulseTW/1.0',
         },
         body: '{}',
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(8000),
       }),
       fetch(NANTOU_ROAD_URL, {
         method: 'POST',
@@ -4177,7 +4900,7 @@ async function fetchNantouStaticData(): Promise<NantouStaticData> {
           'User-Agent': 'ParkPulseTW/1.0',
         },
         body: '{}',
-        signal: AbortSignal.timeout(15000),
+        signal: AbortSignal.timeout(8000),
       }),
     ]);
 
@@ -4329,13 +5052,10 @@ interface NantouSmartStall {
 const NANTOU_SMART_URL =
   'https://parking.nantou.gov.tw/ParkingLocation/SmartParkingFacilitiesPost';
 let nantouSmartCache: CacheEntry<NantouSmartStall[]> | null = null;
+let nantouSmartLastGood: { data: NantouSmartStall[]; cachedAt: number } | null = null;
 let nantouSmartInFlight: Promise<NantouSmartStall[]> | null = null;
 
-async function fetchNantouSmartStalls(): Promise<NantouSmartStall[]> {
-  const now = Date.now();
-  if (nantouSmartCache && nantouSmartCache.expiresAt > now) {
-    return nantouSmartCache.data;
-  }
+async function loadNantouSmartStallsFresh(): Promise<NantouSmartStall[]> {
   if (nantouSmartInFlight) {
     return nantouSmartInFlight;
   }
@@ -4431,9 +5151,11 @@ async function fetchNantouSmartStalls(): Promise<NantouSmartStall[]> {
 
     const parsed = Array.from(byId.values());
     if (parsed.length > 0) {
+      const now = Date.now();
+      nantouSmartLastGood = { data: parsed, cachedAt: now };
       nantouSmartCache = {
         data: parsed,
-        expiresAt: Date.now() + 30 * 1000,
+        expiresAt: now + 60 * 1000,
       };
     }
     return parsed;
@@ -4443,6 +5165,32 @@ async function fetchNantouSmartStalls(): Promise<NantouSmartStall[]> {
     return await nantouSmartInFlight;
   } finally {
     nantouSmartInFlight = null;
+  }
+}
+
+async function fetchNantouSmartStalls(): Promise<NantouSmartStall[]> {
+  const now = Date.now();
+  if (nantouSmartCache && nantouSmartCache.expiresAt > now) {
+    return nantouSmartCache.data;
+  }
+  if (nantouSmartLastGood && now - nantouSmartLastGood.cachedAt < 5 * 60 * 1000) {
+    void loadNantouSmartStallsFresh().catch(() => {});
+    return nantouSmartLastGood.data;
+  }
+  const freshPromise = loadNantouSmartStallsFresh();
+  freshPromise.catch(() => {});
+  try {
+    return await Promise.race([
+      freshPromise,
+      new Promise<NantouSmartStall[]>((resolve) => {
+        setTimeout(() => resolve(nantouSmartLastGood?.data ?? []), 3500);
+      }),
+    ]);
+  } catch (err) {
+    if (nantouSmartLastGood) {
+      return nantouSmartLastGood.data;
+    }
+    throw err;
   }
 }
 
@@ -4611,7 +5359,9 @@ async function fetchCityNlscLandmarks(city: string): Promise<NlscParkingLandmark
 
     let html = '';
     let lastError: Error | null = null;
+    const startedAt = Date.now();
     for (let attempt = 0; attempt < 2; attempt += 1) {
+      if (attempt > 0 && Date.now() - startedAt > 3000) break;
       try {
         const resp = await fetch(NLSC_LANDMARK_QUERY_URL, {
           method: 'POST',
@@ -4622,7 +5372,7 @@ async function fetchCityNlscLandmarks(city: string): Promise<NlscParkingLandmark
             'User-Agent': 'ParkPulseTW/1.0',
           },
           body,
-          signal: AbortSignal.timeout(15000),
+          signal: AbortSignal.timeout(5000),
         });
         if (!resp.ok) {
           throw new Error(`NLSC 地標查詢回應錯誤 (${resp.status})`);
@@ -4707,6 +5457,8 @@ interface UnifiedParkingSpotRecord {
   updatedAt: string | null;
   isStatic?: boolean;
   facilities?: ParkingFacilities;
+  availableFacilities?: ParkingFacilities;
+  unavailableFacilities?: ParkingFacilities;
 }
 
 interface OfficialNearestMeta {
@@ -4897,6 +5649,8 @@ interface ParsedOffStreetAvail {
   serviceStatus: number;
   updatedAt: string | null;
   facilities?: ParkingFacilities;
+  availableFacilities?: ParkingFacilities;
+  unavailableFacilities?: ParkingFacilities;
 }
 
 interface ParsedStaticSegment {
@@ -5094,19 +5848,23 @@ function extractCoords(obj: Record<string, unknown>): { lat: number; lng: number
     (obj.CarParkPosition as Record<string, unknown> | undefined) ??
     (obj.CarPosition as Record<string, unknown> | undefined) ??
     (obj.ParkingSegmentPosition as Record<string, unknown> | undefined) ??
+    (obj.ParkingSpotPosition as Record<string, unknown> | undefined) ??
     (obj.Position as Record<string, unknown> | undefined) ??
     obj;
 
   const latRaw =
-    posObj.PositionLat ?? posObj.Lat ?? posObj.lat ?? obj.PositionLat ?? obj.Lat;
+    posObj.PositionLat ?? posObj.Lat ?? posObj.lat ?? obj.PositionLat ?? obj.Lat ?? obj.lat;
   const lngRaw =
     posObj.PositionLon ??
     posObj.PositionLng ??
     posObj.Lon ??
+    posObj.lon ??
     posObj.Lng ??
     posObj.lng ??
     obj.PositionLon ??
-    obj.PositionLng;
+    obj.PositionLng ??
+    obj.lng ??
+    obj.lon;
 
   const lat = Number(latRaw);
   const lng = Number(lngRaw);
@@ -5121,7 +5879,7 @@ function extractCoords(obj: Record<string, unknown>): { lat: number; lng: number
     return { lat, lng };
   }
 
-  return parseWktPointOrCentroid(obj.Geometry ?? obj.WKT ?? obj.SegmentGeometry);
+  return parseWktPointOrCentroid(obj.Geometry ?? obj.WKT ?? obj.SegmentGeometry ?? obj.SpotGeometry);
 }
 
 function unwrapArray(payload: unknown, candidateKeys: string[]): Record<string, unknown>[] {
@@ -5188,29 +5946,31 @@ function haversineMeters(lat1: number, lng1: number, lat2: number, lng2: number)
   return Math.round(R * c);
 }
 
-async function getOffStreetCarParks(city: string, token: string): Promise<ParsedStaticCarPark[]> {
-  const cached = staticOffStreetCache.get(city);
-  if (cached && cached.expiresAt > Date.now()) {
-    return cached.data;
-  }
-
-  const url = `${TDX_API_BASE}/OffStreet/CarPark/City/${encodeURIComponent(city)}?$format=JSON`;
-  const payload = await fetchTdxJson(url, token);
-  const rows = unwrapArray(payload, ['CarParks']);
+function parseTdxOffStreetCarParksPayload(
+  city: string,
+  payload: unknown
+): ParsedStaticCarPark[] {
+  const rows = unwrapArray(payload, ['CarParks', 'carParks', 'carparks', 'items', 'data']);
   const parsed: ParsedStaticCarPark[] = [];
+  const seenIds = new Set<string>();
 
   for (const row of rows) {
-    const id = String(row.CarParkID ?? '').trim();
-    const name = readLocalizedText(row.CarParkName);
+    const id = String(row.CarParkID ?? row.id ?? '').trim();
+    const name = readLocalizedText(row.CarParkName ?? row.name);
     const coords = extractCoords(row);
-    if (!id || !name || !coords) continue;
+    if (!id || !name || !coords || seenIds.has(id)) continue;
+    seenIds.add(id);
 
-    const totalRaw = Number(row.NumberOfSpaces ?? row.TotalSpaces);
+    const totalRaw = Number(row.NumberOfSpaces ?? row.TotalSpaces ?? row.totalSpaces);
     const totalSpaces = Number.isFinite(totalRaw) && totalRaw > 0 ? totalRaw : null;
-    const address = readLocalizedText(row.Address) || `${city} 路外停車場`;
+    const address = readLocalizedText(row.Address ?? row.address) || `${city} 路外停車場`;
     const fareDescription =
-      readLocalizedText(row.FareDescription) || '依現場公告費率計費';
-    const description = readLocalizedText(row.Description);
+      readLocalizedText(row.FareDescription ?? row.fareDescription) || '依現場公告費率計費';
+    const description = readLocalizedText(row.Description ?? row.description);
+    const explicitFac =
+      row.facilities && typeof row.facilities === 'object'
+        ? normalizeFacilities(row.facilities as ParkingFacilities)
+        : undefined;
 
     parsed.push({
       id,
@@ -5220,9 +5980,89 @@ async function getOffStreetCarParks(city: string, token: string): Promise<Parsed
       lng: coords.lng,
       totalSpaces,
       fareDescription,
-      facilities: detectFacilitiesFromTexts(description, fareDescription),
+      facilities: explicitFac ?? detectFacilitiesFromTexts(name, description, fareDescription),
     });
   }
+
+  return parsed;
+}
+
+async function getOffStreetCarParks(
+  city: string,
+  token?: string | null
+): Promise<ParsedStaticCarPark[]> {
+  const cached = staticOffStreetCache.get(city);
+  const localLocated = await resolveLocalTdxStaticFile(city, 'offstreet-carparks.json');
+  if (localLocated) {
+    if (
+      cached &&
+      cached.sourcePath === localLocated.filePath &&
+      cached.sourceMtimeMs === localLocated.mtimeMs
+    ) {
+      return cached.data;
+    }
+    const localJson = await readLocalTdxStaticJson(city, 'offstreet-carparks.json');
+    if (localJson) {
+      const parsedLocal = parseTdxOffStreetCarParksPayload(city, localJson.payload);
+      if (parsedLocal.length > 0) {
+        staticOffStreetCache.set(city, {
+          data: parsedLocal,
+          expiresAt: Number.POSITIVE_INFINITY,
+          sourcePath: localJson.filePath,
+          sourceMtimeMs: localJson.mtimeMs,
+        });
+        return parsedLocal;
+      }
+    }
+  }
+
+  const remoteBase = getRemoteTdxStaticBaseUrl();
+  if (remoteBase) {
+    if (
+      cached &&
+      cached.remoteBaseUrl === remoteBase &&
+      cached.remoteCheckedAt &&
+      Date.now() - cached.remoteCheckedAt < REMOTE_TDX_MANIFEST_TTL_MS
+    ) {
+      return cached.data;
+    }
+    const remoteRes = await readRemoteTdxStaticJson(
+      city,
+      'offstreet-carparks.json',
+      cached?.remoteBaseUrl === remoteBase ? cached.remoteVersionToken : null
+    );
+    if (remoteRes.status === 'unchanged' && cached?.remoteBaseUrl === remoteBase) {
+      cached.remoteCheckedAt = Date.now();
+      return cached.data;
+    }
+    if (remoteRes.status === 'updated') {
+      const parsedRemote = parseTdxOffStreetCarParksPayload(city, remoteRes.payload);
+      if (parsedRemote.length > 0) {
+        staticOffStreetCache.set(city, {
+          data: parsedRemote,
+          expiresAt: Number.POSITIVE_INFINITY,
+          remoteBaseUrl: remoteRes.baseUrl,
+          remoteVersionToken: remoteRes.versionToken,
+          remoteCheckedAt: Date.now(),
+        });
+        return parsedRemote;
+      }
+    } else if (cached?.remoteBaseUrl === remoteBase && cached.data.length > 0) {
+      cached.remoteCheckedAt = Date.now();
+      return cached.data;
+    }
+  }
+
+  if (cached && !cached.sourcePath && !cached.remoteBaseUrl && cached.expiresAt > Date.now()) {
+    return cached.data;
+  }
+  if (!token) {
+    return [];
+  }
+
+  const url = `${TDX_API_BASE}/OffStreet/CarPark/City/${encodeURIComponent(city)}?$format=JSON`;
+  const payload = await fetchTdxJson(url, token);
+  const parsed = parseTdxOffStreetCarParksPayload(city, payload);
 
   staticOffStreetCache.set(city, {
     data: parsed,
@@ -5264,6 +6104,15 @@ async function getOffStreetAvailability(
     let tdxWomen = false;
     let tdxDisabled = false;
     let tdxCharging = false;
+    let tdxTruck = false;
+    let tdxAvailWomen = false;
+    let tdxAvailDisabled = false;
+    let tdxAvailCharging = false;
+    let tdxAvailTruck = false;
+    let tdxZeroWomen = false;
+    let tdxZeroDisabled = false;
+    let tdxZeroCharging = false;
+    let tdxZeroTruck = false;
     if (Array.isArray(row.Availabilities)) {
       for (const av of row.Availabilities as Record<string, unknown>[]) {
         const st = Number(av.SpaceType);
@@ -5276,6 +6125,19 @@ async function getOffStreetAvailability(
           if (st === 7 || st === 8) tdxWomen = true;
           if (st === 9) tdxDisabled = true;
           if (st === 11) tdxCharging = true;
+          if (st === 6 || st === 14) tdxTruck = true;
+        }
+        if (Number.isFinite(nAvail) && nAvail > 0) {
+          if (st === 7 || st === 8) tdxAvailWomen = true;
+          if (st === 9) tdxAvailDisabled = true;
+          if (st === 11) tdxAvailCharging = true;
+          if (st === 6 || st === 14) tdxAvailTruck = true;
+        }
+        if (Number.isFinite(nTotal) && nTotal > 0 && Number.isFinite(nAvail) && nAvail === 0) {
+          if (st === 7 || st === 8) tdxZeroWomen = true;
+          if (st === 9) tdxZeroDisabled = true;
+          if (st === 11) tdxZeroCharging = true;
+          if (st === 6 || st === 14) tdxZeroTruck = true;
         }
       }
     }
@@ -5290,6 +6152,19 @@ async function getOffStreetAvailability(
         charging: tdxCharging,
         women: tdxWomen,
         disabled: tdxDisabled,
+        truck: tdxTruck,
+      }),
+      availableFacilities: normalizeFacilities({
+        charging: tdxAvailCharging,
+        women: tdxAvailWomen,
+        disabled: tdxAvailDisabled,
+        truck: tdxAvailTruck,
+      }),
+      unavailableFacilities: normalizeFacilities({
+        charging: tdxCharging && !tdxAvailCharging && tdxZeroCharging,
+        women: tdxWomen && !tdxAvailWomen && tdxZeroWomen,
+        disabled: tdxDisabled && !tdxAvailDisabled && tdxZeroDisabled,
+        truck: tdxTruck && !tdxAvailTruck && tdxZeroTruck,
       }),
     });
   }
@@ -5301,46 +6176,34 @@ async function getOffStreetAvailability(
   return parsed;
 }
 
-async function getOnStreetSegments(city: string, token: string): Promise<ParsedStaticSegment[]> {
-  const cached = staticOnStreetCache.get(city);
-  if (cached && cached.expiresAt > Date.now()) {
-    return cached.data;
-  }
-
-  const candidateUrls = [
-    `${TDX_API_BASE}/OnStreet/ParkingSegment/City/${encodeURIComponent(city)}?$format=JSON`,
-    `${TDX_API_BASE}/OnStreet/ParkingSegment/${encodeURIComponent(city)}?$format=JSON`,
-  ];
-
-  let rows: Record<string, unknown>[] = [];
-  for (const url of candidateUrls) {
-    try {
-      const payload = await fetchTdxJson(url, token);
-      if (payload) {
-        rows = unwrapArray(payload, ['ParkingSegments', 'CurbParkingSegments']);
-        if (rows.length > 0) break;
-      }
-    } catch {
-      // Some cities do not expose OnStreet ParkingSegment; try next candidate
-    }
-  }
-
+function parseTdxOnStreetSegmentsPayload(payload: unknown): ParsedStaticSegment[] {
+  const rows = unwrapArray(payload, [
+    'ParkingSegments',
+    'CurbParkingSegments',
+    'segments',
+    'items',
+    'data',
+  ]);
   const parsed: ParsedStaticSegment[] = [];
-  for (const row of rows) {
-    const id = String(row.ParkingSegmentID ?? row.RoadID ?? '').trim();
-    const name =
-      readLocalizedText(row.ParkingSegmentName) ||
-      readLocalizedText(row.RoadName) ||
-      '路邊停車路段';
-    const coords = extractCoords(row);
-    if (!id || !coords) continue;
+  const seenIds = new Set<string>();
 
-    const wktInfo = parseWktPaths(row.Geometry ?? row.WKT ?? row.SegmentGeometry);
-    const totalRaw = Number(row.TotalSpaces ?? row.NumberOfSpaces);
+  for (const row of rows) {
+    const id = String(row.ParkingSegmentID ?? row.RoadID ?? row.id ?? '').trim();
+    const name =
+      readLocalizedText(row.ParkingSegmentName ?? row.RoadName ?? row.name) || '路邊停車路段';
+    const coords = extractCoords(row);
+    if (!id || !coords || seenIds.has(id)) continue;
+    seenIds.add(id);
+
+    const paths = Array.isArray(row.paths)
+      ? (row.paths as Array<Array<{ lat: number; lng: number }>>)
+      : parseWktPaths(row.Geometry ?? row.WKT ?? row.SegmentGeometry).paths;
+    const totalRaw = Number(row.TotalSpaces ?? row.NumberOfSpaces ?? row.totalSpaces);
     const totalSpaces = Number.isFinite(totalRaw) && totalRaw > 0 ? totalRaw : null;
-    const address = readLocalizedText(row.RoadName) || readLocalizedText(row.Address) || name;
+    const address =
+      readLocalizedText(row.RoadName ?? row.Address ?? row.address) || name;
     const fareDescription =
-      readLocalizedText(row.FareDescription) || '依路段公告費率收費';
+      readLocalizedText(row.FareDescription ?? row.fareDescription) || '依路段公告費率收費';
 
     parsed.push({
       id,
@@ -5348,10 +6211,104 @@ async function getOnStreetSegments(city: string, token: string): Promise<ParsedS
       address,
       lat: coords.lat,
       lng: coords.lng,
-      paths: wktInfo.paths,
+      paths,
       totalSpaces,
       fareDescription,
     });
+  }
+
+  return parsed;
+}
+
+async function getOnStreetSegments(
+  city: string,
+  token?: string | null
+): Promise<ParsedStaticSegment[]> {
+  const cached = staticOnStreetCache.get(city);
+  const localLocated = await resolveLocalTdxStaticFile(city, 'onstreet-segments.json');
+  if (localLocated) {
+    if (
+      cached &&
+      cached.sourcePath === localLocated.filePath &&
+      cached.sourceMtimeMs === localLocated.mtimeMs
+    ) {
+      return cached.data;
+    }
+    const localJson = await readLocalTdxStaticJson(city, 'onstreet-segments.json');
+    if (localJson) {
+      const parsedLocal = parseTdxOnStreetSegmentsPayload(localJson.payload);
+      if (parsedLocal.length > 0) {
+        staticOnStreetCache.set(city, {
+          data: parsedLocal,
+          expiresAt: Number.POSITIVE_INFINITY,
+          sourcePath: localJson.filePath,
+          sourceMtimeMs: localJson.mtimeMs,
+        });
+        return parsedLocal;
+      }
+    }
+  }
+
+  const remoteBase = getRemoteTdxStaticBaseUrl();
+  if (remoteBase) {
+    if (
+      cached &&
+      cached.remoteBaseUrl === remoteBase &&
+      cached.remoteCheckedAt &&
+      Date.now() - cached.remoteCheckedAt < REMOTE_TDX_MANIFEST_TTL_MS
+    ) {
+      return cached.data;
+    }
+    const remoteRes = await readRemoteTdxStaticJson(
+      city,
+      'onstreet-segments.json',
+      cached?.remoteBaseUrl === remoteBase ? cached.remoteVersionToken : null
+    );
+    if (remoteRes.status === 'unchanged' && cached?.remoteBaseUrl === remoteBase) {
+      cached.remoteCheckedAt = Date.now();
+      return cached.data;
+    }
+    if (remoteRes.status === 'updated') {
+      const parsedRemote = parseTdxOnStreetSegmentsPayload(remoteRes.payload);
+      if (parsedRemote.length > 0) {
+        staticOnStreetCache.set(city, {
+          data: parsedRemote,
+          expiresAt: Number.POSITIVE_INFINITY,
+          remoteBaseUrl: remoteRes.baseUrl,
+          remoteVersionToken: remoteRes.versionToken,
+          remoteCheckedAt: Date.now(),
+        });
+        return parsedRemote;
+      }
+    } else if (cached?.remoteBaseUrl === remoteBase && cached.data.length > 0) {
+      cached.remoteCheckedAt = Date.now();
+      return cached.data;
+    }
+  }
+
+  if (cached && !cached.sourcePath && !cached.remoteBaseUrl && cached.expiresAt > Date.now()) {
+    return cached.data;
+  }
+  if (!token) {
+    return [];
+  }
+
+  const candidateUrls = [
+    `${TDX_API_BASE}/OnStreet/ParkingSegment/City/${encodeURIComponent(city)}?$format=JSON`,
+    `${TDX_API_BASE}/OnStreet/ParkingSegment/${encodeURIComponent(city)}?$format=JSON`,
+  ];
+
+  let parsed: ParsedStaticSegment[] = [];
+  for (const url of candidateUrls) {
+    try {
+      const payload = await fetchTdxJson(url, token);
+      if (payload) {
+        parsed = parseTdxOnStreetSegmentsPayload(payload);
+        if (parsed.length > 0) break;
+      }
+    } catch {
+      // Some cities do not expose OnStreet ParkingSegment; try next candidate
+    }
   }
 
   staticOnStreetCache.set(city, {
@@ -5455,46 +6412,32 @@ async function getOnStreetAvailability(
   return parsed;
 }
 
-async function getOnStreetSpots(city: string, token: string): Promise<ParsedStaticSpot[]> {
-  const cached = staticOnStreetSpotsCache.get(city);
-  if (cached && cached.expiresAt > Date.now()) {
-    return cached.data;
-  }
-
-  const candidateUrls = [
-    `${TDX_API_BASE}/OnStreet/ParkingSpot/City/${encodeURIComponent(city)}?$format=JSON`,
-    `${TDX_API_BASE}/OnStreet/CurbParkingSpot/City/${encodeURIComponent(city)}?$format=JSON`,
-  ];
-
-  let rows: Record<string, unknown>[] = [];
-  for (const url of candidateUrls) {
-    try {
-      const payload = await fetchTdxJson(url, token);
-      if (payload) {
-        rows = unwrapArray(payload, [
-          'CurbParkingSpots',
-          'ParkingSpots',
-          'Spots',
-        ]);
-        if (rows.length > 0) break;
-      }
-    } catch {
-      // City may not expose individual ParkingSpot static positions
-    }
-  }
-
+function parseTdxOnStreetSpotsPayload(payload: unknown): ParsedStaticSpot[] {
+  const rows = unwrapArray(payload, [
+    'CurbParkingSpots',
+    'ParkingSpots',
+    'Spots',
+    'spots',
+    'items',
+    'data',
+  ]);
   const byId = new Map<string, ParsedStaticSpot>();
+
   for (const row of rows) {
-    const id = String(row.ParkingSpotID ?? row.SpotID ?? '').trim();
-    const segmentId = String(row.ParkingSegmentID ?? '').trim();
+    const id = String(row.ParkingSpotID ?? row.SpotID ?? row.id ?? '').trim();
+    const segmentId = String(row.ParkingSegmentID ?? row.segmentId ?? '').trim();
     const coords = extractCoords(row);
     if (!id || !coords) continue;
 
-    const wktInfo = parseWktPaths(row.Geometry ?? row.WKT ?? row.SpotGeometry);
-    const polygon =
-      wktInfo.isPolygon && wktInfo.paths[0] && wktInfo.paths[0].length >= 3
-        ? wktInfo.paths[0]
-        : undefined;
+    let polygon: Array<{ lat: number; lng: number }> | undefined;
+    if (Array.isArray(row.polygon) && row.polygon.length >= 3) {
+      polygon = row.polygon as Array<{ lat: number; lng: number }>;
+    } else {
+      const wktInfo = parseWktPaths(row.Geometry ?? row.WKT ?? row.SpotGeometry);
+      if (wktInfo.isPolygon && wktInfo.paths[0] && wktInfo.paths[0].length >= 3) {
+        polygon = wktInfo.paths[0];
+      }
+    }
 
     const existing = byId.get(id);
     if (!existing || (!existing.polygon && polygon)) {
@@ -5508,7 +6451,100 @@ async function getOnStreetSpots(city: string, token: string): Promise<ParsedStat
     }
   }
 
-  const parsed = Array.from(byId.values());
+  return Array.from(byId.values());
+}
+
+async function getOnStreetSpots(
+  city: string,
+  token?: string | null
+): Promise<ParsedStaticSpot[]> {
+  const cached = staticOnStreetSpotsCache.get(city);
+  const localLocated = await resolveLocalTdxStaticFile(city, 'onstreet-spots.json');
+  if (localLocated) {
+    if (
+      cached &&
+      cached.sourcePath === localLocated.filePath &&
+      cached.sourceMtimeMs === localLocated.mtimeMs
+    ) {
+      return cached.data;
+    }
+    const localJson = await readLocalTdxStaticJson(city, 'onstreet-spots.json');
+    if (localJson) {
+      const parsedLocal = parseTdxOnStreetSpotsPayload(localJson.payload);
+      if (parsedLocal.length > 0) {
+        staticOnStreetSpotsCache.set(city, {
+          data: parsedLocal,
+          expiresAt: Number.POSITIVE_INFINITY,
+          sourcePath: localJson.filePath,
+          sourceMtimeMs: localJson.mtimeMs,
+        });
+        return parsedLocal;
+      }
+    }
+  }
+
+  const remoteBase = getRemoteTdxStaticBaseUrl();
+  if (remoteBase) {
+    if (
+      cached &&
+      cached.remoteBaseUrl === remoteBase &&
+      cached.remoteCheckedAt &&
+      Date.now() - cached.remoteCheckedAt < REMOTE_TDX_MANIFEST_TTL_MS
+    ) {
+      return cached.data;
+    }
+    const remoteRes = await readRemoteTdxStaticJson(
+      city,
+      'onstreet-spots.json',
+      cached?.remoteBaseUrl === remoteBase ? cached.remoteVersionToken : null
+    );
+    if (remoteRes.status === 'unchanged' && cached?.remoteBaseUrl === remoteBase) {
+      cached.remoteCheckedAt = Date.now();
+      return cached.data;
+    }
+    if (remoteRes.status === 'updated') {
+      const parsedRemote = parseTdxOnStreetSpotsPayload(remoteRes.payload);
+      if (parsedRemote.length > 0) {
+        staticOnStreetSpotsCache.set(city, {
+          data: parsedRemote,
+          expiresAt: Number.POSITIVE_INFINITY,
+          remoteBaseUrl: remoteRes.baseUrl,
+          remoteVersionToken: remoteRes.versionToken,
+          remoteCheckedAt: Date.now(),
+        });
+        return parsedRemote;
+      }
+    } else if (cached?.remoteBaseUrl === remoteBase && cached.data.length > 0) {
+      cached.remoteCheckedAt = Date.now();
+      return cached.data;
+    }
+  }
+
+  if (cached && !cached.sourcePath && !cached.remoteBaseUrl && cached.expiresAt > Date.now()) {
+    return cached.data;
+  }
+  if (!token) {
+    return [];
+  }
+
+  const candidateUrls = [
+    `${TDX_API_BASE}/OnStreet/ParkingSpot/City/${encodeURIComponent(city)}?$format=JSON`,
+    `${TDX_API_BASE}/OnStreet/CurbParkingSpot/City/${encodeURIComponent(city)}?$format=JSON`,
+  ];
+
+  let parsed: ParsedStaticSpot[] = [];
+  for (const url of candidateUrls) {
+    try {
+      const payload = await fetchTdxJson(url, token);
+      if (payload) {
+        parsed = parseTdxOnStreetSpotsPayload(payload);
+        if (parsed.length > 0) break;
+      }
+    } catch {
+      // City may not expose individual ParkingSpot static positions
+    }
+  }
+
   staticOnStreetSpotsCache.set(city, {
     data: parsed,
     expiresAt: Date.now() + 30 * 60 * 1000,
@@ -5726,12 +6762,25 @@ async function startServer() {
       ? fetchCityNlscLandmarks(city).catch(() => [] as NlscParkingLandmark[])
       : Promise.resolve([] as NlscParkingLandmark[]);
 
+    const resolveNlscLandmarksFast = async (hasOfficialSpots: boolean): Promise<NlscParkingLandmark[]> => {
+      if (!wantOffStreet) return [];
+      const cached = nlscLandmarksCache.get(city);
+      if (cached) return cached;
+      if (!hasOfficialSpots) return nlscLandmarksPromise;
+      return Promise.race([
+        nlscLandmarksPromise,
+        new Promise<NlscParkingLandmark[]>((resolve) => {
+          setTimeout(() => resolve([]), 700);
+        }),
+      ]);
+    };
+
     const sendWithNlscUnion = async (official: {
       spots: UnifiedParkingSpotRecord[];
       meta: OfficialNearestMeta;
       preferRealtimeOverStatic?: boolean;
     }) => {
-      const nlscLandmarks = await nlscLandmarksPromise;
+      const nlscLandmarks = await resolveNlscLandmarksFast(official.spots.length > 0);
       res.json(
         computeFusedNearestParkingPayload({
           lat,
@@ -5771,6 +6820,8 @@ async function startServer() {
           serviceStatus: string;
           updatedAt: string | null;
           facilities?: ParkingFacilities;
+          availableFacilities?: ParkingFacilities;
+          unavailableFacilities?: ParkingFacilities;
         };
 
         const mergedById = new Map<string, TdxFallbackSpot>();
@@ -5800,6 +6851,8 @@ async function startServer() {
                 serviceStatus: '營業中',
                 updatedAt: av.updatedAt,
                 facilities: mergeFacilities(cp.facilities, av.facilities),
+                availableFacilities: av.availableFacilities,
+                unavailableFacilities: av.unavailableFacilities,
               });
             }
           }
@@ -5920,13 +6973,10 @@ async function startServer() {
 
     if (city === 'Taipei') {
       try {
-        const [offRows, onRows, onSegRows] = await Promise.all([
+        const [offRows, onRows] = await Promise.all([
           wantOffStreet ? fetchTaipeiParks(lng, lat, 1) : Promise.resolve([]),
           wantOnStreet
             ? fetchTaipeiParks(lng, lat, 5).catch(() => [] as TaipeiRawPark[])
-            : Promise.resolve([]),
-          wantOnStreet
-            ? fetchTaipeiParks(lng, lat, 3).catch(() => [] as TaipeiRawPark[])
             : Promise.resolve([]),
         ]);
 
@@ -5945,7 +6995,17 @@ async function startServer() {
           updatedAt: string | null;
           isStatic?: boolean;
           facilities?: ParkingFacilities;
+          availableFacilities?: ParkingFacilities;
+          unavailableFacilities?: ParkingFacilities;
         };
+
+        const isTaipeiExplicitZero = (val: unknown, hasTotal: boolean) =>
+          hasTotal &&
+          val !== null &&
+          val !== undefined &&
+          String(val).trim() !== '' &&
+          Number.isFinite(Number(val)) &&
+          Number(val) === 0;
 
         const mergedById = new Map<string, TaipeiMergedSpot>();
 
@@ -5971,21 +7031,32 @@ async function startServer() {
               continue;
             }
 
+            const hasChTotal =
+              Number(item.chargeStationTotalNum) > 0 ||
+              (Array.isArray(item.chargingCarInfo) && item.chargingCarInfo.length > 0);
+            const hasWoTotal = Number(item.pregnancy_First) > 0;
+            const hasDisTotal = Number(item.handicap_First) > 0;
+
             const facilities = mergeFacilities(
               {
-                charging:
-                  Number(item.chargeStationTotalNum) > 0 ||
-                  Number(item.chargeStation) > 0 ||
-                  (Array.isArray(item.chargingCarInfo) && item.chargingCarInfo.length > 0),
-                women:
-                  Number(item.pregnancy_First) > 0 ||
-                  Number(item.pregnancy_FirstRemainderNum) > 0,
-                disabled:
-                  Number(item.handicap_First) > 0 ||
-                  Number(item.handicap_FirstRemainderNum) > 0,
+                charging: hasChTotal || Number(item.chargeStation) > 0,
+                women: hasWoTotal || Number(item.pregnancy_FirstRemainderNum) > 0,
+                disabled: hasDisTotal || Number(item.handicap_FirstRemainderNum) > 0,
               },
-              detectFacilitiesFromTexts(item.payex, item.remark, item.remarkBm)
+              detectFacilitiesFromTexts(parkName, item.payex, item.remark, item.remarkBm)
             );
+
+            const availableFacilities = normalizeFacilities({
+              charging: Number(item.chargeStation) > 0,
+              women: Number(item.pregnancy_FirstRemainderNum) > 0,
+              disabled: Number(item.handicap_FirstRemainderNum) > 0,
+            });
+
+            const unavailableFacilities = normalizeFacilities({
+              charging: isTaipeiExplicitZero(item.chargeStation, hasChTotal),
+              women: isTaipeiExplicitZero(item.pregnancy_FirstRemainderNum, hasWoTotal),
+              disabled: isTaipeiExplicitZero(item.handicap_FirstRemainderNum, hasDisTotal),
+            });
 
             const spotId = `tpe-off-${parkId}`;
             const existing = mergedById.get(spotId);
@@ -6006,6 +7077,8 @@ async function startServer() {
                   String(item.operationType ?? '').trim() || '營業中',
                 updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
                 facilities,
+                availableFacilities,
+                unavailableFacilities,
               });
             }
           }
@@ -6027,11 +7100,25 @@ async function startServer() {
               hasCharging: boolean;
               hasWomen: boolean;
               hasDisabled: boolean;
+              hasTruck: boolean;
+              availCharging: boolean;
+              availWomen: boolean;
+              availDisabled: boolean;
+              availTruck: boolean;
+              occCharging: boolean;
+              occWomen: boolean;
+              occDisabled: boolean;
+              occTruck: boolean;
+              unkCharging: boolean;
+              unkWomen: boolean;
+              unkDisabled: boolean;
+              unkTruck: boolean;
             }
           >();
 
           for (const item of onRows) {
-            if (String(item.remark ?? '').trim() === '設備調整中') {
+            const remarkStr = String(item.remark ?? '').trim();
+            if (remarkStr === '設備調整中') {
               continue;
             }
             const streetName = String(item.parkName ?? '').trim();
@@ -6059,16 +7146,40 @@ async function startServer() {
                 hasCharging: false,
                 hasWomen: false,
                 hasDisabled: false,
+                hasTruck: false,
+                availCharging: false,
+                availWomen: false,
+                availDisabled: false,
+                availTruck: false,
+                occCharging: false,
+                occWomen: false,
+                occDisabled: false,
+                occTruck: false,
+                unkCharging: false,
+                unkWomen: false,
+                unkDisabled: false,
+                unkTruck: false,
               };
               streetGroups.set(streetName, group);
             }
             group.totalCount += 1;
-            if (Number(item.chargeStationTotalNum) > 0) group.hasCharging = true;
-            if (Number(item.pregnancy_First) > 0) group.hasWomen = true;
-            if (Number(item.handicap_First) > 0) group.hasDisabled = true;
+            const stallCharging = Number(item.chargeStationTotalNum) > 0;
+            const stallWomen = Number(item.pregnancy_First) > 0;
+            const stallDisabled = Number(item.handicap_First) > 0;
+            const stallTextFac = detectFacilitiesFromTexts(streetName, payex, item.remark, item.remarkBm);
+            const stallTruck = Boolean(stallTextFac?.truck);
 
-            if (item.remark === '目前空格') {
+            if (stallCharging) group.hasCharging = true;
+            if (stallWomen) group.hasWomen = true;
+            if (stallDisabled) group.hasDisabled = true;
+            if (stallTruck) group.hasTruck = true;
+
+            if (remarkStr === '目前空格') {
               group.availableCount += 1;
+              if (stallCharging) group.availCharging = true;
+              if (stallWomen) group.availWomen = true;
+              if (stallDisabled) group.availDisabled = true;
+              if (stallTruck) group.availTruck = true;
               const dist = haversineMeters(lat, lng, itemLat, itemLng);
               if (!group.nearestOpen || dist < group.nearestOpen.dist) {
                 group.nearestOpen = {
@@ -6078,13 +7189,21 @@ async function startServer() {
                   updatedAt: item.deviceUpdateTime ?? item.udt ?? null,
                 };
               }
+            } else if (remarkStr === '目前有車停放') {
+              if (stallCharging) group.occCharging = true;
+              if (stallWomen) group.occWomen = true;
+              if (stallDisabled) group.occDisabled = true;
+              if (stallTruck) group.occTruck = true;
+            } else {
+              if (stallCharging) group.unkCharging = true;
+              if (stallWomen) group.unkWomen = true;
+              if (stallDisabled) group.unkDisabled = true;
+              if (stallTruck) group.unkTruck = true;
             }
           }
 
-          const coveredStreetNames = new Set<string>();
           for (const [streetName, group] of streetGroups.entries()) {
             if (group.availableCount <= 0 || !group.nearestOpen) continue;
-            coveredStreetNames.add(streetName);
             const spotId = `tpe-on-${streetName}`;
             mergedById.set(spotId, {
               id: spotId,
@@ -6103,103 +7222,21 @@ async function startServer() {
                 charging: group.hasCharging,
                 women: group.hasWomen,
                 disabled: group.hasDisabled,
+                truck: group.hasTruck,
+              }),
+              availableFacilities: normalizeFacilities({
+                charging: group.availCharging,
+                women: group.availWomen,
+                disabled: group.availDisabled,
+                truck: group.availTruck,
+              }),
+              unavailableFacilities: normalizeFacilities({
+                charging: group.hasCharging && !group.availCharging && group.occCharging && !group.unkCharging,
+                women: group.hasWomen && !group.availWomen && group.occWomen && !group.unkWomen,
+                disabled: group.hasDisabled && !group.availDisabled && group.occDisabled && !group.unkDisabled,
+                truck: group.hasTruck && !group.availTruck && group.occTruck && !group.unkTruck,
               }),
             });
-          }
-
-          const staticSegCandidates: TaipeiMergedSpot[] = [];
-          let liveSegAdded = 0;
-
-          for (const item of onSegRows) {
-            const parkId = String(item.parkId ?? '').trim();
-            const streetName = String(item.parkName ?? '').trim();
-            const itemLat = Number(item.lat);
-            const itemLng = Number(item.lon);
-            if (
-              !parkId ||
-              !streetName ||
-              coveredStreetNames.has(streetName) ||
-              !Number.isFinite(itemLat) ||
-              !Number.isFinite(itemLng)
-            ) {
-              continue;
-            }
-
-            const total = Number(item.carTotalNum);
-            const avail = Number(item.carRemainderNum);
-            const payex = String(item.payex ?? '').trim();
-            const servicetime = String(item.servicetime ?? '').trim();
-            const fareDesc = payex
-              ? servicetime
-                ? `${payex} (${servicetime})`
-                : payex
-              : '依路段公告費率計費';
-
-            const facilities = mergeFacilities(
-              {
-                charging:
-                  Number(item.chargeStationTotalNum) > 0 ||
-                  Number(item.chargeStation) > 0,
-                women:
-                  Number(item.pregnancy_First) > 0 ||
-                  Number(item.pregnancy_FirstRemainderNum) > 0,
-                disabled:
-                  Number(item.handicap_First) > 0 ||
-                  Number(item.handicap_FirstRemainderNum) > 0,
-              },
-              detectFacilitiesFromTexts(payex, item.remark, item.remarkBm)
-            );
-
-            const spotId = `tpe-on-${parkId}`;
-            const dist = haversineMeters(lat, lng, itemLat, itemLng);
-            const validTotal = Number.isFinite(total) && total > 0 ? total : null;
-
-            if (Number.isFinite(avail) && avail > 0 && (!validTotal || avail <= validTotal)) {
-              const existing = mergedById.get(spotId);
-              if (!existing || avail > existing.availableSpaces) {
-                mergedById.set(spotId, {
-                  id: spotId,
-                  name: streetName,
-                  type: 'onstreet',
-                  address: `台北市 ${streetName}`,
-                  lat: itemLat,
-                  lng: itemLng,
-                  distanceMeters: dist,
-                  availableSpaces: avail,
-                  totalSpaces: validTotal,
-                  fareDescription: fareDesc,
-                  serviceStatus: '即時空位（半小時推估）',
-                  updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
-                  facilities,
-                });
-                liveSegAdded += 1;
-              }
-            } else if (validTotal !== null && validTotal > 0 && avail !== 0) {
-              staticSegCandidates.push({
-                id: spotId,
-                name: streetName,
-                type: 'onstreet',
-                address: `台北市 ${streetName}`,
-                lat: itemLat,
-                lng: itemLng,
-                distanceMeters: dist,
-                availableSpaces: 0,
-                totalSpaces: validTotal,
-                fareDescription: fareDesc,
-                serviceStatus: '依現場為準（非感測路段）',
-                updatedAt: item.updateTime ?? item.deviceUpdateTime ?? item.udt ?? null,
-                isStatic: true,
-                facilities,
-              });
-            }
-          }
-
-          if (coveredStreetNames.size === 0 && liveSegAdded === 0) {
-            for (const staticSeg of staticSegCandidates) {
-              if (!mergedById.has(staticSeg.id)) {
-                mergedById.set(staticSeg.id, staticSeg);
-              }
-            }
           }
         }
 
@@ -6213,8 +7250,8 @@ async function startServer() {
             city,
             filter,
             totalOffStreetWithData: offRows.length,
-            totalOnStreetWithData: Math.max(onRows.length, onSegRows.length),
-            onStreetAvailableInCity: !wantOnStreet || onRows.length > 0 || onSegRows.length > 0,
+            totalOnStreetWithData: onRows.length,
+            onStreetAvailableInCity: !wantOnStreet || onRows.length > 0,
             dataSource: 'itaipeiparking',
             fetchedAt: new Date().toISOString(),
           },
@@ -6237,7 +7274,7 @@ async function startServer() {
             ? await fetchTdxAccessToken(creds.clientId, creds.clientSecret).catch(() => null)
             : null;
 
-        const [offStatic, offAvail, ntpcSnapshot] = await Promise.all([
+        const [offStatic, offAvail, ntpcSnapshot, ntpcStaticOffStreetPreloaded] = await Promise.all([
           shouldUseTdxOffStreet && token
             ? getOffStreetCarParks('NewTaipei', token).catch(() => [] as ParsedStaticCarPark[])
             : Promise.resolve([] as ParsedStaticCarPark[]),
@@ -6247,6 +7284,9 @@ async function startServer() {
           wantOnStreet
             ? fetchNtpcOnStreetStalls()
             : Promise.resolve({ stalls: [] as ParsedNtpcStall[], fetchedAt: new Date().toISOString() }),
+          wantOffStreet && (!shouldUseTdxOffStreet || ntpcStaticOffStreetCache !== null)
+            ? fetchNtpcStaticOffStreetLots().catch(() => [] as ParsedStaticCarPark[])
+            : Promise.resolve(null as ParsedStaticCarPark[] | null),
         ]);
         const ntpcStalls = ntpcSnapshot.stalls;
 
@@ -6265,6 +7305,8 @@ async function startServer() {
           updatedAt: string | null;
           isStatic?: boolean;
           facilities?: ParkingFacilities;
+          availableFacilities?: ParkingFacilities;
+          unavailableFacilities?: ParkingFacilities;
         };
 
         const mergedById = new Map<string, NtpcMergedSpot>();
@@ -6298,6 +7340,8 @@ async function startServer() {
                 updatedAt: av.updatedAt,
                 isStatic: false,
                 facilities: mergeFacilities(cp.facilities, av.facilities),
+                availableFacilities: av.availableFacilities,
+                unavailableFacilities: av.unavailableFacilities,
               });
             }
           }
@@ -6306,7 +7350,11 @@ async function startServer() {
         let ntpcStaticCount = 0;
         const usedStaticOffStreet = wantOffStreet && tdxOffStreetCount === 0;
         if (usedStaticOffStreet) {
-          const ntpcStaticOffStreet = await fetchNtpcStaticOffStreetLots();
+          const localTdxNtpcOff = await getOffStreetCarParks('NewTaipei', null);
+          const ntpcStaticOffStreet =
+            localTdxNtpcOff.length > 0
+              ? localTdxNtpcOff
+              : ntpcStaticOffStreetPreloaded ?? (await fetchNtpcStaticOffStreetLots());
           ntpcStaticCount = ntpcStaticOffStreet.length;
           for (const cp of ntpcStaticOffStreet) {
             const spotId = `ntpc-static-off-${cp.id}`;
@@ -6333,6 +7381,21 @@ async function startServer() {
 
         if (wantOnStreet) {
           const disabledRoadKeys = new Set<string>();
+          const availDisabledRoadKeys = new Set<string>();
+          const occDisabledRoadKeys = new Set<string>();
+          const unkDisabledRoadKeys = new Set<string>();
+          const womenRoadKeys = new Set<string>();
+          const availWomenRoadKeys = new Set<string>();
+          const occWomenRoadKeys = new Set<string>();
+          const unkWomenRoadKeys = new Set<string>();
+          const chargingRoadKeys = new Set<string>();
+          const availChargingRoadKeys = new Set<string>();
+          const occChargingRoadKeys = new Set<string>();
+          const unkChargingRoadKeys = new Set<string>();
+          const truckRoadKeys = new Set<string>();
+          const availTruckRoadKeys = new Set<string>();
+          const occTruckRoadKeys = new Set<string>();
+          const unkTruckRoadKeys = new Set<string>();
           const roadGroups = new Map<
             string,
             {
@@ -6346,8 +7409,34 @@ async function startServer() {
 
           for (const s of ntpcStalls) {
             if (s.parkingstatus === '5') continue;
+            const isOpen = s.parkingstatus === '2';
+            const isOcc = s.parkingstatus === '1';
             if (s.name.includes('身心障礙')) {
               disabledRoadKeys.add(s.roadKey);
+              if (isOpen) availDisabledRoadKeys.add(s.roadKey);
+              else if (isOcc) occDisabledRoadKeys.add(s.roadKey);
+              else unkDisabledRoadKeys.add(s.roadKey);
+              continue;
+            }
+            if (s.name.includes('婦幼') || s.name.includes('婦女') || s.name.includes('親子') || s.name.includes('孕')) {
+              womenRoadKeys.add(s.roadKey);
+              if (isOpen) availWomenRoadKeys.add(s.roadKey);
+              else if (isOcc) occWomenRoadKeys.add(s.roadKey);
+              else unkWomenRoadKeys.add(s.roadKey);
+              continue;
+            }
+            if (s.name.includes('充電') || s.name.includes('電動')) {
+              chargingRoadKeys.add(s.roadKey);
+              if (isOpen) availChargingRoadKeys.add(s.roadKey);
+              else if (isOcc) occChargingRoadKeys.add(s.roadKey);
+              else unkChargingRoadKeys.add(s.roadKey);
+              continue;
+            }
+            if (s.name.includes('裝卸貨') || s.name.includes('卸貨') || s.name.includes('貨車') || s.name.includes('大型車')) {
+              truckRoadKeys.add(s.roadKey);
+              if (isOpen) availTruckRoadKeys.add(s.roadKey);
+              else if (isOcc) occTruckRoadKeys.add(s.roadKey);
+              else unkTruckRoadKeys.add(s.roadKey);
               continue;
             }
             if (s.name !== '汽車停車位') {
@@ -6365,7 +7454,7 @@ async function startServer() {
               roadGroups.set(s.roadKey, group);
             }
             group.totalCount += 1;
-            if (s.parkingstatus === '2') {
+            if (isOpen) {
               group.availableCount += 1;
               const dist = haversineMeters(lat, lng, s.lat, s.lng);
               if (!group.nearestOpen || dist < group.nearestOpen.dist) {
@@ -6391,9 +7480,40 @@ async function startServer() {
               serviceStatus: '即時空位',
               updatedAt: ntpcSnapshot.fetchedAt,
               isStatic: false,
-              facilities: disabledRoadKeys.has(roadKey)
-                ? { disabled: true }
-                : undefined,
+              facilities: normalizeFacilities({
+                charging: chargingRoadKeys.has(roadKey),
+                women: womenRoadKeys.has(roadKey),
+                disabled: disabledRoadKeys.has(roadKey),
+                truck: truckRoadKeys.has(roadKey),
+              }),
+              availableFacilities: normalizeFacilities({
+                charging: availChargingRoadKeys.has(roadKey),
+                women: availWomenRoadKeys.has(roadKey),
+                disabled: availDisabledRoadKeys.has(roadKey),
+                truck: availTruckRoadKeys.has(roadKey),
+              }),
+              unavailableFacilities: normalizeFacilities({
+                charging:
+                  chargingRoadKeys.has(roadKey) &&
+                  !availChargingRoadKeys.has(roadKey) &&
+                  occChargingRoadKeys.has(roadKey) &&
+                  !unkChargingRoadKeys.has(roadKey),
+                women:
+                  womenRoadKeys.has(roadKey) &&
+                  !availWomenRoadKeys.has(roadKey) &&
+                  occWomenRoadKeys.has(roadKey) &&
+                  !unkWomenRoadKeys.has(roadKey),
+                disabled:
+                  disabledRoadKeys.has(roadKey) &&
+                  !availDisabledRoadKeys.has(roadKey) &&
+                  occDisabledRoadKeys.has(roadKey) &&
+                  !unkDisabledRoadKeys.has(roadKey),
+                truck:
+                  truckRoadKeys.has(roadKey) &&
+                  !availTruckRoadKeys.has(roadKey) &&
+                  occTruckRoadKeys.has(roadKey) &&
+                  !unkTruckRoadKeys.has(roadKey),
+              }),
             });
           }
         }
@@ -6453,6 +7573,8 @@ async function startServer() {
           serviceStatus: string;
           updatedAt: string | null;
           facilities?: ParkingFacilities;
+          availableFacilities?: ParkingFacilities;
+          unavailableFacilities?: ParkingFacilities;
         };
 
         const mergedById = new Map<string, ChMergedSpot>();
@@ -6475,6 +7597,8 @@ async function startServer() {
                 serviceStatus: '營業中',
                 updatedAt: lot.updatedAt,
                 facilities: lot.facilities,
+                availableFacilities: lot.availableFacilities,
+                unavailableFacilities: lot.unavailableFacilities,
               });
             }
           }
@@ -6497,6 +7621,19 @@ async function startServer() {
               hasCharging: boolean;
               hasWomen: boolean;
               hasDisabled: boolean;
+              hasTruck: boolean;
+              availCharging: boolean;
+              availWomen: boolean;
+              availDisabled: boolean;
+              availTruck: boolean;
+              occCharging: boolean;
+              occWomen: boolean;
+              occDisabled: boolean;
+              occTruck: boolean;
+              unkCharging: boolean;
+              unkWomen: boolean;
+              unkDisabled: boolean;
+              unkTruck: boolean;
             }
           >();
 
@@ -6512,14 +7649,51 @@ async function startServer() {
                 hasCharging: false,
                 hasWomen: false,
                 hasDisabled: false,
+                hasTruck: false,
+                availCharging: false,
+                availWomen: false,
+                availDisabled: false,
+                availTruck: false,
+                occCharging: false,
+                occWomen: false,
+                occDisabled: false,
+                occTruck: false,
+                unkCharging: false,
+                unkWomen: false,
+                unkDisabled: false,
+                unkTruck: false,
               };
               roadGroups.set(stall.roadName, group);
             }
+            const isOpen = stall.status === 'available';
+            const isOcc = stall.status === 'occupied';
+            if (stall.spaceTypeCode === '2') {
+              group.hasTruck = true;
+              if (isOpen) group.availTruck = true;
+              else if (isOcc) group.occTruck = true;
+              else group.unkTruck = true;
+              continue;
+            }
             group.totalCount += 1;
-            if (stall.spaceTypeCode === '3') group.hasDisabled = true;
-            if (stall.spaceTypeCode === '4') group.hasWomen = true;
-            if (stall.spaceTypeCode === '5') group.hasCharging = true;
-            if (stall.status === 'available') {
+            if (stall.spaceTypeCode === '3') {
+              group.hasDisabled = true;
+              if (isOpen) group.availDisabled = true;
+              else if (isOcc) group.occDisabled = true;
+              else group.unkDisabled = true;
+            }
+            if (stall.spaceTypeCode === '4') {
+              group.hasWomen = true;
+              if (isOpen) group.availWomen = true;
+              else if (isOcc) group.occWomen = true;
+              else group.unkWomen = true;
+            }
+            if (stall.spaceTypeCode === '5') {
+              group.hasCharging = true;
+              if (isOpen) group.availCharging = true;
+              else if (isOcc) group.occCharging = true;
+              else group.unkCharging = true;
+            }
+            if (isOpen) {
               group.availableCount += 1;
               const dist = haversineMeters(lat, lng, stall.lat, stall.lng);
               if (!group.nearestOpen || dist < group.nearestOpen.dist) {
@@ -6553,6 +7727,19 @@ async function startServer() {
                 charging: group.hasCharging,
                 women: group.hasWomen,
                 disabled: group.hasDisabled,
+                truck: group.hasTruck,
+              }),
+              availableFacilities: normalizeFacilities({
+                charging: group.availCharging,
+                women: group.availWomen,
+                disabled: group.availDisabled,
+                truck: group.availTruck,
+              }),
+              unavailableFacilities: normalizeFacilities({
+                charging: group.hasCharging && !group.availCharging && group.occCharging && !group.unkCharging,
+                women: group.hasWomen && !group.availWomen && group.occWomen && !group.unkWomen,
+                disabled: group.hasDisabled && !group.availDisabled && group.occDisabled && !group.unkDisabled,
+                truck: group.hasTruck && !group.availTruck && group.occTruck && !group.unkTruck,
               }),
             });
           }
@@ -6710,6 +7897,8 @@ async function startServer() {
           serviceStatus: string;
           updatedAt: string | null;
           facilities?: ParkingFacilities;
+          availableFacilities?: ParkingFacilities;
+          unavailableFacilities?: ParkingFacilities;
         };
 
         const mergedById = new Map<string, KhMergedSpot>();
@@ -6754,11 +7943,24 @@ async function startServer() {
               hasCharging: boolean;
               hasWomen: boolean;
               hasDisabled: boolean;
+              hasTruck: boolean;
+              availCharging: boolean;
+              availWomen: boolean;
+              availDisabled: boolean;
+              availTruck: boolean;
+              occCharging: boolean;
+              occWomen: boolean;
+              occDisabled: boolean;
+              occTruck: boolean;
+              unkCharging: boolean;
+              unkWomen: boolean;
+              unkDisabled: boolean;
+              unkTruck: boolean;
             }
           >();
 
           for (const stall of smartStalls) {
-            if (stall.spaceType === '計程車格' || stall.spaceType === '大型車格') {
+            if (stall.spaceType === '計程車格') {
               continue;
             }
             let group = roadGroups.get(stall.roadKey);
@@ -6772,16 +7974,59 @@ async function startServer() {
                 hasCharging: false,
                 hasWomen: false,
                 hasDisabled: false,
+                hasTruck: false,
+                availCharging: false,
+                availWomen: false,
+                availDisabled: false,
+                availTruck: false,
+                occCharging: false,
+                occWomen: false,
+                occDisabled: false,
+                occTruck: false,
+                unkCharging: false,
+                unkWomen: false,
+                unkDisabled: false,
+                unkTruck: false,
               };
               roadGroups.set(stall.roadKey, group);
             }
-            group.totalCount += 1;
-            if (stall.spaceType.includes('身障')) group.hasDisabled = true;
-            if (stall.spaceType.includes('婦幼') || stall.spaceType.includes('婦女')) {
-              group.hasWomen = true;
+            const isOpen = stall.upflag === 2;
+            const isOcc = stall.upflag === 1;
+            const isTruckStall =
+              stall.spaceType.includes('卸貨') ||
+              stall.spaceType.includes('貨車') ||
+              stall.spaceType.includes('大型車');
+            if (isTruckStall) {
+              group.hasTruck = true;
+              if (isOpen) group.availTruck = true;
+              else if (isOcc) group.occTruck = true;
+              else group.unkTruck = true;
+              continue;
             }
-            if (stall.spaceType.includes('充電')) group.hasCharging = true;
-            if (stall.upflag === 2) {
+            group.totalCount += 1;
+            if (stall.spaceType.includes('身障')) {
+              group.hasDisabled = true;
+              if (isOpen) group.availDisabled = true;
+              else if (isOcc) group.occDisabled = true;
+              else group.unkDisabled = true;
+            }
+            if (
+              stall.spaceType.includes('婦幼') ||
+              stall.spaceType.includes('婦女') ||
+              stall.spaceType.includes('孕兒')
+            ) {
+              group.hasWomen = true;
+              if (isOpen) group.availWomen = true;
+              else if (isOcc) group.occWomen = true;
+              else group.unkWomen = true;
+            }
+            if (stall.spaceType.includes('充電') || stall.spaceType.includes('電動')) {
+              group.hasCharging = true;
+              if (isOpen) group.availCharging = true;
+              else if (isOcc) group.occCharging = true;
+              else group.unkCharging = true;
+            }
+            if (isOpen) {
               group.availableCount += 1;
               const dist = haversineMeters(lat, lng, stall.lat, stall.lng);
               if (!group.nearestOpen || dist < group.nearestOpen.dist) {
@@ -6815,6 +8060,19 @@ async function startServer() {
                 charging: group.hasCharging,
                 women: group.hasWomen,
                 disabled: group.hasDisabled,
+                truck: group.hasTruck,
+              }),
+              availableFacilities: normalizeFacilities({
+                charging: group.availCharging,
+                women: group.availWomen,
+                disabled: group.availDisabled,
+                truck: group.availTruck,
+              }),
+              unavailableFacilities: normalizeFacilities({
+                charging: group.hasCharging && !group.availCharging && group.occCharging && !group.unkCharging,
+                women: group.hasWomen && !group.availWomen && group.occWomen && !group.unkWomen,
+                disabled: group.hasDisabled && !group.availDisabled && group.occDisabled && !group.unkDisabled,
+                truck: group.hasTruck && !group.availTruck && group.occTruck && !group.unkTruck,
               }),
             });
           }
@@ -6864,6 +8122,8 @@ async function startServer() {
           serviceStatus: string;
           updatedAt: string | null;
           facilities?: ParkingFacilities;
+          availableFacilities?: ParkingFacilities;
+          unavailableFacilities?: ParkingFacilities;
         };
 
         const mergedById = new Map<string, TcMergedSpot>();
@@ -6901,6 +8161,8 @@ async function startServer() {
                 serviceStatus: '營業中',
                 updatedAt: lot.updatedAt,
                 facilities: lot.facilities,
+                availableFacilities: lot.availableFacilities,
+                unavailableFacilities: lot.unavailableFacilities,
               });
             }
           }
@@ -6916,15 +8178,15 @@ async function startServer() {
               availableCount: number;
               hasDisabled: boolean;
               hasWomen: boolean;
+              hasTruck: boolean;
+              availDisabled: boolean;
+              availWomen: boolean;
+              availTruck: boolean;
               nearestOpen: { lat: number; lng: number; dist: number; psId: string } | null;
             }
           >();
 
           for (const stall of streetStalls) {
-            // Skip loading-only zones (PS_type === '2') in general driver Top-5 recommendations
-            if (stall.psType === '2') {
-              continue;
-            }
             let group = sectionGroups.get(stall.sectionId);
             if (!group) {
               group = {
@@ -6934,14 +8196,31 @@ async function startServer() {
                 availableCount: 0,
                 hasDisabled: false,
                 hasWomen: false,
+                hasTruck: false,
+                availDisabled: false,
+                availWomen: false,
+                availTruck: false,
                 nearestOpen: null,
               };
               sectionGroups.set(stall.sectionId, group);
             }
+            const isOpen = stall.status === 0;
+            // Track loading-only zones (PS_type === '2') as truck bay without inflating general car availableCount
+            if (stall.psType === '2') {
+              group.hasTruck = true;
+              if (isOpen) group.availTruck = true;
+              continue;
+            }
             group.totalCount += 1;
-            if (stall.psType === '1') group.hasDisabled = true;
-            if (stall.psType === '4') group.hasWomen = true;
-            if (stall.status === 0) {
+            if (stall.psType === '1') {
+              group.hasDisabled = true;
+              if (isOpen) group.availDisabled = true;
+            }
+            if (stall.psType === '4') {
+              group.hasWomen = true;
+              if (isOpen) group.availWomen = true;
+            }
+            if (isOpen) {
               group.availableCount += 1;
               const dist = haversineMeters(lat, lng, stall.lat, stall.lng);
               if (!group.nearestOpen || dist < group.nearestOpen.dist) {
@@ -6978,6 +8257,10 @@ async function startServer() {
               availableCount: number;
               hasDisabled: boolean;
               hasWomen: boolean;
+              hasTruck: boolean;
+              availDisabled: boolean;
+              availWomen: boolean;
+              availTruck: boolean;
               nearestOpen: {
                 lat: number;
                 lng: number;
@@ -7003,6 +8286,10 @@ async function startServer() {
                 availableCount: sec.availableCount,
                 hasDisabled: sec.hasDisabled,
                 hasWomen: sec.hasWomen,
+                hasTruck: sec.hasTruck,
+                availDisabled: sec.availDisabled,
+                availWomen: sec.availWomen,
+                availTruck: sec.availTruck,
                 nearestOpen: {
                   lat: sec.nearestOpen.lat,
                   lng: sec.nearestOpen.lng,
@@ -7016,6 +8303,10 @@ async function startServer() {
               existing.availableCount += sec.availableCount;
               if (sec.hasDisabled) existing.hasDisabled = true;
               if (sec.hasWomen) existing.hasWomen = true;
+              if (sec.hasTruck) existing.hasTruck = true;
+              if (sec.availDisabled) existing.availDisabled = true;
+              if (sec.availWomen) existing.availWomen = true;
+              if (sec.availTruck) existing.availTruck = true;
               if (sec.nearestOpen.dist < existing.nearestOpen.dist) {
                 existing.nearestOpen = {
                   lat: sec.nearestOpen.lat,
@@ -7045,6 +8336,17 @@ async function startServer() {
               facilities: normalizeFacilities({
                 disabled: group.hasDisabled,
                 women: group.hasWomen,
+                truck: group.hasTruck,
+              }),
+              availableFacilities: normalizeFacilities({
+                disabled: group.availDisabled,
+                women: group.availWomen,
+                truck: group.availTruck,
+              }),
+              unavailableFacilities: normalizeFacilities({
+                disabled: group.hasDisabled && !group.availDisabled,
+                women: group.hasWomen && !group.availWomen,
+                truck: group.hasTruck && !group.availTruck,
               }),
             });
           }
@@ -7094,6 +8396,8 @@ async function startServer() {
           serviceStatus: string;
           updatedAt: string | null;
           facilities?: ParkingFacilities;
+          availableFacilities?: ParkingFacilities;
+          unavailableFacilities?: ParkingFacilities;
         };
 
         const mergedById = new Map<string, TyMergedSpot>();
@@ -7129,14 +8433,42 @@ async function startServer() {
             let nonLoadingStallCount = 0;
             let hasDisabled = false;
             let hasWomen = false;
+            let hasTruck = false;
+            let availDisabled = false;
+            let availWomen = false;
+            let availTruck = false;
+            let occDisabled = false;
+            let occWomen = false;
+            let occTruck = false;
+            let unkDisabled = false;
+            let unkWomen = false;
+            let unkTruck = false;
 
             for (const stall of road.stalls) {
-              // Exclude loading-only zones (GdType === '03') from general driver Top-5 recommendations
-              if (stall.gdType === '03') continue;
-              if (stall.gdType === '02') hasDisabled = true;
-              if (stall.gdType === '05') hasWomen = true;
+              const isOpen = stall.status === 'available';
+              const isOcc = stall.status === 'occupied';
+              // Track loading-only zones (GdType === '03') as truck bay without inflating general car availableCount
+              if (stall.gdType === '03') {
+                hasTruck = true;
+                if (isOpen) availTruck = true;
+                else if (isOcc) occTruck = true;
+                else unkTruck = true;
+                continue;
+              }
+              if (stall.gdType === '02') {
+                hasDisabled = true;
+                if (isOpen) availDisabled = true;
+                else if (isOcc) occDisabled = true;
+                else unkDisabled = true;
+              }
+              if (stall.gdType === '05') {
+                hasWomen = true;
+                if (isOpen) availWomen = true;
+                else if (isOcc) occWomen = true;
+                else unkWomen = true;
+              }
               nonLoadingStallCount += 1;
-              if (stall.status === 'available') {
+              if (isOpen) {
                 availableCount += 1;
                 const dist = haversineMeters(lat, lng, stall.lat, stall.lng);
                 if (!nearestOpen || dist < nearestOpen.dist) {
@@ -7174,6 +8506,17 @@ async function startServer() {
                 facilities: normalizeFacilities({
                   disabled: hasDisabled,
                   women: hasWomen,
+                  truck: hasTruck,
+                }),
+                availableFacilities: normalizeFacilities({
+                  disabled: availDisabled,
+                  women: availWomen,
+                  truck: availTruck,
+                }),
+                unavailableFacilities: normalizeFacilities({
+                  disabled: hasDisabled && !availDisabled && occDisabled && !unkDisabled,
+                  women: hasWomen && !availWomen && occWomen && !unkWomen,
+                  truck: hasTruck && !availTruck && occTruck && !unkTruck,
                 }),
               });
             }
@@ -7221,6 +8564,8 @@ async function startServer() {
           serviceStatus: string;
           updatedAt: string | null;
           facilities?: ParkingFacilities;
+          availableFacilities?: ParkingFacilities;
+          unavailableFacilities?: ParkingFacilities;
         };
 
         const mergedById = new Map<string, HcMergedSpot>();
@@ -7244,6 +8589,8 @@ async function startServer() {
                 serviceStatus: lot.serviceStatus,
                 updatedAt: lot.updatedAt,
                 facilities: lot.facilities,
+                availableFacilities: lot.availableFacilities,
+                unavailableFacilities: lot.unavailableFacilities,
               });
             }
           }
@@ -7256,6 +8603,10 @@ async function startServer() {
               segmentName: string;
               totalCount: number;
               availableCount: number;
+              hasTruck: boolean;
+              availTruck: boolean;
+              occTruck: boolean;
+              unkTruck: boolean;
               nearestOpen: {
                 lat: number;
                 lng: number;
@@ -7267,18 +8618,29 @@ async function startServer() {
           >();
 
           for (const stall of snapshot.onStreetStalls) {
-            if (stall.isRestricted) continue;
             let group = roadGroups.get(stall.segmentName);
             if (!group) {
               group = {
                 segmentName: stall.segmentName,
                 totalCount: 0,
                 availableCount: 0,
+                hasTruck: false,
+                availTruck: false,
+                occTruck: false,
+                unkTruck: false,
                 nearestOpen: null,
                 fareDescription: stall.fareDescription,
               };
               roadGroups.set(stall.segmentName, group);
             }
+            if (stall.isLoading) {
+              group.hasTruck = true;
+              if (stall.status === 'available') group.availTruck = true;
+              else if (stall.status === 'occupied') group.occTruck = true;
+              else group.unkTruck = true;
+              continue;
+            }
+            if (stall.isRestricted) continue;
             group.totalCount += 1;
             if (stall.status === 'available') {
               group.availableCount += 1;
@@ -7311,6 +8673,11 @@ async function startServer() {
                 fareDescription: group.fareDescription,
                 serviceStatus: '即時空位',
                 updatedAt: group.nearestOpen.updatedAt,
+                facilities: normalizeFacilities({ truck: group.hasTruck }),
+                availableFacilities: normalizeFacilities({ truck: group.availTruck }),
+                unavailableFacilities: normalizeFacilities({
+                  truck: group.hasTruck && !group.availTruck && group.occTruck && !group.unkTruck,
+                }),
               });
             }
           }
@@ -7600,6 +8967,7 @@ async function startServer() {
           updatedAt: string | null;
           isStatic: boolean;
           facilities?: ParkingFacilities;
+          availableFacilities?: ParkingFacilities;
         };
 
         const mergedById = new Map<string, YilanSpot>();
@@ -7624,6 +8992,7 @@ async function startServer() {
                 updatedAt: lot.updatedAt,
                 isStatic: lot.isStatic,
                 facilities: lot.facilities,
+                availableFacilities: lot.availableFacilities,
               });
             }
           }
@@ -7783,6 +9152,8 @@ async function startServer() {
           updatedAt: string | null;
           isStatic: boolean;
           facilities?: ParkingFacilities;
+          availableFacilities?: ParkingFacilities;
+          unavailableFacilities?: ParkingFacilities;
         };
 
         const mergedById = new Map<string, NantouSpot>();
@@ -7805,7 +9176,7 @@ async function startServer() {
                 serviceStatus: '靜態資料(依現場為主)',
                 updatedAt: null,
                 isStatic: true,
-                facilities: detectFacilitiesFromTexts(lot.fareDescription),
+                facilities: detectFacilitiesFromTexts(lot.name, lot.fareDescription),
               });
             }
           }
@@ -7821,6 +9192,19 @@ async function startServer() {
               hasCharging: boolean;
               hasWomen: boolean;
               hasDisabled: boolean;
+              hasTruck: boolean;
+              availCharging: boolean;
+              availWomen: boolean;
+              availDisabled: boolean;
+              availTruck: boolean;
+              occCharging: boolean;
+              occWomen: boolean;
+              occDisabled: boolean;
+              occTruck: boolean;
+              unkCharging: boolean;
+              unkWomen: boolean;
+              unkDisabled: boolean;
+              unkTruck: boolean;
               nearestOpen: {
                 lat: number;
                 lng: number;
@@ -7840,15 +9224,52 @@ async function startServer() {
                 hasCharging: false,
                 hasWomen: false,
                 hasDisabled: false,
+                hasTruck: false,
+                availCharging: false,
+                availWomen: false,
+                availDisabled: false,
+                availTruck: false,
+                occCharging: false,
+                occWomen: false,
+                occDisabled: false,
+                occTruck: false,
+                unkCharging: false,
+                unkWomen: false,
+                unkDisabled: false,
+                unkTruck: false,
                 nearestOpen: null,
               };
               smartGroups.set(stall.segmentName, group);
             }
+            const isOpen = stall.status === 'available';
+            const isOcc = stall.status === 'occupied';
+            if (stall.spaceType === '2' || /卸貨|貨車/.test(stall.spaceType)) {
+              group.hasTruck = true;
+              if (isOpen) group.availTruck = true;
+              else if (isOcc) group.occTruck = true;
+              else group.unkTruck = true;
+              continue;
+            }
             group.totalCount += 1;
-            if (stall.spaceType === '3' || /身障/.test(stall.spaceType)) group.hasDisabled = true;
-            if (stall.spaceType === '4' || /婦幼|婦女|親子/.test(stall.spaceType)) group.hasWomen = true;
-            if (stall.spaceType === '5' || /充電/.test(stall.spaceType)) group.hasCharging = true;
-            if (stall.status === 'available') {
+            if (stall.spaceType === '3' || /身障/.test(stall.spaceType)) {
+              group.hasDisabled = true;
+              if (isOpen) group.availDisabled = true;
+              else if (isOcc) group.occDisabled = true;
+              else group.unkDisabled = true;
+            }
+            if (stall.spaceType === '4' || /婦幼|婦女|親子/.test(stall.spaceType)) {
+              group.hasWomen = true;
+              if (isOpen) group.availWomen = true;
+              else if (isOcc) group.occWomen = true;
+              else group.unkWomen = true;
+            }
+            if (stall.spaceType === '5' || /充電|電動/.test(stall.spaceType)) {
+              group.hasCharging = true;
+              if (isOpen) group.availCharging = true;
+              else if (isOcc) group.occCharging = true;
+              else group.unkCharging = true;
+            }
+            if (isOpen) {
               group.availableCount += 1;
               const dist = haversineMeters(lat, lng, stall.lat, stall.lng);
               if (!group.nearestOpen || dist < group.nearestOpen.dist) {
@@ -7886,6 +9307,19 @@ async function startServer() {
                   charging: group.hasCharging,
                   women: group.hasWomen,
                   disabled: group.hasDisabled,
+                  truck: group.hasTruck,
+                }),
+                availableFacilities: normalizeFacilities({
+                  charging: group.availCharging,
+                  women: group.availWomen,
+                  disabled: group.availDisabled,
+                  truck: group.availTruck,
+                }),
+                unavailableFacilities: normalizeFacilities({
+                  charging: group.hasCharging && !group.availCharging && group.occCharging && !group.unkCharging,
+                  women: group.hasWomen && !group.availWomen && group.occWomen && !group.unkWomen,
+                  disabled: group.hasDisabled && !group.availDisabled && group.occDisabled && !group.unkDisabled,
+                  truck: group.hasTruck && !group.availTruck && group.occTruck && !group.unkTruck,
                 }),
               });
             }
@@ -8051,6 +9485,66 @@ async function startServer() {
 
     const creds = getActiveCredentials();
     if (!creds) {
+      const [localOffParks, localOnSegs] = await Promise.all([
+        wantOffStreet ? getOffStreetCarParks(city, null) : Promise.resolve([] as ParsedStaticCarPark[]),
+        wantOnStreet ? getOnStreetSegments(city, null) : Promise.resolve([] as ParsedStaticSegment[]),
+      ]);
+
+      const localStaticSpots: UnifiedParkingSpotRecord[] = [];
+      for (const cp of localOffParks) {
+        localStaticSpots.push({
+          id: `tdx-static-off-${cp.id}`,
+          name: cp.name,
+          type: 'offstreet',
+          address: cp.address,
+          lat: cp.lat,
+          lng: cp.lng,
+          distanceMeters: haversineMeters(lat, lng, cp.lat, cp.lng),
+          availableSpaces: 0,
+          totalSpaces: cp.totalSpaces,
+          fareDescription: cp.fareDescription,
+          serviceStatus: '靜態資料(依現場為主)',
+          updatedAt: null,
+          isStatic: true,
+          facilities: cp.facilities,
+        });
+      }
+      for (const seg of localOnSegs) {
+        localStaticSpots.push({
+          id: `tdx-static-on-${seg.id}`,
+          name: seg.name,
+          type: 'onstreet',
+          address: seg.address,
+          lat: seg.lat,
+          lng: seg.lng,
+          distanceMeters: haversineMeters(lat, lng, seg.lat, seg.lng),
+          availableSpaces: 0,
+          totalSpaces: seg.totalSpaces,
+          fareDescription: seg.fareDescription,
+          serviceStatus: '靜態資料(依現場為主)',
+          updatedAt: null,
+          isStatic: true,
+        });
+      }
+
+      if (localStaticSpots.length > 0) {
+        localStaticSpots.sort((a, b) => a.distanceMeters - b.distanceMeters);
+        await sendWithNlscUnion({
+          spots: localStaticSpots,
+          meta: {
+            city,
+            filter,
+            totalOffStreetWithData: localOffParks.length,
+            totalOnStreetWithData: localOnSegs.length,
+            onStreetAvailableInCity: localOnSegs.length > 0,
+            dataSource: 'tdx',
+            dataMode: 'static',
+            fetchedAt: new Date().toISOString(),
+          },
+        });
+        return;
+      }
+
       if (!wantOffStreet) {
         res.json({
           spots: [],
@@ -8123,7 +9617,10 @@ async function startServer() {
         fareDescription: string;
         serviceStatus: string;
         updatedAt: string | null;
+        isStatic?: boolean;
         facilities?: ParkingFacilities;
+        availableFacilities?: ParkingFacilities;
+        unavailableFacilities?: ParkingFacilities;
       };
 
       const mergedById = new Map<string, MergedSpot>();
@@ -8157,6 +9654,8 @@ async function startServer() {
               serviceStatus: '營業中',
               updatedAt: av.updatedAt,
               facilities: mergeFacilities(cp.facilities, av.facilities),
+              availableFacilities: av.availableFacilities,
+              unavailableFacilities: av.unavailableFacilities,
             });
           }
         }
@@ -8196,18 +9695,69 @@ async function startServer() {
         }
       }
 
+      const usedStaticFallback = mergedById.size === 0 && (offStatic.length > 0 || onStatic.length > 0);
+      if (usedStaticFallback) {
+        if (wantOffStreet) {
+          for (const cp of offStatic) {
+            const spotId = `tdx-static-off-${cp.id}`;
+            if (!mergedById.has(spotId)) {
+              mergedById.set(spotId, {
+                id: spotId,
+                name: cp.name,
+                type: 'offstreet',
+                address: cp.address,
+                lat: cp.lat,
+                lng: cp.lng,
+                distanceMeters: haversineMeters(lat, lng, cp.lat, cp.lng),
+                availableSpaces: 0,
+                totalSpaces: cp.totalSpaces,
+                fareDescription: cp.fareDescription,
+                serviceStatus: '靜態資料(依現場為主)',
+                updatedAt: null,
+                isStatic: true,
+                facilities: cp.facilities,
+              });
+            }
+          }
+        }
+        if (wantOnStreet) {
+          for (const seg of onStatic) {
+            const spotId = `tdx-static-on-${seg.id}`;
+            if (!mergedById.has(spotId)) {
+              mergedById.set(spotId, {
+                id: spotId,
+                name: seg.name,
+                type: 'onstreet',
+                address: seg.address,
+                lat: seg.lat,
+                lng: seg.lng,
+                distanceMeters: haversineMeters(lat, lng, seg.lat, seg.lng),
+                availableSpaces: 0,
+                totalSpaces: seg.totalSpaces,
+                fareDescription: seg.fareDescription,
+                serviceStatus: '靜態資料(依現場為主)',
+                updatedAt: null,
+                isStatic: true,
+              });
+            }
+          }
+        }
+      }
+
       const merged = Array.from(mergedById.values());
       merged.sort((a, b) => a.distanceMeters - b.distanceMeters);
 
       await sendWithNlscUnion({
         spots: merged,
+        preferRealtimeOverStatic: !usedStaticFallback,
         meta: {
           city,
           filter,
-          totalOffStreetWithData: offAvail.length,
-          totalOnStreetWithData: onAvail.length,
-          onStreetAvailableInCity: onAvail.length > 0,
+          totalOffStreetWithData: usedStaticFallback ? offStatic.length : offAvail.length,
+          totalOnStreetWithData: usedStaticFallback ? onStatic.length : onAvail.length,
+          onStreetAvailableInCity: usedStaticFallback ? onStatic.length > 0 : onAvail.length > 0,
           dataSource: 'tdx',
+          dataMode: usedStaticFallback ? 'static' : 'realtime',
           fetchedAt: new Date().toISOString(),
         },
       });
@@ -8217,6 +9767,62 @@ async function startServer() {
       if (status === 401 || status === 403) {
         tokenCache = null;
       }
+
+      const [localOffParks, localOnSegs] = await Promise.all([
+        wantOffStreet ? getOffStreetCarParks(city, null) : Promise.resolve([] as ParsedStaticCarPark[]),
+        wantOnStreet ? getOnStreetSegments(city, null) : Promise.resolve([] as ParsedStaticSegment[]),
+      ]);
+      if (localOffParks.length > 0 || localOnSegs.length > 0) {
+        const localSpots: UnifiedParkingSpotRecord[] = [
+          ...localOffParks.map((cp) => ({
+            id: `tdx-static-off-${cp.id}`,
+            name: cp.name,
+            type: 'offstreet' as const,
+            address: cp.address,
+            lat: cp.lat,
+            lng: cp.lng,
+            distanceMeters: haversineMeters(lat, lng, cp.lat, cp.lng),
+            availableSpaces: 0,
+            totalSpaces: cp.totalSpaces,
+            fareDescription: cp.fareDescription,
+            serviceStatus: '靜態資料(依現場為主)',
+            updatedAt: null,
+            isStatic: true,
+            facilities: cp.facilities,
+          })),
+          ...localOnSegs.map((seg) => ({
+            id: `tdx-static-on-${seg.id}`,
+            name: seg.name,
+            type: 'onstreet' as const,
+            address: seg.address,
+            lat: seg.lat,
+            lng: seg.lng,
+            distanceMeters: haversineMeters(lat, lng, seg.lat, seg.lng),
+            availableSpaces: 0,
+            totalSpaces: seg.totalSpaces,
+            fareDescription: seg.fareDescription,
+            serviceStatus: '靜態資料(依現場為主)',
+            updatedAt: null,
+            isStatic: true,
+          })),
+        ];
+        localSpots.sort((a, b) => a.distanceMeters - b.distanceMeters);
+        await sendWithNlscUnion({
+          spots: localSpots,
+          meta: {
+            city,
+            filter,
+            totalOffStreetWithData: localOffParks.length,
+            totalOnStreetWithData: localOnSegs.length,
+            onStreetAvailableInCity: localOnSegs.length > 0,
+            dataSource: 'tdx',
+            dataMode: 'static',
+            fetchedAt: new Date().toISOString(),
+          },
+        });
+        return;
+      }
+
       await sendNlscFallbackOnOfficialError(err, `無法連線至 TDX 服務：${message}`, {
         skipTdxFallback: true,
       });
@@ -8255,10 +9861,9 @@ async function startServer() {
       try {
         const centerLat = (minLat + maxLat) / 2;
         const centerLng = (minLng + maxLng) / 2;
-        const [rows, segmentRows] = await Promise.all([
-          fetchTaipeiParks(centerLng, centerLat, 5).catch(() => [] as TaipeiRawPark[]),
-          fetchTaipeiParks(centerLng, centerLat, 3).catch(() => [] as TaipeiRawPark[]),
-        ]);
+        const rows = await fetchTaipeiParks(centerLng, centerLat, 5).catch(
+          () => [] as TaipeiRawPark[]
+        );
 
         const candidates: Array<{
           dist: number;
@@ -8421,99 +10026,14 @@ async function startServer() {
           }
         }
 
-        const segCandidates: Array<{
-          dist: number;
-          item: TaipeiRawPark;
-          lat: number;
-          lng: number;
-          paths: Array<Array<{ lat: number; lng: number }>>;
-        }> = [];
-
-        for (const item of segmentRows) {
-          const itemLat = Number(item.lat);
-          const itemLng = Number(item.lon);
-          const wktInfo = parseWktPaths(item.wkt);
-          const paths =
-            wktInfo.paths.length > 0
-              ? wktInfo.paths
-              : Number.isFinite(itemLat) && Number.isFinite(itemLng)
-                ? [[{ lat: itemLat, lng: itemLng }]]
-                : [];
-          if (paths.length === 0) continue;
-
-          const centerFallback = paths[0][0];
-          const refLat = Number.isFinite(itemLat) ? itemLat : centerFallback.lat;
-          const refLng = Number.isFinite(itemLng) ? itemLng : centerFallback.lng;
-
-          const inBox =
-            (refLat >= minLat && refLat <= maxLat && refLng >= minLng && refLng <= maxLng) ||
-            paths.some((ring) =>
-              ring.some(
-                (pt) => pt.lat >= minLat && pt.lat <= maxLat && pt.lng >= minLng && pt.lng <= maxLng
-              )
-            );
-          if (!inBox) continue;
-
-          segCandidates.push({
-            dist: haversineMeters(centerLat, centerLng, refLat, refLng),
-            item,
-            lat: refLat,
-            lng: refLng,
-            paths,
-          });
-        }
-
-        segCandidates.sort((a, b) => a.dist - b.dist);
-
-        const visibleSegments: Array<{
-          id: string;
-          name: string;
-          paths: Array<Array<{ lat: number; lng: number }>>;
-          availableSpaces: number | null;
-          totalSpaces: number | null;
-          fareDescription: string;
-        }> = [];
-        const seenSegIds = new Set<string>();
-
-        for (const cand of segCandidates) {
-          if (visibleSegments.length >= 120) break;
-          const { item } = cand;
-          const parkId = String(item.parkId ?? '').trim();
-          const streetName = String(item.parkName ?? '').trim() || '台北市路邊停車路段';
-          const segId = parkId || streetName;
-          if (seenSegIds.has(segId)) continue;
-          seenSegIds.add(segId);
-
-          const total = Number(item.carTotalNum);
-          const avail = Number(item.carRemainderNum);
-          const payex = String(item.payex ?? '').trim();
-          const servicetime = String(item.servicetime ?? '').trim();
-          const fareDescription = payex
-            ? servicetime
-              ? `${payex} (${servicetime})`
-              : payex
-            : '依路段公告費率計費';
-
-          visibleSegments.push({
-            id: segId,
-            name: streetName,
-            paths: cand.paths,
-            availableSpaces: Number.isFinite(avail) && avail >= 0 ? avail : null,
-            totalSpaces: Number.isFinite(total) && total > 0 ? total : null,
-            fareDescription,
-          });
-        }
-
         res.json({
-          segments: visibleSegments,
+          segments: [],
           stalls: visibleStalls,
           meta: {
             city,
             hasSpotCoordinates: visibleStalls.length > 0,
             dataSource: 'itaipeiparking',
-            isStatic:
-              visibleStalls.length === 0 &&
-              !visibleSegments.some((seg) => seg.availableSpaces !== null),
+            isStatic: visibleStalls.length === 0,
             fetchedAt: new Date().toISOString(),
           },
         });
@@ -9402,6 +10922,87 @@ async function startServer() {
 
     const creds = getActiveCredentials();
     if (!creds) {
+      const [localSegments, localSpots] = await Promise.all([
+        getOnStreetSegments(city, null),
+        getOnStreetSpots(city, null),
+      ]);
+      if (localSegments.length > 0 || localSpots.length > 0) {
+        const segById = new Map<string, ParsedStaticSegment>();
+        for (const seg of localSegments) segById.set(seg.id, seg);
+
+        const visibleSegments: Array<{
+          id: string;
+          name: string;
+          paths: Array<Array<{ lat: number; lng: number }>>;
+          availableSpaces: number | null;
+          totalSpaces: number | null;
+          fareDescription: string;
+        }> = [];
+        for (const seg of localSegments) {
+          const inBox =
+            (seg.lat >= minLat && seg.lat <= maxLat && seg.lng >= minLng && seg.lng <= maxLng) ||
+            seg.paths.some((pathPts) =>
+              pathPts.some(
+                (pt) => pt.lat >= minLat && pt.lat <= maxLat && pt.lng >= minLng && pt.lng <= maxLng
+              )
+            );
+          if (!inBox) continue;
+          visibleSegments.push({
+            id: seg.id,
+            name: seg.name,
+            paths: seg.paths.length > 0 ? seg.paths : [[{ lat: seg.lat, lng: seg.lng }]],
+            availableSpaces: null,
+            totalSpaces: seg.totalSpaces,
+            fareDescription: seg.fareDescription,
+          });
+          if (visibleSegments.length >= 80) break;
+        }
+
+        const centerLat = (minLat + maxLat) / 2;
+        const centerLng = (minLng + maxLng) / 2;
+        const localStallCandidates = localSpots
+          .filter(
+            (spot) =>
+              spot.lat >= minLat && spot.lat <= maxLat && spot.lng >= minLng && spot.lng <= maxLng
+          )
+          .map((spot) => ({
+            spot,
+            dist: haversineMeters(centerLat, centerLng, spot.lat, spot.lng),
+          }))
+          .sort((a, b) => a.dist - b.dist);
+
+        const visibleStalls = localStallCandidates.slice(0, 250).map(({ spot }) => {
+          const seg = segById.get(spot.segmentId);
+          return {
+            id: `tdx-static-${spot.id}`,
+            stallCode: spot.id,
+            segmentId: spot.segmentId || seg?.name || `${city}-onstreet`,
+            segmentName: seg?.name ?? `路邊停車格 ${spot.id}`,
+            lat: spot.lat,
+            lng: spot.lng,
+            polygon: spot.polygon,
+            status: 'unknown' as const,
+            statusLabel: '靜態車格（TDX 本機資料）',
+            rawSpotStatus: null,
+            fareDescription: seg?.fareDescription ?? '依路段公告費率計費',
+            updatedAt: null,
+          };
+        });
+
+        res.json({
+          segments: visibleSegments,
+          stalls: visibleStalls,
+          meta: {
+            city,
+            hasSpotCoordinates: localSpots.length > 0,
+            dataSource: 'tdx',
+            isStatic: true,
+            fetchedAt: new Date().toISOString(),
+          },
+        });
+        return;
+      }
+
       res.json({
         segments: [],
         stalls: [],
@@ -9771,11 +11372,14 @@ async function startServer() {
     try {
       const resp = await fetch(url, {
         headers: {
-          'User-Agent': 'ParkPulseTW/1.0',
+          'User-Agent': 'ParkPulseTW/1.0 (+https://parkpulse.tw)',
           Accept: acceptHeader,
         },
         signal: AbortSignal.timeout(timeoutMs),
       });
+      if (resp.headers.get('x-blocked')) {
+        return null;
+      }
       const ct = resp.headers.get('content-type') ?? '';
       if (resp.ok && ct.toLowerCase().startsWith('image/')) {
         const buffer = Buffer.from(await resp.arrayBuffer());
@@ -9829,15 +11433,24 @@ async function startServer() {
     if (!pending) {
       pending = (async () => {
         const nlscUrl = `https://wmts.nlsc.gov.tw/wmts/${layer}/default/GoogleMapsCompatible/${z}/${y}/${x}`;
-        const nlscTile =
-          (await fetchTileImage(nlscUrl, 'image/jpeg,image/png,image/*;q=0.8', 6500)) ??
-          (await fetchTileImage(nlscUrl, 'image/jpeg,image/png,image/*;q=0.8', 6500));
+        let nlscTile = await fetchTileImage(nlscUrl, 'image/jpeg,image/png,image/*;q=0.8', 7500);
+        if (!nlscTile) {
+          await new Promise((resolve) => setTimeout(resolve, 250));
+          nlscTile = await fetchTileImage(nlscUrl, 'image/jpeg,image/png,image/*;q=0.8', 8000);
+        }
         if (nlscTile) {
           setCachedTile(cacheKey, nlscTile.buffer, nlscTile.contentType);
           return nlscTile;
         }
 
         if (layer === 'EMAP') {
+          const cartoUrl = `https://basemaps.cartocdn.com/rastertiles/voyager/${z}/${x}/${y}.png`;
+          const cartoTile = await fetchTileImage(cartoUrl, 'image/png,image/*;q=0.8', 7000);
+          if (cartoTile) {
+            setCachedTile(cacheKey, cartoTile.buffer, cartoTile.contentType);
+            return cartoTile;
+          }
+
           const osmUrl = `https://tile.openstreetmap.org/${z}/${x}/${y}.png`;
           const osmTile = await fetchTileImage(osmUrl, 'image/png,image/*;q=0.8', 7000);
           if (osmTile) {
@@ -9872,6 +11485,1075 @@ async function startServer() {
     }
   });
 
+  // ==========================================
+  // TomTom EV Charging Stations Proxy (Stations Only — Phase 1)
+  // Compliant with TomTom terms: server-side key only, short-lived transient
+  // memory cache (no disk persistence), daily free-tier cap, and attribution.
+  // ==========================================
+  interface EvConnectorPayload {
+    connectorType: string;
+    label: string;
+    ratedPowerKW: number | null;
+    currentType: string | null;
+  }
+
+  interface CachedEvStationRecord {
+    id: string;
+    name: string;
+    brandName: string | null;
+    address: string;
+    lat: number;
+    lng: number;
+    chargingAvailabilityId: string | null;
+    connectors: EvConnectorPayload[];
+  }
+
+  const EV_CACHE_TTL_MS = 10 * 60 * 1000; // Short-lived transient cache (10 min)
+  const MAX_EV_CACHE_ITEMS = 200;
+  const EV_DAILY_UPSTREAM_LIMIT = 2200; // Headroom below TomTom 2,500/day free tier
+  const evStationsCache = new Map<
+    string,
+    { stations: CachedEvStationRecord[]; radiusMeters: number; fetchedAt: string; expiresAt: number }
+  >();
+  const evStationsInFlight = new Map<
+    string,
+    Promise<{ stations: CachedEvStationRecord[]; radiusMeters: number; fetchedAt: string }>
+  >();
+  const evRateLimits = new Map<string, number[]>();
+  let evUpstreamDayKey = new Date().toISOString().slice(0, 10);
+  let evUpstreamDailyCount = 0;
+  let evQuotaExhaustedDayKey: string | null = null;
+  let evQuotaReportedDayKey: string | null = null;
+
+  function syncEvDailyCounters(): string {
+    const todayUtc = new Date().toISOString().slice(0, 10);
+    if (evUpstreamDayKey !== todayUtc) {
+      evUpstreamDayKey = todayUtc;
+      evUpstreamDailyCount = 0;
+    }
+    if (evQuotaExhaustedDayKey && evQuotaExhaustedDayKey !== todayUtc) {
+      evQuotaExhaustedDayKey = null;
+    }
+    if (evQuotaReportedDayKey && evQuotaReportedDayKey !== todayUtc) {
+      evQuotaReportedDayKey = null;
+    }
+    return todayUtc;
+  }
+
+  function resolveGitHubRepoConfig(): {
+    ghToken: string;
+    ghOwner: string;
+    ghRepo: string;
+    publicRepoUrl: string;
+  } {
+    const ghToken = process.env.GITHUB_TOKEN?.trim() || '';
+    const rawOwner = (process.env.GITHUB_OWNER?.trim() || '').replace(/^@/, '');
+    const rawRepo = (process.env.GITHUB_REPO?.trim() || '').replace(/\.git$/i, '');
+
+    let ghOwner = rawOwner;
+    let ghRepo = rawRepo;
+    const ownerUrlMatch = rawOwner.match(/github\.com\/([^/\s]+)(?:\/([^/\s]+))?/i);
+    if (ownerUrlMatch) {
+      ghOwner = ownerUrlMatch[1];
+      if (!ghRepo && ownerUrlMatch[2]) ghRepo = ownerUrlMatch[2].replace(/\.git$/i, '');
+    }
+    const repoUrlMatch = rawRepo.match(/github\.com\/([^/\s]+)\/([^/\s]+)/i);
+    if (repoUrlMatch) {
+      if (!ghOwner) ghOwner = repoUrlMatch[1];
+      ghRepo = repoUrlMatch[2].replace(/\.git$/i, '');
+    }
+
+    const publicRepoUrl = (process.env.GITHUB_PUBLIC_REPO_URL || '').trim().replace(/\/+$/, '');
+    return { ghToken, ghOwner, ghRepo, publicRepoUrl };
+  }
+
+  async function createGitHubIssueIfConfigured(params: {
+    title: string;
+    body: string;
+    labels?: string[];
+  }): Promise<
+    | { ok: true; createdIssue: true; issueNumber: number | null }
+    | { ok: true; createdIssue: false; issueUrl: string; issueBody: string }
+    | { ok: false; reason: 'unconfigured' | 'failed'; statusCode: number; message: string }
+  > {
+    const { ghToken, ghOwner, ghRepo, publicRepoUrl } = resolveGitHubRepoConfig();
+
+    if (ghToken && ghOwner && ghRepo) {
+      const apiEndpoint = `https://api.github.com/repos/${encodeURIComponent(
+        ghOwner
+      )}/${encodeURIComponent(ghRepo)}/issues`;
+      const ghHeaders = {
+        Authorization: `Bearer ${ghToken}`,
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'ParkPulseTW/1.0',
+        'Content-Type': 'application/json',
+      };
+
+      try {
+        let ghResp = await fetch(apiEndpoint, {
+          method: 'POST',
+          headers: ghHeaders,
+          body: JSON.stringify({
+            title: params.title,
+            body: params.body,
+            labels: params.labels,
+          }),
+          signal: AbortSignal.timeout(12000),
+        });
+
+        // Some fine-grained PATs without label-creation rights return 422 if label doesn't exist yet
+        if (ghResp.status === 422) {
+          ghResp = await fetch(apiEndpoint, {
+            method: 'POST',
+            headers: ghHeaders,
+            body: JSON.stringify({
+              title: params.title,
+              body: params.body,
+            }),
+            signal: AbortSignal.timeout(12000),
+          });
+        }
+
+        if (!ghResp.ok) {
+          const errText = await ghResp.text().catch(() => '');
+          console.error(`[ParkPulse] GitHub Issue API error (${ghResp.status}):`, errText.slice(0, 300));
+          return {
+            ok: false,
+            reason: 'failed',
+            statusCode: 502,
+            message: 'GitHub Issue 建立失敗，請稍後再試。',
+          };
+        }
+
+        const created = (await ghResp.json()) as { number?: number };
+        return {
+          ok: true,
+          createdIssue: true,
+          issueNumber: created.number ?? null,
+        };
+      } catch (err) {
+        console.error('[ParkPulse] GitHub Issue creation failed:', err);
+        return {
+          ok: false,
+          reason: 'failed',
+          statusCode: 502,
+          message: '連線至 GitHub 服務失敗，請稍後再試。',
+        };
+      }
+    }
+
+    if (/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(publicRepoUrl)) {
+      const issueUrl = `${publicRepoUrl}/issues/new?title=${encodeURIComponent(
+        params.title
+      )}&body=${encodeURIComponent(params.body)}`;
+      return {
+        ok: true,
+        createdIssue: false,
+        issueUrl,
+        issueBody: params.body,
+      };
+    }
+
+    return {
+      ok: false,
+      reason: 'unconfigured',
+      statusCode: 503,
+      message:
+        '尚未完成 GitHub Issue 回報設定（請於伺服器環境變數設定 GITHUB_TOKEN、GITHUB_OWNER 與 GITHUB_REPO）。',
+    };
+  }
+
+  async function markEvDailyQuotaExhausted(reason: string): Promise<boolean> {
+    const todayUtc = syncEvDailyCounters();
+    evQuotaExhaustedDayKey = todayUtc;
+    if (evQuotaReportedDayKey === todayUtc) {
+      return true;
+    }
+    evQuotaReportedDayKey = todayUtc;
+
+    const result = await createGitHubIssueIfConfigured({
+      title: `[自動回報] 充電站額度上限 - ${todayUtc}`,
+      body: [
+        '### 問題類型',
+        '充電站額度上限',
+        '',
+        '### 系統自動觸發說明',
+        `TomTom 充電站站點查詢額度於 UTC 日期 \`${todayUtc}\` 已達上限，前端已自動隱藏「充電站」按鈕。`,
+        '',
+        '### 伺服端統計資訊',
+        `- **觸發原因**：${reason}`,
+        `- **今日已發起上游請求次數**：${evUpstreamDailyCount} / ${EV_DAILY_UPSTREAM_LIMIT}`,
+        `- **回報時間**：${new Date().toISOString()}`,
+      ].join('\n'),
+      labels: ['問題回報', '充電站額度上限'],
+    });
+
+    if (result.ok && result.createdIssue) {
+      return true;
+    }
+    evQuotaReportedDayKey = null;
+    return false;
+  }
+
+  function formatTomTomConnectorLabel(rawType: string): string {
+    const normalized = rawType.trim();
+    const upper = normalized.toUpperCase();
+    if (upper.includes('TYPE2CCS') || upper.includes('CCS2')) return 'CCS2';
+    if (upper.includes('TYPE1CCS') || upper.includes('CCS1')) return 'CCS1';
+    if (upper.includes('TYPE2')) return 'Type 2';
+    if (upper.includes('J1772') || upper.includes('TYPE1')) return 'J1772';
+    if (upper.includes('CHADEMO')) return 'CHAdeMO';
+    if (upper.includes('TESLA')) return 'Tesla / TPC';
+    if (upper.includes('GBT')) return 'GB/T';
+    return normalized || 'EV 充電接頭';
+  }
+
+  function setCachedEvStations(
+    key: string,
+    value: { stations: CachedEvStationRecord[]; radiusMeters: number; fetchedAt: string }
+  ) {
+    if (evStationsCache.has(key)) {
+      evStationsCache.delete(key);
+    } else if (evStationsCache.size >= MAX_EV_CACHE_ITEMS) {
+      const oldestKey = evStationsCache.keys().next().value;
+      if (oldestKey) evStationsCache.delete(oldestKey);
+    }
+    evStationsCache.set(key, {
+      ...value,
+      expiresAt: Date.now() + EV_CACHE_TTL_MS,
+    });
+  }
+
+  interface ServerTdxEvStation {
+    id: string;
+    name: string;
+    operatorId: string;
+    address: string;
+    lat: number;
+    lng: number;
+    connectors: Array<{ typeCode: number; powerCode: number; quantity: number }>;
+    chargingRate: string | null;
+    parkingRate: string | null;
+    serviceTime: string | null;
+    floors: string | null;
+    totalSpaces: number | null;
+  }
+
+  interface ServerTdxEvOperator {
+    id: string;
+    name: string;
+  }
+
+  interface ServerTdxEvConnectorDetail {
+    stationId: string;
+    typeCode: number;
+    powerCode: number;
+    powerKw: number | null;
+  }
+
+  const staticEvStationsCache = new Map<string, StaticFileCacheEntry<ServerTdxEvStation[]>>();
+  const staticEvOperatorsCache = new Map<string, StaticFileCacheEntry<ServerTdxEvOperator[]>>();
+  const staticEvConnectorsCache = new Map<
+    string,
+    StaticFileCacheEntry<ServerTdxEvConnectorDetail[]>
+  >();
+
+  const SERVER_EV_CITY_CENTERS: Array<{ code: string; lat: number; lng: number }> = [
+    { code: 'Taipei', lat: 25.0478, lng: 121.517 },
+    { code: 'NewTaipei', lat: 25.0143, lng: 121.4637 },
+    { code: 'Keelung', lat: 25.1322, lng: 121.7392 },
+    { code: 'Taoyuan', lat: 24.9892, lng: 121.3135 },
+    { code: 'Hsinchu', lat: 24.8016, lng: 120.9716 },
+    { code: 'HsinchuCounty', lat: 24.8268, lng: 121.0129 },
+    { code: 'MiaoliCounty', lat: 24.5649, lng: 120.8207 },
+    { code: 'Taichung', lat: 24.1374, lng: 120.6869 },
+    { code: 'ChanghuaCounty', lat: 24.0755, lng: 120.5445 },
+    { code: 'NantouCounty', lat: 23.9094, lng: 120.6844 },
+    { code: 'YunlinCounty', lat: 23.7092, lng: 120.5431 },
+    { code: 'Chiayi', lat: 23.4791, lng: 120.4411 },
+    { code: 'ChiayiCounty', lat: 23.4588, lng: 120.2929 },
+    { code: 'Tainan', lat: 22.9971, lng: 120.2126 },
+    { code: 'Kaohsiung', lat: 22.6396, lng: 120.3021 },
+    { code: 'PingtungCounty', lat: 22.6693, lng: 120.4862 },
+    { code: 'YilanCounty', lat: 24.7509, lng: 121.7582 },
+    { code: 'HualienCounty', lat: 23.9933, lng: 121.6015 },
+    { code: 'TaitungCounty', lat: 22.7583, lng: 121.1444 },
+    { code: 'PenghuCounty', lat: 23.5711, lng: 119.5793 },
+    { code: 'KinmenCounty', lat: 24.4493, lng: 118.3767 },
+    { code: 'LienchiangCounty', lat: 26.1505, lng: 119.9499 },
+  ];
+
+  const stripEvHtml = (raw: unknown): string | null => {
+    if (typeof raw !== 'string') return null;
+    const cleaned = raw
+      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/<\/?(?:div|p|li|tr|td|span|b|strong|em|u)[^>]*>/gi, ' ')
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/&nbsp;/gi, ' ')
+      .replace(/&amp;/gi, '&')
+      .replace(/&lt;/gi, '<')
+      .replace(/&gt;/gi, '>')
+      .replace(/&quot;/gi, '"')
+      .replace(/&#39;/gi, "'")
+      .replace(/\s+/g, ' ')
+      .trim();
+    return cleaned.length > 0 ? cleaned : null;
+  };
+
+  const readEvLocalizedText = (val: unknown): string => {
+    if (typeof val === 'string') return val.trim();
+    if (val && typeof val === 'object') {
+      const o = val as Record<string, unknown>;
+      const zh = o.Zh_tw ?? o.zh_tw ?? o.Zh ?? o.zh;
+      if (typeof zh === 'string' && zh.trim()) return zh.trim();
+      const en = o.En ?? o.en;
+      if (typeof en === 'string' && en.trim()) return en.trim();
+    }
+    return '';
+  };
+
+  const formatServerEvAddress = (location: unknown, fallbackName: string): string => {
+    if (!location || typeof location !== 'object') return fallbackName;
+    const loc = location as Record<string, unknown>;
+    const addr = loc.Address;
+    if (addr && typeof addr === 'object') {
+      const a = addr as Record<string, unknown>;
+      const city = typeof a.City === 'string' ? a.City.trim() : '';
+      const town = typeof a.Town === 'string' ? a.Town.trim() : '';
+      const road = typeof a.Road === 'string' ? a.Road.trim() : '';
+      const laneRaw = typeof a.Lane === 'string' ? a.Lane.trim() : '';
+      const alleyRaw = typeof a.Alley === 'string' ? a.Alley.trim() : '';
+      const noRaw = typeof a.No === 'string' ? a.No.trim() : '';
+      const lane = laneRaw ? (laneRaw.endsWith('巷') || road.includes(laneRaw) ? laneRaw : `${laneRaw}巷`) : '';
+      const alley = alleyRaw ? (alleyRaw.endsWith('弄') ? alleyRaw : `${alleyRaw}弄`) : '';
+      const no = noRaw ? (/[號樓F]/i.test(noRaw) ? noRaw : `${noRaw}號`) : '';
+      const joined = `${city}${town}${road}${lane}${alley}${no}`.trim();
+      if (joined) return joined;
+    } else if (typeof addr === 'string' && addr.trim()) {
+      return addr.trim();
+    }
+    for (const field of ['Place', 'CityRoad', 'Freeway']) {
+      const sub = loc[field];
+      if (typeof sub === 'string' && sub.trim()) return sub.trim();
+      if (sub && typeof sub === 'object') {
+        const s = sub as Record<string, unknown>;
+        const parts = [
+          readEvLocalizedText(s.FreewayName ?? s.RoadName ?? s.PlaceName ?? s.Name),
+          readEvLocalizedText(s.ServiceAreaName ?? s.Section ?? s.Direction),
+          typeof s.Address === 'string' ? s.Address.trim() : '',
+        ].filter(Boolean);
+        if (parts.length > 0) return parts.join(' ');
+      }
+    }
+    return fallbackName;
+  };
+
+  const parseServerPowerKw = (raw: unknown): number | null => {
+    if (typeof raw === 'number' && Number.isFinite(raw) && raw > 0) {
+      return raw > 1000 ? Math.round((raw / 1000) * 10) / 10 : Math.round(raw * 10) / 10;
+    }
+    if (typeof raw !== 'string') return null;
+    const m = raw.trim().match(/([\d.]+)\s*(kw|w)?/i);
+    if (!m) return null;
+    const num = Number(m[1]);
+    if (!Number.isFinite(num) || num <= 0) return null;
+    if ((m[2] ?? '').toLowerCase() === 'w' && num >= 500) {
+      return Math.round((num / 1000) * 10) / 10;
+    }
+    return Math.round(num * 10) / 10;
+  };
+
+  const mapServerEvConnectorMeta = (typeCode: number, powerCode: number) => {
+    const currentType = powerCode === 2 ? 'DC' : powerCode === 1 ? 'AC' : null;
+    switch (typeCode) {
+      case 1:
+        return { connectorType: 'CCS1', label: 'CCS1', currentType: currentType ?? 'DC' };
+      case 2:
+        return { connectorType: 'CCS2', label: 'CCS2', currentType: currentType ?? 'DC' };
+      case 3:
+        return { connectorType: 'CHAdeMO', label: 'CHAdeMO', currentType: currentType ?? 'DC' };
+      case 4:
+        return { connectorType: 'Tesla_TPC', label: 'TPC', currentType };
+      case 5:
+        return { connectorType: 'J1772_Type1', label: 'J1772', currentType: currentType ?? 'AC' };
+      case 6:
+        return { connectorType: 'Mennekes_Type2', label: 'Type 2', currentType: currentType ?? 'AC' };
+      default:
+        return {
+          connectorType: `EV_${typeCode}`,
+          label: currentType === 'DC' ? 'DC 快充' : currentType === 'AC' ? 'AC 慢充' : 'EV',
+          currentType,
+        };
+    }
+  };
+
+  const unwrapServerEvArray = (payload: unknown, keys: string[]): Record<string, unknown>[] => {
+    if (Array.isArray(payload)) {
+      return payload.filter((x): x is Record<string, unknown> => Boolean(x && typeof x === 'object'));
+    }
+    if (payload && typeof payload === 'object') {
+      const obj = payload as Record<string, unknown>;
+      for (const k of keys) {
+        if (Array.isArray(obj[k])) {
+          return (obj[k] as unknown[]).filter(
+            (x): x is Record<string, unknown> => Boolean(x && typeof x === 'object')
+          );
+        }
+      }
+      for (const v of Object.values(obj)) {
+        if (Array.isArray(v)) {
+          return v.filter((x): x is Record<string, unknown> => Boolean(x && typeof x === 'object'));
+        }
+      }
+    }
+    return [];
+  };
+
+  const loadServerStaticEvDataset = async <T,>(
+    scope: string,
+    filename: LocalTdxStaticFilename,
+    cacheMap: Map<string, StaticFileCacheEntry<T[]>>,
+    parser: (payload: unknown) => T[]
+  ): Promise<T[]> => {
+    const cached = cacheMap.get(scope);
+    const localLocated = await resolveLocalTdxStaticFile(scope, filename);
+    if (localLocated) {
+      if (
+        cached &&
+        cached.sourcePath === localLocated.filePath &&
+        cached.sourceMtimeMs === localLocated.mtimeMs
+      ) {
+        return cached.data;
+      }
+      const localJson = await readLocalTdxStaticJson(scope, filename);
+      if (localJson) {
+        const parsed = parser(localJson.payload);
+        if (parsed.length > 0) {
+          cacheMap.set(scope, {
+            data: parsed,
+            expiresAt: Number.POSITIVE_INFINITY,
+            sourcePath: localJson.filePath,
+            sourceMtimeMs: localJson.mtimeMs,
+          });
+          return parsed;
+        }
+      }
+    }
+
+    const remoteBase = getRemoteTdxStaticBaseUrl();
+    if (remoteBase) {
+      if (
+        cached &&
+        cached.remoteBaseUrl === remoteBase &&
+        cached.remoteCheckedAt &&
+        Date.now() - cached.remoteCheckedAt < REMOTE_TDX_MANIFEST_TTL_MS
+      ) {
+        return cached.data;
+      }
+      const remoteRes = await readRemoteTdxStaticJson(
+        scope,
+        filename,
+        cached?.remoteBaseUrl === remoteBase ? cached.remoteVersionToken : null
+      );
+      if (remoteRes.status === 'unchanged' && cached?.remoteBaseUrl === remoteBase) {
+        cached.remoteCheckedAt = Date.now();
+        return cached.data;
+      }
+      if (remoteRes.status === 'updated') {
+        const parsed = parser(remoteRes.payload);
+        if (parsed.length > 0) {
+          cacheMap.set(scope, {
+            data: parsed,
+            expiresAt: Number.POSITIVE_INFINITY,
+            remoteBaseUrl: remoteRes.baseUrl,
+            remoteVersionToken: remoteRes.versionToken,
+            remoteCheckedAt: Date.now(),
+          });
+          return parsed;
+        }
+      } else if (cached?.remoteBaseUrl === remoteBase && cached.data.length > 0) {
+        cached.remoteCheckedAt = Date.now();
+        return cached.data;
+      }
+    }
+
+    return [];
+  };
+
+  const parseServerEvStations = (payload: unknown): ServerTdxEvStation[] => {
+    const rows = unwrapServerEvArray(payload, ['Stations', 'stations', 'items', 'data']);
+    const out: ServerTdxEvStation[] = [];
+    const seen = new Set<string>();
+    for (const row of rows) {
+      const id = String(row.StationID ?? row.id ?? '').trim();
+      const name = readEvLocalizedText(row.StationName ?? row.name);
+      const lat = Number(row.PositionLat ?? row.lat);
+      const lng = Number(row.PositionLon ?? row.lng ?? row.lon);
+      if (
+        !id ||
+        !name ||
+        seen.has(id) ||
+        !Number.isFinite(lat) ||
+        !Number.isFinite(lng) ||
+        lat < 18 ||
+        lat > 28 ||
+        lng < 117 ||
+        lng > 125
+      ) {
+        continue;
+      }
+      seen.add(id);
+      const rawConns = Array.isArray(row.Connectors) ? row.Connectors : [];
+      const connectors: Array<{ typeCode: number; powerCode: number; quantity: number }> = [];
+      for (const c of rawConns) {
+        if (!c || typeof c !== 'object') continue;
+        const co = c as Record<string, unknown>;
+        const typeCode = Number(co.Type ?? co.typeCode);
+        const powerCode = Number(co.Power ?? co.powerCode);
+        const quantity = Number(co.Quantity ?? co.quantity ?? 1);
+        if (Number.isFinite(typeCode)) {
+          connectors.push({
+            typeCode,
+            powerCode: Number.isFinite(powerCode) ? powerCode : 0,
+            quantity: Number.isFinite(quantity) && quantity > 0 ? Math.round(quantity) : 1,
+          });
+        }
+      }
+      const spacesNum = Number(row.Spaces ?? row.ChargingPoints);
+      out.push({
+        id,
+        name,
+        operatorId: String(row.OperatorID ?? row.operatorId ?? '').trim(),
+        address: formatServerEvAddress(row.Location ?? row.Address, name),
+        lat,
+        lng,
+        connectors,
+        chargingRate: stripEvHtml(row.ChargingRate),
+        parkingRate: stripEvHtml(row.ParkingRate),
+        serviceTime: stripEvHtml(row.ServiceTime),
+        floors: stripEvHtml(row.Floors),
+        totalSpaces: Number.isFinite(spacesNum) && spacesNum > 0 ? Math.round(spacesNum) : null,
+      });
+    }
+    return out;
+  };
+
+  const parseServerEvOperators = (payload: unknown): ServerTdxEvOperator[] => {
+    const rows = unwrapServerEvArray(payload, ['Operators', 'operators', 'items', 'data']);
+    const map = new Map<string, ServerTdxEvOperator>();
+    for (const row of rows) {
+      const id = String(row.OperatorID ?? row.id ?? '').trim();
+      const raw = readEvLocalizedText(row.OperatorName ?? row.name);
+      const shortened = raw.replace(/(?:股份)?有限公司$/, '').trim();
+      const name = shortened.length >= 2 ? shortened : raw;
+      if (id && name && !map.has(id)) {
+        map.set(id, { id, name });
+      }
+    }
+    return Array.from(map.values());
+  };
+
+  const parseServerEvConnectors = (payload: unknown): ServerTdxEvConnectorDetail[] => {
+    const rows = unwrapServerEvArray(payload, ['Connectors', 'connectors', 'items', 'data']);
+    const out: ServerTdxEvConnectorDetail[] = [];
+    for (const row of rows) {
+      const stationId = String(row.StationID ?? row.stationId ?? '').trim();
+      const typeCode = Number(row.Type ?? row.typeCode);
+      const powerCode = Number(row.Power ?? row.powerCode);
+      if (!stationId || !Number.isFinite(typeCode)) continue;
+      out.push({
+        stationId,
+        typeCode,
+        powerCode: Number.isFinite(powerCode) ? powerCode : 0,
+        powerKw: parseServerPowerKw(row.PowerRating ?? row.powerKw),
+      });
+    }
+    return out;
+  };
+
+  const tryBuildServerStaticTdxEvStations = async (params: {
+    lat: number;
+    lng: number;
+    cityCode?: string;
+    radius: number;
+    limit: number;
+  }) => {
+    const { lat, lng, cityCode, radius, limit } = params;
+    const scopes = new Set<string>();
+    if (cityCode && ALLOWED_CITIES.has(cityCode)) {
+      scopes.add(cityCode);
+    }
+    const nearestCities = SERVER_EV_CITY_CENTERS.map((c) => ({
+      code: c.code,
+      dist: haversineMeters(lat, lng, c.lat, c.lng),
+    }))
+      .sort((a, b) => a.dist - b.dist)
+      .slice(0, 2);
+    for (const c of nearestCities) {
+      scopes.add(c.code);
+    }
+    scopes.add('common');
+
+    const bundles = await Promise.all(
+      Array.from(scopes).map(async (scope) => {
+        const [stations, operators, connectors] = await Promise.all([
+          loadServerStaticEvDataset(scope, 'ev-stations.json', staticEvStationsCache, parseServerEvStations),
+          loadServerStaticEvDataset(scope, 'ev-operators.json', staticEvOperatorsCache, parseServerEvOperators),
+          loadServerStaticEvDataset(scope, 'ev-connectors.json', staticEvConnectorsCache, parseServerEvConnectors),
+        ]);
+        return { scope, stations, operators, connectors };
+      })
+    );
+
+    const loadedAny = bundles.some((b) => b.stations.length > 0);
+    if (!loadedAny) return null;
+
+    const globalOpMap = new Map<string, string>();
+    const scopeOpMaps = new Map<string, Map<string, string>>();
+    const connsByStation = new Map<string, ServerTdxEvConnectorDetail[]>();
+
+    for (const b of bundles) {
+      const sMap = new Map<string, string>();
+      for (const op of b.operators) {
+        sMap.set(op.id, op.name);
+        if (!globalOpMap.has(op.id)) globalOpMap.set(op.id, op.name);
+      }
+      scopeOpMaps.set(b.scope, sMap);
+      for (const conn of b.connectors) {
+        const list = connsByStation.get(conn.stationId);
+        if (list) list.push(conn);
+        else connsByStation.set(conn.stationId, [conn]);
+      }
+    }
+
+    const seenIds = new Set<string>();
+    const seenNameCoords = new Set<string>();
+    const matches: Array<
+      CachedEvStationRecord & {
+        distanceMeters: number;
+        chargingRate: string | null;
+        parkingRate: string | null;
+        serviceTime: string | null;
+        floors: string | null;
+        totalSpaces: number | null;
+      }
+    > = [];
+
+    for (const b of bundles) {
+      const sOps = scopeOpMaps.get(b.scope);
+      for (const st of b.stations) {
+        const distanceMeters = Math.round(haversineMeters(lat, lng, st.lat, st.lng));
+        if (distanceMeters > radius) continue;
+        if (seenIds.has(st.id)) continue;
+        const ncKey = `${st.name.replace(/\s+/g, '')}:${st.lat.toFixed(4)},${st.lng.toFixed(4)}`;
+        if (seenNameCoords.has(ncKey)) continue;
+        seenIds.add(st.id);
+        seenNameCoords.add(ncKey);
+
+        const detailed = connsByStation.get(st.id);
+        const grouped = new Map<
+          string,
+          {
+            connectorType: string;
+            label: string;
+            ratedPowerKW: number | null;
+            currentType: string | null;
+            quantity: number;
+          }
+        >();
+        if (detailed && detailed.length > 0) {
+          for (const d of detailed) {
+            const meta = mapServerEvConnectorMeta(d.typeCode, d.powerCode);
+            const k = `${meta.connectorType}:${meta.currentType ?? ''}:${d.powerKw ?? 'na'}`;
+            const ex = grouped.get(k);
+            if (ex) ex.quantity += 1;
+            else
+              grouped.set(k, {
+                connectorType: meta.connectorType,
+                label: meta.label,
+                ratedPowerKW: d.powerKw,
+                currentType: meta.currentType,
+                quantity: 1,
+              });
+          }
+        } else {
+          for (const r of st.connectors) {
+            const meta = mapServerEvConnectorMeta(r.typeCode, r.powerCode);
+            const k = `${meta.connectorType}:${meta.currentType ?? ''}`;
+            const ex = grouped.get(k);
+            if (ex) ex.quantity += r.quantity;
+            else
+              grouped.set(k, {
+                connectorType: meta.connectorType,
+                label: meta.label,
+                ratedPowerKW: null,
+                currentType: meta.currentType,
+                quantity: r.quantity,
+              });
+          }
+        }
+
+        const connectors = Array.from(grouped.values()).sort((a, b2) => {
+          const dcA = a.currentType === 'DC' ? 1 : 0;
+          const dcB = b2.currentType === 'DC' ? 1 : 0;
+          if (dcA !== dcB) return dcB - dcA;
+          const kwDiff = (b2.ratedPowerKW ?? 0) - (a.ratedPowerKW ?? 0);
+          if (kwDiff !== 0) return kwDiff;
+          return b2.quantity - a.quantity;
+        });
+
+        matches.push({
+          id: `tdx-ev-${st.id}`,
+          name: st.name,
+          brandName: sOps?.get(st.operatorId) ?? globalOpMap.get(st.operatorId) ?? null,
+          address: st.address,
+          lat: st.lat,
+          lng: st.lng,
+          distanceMeters,
+          chargingAvailabilityId: st.id,
+          connectors,
+          chargingRate: st.chargingRate,
+          parkingRate: st.parkingRate,
+          serviceTime: st.serviceTime,
+          floors: st.floors,
+          totalSpaces: st.totalSpaces,
+        });
+      }
+    }
+
+    matches.sort((a, b) => a.distanceMeters - b.distanceMeters);
+    return {
+      stations: matches.slice(0, limit),
+      meta: {
+        source: 'tdx-static' as const,
+        attribution: '交通部 TDX 充電樁靜態資料',
+        cached: true,
+        fetchedAt: new Date().toISOString(),
+        radiusMeters: radius,
+      },
+    };
+  };
+
+  app.get('/api/ev/status', async (_req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    const apiKey = (process.env.TOMTOM_API_KEY || '').trim();
+    const hasStaticEvSource =
+      Boolean(getRemoteTdxStaticBaseUrl()) ||
+      Boolean(await resolveLocalTdxStaticFile('common', 'ev-stations.json'));
+    const todayUtc = syncEvDailyCounters();
+    const tomtomLimitReached =
+      evQuotaExhaustedDayKey === todayUtc || evUpstreamDailyCount >= EV_DAILY_UPSTREAM_LIMIT;
+    res.json({
+      configured: hasStaticEvSource || Boolean(apiKey),
+      limitReached: hasStaticEvSource ? false : tomtomLimitReached,
+      dailyLimit: EV_DAILY_UPSTREAM_LIMIT,
+      issueReported: hasStaticEvSource ? false : evQuotaReportedDayKey === todayUtc,
+    });
+  });
+
+  app.get('/api/ev/stations', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+
+    const lat = Number(req.query.lat);
+    const lng = Number(req.query.lng);
+    const cityParam = typeof req.query.city === 'string' ? req.query.city.trim() : undefined;
+    const radiusRaw = req.query.radius !== undefined ? Number(req.query.radius) : 5000;
+    const limitRaw = req.query.limit !== undefined ? Number(req.query.limit) : 12;
+
+    if (!Number.isFinite(lat) || !Number.isFinite(lng) || lat < -90 || lat > 90 || lng < -180 || lng > 180) {
+      res.status(400).json({ error: '經緯度座標參數無效。' });
+      return;
+    }
+
+    // Restrict queries to Taiwan & outer islands service box
+    if (lat < 21.5 || lat > 26.6 || lng < 118.0 || lng > 122.5) {
+      res.status(400).json({ error: '此地點超出台灣服務範圍。' });
+      return;
+    }
+
+    const radius = Number.isFinite(radiusRaw)
+      ? Math.min(10_000, Math.max(500, Math.round(radiusRaw)))
+      : 5000;
+    const limit = Number.isFinite(limitRaw)
+      ? Math.min(20, Math.max(1, Math.round(limitRaw)))
+      : 12;
+
+    // 1. Prefer pre-downloaded TDX static EV JSON (city + common) with zero TomTom quota usage
+    const staticEvResult = await tryBuildServerStaticTdxEvStations({
+      lat,
+      lng,
+      cityCode: cityParam,
+      radius,
+      limit,
+    });
+    if (staticEvResult) {
+      res.json(staticEvResult);
+      return;
+    }
+
+    // 2. Fallback to TomTom API when TDX static EV JSON is unavailable
+    const apiKey = (process.env.TOMTOM_API_KEY || '').trim();
+    if (!apiKey) {
+      res.status(503).json({
+        code: 'TOMTOM_API_KEY_MISSING',
+        error: '目前暫時無法取得充電站資料，請稍後再試。',
+      });
+      return;
+    }
+
+    const todayUtc = syncEvDailyCounters();
+    if (evQuotaExhaustedDayKey === todayUtc || evUpstreamDailyCount >= EV_DAILY_UPSTREAM_LIMIT) {
+      const issueReported = await markEvDailyQuotaExhausted('伺服端每日充電站額度已達保護上限');
+      res.status(429).json({
+        code: 'TOMTOM_DAILY_BUDGET_REACHED',
+        limitReached: true,
+        issueReported,
+        error: '今日充電站圖資查詢額度已達上限，已隱藏充電站按鈕並記錄回報。',
+      });
+      return;
+    }
+
+    const clientIp = String(req.ip || req.socket.remoteAddress || 'unknown');
+    const now = Date.now();
+    if (evRateLimits.size > 2000) {
+      for (const [ip, timestamps] of evRateLimits.entries()) {
+        const active = timestamps.filter((ts) => now - ts < 60_000);
+        if (active.length === 0) {
+          evRateLimits.delete(ip);
+        } else {
+          evRateLimits.set(ip, active);
+        }
+      }
+      if (evRateLimits.size > 5000) {
+        const oldestIp = evRateLimits.keys().next().value;
+        if (oldestIp) evRateLimits.delete(oldestIp);
+      }
+    }
+    const recentClientCalls = (evRateLimits.get(clientIp) ?? []).filter((ts) => now - ts < 60_000);
+    if (recentClientCalls.length >= 25) {
+      res.status(429).json({ error: '充電站查詢過於頻繁，請稍候再試。' });
+      return;
+    }
+    recentClientCalls.push(now);
+    evRateLimits.set(clientIp, recentClientCalls);
+
+    const gridLat = (Math.round(lat * 250) / 250).toFixed(3);
+    const gridLng = (Math.round(lng * 250) / 250).toFixed(3);
+    const radiusBucket = Math.ceil(radius / 1000) * 1000;
+    const cacheKey = `${gridLat},${gridLng}:${radiusBucket}:${limit}`;
+    const attribution = `© 1992–${new Date().getUTCFullYear()} TomTom. All rights reserved.`;
+
+    const sendEvPayload = (
+      entry: { stations: CachedEvStationRecord[]; radiusMeters: number; fetchedAt: string },
+      cached: boolean
+    ) => {
+      const stations = entry.stations
+        .map((st) => ({
+          ...st,
+          distanceMeters: Math.round(haversineMeters(lat, lng, st.lat, st.lng)),
+        }))
+        .sort((a, b) => a.distanceMeters - b.distanceMeters);
+
+      res.json({
+        stations,
+        meta: {
+          source: 'tomtom',
+          attribution,
+          cached,
+          fetchedAt: entry.fetchedAt,
+          radiusMeters: entry.radiusMeters,
+        },
+      });
+    };
+
+    const cachedEntry = evStationsCache.get(cacheKey);
+    if (cachedEntry && cachedEntry.expiresAt > now) {
+      evStationsCache.delete(cacheKey);
+      evStationsCache.set(cacheKey, cachedEntry);
+      sendEvPayload(cachedEntry, true);
+      return;
+    }
+
+    let pending = evStationsInFlight.get(cacheKey);
+    if (!pending) {
+      if (evUpstreamDailyCount >= EV_DAILY_UPSTREAM_LIMIT) {
+        const issueReported = await markEvDailyQuotaExhausted('伺服端每日充電站額度已達保護上限');
+        res.status(429).json({
+          code: 'TOMTOM_DAILY_BUDGET_REACHED',
+          limitReached: true,
+          issueReported,
+          error: '今日充電站圖資查詢額度已達上限，已隱藏充電站按鈕並記錄回報。',
+        });
+        return;
+      }
+
+      evUpstreamDailyCount += 1;
+      pending = (async () => {
+        const searchUrl = new URL('https://api.tomtom.com/search/2/nearbySearch/.json');
+        searchUrl.searchParams.set('lat', gridLat);
+        searchUrl.searchParams.set('lon', gridLng);
+        searchUrl.searchParams.set('radius', String(radiusBucket));
+        searchUrl.searchParams.set('categorySet', '7309');
+        searchUrl.searchParams.set('limit', String(limit));
+        searchUrl.searchParams.set('language', 'zh-TW');
+        searchUrl.searchParams.set('key', apiKey);
+
+        const upstreamResp = await fetch(searchUrl.toString(), {
+          headers: {
+            Accept: 'application/json',
+          },
+          signal: AbortSignal.timeout(8000),
+        });
+
+        if (!upstreamResp.ok) {
+          if (upstreamResp.status === 401 || upstreamResp.status === 403) {
+            throw Object.assign(new Error('TomTom API 金鑰驗證失敗或權限不足'), { statusCode: 502 });
+          }
+          if (upstreamResp.status === 429) {
+            const issueReported = await markEvDailyQuotaExhausted('TomTom 上游 API 回傳 HTTP 429 配額已滿');
+            throw Object.assign(new Error('今日充電站查詢配額已達上限，已自動隱藏充電站按鈕並回報'), {
+              statusCode: 429,
+              code: 'TOMTOM_UPSTREAM_QUOTA_REACHED',
+              limitReached: true,
+              issueReported,
+            });
+          }
+          throw Object.assign(new Error(`充電站服務暫時異常 (${upstreamResp.status})`), { statusCode: 502 });
+        }
+
+        const payload = (await upstreamResp.json()) as {
+          results?: Array<{
+            id?: string;
+            poi?: {
+              name?: string;
+              brands?: Array<{ name?: string }>;
+            };
+            address?: {
+              freeformAddress?: string;
+              municipality?: string;
+              countrySubdivision?: string;
+            };
+            position?: { lat?: number; lon?: number };
+            chargingPark?: {
+              connectors?: Array<{
+                connectorType?: string;
+                ratedPowerKW?: number;
+                currentType?: string;
+              }>;
+            };
+            dataSources?: {
+              chargingAvailability?: { id?: string };
+            };
+          }>;
+        };
+
+        const seenIds = new Set<string>();
+        const parsedStations: CachedEvStationRecord[] = [];
+        for (const item of payload.results ?? []) {
+          const stLat = Number(item.position?.lat);
+          const stLng = Number(item.position?.lon);
+          const name = String(item.poi?.name ?? '').trim();
+          if (!name || !Number.isFinite(stLat) || !Number.isFinite(stLng)) {
+            continue;
+          }
+          const stationId =
+            String(item.id ?? '').trim() || `tomtom-${stLat.toFixed(5)}-${stLng.toFixed(5)}`;
+          if (seenIds.has(stationId)) continue;
+          seenIds.add(stationId);
+
+          const rawBrands = item.poi?.brands ?? [];
+          const brandName =
+            rawBrands
+              .map((b) => String(b.name ?? '').trim())
+              .find((b) => b.length > 0) ?? null;
+
+          const address =
+            String(item.address?.freeformAddress ?? '').trim() ||
+            [item.address?.countrySubdivision, item.address?.municipality]
+              .filter(Boolean)
+              .join('') ||
+            '充電站位置';
+
+          const seenConnectors = new Set<string>();
+          const connectors: EvConnectorPayload[] = [];
+          for (const conn of item.chargingPark?.connectors ?? []) {
+            const rawType = String(conn.connectorType ?? '').trim();
+            if (!rawType) continue;
+            const ratedPowerKW =
+              typeof conn.ratedPowerKW === 'number' && Number.isFinite(conn.ratedPowerKW) && conn.ratedPowerKW > 0
+                ? Math.round(conn.ratedPowerKW * 10) / 10
+                : null;
+            const currentType =
+              typeof conn.currentType === 'string' && conn.currentType.trim()
+                ? conn.currentType.trim().toUpperCase()
+                : null;
+            const dedupeKey = `${rawType}:${ratedPowerKW ?? ''}:${currentType ?? ''}`;
+            if (seenConnectors.has(dedupeKey)) continue;
+            seenConnectors.add(dedupeKey);
+            connectors.push({
+              connectorType: rawType,
+              label: formatTomTomConnectorLabel(rawType),
+              ratedPowerKW,
+              currentType,
+            });
+          }
+
+          const availId = String(item.dataSources?.chargingAvailability?.id ?? '').trim() || null;
+
+          parsedStations.push({
+            id: `ev-${stationId}`,
+            name,
+            brandName,
+            address,
+            lat: stLat,
+            lng: stLng,
+            chargingAvailabilityId: availId,
+            connectors,
+          });
+        }
+
+        const result = {
+          stations: parsedStations,
+          radiusMeters: radiusBucket,
+          fetchedAt: new Date().toISOString(),
+        };
+        setCachedEvStations(cacheKey, result);
+        return result;
+      })();
+
+      evStationsInFlight.set(cacheKey, pending);
+    }
+
+    try {
+      const freshEntry = await pending;
+      sendEvPayload(freshEntry, false);
+    } catch (err) {
+      const errObj =
+        typeof err === 'object' && err !== null
+          ? (err as { statusCode?: number; code?: string; limitReached?: boolean; issueReported?: boolean })
+          : {};
+      if (errObj.limitReached) {
+        res.status(429).json({
+          code: errObj.code || 'TOMTOM_UPSTREAM_QUOTA_REACHED',
+          limitReached: true,
+          issueReported: Boolean(errObj.issueReported),
+          error: err instanceof Error ? err.message : '今日充電站查詢配額已達上限。',
+        });
+        return;
+      }
+      if (cachedEntry) {
+        sendEvPayload(cachedEntry, true);
+        return;
+      }
+      const statusCode = Number(errObj.statusCode) || 502;
+      const safeMessage = err instanceof Error ? err.message : '無法取得充電站站點資料';
+      res.status(statusCode === 429 ? 429 : 502).json({ error: safeMessage });
+    } finally {
+      evStationsInFlight.delete(cacheKey);
+    }
+  });
+
   const reportRateLimits = new Map<string, number[]>();
   const ALLOWED_REPORT_CATEGORIES = new Set([
     '車位數量/更新異常',
@@ -9880,6 +12562,7 @@ async function startServer() {
     '導航路線問題',
     '其他建議與問題',
     '廣告播放異常',
+    '充電站額度上限',
     '其他問題',
   ]);
   const sanitizeIssueField = (raw: unknown, maxLen: number): string => {
@@ -9972,103 +12655,138 @@ async function startServer() {
       `- **回報時間**：${new Date().toISOString()}`,
     ].join('\n');
 
-    const ghToken = process.env.GITHUB_TOKEN?.trim() || '';
-    const rawOwner = (process.env.GITHUB_OWNER?.trim() || '').replace(/^@/, '');
-    const rawRepo = (process.env.GITHUB_REPO?.trim() || '').replace(/\.git$/i, '');
+    const result = await createGitHubIssueIfConfigured({
+      title: issueTitle,
+      body: issueBody,
+      labels: ['問題回報', category],
+    });
 
-    let ghOwner = rawOwner;
-    let ghRepo = rawRepo;
-    const ownerUrlMatch = rawOwner.match(/github\.com\/([^/\s]+)(?:\/([^/\s]+))?/i);
-    if (ownerUrlMatch) {
-      ghOwner = ownerUrlMatch[1];
-      if (!ghRepo && ownerUrlMatch[2]) ghRepo = ownerUrlMatch[2].replace(/\.git$/i, '');
-    }
-    const repoUrlMatch = rawRepo.match(/github\.com\/([^/\s]+)\/([^/\s]+)/i);
-    if (repoUrlMatch) {
-      if (!ghOwner) ghOwner = repoUrlMatch[1];
-      ghRepo = repoUrlMatch[2].replace(/\.git$/i, '');
-    }
-
-    if (ghToken && ghOwner && ghRepo) {
-      const apiEndpoint = `https://api.github.com/repos/${encodeURIComponent(
-        ghOwner
-      )}/${encodeURIComponent(ghRepo)}/issues`;
-      const ghHeaders = {
-        Authorization: `Bearer ${ghToken}`,
-        Accept: 'application/vnd.github+json',
-        'X-GitHub-Api-Version': '2022-11-28',
-        'User-Agent': 'ParkPulseTW/1.0',
-        'Content-Type': 'application/json',
-      };
-
-      try {
-        let ghResp = await fetch(apiEndpoint, {
-          method: 'POST',
-          headers: ghHeaders,
-          body: JSON.stringify({
-            title: issueTitle,
-            body: issueBody,
-            labels: ['問題回報', category],
-          }),
-          signal: AbortSignal.timeout(12000),
-        });
-
-        // Some fine-grained PATs without label-creation rights return 422 if label doesn't exist yet
-        if (ghResp.status === 422) {
-          ghResp = await fetch(apiEndpoint, {
-            method: 'POST',
-            headers: ghHeaders,
-            body: JSON.stringify({
-              title: issueTitle,
-              body: issueBody,
-            }),
-            signal: AbortSignal.timeout(12000),
-          });
-        }
-
-        if (!ghResp.ok) {
-          const errText = await ghResp.text().catch(() => '');
-          console.error(`[ParkPulse] GitHub Issue API error (${ghResp.status}):`, errText.slice(0, 300));
-          res.status(502).json({ error: 'GitHub Issue 建立失敗，請稍後再試。' });
-          return;
-        }
-
-        const created = (await ghResp.json()) as { number?: number };
+    if (result.ok) {
+      if (result.createdIssue) {
         res.json({
           ok: true,
           createdIssue: true,
-          issueNumber: created.number ?? null,
+          issueNumber: result.issueNumber,
         });
-        return;
-      } catch (err) {
-        console.error('[ParkPulse] GitHub Issue creation failed:', err);
-        res.status(502).json({ error: '連線至 GitHub 服務失敗，請稍後再試。' });
-        return;
+      } else {
+        res.json({
+          ok: true,
+          createdIssue: false,
+          issueUrl: result.issueUrl,
+          issueBody: result.issueBody,
+        });
       }
-    }
-
-    const publicRepoUrl = (process.env.GITHUB_PUBLIC_REPO_URL || '').trim().replace(/\/+$/, '');
-    if (/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(publicRepoUrl)) {
-      const issueUrl = `${publicRepoUrl}/issues/new?title=${encodeURIComponent(
-        issueTitle
-      )}&body=${encodeURIComponent(issueBody)}`;
-      res.json({
-        ok: true,
-        createdIssue: false,
-        issueUrl,
-        issueBody,
-      });
       return;
     }
 
-    res.status(503).json({
-      error:
-        '尚未完成 GitHub Issue 回報設定（請於伺服器環境變數設定 GITHUB_TOKEN、GITHUB_OWNER 與 GITHUB_REPO）。',
-    });
+    res.status(result.statusCode).json({ error: result.message });
   });
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'API endpoint not found.' });
+  });
+
+  // Serve pre-generated static TDX JSON files directly in both dev & prod (404 JSON if absent, never SPA HTML)
+  app.use('/data/tdx', (req, res, next) => {
+    const origin = req.headers.origin;
+    const hostHeader = typeof req.headers.host === 'string' ? req.headers.host : undefined;
+    if (origin && isTrustedOrigin(origin, hostHeader)) {
+      res.setHeader('Access-Control-Allow-Origin', origin);
+      res.setHeader('Vary', 'Origin');
+    }
+    if (req.path === '/manifest.json') {
+      res.setHeader('Cache-Control', 'no-cache');
+    }
+    next();
+  });
+  app.use(
+    '/data/tdx',
+    express.static(path.resolve(__dirname, 'public', 'data', 'tdx'), {
+      maxAge: '10m',
+      setHeaders: (res, filePath) => {
+        if (path.basename(filePath) === 'manifest.json') {
+          res.setHeader('Cache-Control', 'no-cache');
+        }
+      },
+    })
+  );
+  app.use(
+    '/data/tdx',
+    express.static(path.resolve(__dirname, 'dist', 'data', 'tdx'), {
+      maxAge: '10m',
+      setHeaders: (res, filePath) => {
+        if (path.basename(filePath) === 'manifest.json') {
+          res.setHeader('Cache-Control', 'no-cache');
+        }
+      },
+    })
+  );
+  app.get('/data/tdx/manifest.json', async (_req, res) => {
+    const remoteBase = getRemoteTdxStaticBaseUrl();
+    if (!remoteBase) {
+      res.status(404).json({ error: 'Static TDX manifest not found.' });
+      return;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REMOTE_TDX_MANIFEST_TIMEOUT_MS);
+    try {
+      const upstream = await fetch(`${remoteBase}/manifest.json`, {
+        headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' },
+        signal: controller.signal,
+      });
+      if (!upstream.ok) {
+        res.status(404).json({ error: 'Static TDX manifest not found.' });
+        return;
+      }
+      const text = await upstream.text();
+      if (!text.trimStart() || text.trimStart().startsWith('<')) {
+        res.status(404).json({ error: 'Static TDX manifest not found.' });
+        return;
+      }
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'no-cache');
+      res.status(200).send(text);
+    } catch {
+      res.status(404).json({ error: 'Static TDX manifest not found.' });
+    } finally {
+      clearTimeout(timer);
+    }
+  });
+  app.get('/data/tdx/:city/:filename', async (req, res) => {
+    const city = String(req.params.city ?? '').trim();
+    const filename = String(req.params.filename ?? '').trim();
+    const remoteBase = getRemoteTdxStaticBaseUrl();
+    if (!remoteBase || !isAllowedTdxStaticScope(city) || !ALLOWED_TDX_STATIC_FILENAMES.has(filename)) {
+      res.status(404).json({ error: 'Static TDX JSON file not found.' });
+      return;
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), REMOTE_TDX_JSON_TIMEOUT_MS);
+    try {
+      const upstream = await fetch(`${remoteBase}/${encodeURIComponent(city)}/${filename}`, {
+        headers: { Accept: 'application/json' },
+        signal: controller.signal,
+      });
+      if (!upstream.ok) {
+        res.status(404).json({ error: 'Static TDX JSON file not found.' });
+        return;
+      }
+      const text = await upstream.text();
+      if (!text.trimStart() || text.trimStart().startsWith('<')) {
+        res.status(404).json({ error: 'Static TDX JSON file not found.' });
+        return;
+      }
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.setHeader('Cache-Control', 'public, max-age=600');
+      res.status(200).send(text);
+    } catch {
+      res.status(404).json({ error: 'Static TDX JSON file not found.' });
+    } finally {
+      clearTimeout(timer);
+    }
+  });
+  app.use('/data/tdx', (_req, res) => {
+    res.status(404).json({ error: 'Static TDX JSON file not found.' });
   });
 
   if (process.env.NODE_ENV !== 'production') {
