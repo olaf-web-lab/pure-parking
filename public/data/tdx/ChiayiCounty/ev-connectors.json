@@ -1,0 +1,20 @@
+[
+  {
+    "StationID": "85051710-S75",
+    "ChargingPointID": "85051710-P411",
+    "ConnectorID": "85051710-C2593",
+    "Type": 2,
+    "Power": 2,
+    "PowerRating": "150kW",
+    "Floor": "1F"
+  },
+  {
+    "StationID": "85051710-S75",
+    "ChargingPointID": "85051710-P411",
+    "ConnectorID": "85051710-C2594",
+    "Type": 1,
+    "Power": 2,
+    "PowerRating": "150kW",
+    "Floor": "1F"
+  }
+]

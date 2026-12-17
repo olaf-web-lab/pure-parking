@@ -1,0 +1,95 @@
+[
+  {
+    "OperatorID": "54363149",
+    "OperatorName": {
+      "Zh_tw": "拓廣科技"
+    },
+    "Telephone": "02-7728-7300",
+    "Address": "台北市南港區園區街三號九樓之五",
+    "WebURL": "https://www.noodoe.com.tw/",
+    "LogoURL": "https://www.noodoe.com.tw",
+    "TsAndCsURL": "https://www.noodoe.com.tw",
+    "BAN": "54363149"
+  },
+  {
+    "OperatorID": "95374268",
+    "OperatorName": {
+      "Zh_tw": "日月商場股份有限公司"
+    },
+    "Telephone": "05-6365793",
+    "Address": "雲林縣虎尾鎮公安路188號",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://youparking.com.tw/img/lot/parking_default.png",
+    "BAN": "95374268"
+  },
+  {
+    "OperatorID": "42861108",
+    "OperatorName": {
+      "Zh_tw": "特斯拉",
+      "En": "Tesla"
+    },
+    "Telephone": "0809007518",
+    "Address": "臺北市內湖區民權東路六段11巷6號 (西側廠區)",
+    "WebURL": "https://www.tesla.com/zh_tw",
+    "LogoURL": "https://www.tesla.com/zh_tw",
+    "BAN": "42861108"
+  },
+  {
+    "OperatorID": "90148497",
+    "OperatorName": {
+      "Zh_tw": "星舟快充"
+    },
+    "Telephone": "(02)28328057",
+    "Address": "臺中市北區臺灣大道二段360號5樓之1",
+    "WebURL": "https://starcharger.com.tw",
+    "LogoURL": "https://gcsms.starcharger.com.tw/file/group1/image/星舟 logo6923636959488028196.png?download=0",
+    "BAN": "90148497"
+  },
+  {
+    "OperatorID": "24644312",
+    "OperatorName": {
+      "Zh_tw": "成家照明股份有限公司"
+    },
+    "Telephone": "03-85836006",
+    "Address": "新竹縣竹東鎮東寧路三段167號2樓",
+    "WebURL": "https://www.gochabar.com/",
+    "LogoURL": "https://www.gochabar.com/img/GCB-log.png",
+    "BAN": "24644312"
+  },
+  {
+    "OperatorID": "12681939",
+    "OperatorName": {
+      "Zh_tw": "阜爾運通股份有限公司",
+      "En": "PSS"
+    },
+    "Telephone": "02--22488958",
+    "Address": "新北市中和區中山路二段327巷10號4樓",
+    "WebURL": "https://pss-group.com/",
+    "LogoURL": "https://pss-group.com/images/layout/logo.svg",
+    "BAN": "12681939"
+  },
+  {
+    "OperatorID": "94039160",
+    "OperatorName": {
+      "Zh_tw": "東燊智行有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣雲林縣土庫鎮中山路67號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "94039160"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能科技股份有限公司",
+      "En": "Fortune Electric Value Company Limited"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "TsAndCsURL": "https://www.evalue.com.tw/about_privacy",
+    "BAN": "90807408"
+  }
+]

@@ -1,0 +1,299 @@
+[
+  {
+    "OperatorID": "83058885",
+    "OperatorName": {
+      "Zh_tw": "拓鑫能源股份有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣基隆市仁愛區光一路26號地下3樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "83058885"
+  },
+  {
+    "OperatorID": "83235398",
+    "OperatorName": {
+      "Zh_tw": "旭電馳科研",
+      "En": "EVGallop Mobility System Corporation"
+    },
+    "Telephone": "02-27671885",
+    "Address": "臺北市松山區八德路4段760號10樓之1",
+    "WebURL": "https://www.twincn.com/item.aspx?no=83235398",
+    "LogoURL": "https://www.u-power.com.tw/images/u-power_typegraphy.svg",
+    "TsAndCsURL": "https://ev.u-power.app/#/policy/service",
+    "BAN": "83235398"
+  },
+  {
+    "OperatorID": "90670753",
+    "OperatorName": {
+      "Zh_tw": "和潤電能股份有限公司"
+    },
+    "Telephone": "02-25061158",
+    "Address": "台北市內湖區新湖一路305號7樓",
+    "WebURL": "https://www.hfc-energy.com.tw/",
+    "LogoURL": "https://www.hfc-energy.com.tw/images/all/logo-group-all.png?20220407",
+    "BAN": "90670753"
+  },
+  {
+    "OperatorID": "85051710",
+    "OperatorName": {
+      "Zh_tw": "源點科技股份有限公司"
+    },
+    "Telephone": "06-6020889",
+    "Address": "臺南市歸仁區高發二路360號B406",
+    "WebURL": "https://www.evoasis.com.tw",
+    "LogoURL": "https://evoasis.s3.ap-northeast-1.amazonaws.com/Notification/evoasis_logo.png",
+    "BAN": "85051710"
+  },
+  {
+    "OperatorID": "16632376",
+    "OperatorName": {
+      "Zh_tw": "長榮國際股份有限公司基隆分公司"
+    },
+    "Telephone": "02-24279988",
+    "Address": "基隆市中正區中正路62之1號",
+    "WebURL": "https://www.evergreen-hotels.com/branch2/?lang=zh-TW&d1b_Sn=4",
+    "LogoURL": "無",
+    "BAN": "16632376"
+  },
+  {
+    "OperatorID": "28371994",
+    "OperatorName": {
+      "Zh_tw": "中興電工機械股份有限公司"
+    },
+    "Telephone": "0226550818",
+    "Address": "桃園市龜山區文德路25號",
+    "WebURL": "無",
+    "LogoURL": "無",
+    "BAN": "28371994"
+  },
+  {
+    "OperatorID": "70369154",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司"
+    },
+    "Telephone": "0227888750",
+    "Address": "臺北市南港區忠孝東路6段66號",
+    "WebURL": "無",
+    "LogoURL": "無",
+    "BAN": "70369154"
+  },
+  {
+    "OperatorID": "80682490",
+    "OperatorName": {
+      "Zh_tw": "歐特儀股份有限公司"
+    },
+    "Telephone": "0227057716",
+    "Address": "台北市中正區仁愛路二段99號5樓",
+    "WebURL": "https://www.altob.com.tw/",
+    "LogoURL": "https://www.altob.com.tw/",
+    "BAN": "80682490"
+  },
+  {
+    "OperatorID": "84136348",
+    "OperatorName": {
+      "Zh_tw": "力揚停車場設備股份有限公司"
+    },
+    "Telephone": "(02)24551299",
+    "Address": "基隆市七堵區俊賢路59號",
+    "WebURL": "無",
+    "LogoURL": "無",
+    "BAN": "84136348"
+  },
+  {
+    "OperatorID": "91613078",
+    "OperatorName": {
+      "Zh_tw": "舞動陽光股份有限公司安和營業所"
+    },
+    "Telephone": "0225920055",
+    "Address": "基隆市安樂區安樂路二段162號前",
+    "WebURL": "新北市中和區中興街214號15樓之6",
+    "LogoURL": "https://wdygsports.com.tw/",
+    "BAN": "91613078"
+  },
+  {
+    "OperatorID": "89132567",
+    "OperatorName": {
+      "Zh_tw": "連展電能科技股份有限公司",
+      "En": "Acon Electric Energy CO.LTD"
+    },
+    "Telephone": "02-29175598",
+    "Address": "新北市新店區寶興路45巷9弄2號",
+    "WebURL": "https://www.acon-eco.com",
+    "LogoURL": "https://ev-acon.lifeplus.tw/logo/languan.png",
+    "TsAndCsURL": "https://www.acon-eco.com",
+    "BAN": "89132567"
+  },
+  {
+    "OperatorID": "33029464",
+    "OperatorName": {
+      "Zh_tw": "中興電工機械股份有限公司"
+    },
+    "Telephone": "02-26550818",
+    "Address": "台北市南港區三重路19-5號2樓",
+    "WebURL": "https://www.dodohome.com.tw/index.aspx",
+    "LogoURL": "https://www.dodohome.com.tw/images/logo.png",
+    "BAN": "33029464"
+  },
+  {
+    "OperatorID": "50965513",
+    "OperatorName": {
+      "Zh_tw": "承翊系統整合股份有限公司"
+    },
+    "Telephone": "02-87683696#307",
+    "Address": "桃園市桃園區大興路290巷33號12樓",
+    "WebURL": "https://www.chacha-charging.com/index",
+    "LogoURL": "https://www.chacha-charging.com/userfiles/images/LOGO.jpg",
+    "TsAndCsURL": "https://www.chacha-charging.com/portfolio",
+    "BAN": "50965513"
+  },
+  {
+    "OperatorID": "52693448",
+    "OperatorName": {
+      "Zh_tw": "智慧"
+    },
+    "Telephone": "02-2428-8017",
+    "Address": "新北市板橋區新站路16號15樓",
+    "WebURL": "https://www.taw.com.tw/",
+    "LogoURL": "https://images.app.goo.gl/Xc2p3AJG21RM9tJA9",
+    "BAN": "52693448"
+  },
+  {
+    "OperatorID": "72635093",
+    "OperatorName": {
+      "Zh_tw": "遠創智慧"
+    },
+    "Telephone": "02-2428-8017",
+    "Address": "基隆市七堵區崇孝街1號",
+    "WebURL": "https://www.taw.com.tw/",
+    "LogoURL": "https://images.app.goo.gl/Xc2p3AJG21RM9tJA9",
+    "BAN": "72635093"
+  },
+  {
+    "OperatorID": "72852534",
+    "OperatorName": {
+      "Zh_tw": "遠創智慧"
+    },
+    "Telephone": "02-2428-8017",
+    "Address": "基隆市信義區東信路4-6號",
+    "WebURL": "https://www.taw.com.tw/",
+    "LogoURL": "https://images.app.goo.gl/Xc2p3AJG21RM9tJA9",
+    "BAN": "72852534"
+  },
+  {
+    "OperatorID": "72882495",
+    "OperatorName": {
+      "Zh_tw": "遠創智慧"
+    },
+    "Telephone": "02-2428-8017",
+    "Address": "基隆市中正區義二路266號斜對面",
+    "WebURL": "https://www.taw.com.tw/",
+    "LogoURL": "https://images.app.goo.gl/Xc2p3AJG21RM9tJA9",
+    "BAN": "72882495"
+  },
+  {
+    "OperatorID": "72884374",
+    "OperatorName": {
+      "Zh_tw": "遠創智慧"
+    },
+    "Telephone": "02-2428-8017",
+    "Address": "基隆市暖暖區源遠路249巷189號對面",
+    "WebURL": "https://www.taw.com.tw/",
+    "LogoURL": "https://images.app.goo.gl/Xc2p3AJG21RM9tJA9",
+    "BAN": "72884374"
+  },
+  {
+    "OperatorID": "83683732",
+    "OperatorName": {
+      "Zh_tw": "車可充有限公司",
+      "En": "Chuckcharging"
+    },
+    "Telephone": "02-25066111",
+    "Address": "臺北市中山區龍江路394巷5號1樓",
+    "WebURL": "https://chuckcharging.wixsite.com/chuckcharging",
+    "LogoURL": "https://static.wixstatic.com/media/deb807_2971a4524fdd46dfa16eea9c4ec35c34~mv2.png/v1/fill/w_298,h_110,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/logo%E9%BB%91%E5%AD%97.png",
+    "BAN": "83683732"
+  },
+  {
+    "OperatorID": "85017137",
+    "OperatorName": {
+      "Zh_tw": "雲樁科技股份有限公司",
+      "En": "WinCharge"
+    },
+    "Telephone": "02-8751-1886",
+    "Address": "114台北市內湖區基湖路10巷1號5樓",
+    "WebURL": "https://wincharge.com.tw/",
+    "LogoURL": "https://wincharge.com.tw/",
+    "BAN": "85017137"
+  },
+  {
+    "OperatorID": "90482725",
+    "OperatorName": {
+      "Zh_tw": "立鉑國際股份有限公司"
+    },
+    "Telephone": "02-26028799",
+    "Address": "新竹縣竹北市復興三路二段168號6F之1",
+    "WebURL": "https://www.linbros.com.tw/",
+    "LogoURL": "https://www.linbros.com.tw/images/logo/Linbros-white.svg",
+    "BAN": "90482725"
+  },
+  {
+    "OperatorID": "90505425",
+    "OperatorName": {
+      "Zh_tw": "特爾電力股份有限公司",
+      "En": "EVTAIL CO., LTD."
+    },
+    "Telephone": "07-2251500",
+    "Address": "高雄市苓雅區中正二路175號15樓之2",
+    "WebURL": "https://www.evtail.com.tw/",
+    "LogoURL": "https://i.postimg.cc/DzHnr8Xj/tail-logo-2-1.jpg",
+    "TsAndCsURL": "https://tail.wincharge.net/legal/term-of-service",
+    "BAN": "90505425"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能科技股份有限公司",
+      "En": "Fortune Electric Value Company Limited"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "TsAndCsURL": "https://www.evalue.com.tw/about_privacy",
+    "BAN": "90807408"
+  },
+  {
+    "OperatorID": "91669804",
+    "OperatorName": {
+      "Zh_tw": "遠創智慧"
+    },
+    "Telephone": "02-2428-8017",
+    "Address": "基隆市信義區信二路40號",
+    "WebURL": "https://www.taw.com.tw/",
+    "LogoURL": "https://images.app.goo.gl/Xc2p3AJG21RM9tJA9",
+    "BAN": "91669804"
+  },
+  {
+    "OperatorID": "91929793",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司基隆信義國小營業所"
+    },
+    "Telephone": "02-24257730",
+    "Address": "基隆市仁愛區仁二路135號B1",
+    "WebURL": "https://www.youparking.com.tw/index.php",
+    "LogoURL": "https://www.youparking.com.tw/index.php",
+    "BAN": "91929793"
+  },
+  {
+    "OperatorID": "95182064",
+    "OperatorName": {
+      "Zh_tw": "俥亭股份有限公司基隆教孝營業所"
+    },
+    "Telephone": "02-2425-7730",
+    "Address": "基隆市信義區教孝街83號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "95182064"
+  }
+]

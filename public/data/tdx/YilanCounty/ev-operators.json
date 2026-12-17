@@ -1,0 +1,299 @@
+[
+  {
+    "OperatorID": "53703514",
+    "OperatorName": {
+      "Zh_tw": "裕電俥電股份有限公司"
+    },
+    "Telephone": "02-55900599",
+    "Address": "新北市新店區中興路三段3號9樓",
+    "WebURL": "https://www.yes-charging.com.tw/",
+    "LogoURL": "https://lirp.cdn-website.com/5e0252b7/dms3rep/multi/opt/4-1920w.png",
+    "BAN": "53703514"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能科技股份有限公司"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "BAN": "90807408"
+  },
+  {
+    "OperatorID": "97179430",
+    "OperatorName": {
+      "Zh_tw": "遠傳電信股份有限公司"
+    },
+    "Telephone": "0809-080-080",
+    "Address": "臺北市內湖區瑞光路468號",
+    "WebURL": "https://www.fetnet.net/content/cbu/tw/index.html",
+    "LogoURL": "https://evcharge.fetnet.net/webapp/img/fet_logo_2.960c6e4f.jpg",
+    "BAN": "97179430"
+  },
+  {
+    "OperatorID": "13671277",
+    "OperatorName": {
+      "Zh_tw": "小東門停車場"
+    },
+    "Telephone": "0937797741",
+    "Address": "宜蘭縣宜蘭市和睦路149號",
+    "WebURL": "https://www.gochabar.com/",
+    "LogoURL": "https://www.gochabar.com/img/GCB-log.png",
+    "BAN": "13671277"
+  },
+  {
+    "OperatorID": "24644312",
+    "OperatorName": {
+      "Zh_tw": "成家照明股份有限公司"
+    },
+    "Telephone": "03-85836006",
+    "Address": "新竹縣竹東鎮東寧路三段167號2樓",
+    "WebURL": "https://www.gochabar.com/",
+    "LogoURL": "https://www.gochabar.com/img/GCB-log.png",
+    "BAN": "24644312"
+  },
+  {
+    "OperatorID": "24963309",
+    "OperatorName": {
+      "Zh_tw": "榮帝科技股份有限公司"
+    },
+    "Telephone": "02-25683773",
+    "Address": "台北市中山區長安東路一段18號7樓708室",
+    "WebURL": "https://vivi-park.com/",
+    "LogoURL": "https://vivi-park.com/images/headlogo_05.png",
+    "BAN": "24963309"
+  },
+  {
+    "OperatorID": "87368067",
+    "OperatorName": {
+      "Zh_tw": "兆船實業有限公司"
+    },
+    "Telephone": "03-9933797",
+    "Address": "宜蘭縣宜蘭市女中路三段52號",
+    "WebURL": "https://www.gochabar.com/",
+    "LogoURL": "https://www.gochabar.com/img/GCB-log.png",
+    "BAN": "87368067"
+  },
+  {
+    "OperatorID": "90016138",
+    "OperatorName": {
+      "Zh_tw": "檸檬動能股份有限公司"
+    },
+    "Telephone": "02-77292389",
+    "Address": "臺北市大安區光復南路102號14樓",
+    "WebURL": "http://www.qtek.com.tw/",
+    "LogoURL": "http://www.qtek.com.tw/one-page/images/canvasone-dark.png",
+    "BAN": "90016138"
+  },
+  {
+    "OperatorID": "45118546",
+    "OperatorName": {
+      "Zh_tw": "昌泰事業有限公司"
+    },
+    "Telephone": "03-9776006",
+    "Address": "宜蘭縣頭城鎮城南里東興街95號3樓",
+    "WebURL": "http://www.qtek.com.tw/",
+    "LogoURL": "https://img.onl/OHiz6T",
+    "BAN": "45118546"
+  },
+  {
+    "OperatorID": "84199292",
+    "OperatorName": {
+      "Zh_tw": "金鶴育樂興業有限公司"
+    },
+    "Telephone": "03-9547353",
+    "Address": "宜蘭縣羅東鎮大新里大同路22之2號",
+    "WebURL": "http://www.qtek.com.tw/",
+    "LogoURL": "https://img.onl/OHiz6T",
+    "BAN": "84199292"
+  },
+  {
+    "OperatorID": "28906575",
+    "OperatorName": {
+      "Zh_tw": "金卯事業有限公司"
+    },
+    "Telephone": "03-9568886",
+    "Address": "宜蘭縣五結鄉協和村公園路311巷19號1樓",
+    "WebURL": "http://www.qtek.com.tw/",
+    "LogoURL": "https://img.onl/OHiz6T",
+    "BAN": "28906575"
+  },
+  {
+    "OperatorID": "54866000",
+    "OperatorName": {
+      "Zh_tw": "富山事業有限公司"
+    },
+    "Telephone": "02-22651151",
+    "Address": "新北市土城區立雲街5巷1號",
+    "WebURL": "https://www.eviator.net/",
+    "LogoURL": "https://www.eviator.net/homepage_img/EViator_icon.png",
+    "BAN": "54866000"
+  },
+  {
+    "OperatorID": "46037888",
+    "OperatorName": {
+      "Zh_tw": "全尚國際有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "新北市新店區新潭路一段102-12號",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "46037888"
+  },
+  {
+    "OperatorID": "90444103",
+    "OperatorName": {
+      "Zh_tw": "淞和工程企業有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣宜蘭縣羅東鎮光榮路400號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "90444103"
+  },
+  {
+    "OperatorID": "82203215",
+    "OperatorName": {
+      "Zh_tw": "歡歡喜喜社區管理委員會"
+    },
+    "Telephone": "02-22559610",
+    "Address": "宜蘭縣宜蘭市樹人路68號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "82203215"
+  },
+  {
+    "OperatorID": "42213928",
+    "OperatorName": {
+      "Zh_tw": "上善如水社區管理委員會"
+    },
+    "Telephone": "03-987-0798",
+    "Address": "宜蘭縣礁溪鄉公園路83號",
+    "WebURL": "\r\n      ",
+    "LogoURL": "\r\n      ",
+    "BAN": "42213928"
+  },
+  {
+    "OperatorID": "50965513",
+    "OperatorName": {
+      "Zh_tw": "承翊系統整合股份有限公司"
+    },
+    "Telephone": "02-87683696#307",
+    "Address": "桃園市桃園區大興路290巷33號12樓",
+    "WebURL": "https://www.chacha-charging.com/index",
+    "LogoURL": "https://www.chacha-charging.com/userfiles/images/LOGO.jpg",
+    "BAN": "50965513"
+  },
+  {
+    "OperatorID": "53855912",
+    "OperatorName": {
+      "Zh_tw": "宜蘭力麗威斯汀度假酒店"
+    },
+    "Telephone": "03-9232111",
+    "Address": "宜蘭縣員山鄉永同路三段268號",
+    "WebURL": "https://www.westin-yilan.com/",
+    "LogoURL": "https://drive.google.com/drive/folders/1q2sbuxvBe799iENoSbGbp4L2P-5lu1-y?usp=sharing",
+    "BAN": "53855912"
+  },
+  {
+    "OperatorID": "73036700",
+    "OperatorName": {
+      "Zh_tw": "富紳資產管理實業社"
+    },
+    "Telephone": "0922-997-777",
+    "Address": "臺北市大安區忠孝東路4段2號5樓之1",
+    "WebURL": "https://authenticityco.com/partners-fushen/",
+    "LogoURL": "https://i0.wp.com/authenticityco.com/wp-content/uploads/2023/12/%E5%AF%8C%E7%B4%B3-Logo.png?fit=300%2C300&ssl=1",
+    "BAN": "73036700"
+  },
+  {
+    "OperatorID": "28114216",
+    "OperatorName": {
+      "Zh_tw": "創玖科技股份有限公司"
+    },
+    "Telephone": "03-5775036",
+    "Address": "新竹市新竹科學園區力行一路1號1A2-A01",
+    "WebURL": "https://www.innoknight.com",
+    "LogoURL": "https://static.wixstatic.com/media/c705a6_bfdda222586e4e6ab8d9ead3a6156784~mv2.png/v1/fill/w_116,h_48,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c705a6_bfdda222586e4e6ab8d9ead3a6156784~mv2.png",
+    "BAN": "28114216"
+  },
+  {
+    "OperatorID": "52693448",
+    "OperatorName": {
+      "Zh_tw": "遠創智慧"
+    },
+    "Telephone": "77106666",
+    "Address": "新北市板橋區新站路16號15樓",
+    "WebURL": "https://www.chacha-charging.com/index",
+    "LogoURL": "https://www.chacha-charging.com/userfiles/images/LOGO.jpg",
+    "BAN": "52693448"
+  },
+  {
+    "OperatorID": "90148497",
+    "OperatorName": {
+      "Zh_tw": "星舟快充"
+    },
+    "Telephone": "(02)28328057",
+    "Address": "臺中市北區臺灣大道二段360號5樓之1",
+    "WebURL": "https://starcharger.com.tw",
+    "LogoURL": "https://gcsms.starcharger.com.tw/file/group1/image/星舟 logo6923636959488028196.png?download=0",
+    "BAN": "90148497"
+  },
+  {
+    "OperatorID": "12681939",
+    "OperatorName": {
+      "Zh_tw": "阜爾運通股份有限公司"
+    },
+    "Telephone": "02--22488958",
+    "Address": "新北市中和區中山路二段327巷10號4樓",
+    "WebURL": "https://pss-group.com/",
+    "LogoURL": "https://pss-group.com/images/layout/logo.svg",
+    "BAN": "12681939"
+  },
+  {
+    "OperatorID": "29354522",
+    "OperatorName": {
+      "Zh_tw": "國立宜蘭大學"
+    },
+    "Telephone": "0226000809",
+    "Address": "260007 宜蘭縣宜蘭市神農路一段1號",
+    "WebURL": "https://www.niu.edu.tw/",
+    "LogoURL": "https://www.niu.edu.tw/",
+    "BAN": "29354522"
+  },
+  {
+    "OperatorID": "95191824",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司"
+    },
+    "Telephone": "03-988-4517",
+    "Address": "宜蘭縣宜蘭市校舍路190號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "95191824"
+  },
+  {
+    "OperatorID": "85051710",
+    "OperatorName": {
+      "Zh_tw": "源點科技股份有限公司"
+    },
+    "Telephone": "06-6020889",
+    "Address": "臺南市歸仁區高發二路360號B406",
+    "WebURL": "https://www.evoasis.com.tw",
+    "LogoURL": "https://evoasis.s3.ap-northeast-1.amazonaws.com/Notification/evoasis_logo.png",
+    "BAN": "85051710"
+  },
+  {
+    "OperatorID": "94175832",
+    "OperatorName": {
+      "Zh_tw": "台灣大動力服務股份有限公司"
+    },
+    "Telephone": "02-77518097",
+    "Address": "臺北市大安區敦化南路2段206號7樓",
+    "WebURL": "https://mycharge.taiwanmobile.com/",
+    "LogoURL": "https://mycharge.taiwanmobile.com/images/logo/logo+MyCharge.png",
+    "BAN": "94175832"
+  }
+]

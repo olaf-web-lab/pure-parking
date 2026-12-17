@@ -1,0 +1,107 @@
+[
+  {
+    "OperatorID": "42861108",
+    "OperatorName": {
+      "Zh_tw": "特斯拉",
+      "En": "Tesla"
+    },
+    "Telephone": "0809007518",
+    "Address": "臺北市內湖區民權東路六段11巷6號 (西側廠區)",
+    "WebURL": "https://www.tesla.com/zh_tw",
+    "LogoURL": "https://www.tesla.com/zh_tw",
+    "BAN": "42861108"
+  },
+  {
+    "OperatorID": "24381084",
+    "OperatorName": {
+      "Zh_tw": "春田窯休閒農場"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣苗栗縣三義鄉雙潭村大坪7號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "24381084"
+  },
+  {
+    "OperatorID": "12904087",
+    "OperatorName": {
+      "Zh_tw": "圖框實業有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "苗栗縣竹南鎮中山路126號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "12904087"
+  },
+  {
+    "OperatorID": "90107670",
+    "OperatorName": {
+      "Zh_tw": "佑源電業股份有限公司"
+    },
+    "Telephone": "",
+    "Address": "",
+    "WebURL": "",
+    "LogoURL": "",
+    "BAN": "90107670"
+  },
+  {
+    "OperatorID": "24788035",
+    "OperatorName": {
+      "Zh_tw": "飛象資訊股份有限公司"
+    },
+    "Telephone": "",
+    "Address": "",
+    "WebURL": "",
+    "LogoURL": "",
+    "BAN": "24788035"
+  },
+  {
+    "OperatorID": "53758995",
+    "OperatorName": {
+      "Zh_tw": "依德科技-雙翼生活",
+      "En": "Jotangi - Twin Wings life"
+    },
+    "Telephone": "02-25771568",
+    "Address": "臺北市松山區南京東路4段130號9樓之1",
+    "WebURL": "https://www.jotangi.com.tw/jtgweb/",
+    "LogoURL": "https://www.jotangi.com.tw/jtgweb/wp-content/uploads/2021/04/cropped-cropped-91501971_149160669968054_886334379192745984_o-3.png",
+    "TsAndCsURL": "",
+    "BAN": "53758995"
+  },
+  {
+    "OperatorID": "50965513",
+    "OperatorName": {
+      "Zh_tw": "承翊系統整合股份有限公司"
+    },
+    "Telephone": "02-87683696#307",
+    "Address": "桃園市桃園區大興路290巷33號12樓",
+    "WebURL": "https://www.chacha-charging.com/index",
+    "LogoURL": "https://www.chacha-charging.com/userfiles/images/LOGO.jpg",
+    "TsAndCsURL": "https://www.chacha-charging.com/portfolio",
+    "BAN": "50965513"
+  },
+  {
+    "OperatorID": "55762636",
+    "OperatorName": {
+      "Zh_tw": "麻吉行得通股份有限公司"
+    },
+    "Telephone": "02-25950445",
+    "Address": "無",
+    "WebURL": "無",
+    "LogoURL": "無",
+    "BAN": "55762636"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能科技股份有限公司",
+      "En": "Fortune Electric Value Company Limited"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "TsAndCsURL": "https://www.evalue.com.tw/about_privacy",
+    "BAN": "90807408"
+  }
+]

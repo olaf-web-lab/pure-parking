@@ -1,0 +1,24 @@
+[
+  {
+    "OperatorID": "96405802",
+    "OperatorName": {
+      "Zh_tw": "澎湖縣政府"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台南市中西區成功路3號8樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "96405802"
+  },
+  {
+    "OperatorID": "00345802",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司澎湖航空站營業所"
+    },
+    "Telephone": "0966019372",
+    "Address": "澎湖縣湖西鄉隘門村126-5號旅客停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00345802"
+  }
+]

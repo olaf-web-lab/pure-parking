@@ -1,9 +1,10 @@
-"""抓取 TDX 縣市停車場資料並儲存為 JSON。"""
+"""抓取 TDX 縣市停車與電動車充電資料並儲存為 JSON。"""
 
 from __future__ import annotations
 
 import argparse
 import base64
+from datetime import datetime, timezone
 import getpass
 import json
 import os
@@ -20,7 +21,7 @@ TOKEN_URL = (
     "https://tdx.transportdata.tw/auth/realms/TDXConnect/"
     "protocol/openid-connect/token"
 )
-API_BASE_URL = "https://tdx.transportdata.tw/api/basic/v1/Parking"
+API_BASE_URL = "https://tdx.transportdata.tw/api/basic/v1"
 PAGE_SIZE = 1000
 TIMEOUT_SECONDS = 30
 MAX_RATE_LIMIT_RETRIES = 3
@@ -54,7 +55,7 @@ CITIES = (
 
 DATASETS: dict[str, tuple[str, tuple[str, ...], str, str]] = {
     "OffStreetCarParks": (
-        "OffStreet/CarPark/City",
+        "Parking/OffStreet/CarPark/City",
         (
             "Taipei",
             "Taoyuan",
@@ -82,7 +83,7 @@ DATASETS: dict[str, tuple[str, tuple[str, ...], str, str]] = {
         "offstreet-carparks.json",
     ),
     "OnStreetSegments": (
-        "OnStreet/ParkingSegment/City",
+        "Parking/OnStreet/ParkingSegment/City",
         (
             "Taipei",
             "NewTaipei",
@@ -100,7 +101,7 @@ DATASETS: dict[str, tuple[str, tuple[str, ...], str, str]] = {
         "onstreet-segments.json",
     ),
     "OnStreetSpots": (
-        "OnStreet/ParkingSpot/City",
+        "Parking/OnStreet/ParkingSpot/City",
         (
             "Taipei",
             "NewTaipei",
@@ -114,6 +115,99 @@ DATASETS: dict[str, tuple[str, tuple[str, ...], str, str]] = {
         "ParkingSegmentSpots",
         "onstreet-spots.json",
     ),
+    "EVStations": (
+        "EV/Station/City",
+        (
+            "Taipei",
+            "NewTaipei",
+            "Taoyuan",
+            "Taichung",
+            "Tainan",
+            "Kaohsiung",
+            "Keelung",
+            "Hsinchu",
+            "HsinchuCounty",
+            "MiaoliCounty",
+            "ChanghuaCounty",
+            "NantouCounty",
+            "YunlinCounty",
+            "ChiayiCounty",
+            "Chiayi",
+            "PingtungCounty",
+            "YilanCounty",
+            "HualienCounty",
+            "TaitungCounty",
+            "KinmenCounty",
+            "PenghuCounty",
+        ),
+        "Stations",
+        "ev-stations.json",
+    ),
+    "EVOperators": (
+        "EV/Operator/City",
+        (
+            "Taipei",
+            "NewTaipei",
+            "Taoyuan",
+            "Taichung",
+            "Tainan",
+            "Kaohsiung",
+            "Keelung",
+            "Hsinchu",
+            "HsinchuCounty",
+            "MiaoliCounty",
+            "ChanghuaCounty",
+            "NantouCounty",
+            "YunlinCounty",
+            "ChiayiCounty",
+            "Chiayi",
+            "PingtungCounty",
+            "YilanCounty",
+            "HualienCounty",
+            "TaitungCounty",
+            "KinmenCounty",
+            "PenghuCounty",
+        ),
+        "Operators",
+        "ev-operators.json",
+    ),
+    "EVConnectors": (
+        "EV/Connector/City",
+        (
+            "Taipei",
+            "NewTaipei",
+            "Taoyuan",
+            "Taichung",
+            "Tainan",
+            "Kaohsiung",
+            "Keelung",
+            "Hsinchu",
+            "HsinchuCounty",
+            "MiaoliCounty",
+            "ChanghuaCounty",
+            "NantouCounty",
+            "YunlinCounty",
+            "ChiayiCounty",
+            "Chiayi",
+            "PingtungCounty",
+            "YilanCounty",
+            "HualienCounty",
+            "TaitungCounty",
+            "KinmenCounty",
+            "PenghuCounty",
+        ),
+        "Connectors",
+        "ev-connectors.json",
+    ),
+}
+
+MANIFEST_DATASET_KEYS = {
+    "offstreet-carparks.json": "offstreetCarParks",
+    "onstreet-segments.json": "onstreetSegments",
+    "onstreet-spots.json": "onstreetSpots",
+    "ev-stations.json": "evStations",
+    "ev-operators.json": "evOperators",
+    "ev-connectors.json": "evConnectors",
 }
 
 
@@ -456,24 +550,86 @@ def fetch_dataset(
     return records
 
 
-def write_json(output_path: Path, records: list[dict]) -> None:
-    """以 UTF-8 寫入 JSON 資料檔。"""
-    output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(
-        json.dumps(records, ensure_ascii=False, indent=2) + "\n",
-        encoding="utf-8",
+def write_json(output_path: Path, value: object) -> bool:
+    """內容不同時以 UTF-8 原子更新 JSON 檔案，回傳是否有更新。"""
+    serialized = (json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode(
+        "utf-8"
     )
+    if output_path.is_file() and output_path.read_bytes() == serialized:
+        return False
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    temporary_path: Path | None = None
+    try:
+        with tempfile.NamedTemporaryFile(
+            dir=output_path.parent,
+            prefix=f".{output_path.name}.",
+            suffix=".tmp",
+            delete=False,
+        ) as temporary_file:
+            temporary_file.write(serialized)
+            temporary_path = Path(temporary_file.name)
+        os.replace(temporary_path, output_path)
+    finally:
+        if temporary_path is not None and temporary_path.exists():
+            temporary_path.unlink()
+    return True
+
+
+def build_manifest(output_dir: Path) -> dict:
+    """依資料檔案內容與最後寫入時間建立版本清單。"""
+    cities: dict[str, dict[str, dict[str, str | int]]] = {}
+    for city in CITIES:
+        for _, supported_cities, _, filename in DATASETS.values():
+            if city not in supported_cities:
+                continue
+            data_path = output_dir / city / filename
+            if not data_path.is_file():
+                continue
+
+            try:
+                records = json.loads(data_path.read_text(encoding="utf-8"))
+            except (OSError, UnicodeDecodeError, json.JSONDecodeError):
+                raise RuntimeError(f"資料檔無法讀取或不是有效 JSON：{data_path}") from None
+            if not isinstance(records, list) or not all(
+                isinstance(record, dict) for record in records
+            ):
+                raise RuntimeError(f"資料檔格式不是 JSON 物件陣列：{data_path}")
+
+            modified_at = datetime.fromtimestamp(
+                data_path.stat().st_mtime, tz=timezone.utc
+            ).isoformat(timespec="seconds").replace("+00:00", "Z")
+            dataset_key = MANIFEST_DATASET_KEYS[filename]
+            cities.setdefault(city, {})[dataset_key] = {
+                "file": data_path.relative_to(output_dir).as_posix(),
+                "recordCount": len(records),
+                "downloadedAt": modified_at,
+            }
+
+    return {
+        "schemaVersion": 1,
+        "generatedAt": datetime.now(timezone.utc)
+        .isoformat(timespec="seconds")
+        .replace("+00:00", "Z"),
+        "cities": cities,
+    }
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="抓取 TDX 三類縣市停車場資料，分別輸出為 JSON 檔。"
+        description="抓取 TDX 縣市停車及充電樁資料，分別輸出為 JSON 檔。"
     )
     parser.add_argument(
         "--cities",
         nargs="+",
         choices=CITIES,
         help="只抓取指定縣市；省略時抓取全部 22 個縣市。",
+    )
+    parser.add_argument(
+        "--datasets",
+        nargs="+",
+        choices=tuple(DATASETS),
+        help="只抓取指定資料集；省略時抓取全部停車及充電資料。",
     )
     parser.add_argument(
         "--output-dir",
@@ -499,7 +655,9 @@ def main() -> int:
         client_id, client_secret = get_credentials()
         access_token = get_access_token(client_id, client_secret)
         requested_cities = args.cities or CITIES
-        for dataset_name, (_, supported_cities, _, filename) in DATASETS.items():
+        requested_datasets = args.datasets or DATASETS.keys()
+        for dataset_name in requested_datasets:
+            _, supported_cities, _, filename = DATASETS[dataset_name]
             for city in requested_cities:
                 if city not in supported_cities:
                     if args.cities:
@@ -507,8 +665,10 @@ def main() -> int:
                     continue
                 records = fetch_dataset(access_token, dataset_name, city)
                 output_path = args.output_dir / city / filename
-                write_json(output_path, records)
-                print(f"{output_path}: {len(records)} 筆")
+                updated = write_json(output_path, records)
+                result = "已更新" if updated else "內容未變更"
+                print(f"{output_path}: {len(records)} 筆（{result}）")
+        write_json(args.output_dir / "manifest.json", build_manifest(args.output_dir))
     except (OSError, RuntimeError) as exc:
         print(f"錯誤：{exc}", file=sys.stderr)
         return 1

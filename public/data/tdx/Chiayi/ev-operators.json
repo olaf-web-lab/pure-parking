@@ -1,0 +1,83 @@
+[
+  {
+    "OperatorID": "42861108",
+    "OperatorName": {
+      "Zh_tw": "特斯拉",
+      "En": "Tesla"
+    },
+    "Telephone": "0809007518",
+    "Address": "臺北市內湖區民權東路六段11巷6號 (西側廠區)",
+    "WebURL": "https://www.tesla.com/zh_tw",
+    "LogoURL": "https://www.tesla.com/zh_tw",
+    "BAN": "42861108"
+  },
+  {
+    "OperatorID": "85051710",
+    "OperatorName": {
+      "Zh_tw": "源點科技股份有限公司"
+    },
+    "Telephone": "06-6020889",
+    "Address": "臺南市歸仁區高發二路360號B406",
+    "WebURL": "https://www.evoasis.com.tw",
+    "LogoURL": "https://evoasis.s3.ap-northeast-1.amazonaws.com/Notification/evoasis_logo.png",
+    "BAN": "85051710"
+  },
+  {
+    "OperatorID": "12681939",
+    "OperatorName": {
+      "Zh_tw": "阜爾運通股份有限公司",
+      "En": "PSS"
+    },
+    "Telephone": "02--22488958",
+    "Address": "新北市中和區中山路二段327巷10號4樓",
+    "WebURL": "https://pss-group.com/",
+    "LogoURL": "https://pss-group.com/images/layout/logo.svg",
+    "BAN": "12681939"
+  },
+  {
+    "OperatorID": "90148497",
+    "OperatorName": {
+      "Zh_tw": "星舟快充"
+    },
+    "Telephone": "(02)28328057",
+    "Address": "臺中市北區臺灣大道二段360號5樓之1",
+    "WebURL": "https://starcharger.com.tw",
+    "LogoURL": "https://gcsms.starcharger.com.tw/file/group1/image/星舟 logo6923636959488028196.png?download=0",
+    "BAN": "90148497"
+  },
+  {
+    "OperatorID": "24788035",
+    "OperatorName": {
+      "Zh_tw": "evbar加電優_自營業主"
+    },
+    "Telephone": "02-22559610",
+    "Address": "新北市板橋區文化路二段331號5樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "24788035"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能科技股份有限公司",
+      "En": "Fortune Electric Value Company Limited"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "TsAndCsURL": "https://www.evalue.com.tw/about_privacy",
+    "BAN": "90807408"
+  },
+  {
+    "OperatorID": "90412860",
+    "OperatorName": {
+      "Zh_tw": "康正旅館股份有限公司蘭井分公司"
+    },
+    "Telephone": "05-2228111",
+    "Address": "嘉義市東區蘭井街167號",
+    "WebURL": "https://www.meanttobeinn.com.tw/product.php",
+    "LogoURL": "https://www.meanttobeinn.com.tw/data/adv/202209/1663141339410671335.jpg",
+    "BAN": "90412860"
+  }
+]

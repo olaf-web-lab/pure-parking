@@ -1,0 +1,84 @@
+[
+  {
+    "OperatorID": "94099645",
+    "OperatorName": {
+      "Zh_tw": "傑能電控有限公司"
+    },
+    "Telephone": "072-811198",
+    "Address": "800高雄市新興區青年一路250號",
+    "WebURL": "https://recreation.forest.gov.tw/Forest/RA?typ=0",
+    "LogoURL": "https://www.monergyems.com.tw:8192/img/logo_new.png",
+    "BAN": "94099645"
+  },
+  {
+    "OperatorID": "90203890",
+    "OperatorName": {
+      "Zh_tw": "迪銳能源有限公司(台東)",
+      "En": "T-Ray"
+    },
+    "Telephone": "07-5523017",
+    "Address": "高雄市鼓山區裕豐街112號2",
+    "WebURL": "https://t-ray.com.tw/",
+    "LogoURL": "https://www.facebook.com/photo/?fbid=128305536632799&set=a.128305543299465",
+    "TsAndCsURL": "https://t-ray.com.tw/t-ray%e5%85%85%e9%9b%bb%e6%a8%81%e4%bd%bf%e7%94%a8%e8%a6%8f%e5%89%87/",
+    "BAN": "90203890"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能科技股份有限公司",
+      "En": "Fortune Electric Value Company Limited"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "TsAndCsURL": "https://www.evalue.com.tw/about_privacy",
+    "BAN": "90807408"
+  },
+  {
+    "OperatorID": "90148497",
+    "OperatorName": {
+      "Zh_tw": "星舟快充"
+    },
+    "Telephone": "(02)28328057",
+    "Address": "臺中市北區臺灣大道二段360號5樓之1",
+    "WebURL": "https://starcharger.com.tw",
+    "LogoURL": "https://gcsms.starcharger.com.tw/file/group1/image/星舟 logo6923636959488028196.png?download=0",
+    "BAN": "90148497"
+  },
+  {
+    "OperatorID": "93859153",
+    "OperatorName": {
+      "Zh_tw": "臺北榮民總醫院臺東分院"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣台東縣台東市更生路1000號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "93859153"
+  },
+  {
+    "OperatorID": "26455048",
+    "OperatorName": {
+      "Zh_tw": "東基醫療財團法人台東基督教醫院附屬作業組織"
+    },
+    "Telephone": "",
+    "Address": "",
+    "WebURL": "",
+    "LogoURL": "",
+    "BAN": "26455048"
+  },
+  {
+    "OperatorID": "42861108",
+    "OperatorName": {
+      "Zh_tw": "特斯拉",
+      "En": "Tesla"
+    },
+    "Telephone": "0809007518",
+    "Address": "臺北市內湖區民權東路六段11巷6號 (西側廠區)",
+    "WebURL": "https://www.tesla.com/zh_tw",
+    "LogoURL": "https://www.tesla.com/zh_tw",
+    "BAN": "42861108"
+  }
+]

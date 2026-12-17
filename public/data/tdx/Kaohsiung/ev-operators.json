@@ -1,0 +1,2269 @@
+[
+  {
+    "OperatorID": "22763918",
+    "OperatorName": {
+      "Zh_tw": "辰淵企業股份有限公司"
+    },
+    "Telephone": "02-29173729",
+    "Address": "新北市新店區北新路二段173-1號4樓",
+    "WebURL": "https://www.majortek.com.tw/",
+    "LogoURL": "https://www.majortek.com.tw/top/ParkGo%20logo.png",
+    "BAN": "22763918"
+  },
+  {
+    "OperatorID": "93290932",
+    "OperatorName": {
+      "Zh_tw": "仁武仁慈公園營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "仁慈路35巷89號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93290932"
+  },
+  {
+    "OperatorID": "42861108",
+    "OperatorName": {
+      "Zh_tw": "台灣特斯拉汽車有限公司",
+      "En": "TESLA MOTORS TAIWAN LIMITED"
+    },
+    "Telephone": "02-66103896",
+    "Address": "台北市內湖區民權東路六段11巷6號",
+    "WebURL": "https://www.tesla.com/zh_tw",
+    "LogoURL": "https://www.tesla.com/themes/custom/tesla_frontend/assets/favicons/apple-touch-icon-144x144.png",
+    "BAN": "42861108"
+  },
+  {
+    "OperatorID": "93290948",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司仁武慈惠六營業所"
+    },
+    "Telephone": "5314002",
+    "Address": "高雄市仁武區慈惠六街18號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93290948"
+  },
+  {
+    "OperatorID": "93334798",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司左營自勉營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市左營區自勉路120號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93334798"
+  },
+  {
+    "OperatorID": "93336374",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司路竹延平營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市路竹區延平路170號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93336374"
+  },
+  {
+    "OperatorID": "54635819",
+    "OperatorName": {
+      "Zh_tw": "九昊光電系統有限公司"
+    },
+    "Telephone": "(02)27546661",
+    "Address": "九昊光電系統有限公司",
+    "WebURL": "https://www.gochabar.com/",
+    "LogoURL": "https://www.gochabar.com/img/GCB-log.png",
+    "BAN": "54635819"
+  },
+  {
+    "OperatorID": "93336418",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司路竹竹東營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市路竹區中正路106號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93336418"
+  },
+  {
+    "OperatorID": "28371994",
+    "OperatorName": {
+      "Zh_tw": "寶盛國際股份有限公司"
+    },
+    "Telephone": "02-26550818",
+    "Address": "台北市南港區三重路19-5號2樓",
+    "WebURL": "https://www.dodohome.com.tw/index.aspx",
+    "LogoURL": "https://www.dodohome.com.tw/images/logo.png",
+    "BAN": "28371994"
+  },
+  {
+    "OperatorID": "33029464",
+    "OperatorName": {
+      "Zh_tw": "中興電工機械股份有限公司"
+    },
+    "Telephone": "02-26550818",
+    "Address": "台北市南港區三重路19-5號2樓",
+    "WebURL": "https://www.dodohome.com.tw/index.aspx",
+    "LogoURL": "https://www.dodohome.com.tw/images/logo.png",
+    "BAN": "33029464"
+  },
+  {
+    "OperatorID": "85017137",
+    "OperatorName": {
+      "Zh_tw": "雲樁科技股份有限公司",
+      "En": "WinCharge"
+    },
+    "Telephone": "02-87511886",
+    "Address": "114台北市內湖區基湖路10巷1號5樓",
+    "WebURL": "https://wincharge.com.tw/",
+    "LogoURL": "https://wincharge.com.tw/",
+    "BAN": "85017137"
+  },
+  {
+    "OperatorID": "28007736",
+    "OperatorName": {
+      "Zh_tw": "皇鋒通訊股份有限公司",
+      "En": "Palcom International Corporation"
+    },
+    "Telephone": "02-87516228",
+    "Address": "台北市內湖區陽光街385號8F",
+    "WebURL": "https://www.eviator.net/",
+    "LogoURL": "https://www.eviator.net/homepage_img/EViator_icon.png",
+    "BAN": "28007736"
+  },
+  {
+    "OperatorID": "24963309",
+    "OperatorName": {
+      "Zh_tw": "榮帝科技股份有限公司",
+      "En": "ViVi"
+    },
+    "Telephone": "02-25683773",
+    "Address": "台北市中山區長安東路一段18號7樓708室",
+    "WebURL": "https://vivi-park.com/",
+    "LogoURL": "https://vivi-park.com/images/headlogo_05.png",
+    "BAN": "24963309"
+  },
+  {
+    "OperatorID": "25973249",
+    "OperatorName": {
+      "Zh_tw": "新長越企業有限公司"
+    },
+    "Telephone": "(02)27785756",
+    "Address": "台北市士林區天母北路20號1F",
+    "WebURL": "https://www.gochabar.com/",
+    "LogoURL": "https://www.gochabar.com/img/gochabar-logo-wh.png",
+    "BAN": "25973249"
+  },
+  {
+    "OperatorID": "28124158",
+    "OperatorName": {
+      "Zh_tw": "和倉事業股份有限公司"
+    },
+    "Telephone": "07-6228422",
+    "Address": "高雄市岡山區民族路2號",
+    "WebURL": "https://www.comptw.com/item/28124158",
+    "LogoURL": "https://www.da-chuang.tw/assets/images/ho-tsang-logo.png",
+    "BAN": "28124158"
+  },
+  {
+    "OperatorID": "94566394",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司鼓山美術東四營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市鼓山區美術東四路439號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94566394"
+  },
+  {
+    "OperatorID": "28988549",
+    "OperatorName": {
+      "Zh_tw": "新光三越百貨股份有限公司高雄左營分公司二館"
+    },
+    "Telephone": "07-346-9999",
+    "Address": "高雄市左營區高鐵路115號",
+    "WebURL": "https://www.skm.com.tw/",
+    "LogoURL": "https://img.skmbuy.com.tw/App_Images/727/BaseUI/2025/0812/e50d5bdb-05c7-4e84-be83-400c3255494d.svg",
+    "BAN": "28988549"
+  },
+  {
+    "OperatorID": "94566649",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股粉有限公司鼓山裕興營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市鼓山區中華一路45號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94566649"
+  },
+  {
+    "OperatorID": "80682490",
+    "OperatorName": {
+      "Zh_tw": "歐特儀股份有限公司"
+    },
+    "Telephone": "02-2705-7716",
+    "Address": "台北市中正區仁愛路二段99號5樓",
+    "WebURL": "https://www.altob.com.tw/",
+    "LogoURL": "http://cl-design.com.tw/CL/image/design/C/C0026_LOGO.png",
+    "BAN": "80682490"
+  },
+  {
+    "OperatorID": "85051710",
+    "OperatorName": {
+      "Zh_tw": "源點科技股份有限公司"
+    },
+    "Telephone": "06-6020889",
+    "Address": "臺南市歸仁區高發二路360號B406",
+    "WebURL": "https://www.evoasis.com.tw",
+    "LogoURL": "https://evoasis.s3.ap-northeast-1.amazonaws.com/Notification/evoasis_logo.png",
+    "BAN": "85051710"
+  },
+  {
+    "OperatorID": "88039873",
+    "OperatorName": {
+      "Zh_tw": "中興電工機械股份有限公司"
+    },
+    "Telephone": "(02)26550818",
+    "Address": "台北市南港區三重路19-5號2樓",
+    "WebURL": "https://www.dodohome.com.tw",
+    "LogoURL": "https://www.dodohome.com.tw/images/logo.png",
+    "BAN": "33029464"
+  },
+  {
+    "OperatorID": "12681939",
+    "OperatorName": {
+      "Zh_tw": "阜爾運通股份有限公司",
+      "En": "PSS"
+    },
+    "Telephone": "02--22488958",
+    "Address": "新北市中和區中山路二段327巷10號4樓",
+    "WebURL": "https://pss-group.com/",
+    "LogoURL": "https://pss-group.com/images/layout/logo.svg",
+    "BAN": "12681939"
+  },
+  {
+    "OperatorID": "53703514",
+    "OperatorName": {
+      "Zh_tw": "裕電俥電股份有限公司",
+      "En": "YES Charging Service Co., LTD."
+    },
+    "Telephone": "02-55900599",
+    "Address": "新北市新店區中興路三段3號9樓",
+    "WebURL": "https://www.yes-charging.com.tw/",
+    "LogoURL": "https://lirp.cdn-website.com/5e0252b7/dms3rep/multi/opt/4-1920w.png",
+    "BAN": "53703514"
+  },
+  {
+    "OperatorID": "55214408",
+    "OperatorName": {
+      "Zh_tw": "宏碁智通股份有限公司",
+      "En": "AcerITS"
+    },
+    "Telephone": "0800868600",
+    "Address": "830高雄市鳳山區五甲二路219號",
+    "WebURL": "https://www.acerits.com/smart-parking-meter-faq-tainan",
+    "LogoURL": "https://www.acerits.com/aceritslogo",
+    "BAN": "55214408"
+  },
+  {
+    "OperatorID": "88076216",
+    "OperatorName": {
+      "Zh_tw": "頂吉停車場"
+    },
+    "Telephone": "0931-332-778",
+    "Address": "高雄市鳳山區鳳甲一街70-1號",
+    "WebURL": "https://parkboss.tw/parking-space/khh-khb00507",
+    "LogoURL": "https://parkboss.tw/parking-space/khh-khb00507",
+    "BAN": "88076216"
+  },
+  {
+    "OperatorID": "27856324",
+    "OperatorName": {
+      "Zh_tw": "全國專業開發管理股份有限公司"
+    },
+    "Telephone": "27856324",
+    "Address": "臺南市安平區永華三街333號",
+    "WebURL": "https://www.allparking.com.tw/",
+    "LogoURL": "https://www.allparking.com.tw/wp-content/uploads/2025/09/cropped-logo004-1.png",
+    "BAN": "27856324"
+  },
+  {
+    "OperatorID": "70369154",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司"
+    },
+    "Telephone": "02-27888750",
+    "Address": "台北市南港區忠孝東路六段66號1樓",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/images/logo-retina.png",
+    "BAN": "70369154"
+  },
+  {
+    "OperatorID": "94703643",
+    "OperatorName": {
+      "Zh_tw": "北將科技工程有限公司",
+      "En": "Park John thchnology engineering CO., LTD"
+    },
+    "Telephone": "0927671855",
+    "Address": "臺中市北區大誠街122號",
+    "WebURL": "https://6891b1765435f.site123.me/",
+    "LogoURL": "https://files.cdn-files-a.com/uploads/11084457/400_6891b392cc900.jpg",
+    "BAN": "94703643"
+  },
+  {
+    "OperatorID": "89132567",
+    "OperatorName": {
+      "Zh_tw": "連展電能科技股份有限公司",
+      "En": "Acon Electric Energy CO.LTD"
+    },
+    "Telephone": "02-29175598",
+    "Address": "新北市新店區寶興路45巷9弄2號",
+    "WebURL": "https://www.acon-eco.com",
+    "LogoURL": "https://ev-acon.lifeplus.tw/logo/languan.png",
+    "BAN": "89132567"
+  },
+  {
+    "OperatorID": "61165289",
+    "OperatorName": {
+      "Zh_tw": "歐特儀股份有限公司高雄榮民總醫院停車場"
+    },
+    "Telephone": "02-27057716",
+    "Address": "高雄市左營區大中一路386號",
+    "WebURL": "https://www.altob.com.tw",
+    "LogoURL": "https://www.altob.com.tw",
+    "BAN": "61165289"
+  },
+  {
+    "OperatorID": "90359160",
+    "OperatorName": {
+      "Zh_tw": "綠岩超充股份有限公司",
+      "En": "GreenRock Energy Co., LTD"
+    },
+    "Telephone": "03-5500136",
+    "Address": "新竹市東區慈雲路118號13樓之7",
+    "WebURL": "https://greenrock.com.tw",
+    "LogoURL": "https://stcblokje.blob.core.windows.net/opendata/tdx/assets/90359160.png",
+    "BAN": "90359160"
+  },
+  {
+    "OperatorID": "90670753",
+    "OperatorName": {
+      "Zh_tw": "和潤電能股份有限公司"
+    },
+    "Telephone": "02-25061158",
+    "Address": "台北市內湖區新湖一路305號7樓",
+    "WebURL": "https://www.hfc-energy.com.tw/",
+    "LogoURL": "https://www.hfc-energy.com.tw/images/all/logo-group-all.png?20220407",
+    "BAN": "90670753"
+  },
+  {
+    "OperatorID": "61164970",
+    "OperatorName": {
+      "Zh_tw": "辰淵企業股份有限公司福陽營運所"
+    },
+    "Telephone": "02-89193669",
+    "Address": "新北市新店區北新路二段173-1號4樓",
+    "WebURL": "https://www.majortek.com.tw/",
+    "LogoURL": "https://www.majortek.com.tw/top/ParkGo%20logo.png",
+    "BAN": "61164970"
+  },
+  {
+    "OperatorID": "28114216",
+    "OperatorName": {
+      "Zh_tw": "創玖科技股份有限公司",
+      "En": "InnoKnight"
+    },
+    "Telephone": "03-5775036",
+    "Address": "新竹市新竹科學園區力行一路1號1A2-A01",
+    "WebURL": "https://www.innoknight.com",
+    "LogoURL": "https://static.wixstatic.com/media/c705a6_bfdda222586e4e6ab8d9ead3a6156784~mv2.png/v1/fill/w_116,h_48,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/c705a6_bfdda222586e4e6ab8d9ead3a6156784~mv2.png",
+    "BAN": "28114216"
+  },
+  {
+    "OperatorID": "93519232",
+    "OperatorName": {
+      "Zh_tw": "區快充科技股份有限公司",
+      "En": "Charging Blok Tech Inc."
+    },
+    "Telephone": "03-5620708",
+    "Address": "新竹市東區民權路110號8樓",
+    "WebURL": "https://cblok.biz",
+    "LogoURL": "https://stcblokje.blob.core.windows.net/opendata/tdx/assets/93519232.png",
+    "BAN": "93519232"
+  },
+  {
+    "OperatorID": "94175832",
+    "OperatorName": {
+      "Zh_tw": "台灣大動力服務股份有限公司",
+      "En": "TWM Power CO., LTD."
+    },
+    "Telephone": "02-77518097",
+    "Address": "臺北市大安區敦化南路2段206號7樓",
+    "WebURL": "https://mycharge.taiwanmobile.com/",
+    "LogoURL": "https://mycharge.taiwanmobile.com/images/logo/logo+MyCharge.png",
+    "BAN": "94175832"
+  },
+  {
+    "OperatorID": "28726861",
+    "OperatorName": {
+      "Zh_tw": "舞動陽光股份有限公司"
+    },
+    "Telephone": "(07)7902288",
+    "Address": "新北市中和區中興街214號15樓之6",
+    "WebURL": "https://wdygsports.com.tw/",
+    "LogoURL": "https://wdygsports.com.tw/wp-content/uploads/2024/10/cropped-%E8%88%9E%E5%8B%95%E9%99%BD%E5%85%89-%E5%AE%98%E7%B6%B2logo-%E5%8F%8D%E7%99%BD%E9%80%8F%E6%98%8E%E5%BA%95-140x51.png",
+    "BAN": "28726861"
+  },
+  {
+    "OperatorID": "00164415",
+    "OperatorName": {
+      "Zh_tw": "新一智能股份有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣高雄市鼓山區臨海新路33號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "00164415"
+  },
+  {
+    "OperatorID": "93280527",
+    "OperatorName": {
+      "Zh_tw": "高雄市政府工務局公園處"
+    },
+    "Telephone": "(07)3368333",
+    "Address": "高雄市苓雅區四維三路2號",
+    "WebURL": "https://pwbpo.kcg.gov.tw/",
+    "LogoURL": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/466/sites/pagebackimage/2b37d1fd-c4a5-4757-83a7-ab1aef70a30b.png",
+    "BAN": "93280527"
+  },
+  {
+    "OperatorID": "00868667",
+    "OperatorName": {
+      "Zh_tw": "辰淵企業股份有限公司金富營運所"
+    },
+    "Telephone": "02-29173729",
+    "Address": "新北市新店區北新路二段173-1號4樓",
+    "WebURL": "https://www.majortek.com.tw/",
+    "LogoURL": "https://www.majortek.com.tw/top/ParkGo%20logo.png",
+    "BAN": "00868667"
+  },
+  {
+    "OperatorID": "90482725",
+    "OperatorName": {
+      "Zh_tw": "立鉑國際股份有限公司",
+      "En": "LINBROS"
+    },
+    "Telephone": "02-26028799",
+    "Address": "新竹縣竹北市復興三路二段168號6F之1",
+    "WebURL": "https://www.linbros.com.tw/",
+    "LogoURL": "https://www.linbros.com.tw/images/logo/Linbros-white.svg",
+    "BAN": "90482725"
+  },
+  {
+    "OperatorID": "19762247",
+    "OperatorName": {
+      "Zh_tw": "中華電信股份有限公司高雄營運處"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣高雄市三民區建興路413-531號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "19762247"
+  },
+  {
+    "OperatorID": "54363149",
+    "OperatorName": {
+      "Zh_tw": "拓廣科技",
+      "En": "Zappoint"
+    },
+    "Telephone": "02-7728-7300",
+    "Address": "115603台北市南港區園區街3號9樓之5",
+    "WebURL": "https://www.noodoe.com.tw/",
+    "LogoURL": "https://www.noodoe.com.tw/",
+    "BAN": "54363149"
+  },
+  {
+    "OperatorID": "94714228",
+    "OperatorName": {
+      "Zh_tw": "竑穗興業股份有限公司"
+    },
+    "Telephone": "(04)2301-9699",
+    "Address": "台中市西區英才路530號10樓之五",
+    "WebURL": "https://www.cityparking888.com/customer.php",
+    "LogoURL": "https://www.cityparking888.com/customer.php",
+    "BAN": "94714228"
+  },
+  {
+    "OperatorID": "58430020",
+    "OperatorName": {
+      "Zh_tw": "程豐資通股份有限公司",
+      "En": "Innmax Communication Co., Ltd."
+    },
+    "Telephone": "0800-800-527",
+    "Address": "新竹縣竹北市復興二路229號13樓之2",
+    "WebURL": "https://www.innmax.com/",
+    "LogoURL": "https://www.innmax.com/img/logo.png",
+    "BAN": "58430020"
+  },
+  {
+    "OperatorID": "90505425",
+    "OperatorName": {
+      "Zh_tw": "特爾電力股份有限公司",
+      "En": "EVTAIL CO., LTD."
+    },
+    "Telephone": "07-2251500",
+    "Address": "高雄市苓雅區中正二路175號15樓之2",
+    "WebURL": "https://www.evtail.com.tw/",
+    "LogoURL": "https://i.postimg.cc/DzHnr8Xj/tail-logo-2-1.jpg",
+    "BAN": "90505425"
+  },
+  {
+    "OperatorID": "52693448",
+    "OperatorName": {
+      "Zh_tw": "遠創智慧"
+    },
+    "Telephone": "02-7710-6666",
+    "Address": "新北市板橋區新站路16號15樓",
+    "WebURL": "https://www.fetci.com/tw/",
+    "LogoURL": "https://www.s3tw.org.tw/innoconnect/upload/%7B637636063219415514%7D_uTagGO_LOGO.PNG",
+    "BAN": "52693448"
+  },
+  {
+    "OperatorID": "00854262",
+    "OperatorName": {
+      "Zh_tw": "旗津貝殼館B"
+    },
+    "Telephone": "0910887077",
+    "Address": "高雄市旗津區旗津三路52號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00854262"
+  },
+  {
+    "OperatorID": "60242679",
+    "OperatorName": {
+      "Zh_tw": "台灣碳資產股份有限公司",
+      "En": "Taiwan Carbon Asset Co., Ltd."
+    },
+    "Telephone": "04-2254-0209 #202",
+    "Address": "台中市西屯區朝富路213號24樓之7",
+    "WebURL": "https://www.co2asset.com.tw",
+    "LogoURL": "https://begin.co2asset.com.tw/apis/file/download?fileName=logo_1731405381314.png",
+    "BAN": "60242679"
+  },
+  {
+    "OperatorID": "61167441",
+    "OperatorName": {
+      "Zh_tw": "俥亭股份有限公司鳥松忠誠營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市鳥松區忠誠路121號對面空地停車場",
+    "WebURL": "https://www.youparking.com",
+    "LogoURL": "https://www.youparking.com",
+    "BAN": "61167441"
+  },
+  {
+    "OperatorID": "26036828",
+    "OperatorName": {
+      "Zh_tw": "世豪商行-壽山動物園"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣高雄市鼓山區萬壽路352號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "26036828"
+  },
+  {
+    "OperatorID": "81140229",
+    "OperatorName": {
+      "Zh_tw": "高興昌青海停車場"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣高雄市鼓山區美術北三路498號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "81140229"
+  },
+  {
+    "OperatorID": "83582299",
+    "OperatorName": {
+      "Zh_tw": "勇健有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "台灣高雄市六龜區太平路38號1樓旁",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "83582299"
+  },
+  {
+    "OperatorID": "96769937",
+    "OperatorName": {
+      "Zh_tw": "內門紫竹至善會館有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "高雄市內門區中正路115巷18之5號1樓",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "96769937"
+  },
+  {
+    "OperatorID": "24661199",
+    "OperatorName": {
+      "Zh_tw": "佳登地產顧問股份有限公司"
+    },
+    "Telephone": "02-22559610",
+    "Address": "高雄市苓雅區至誠路56號1樓旁",
+    "WebURL": "https://www.flyelephant.com.tw/evbar",
+    "LogoURL": "https://static.wixstatic.com/media/76e849_68b683ea491543eaa05efbfb7f70e4b1~mv2.png/v1/fill/w_288,h_91,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/flyelephant_2020_logo_3a249048.png",
+    "BAN": "24661199"
+  },
+  {
+    "OperatorID": "61190793",
+    "OperatorName": {
+      "Zh_tw": "俥亭三民河堤營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市三民區河堤路與敦煌路(聯興公園)後方空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61190793"
+  },
+  {
+    "OperatorID": "00857562",
+    "OperatorName": {
+      "Zh_tw": "寶盛新慶路停車場"
+    },
+    "Telephone": "07-313-7601",
+    "Address": "高雄市左營區新慶路35號斜對面空地",
+    "WebURL": "https://www.rotasun.com.tw/",
+    "LogoURL": "https://rotasun.com.tw/upload/base_fb_img/twL_01ns_web_base_22I20_FQk7Ov7pGU.jpg",
+    "BAN": "00857562"
+  },
+  {
+    "OperatorID": "00858979",
+    "OperatorName": {
+      "Zh_tw": "寶盛本館路停車場"
+    },
+    "Telephone": "07-313-7601",
+    "Address": "高雄市鳥松區大埤段20.21地號 (本館路235號旁空地)",
+    "WebURL": "https://www.rotasun.com.tw/",
+    "LogoURL": "https://rotasun.com.tw/upload/base_fb_img/twL_01ns_web_base_22I20_FQk7Ov7pGU.jpg",
+    "BAN": "00858979"
+  },
+  {
+    "OperatorID": "00910567",
+    "OperatorName": {
+      "Zh_tw": "寶盛明華路第二停車場"
+    },
+    "Telephone": "07-313-7601",
+    "Address": "高雄市鼓山區龍華段二小段1989-1.1990-1.1991.1991-1.2037-3.2038-1地號(明華路２７６號旁空地)",
+    "WebURL": "https://www.rotasun.com.tw/",
+    "LogoURL": "https://rotasun.com.tw/upload/base_fb_img/twL_01ns_web_base_22I20_FQk7Ov7pGU.jpg",
+    "BAN": "00910567"
+  },
+  {
+    "OperatorID": "61105781",
+    "OperatorName": {
+      "Zh_tw": "寶盛停車場有限公司文龍東路營業所"
+    },
+    "Telephone": "07-313-7601",
+    "Address": "高雄市鳳山區文龍東路789號斜對面空地",
+    "WebURL": "https://www.rotasun.com.tw/",
+    "LogoURL": "https://rotasun.com.tw/upload/base_fb_img/twL_01ns_web_base_22I20_FQk7Ov7pGU.jpg",
+    "BAN": "61105781"
+  },
+  {
+    "OperatorID": "88048325",
+    "OperatorName": {
+      "Zh_tw": "寶盛七賢路營業所"
+    },
+    "Telephone": "07-313-7601",
+    "Address": "高雄市新興區七賢一路176號旁邊空地",
+    "WebURL": "https://www.rotasun.com.tw/",
+    "LogoURL": "https://rotasun.com.tw/upload/base_fb_img/twL_01ns_web_base_22I20_FQk7Ov7pGU.jpg",
+    "BAN": "88048325"
+  },
+  {
+    "OperatorID": "91493117",
+    "OperatorName": {
+      "Zh_tw": "寶盛大順自由停車場"
+    },
+    "Telephone": "07-313-7601",
+    "Address": "高雄市鼓山區龍東段１、３地號（大順路與自由路交叉口）",
+    "WebURL": "https://www.rotasun.com.tw/",
+    "LogoURL": "https://rotasun.com.tw/upload/base_fb_img/twL_01ns_web_base_22I20_FQk7Ov7pGU.jpg",
+    "BAN": "91493117"
+  },
+  {
+    "OperatorID": "91534314",
+    "OperatorName": {
+      "Zh_tw": "寶盛停車場有限公司至誠路營業所"
+    },
+    "Telephone": "07-313-7601",
+    "Address": "高雄市苓雅區五塊厝段二小段２６０４地號（至誠路７３號旁空地）",
+    "WebURL": "https://www.rotasun.com.tw/",
+    "LogoURL": "https://rotasun.com.tw/upload/base_fb_img/twL_01ns_web_base_22I20_FQk7Ov7pGU.jpg",
+    "BAN": "91534314"
+  },
+  {
+    "OperatorID": "61179397",
+    "OperatorName": {
+      "Zh_tw": "日月亭三民龍德新營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市三民區河堤南路110號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61179397"
+  },
+  {
+    "OperatorID": "61180036",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司楠梓德惠營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市楠梓區加仁路153號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61180036"
+  },
+  {
+    "OperatorID": "61184716",
+    "OperatorName": {
+      "Zh_tw": "辰淵企業股份有限公司高雄財稅營運所"
+    },
+    "Telephone": "02-89193669",
+    "Address": "新北市新店區北新路二段173-1號4樓",
+    "WebURL": "https://www.majortek.com.tw/",
+    "LogoURL": "https://www.majortek.com.tw/top/ParkGo%20logo.png",
+    "BAN": "61164970"
+  },
+  {
+    "OperatorID": "95462656",
+    "OperatorName": {
+      "Zh_tw": "兆泓綠能股份有限公司",
+      "En": "EV Home"
+    },
+    "Telephone": "0285213658",
+    "Address": "242新北市新莊區新北大道四段187號4樓之1",
+    "WebURL": "https://evhome.com.tw/",
+    "LogoURL": "https://evhome.com.tw/wp-content/uploads/2020/04/%E5%85%86%E6%B3%93%E7%B6%A0%E8%83%BD3.png",
+    "BAN": "95462656"
+  },
+  {
+    "OperatorID": "61172325",
+    "OperatorName": {
+      "Zh_tw": "寶盛河堤路停車場"
+    },
+    "Telephone": "07-313-7601",
+    "Address": "高雄市三民區敦煌路102號對面空地",
+    "WebURL": "https://www.rotasun.com.tw/",
+    "LogoURL": "https://rotasun.com.tw/upload/base_fb_img/twL_01ns_web_base_22I20_FQk7Ov7pGU.jpg",
+    "BAN": "61172325"
+  },
+  {
+    "OperatorID": "94099645",
+    "OperatorName": {
+      "Zh_tw": "傑能電控有限公司"
+    },
+    "Telephone": "072-811198",
+    "Address": "800高雄市新興區青年一路250號",
+    "WebURL": "https://recreation.forest.gov.tw/Forest/RA?typ=0",
+    "LogoURL": "https://www.monergyems.com.tw:8192/img/logo_new.png",
+    "BAN": "94099645"
+  },
+  {
+    "OperatorID": "53346946",
+    "OperatorName": {
+      "Zh_tw": "正承建設有限公司"
+    },
+    "Telephone": "07-7222239",
+    "Address": "新北市板橋區雙十路二段219號3樓",
+    "WebURL": "https://www.gochabar.com/",
+    "LogoURL": "https://www.gochabar.com/img/GCB-log.png",
+    "BAN": "53346946"
+  },
+  {
+    "OperatorID": "94577907",
+    "OperatorName": {
+      "Zh_tw": "竑穗興業股份有限公司龍成營業處",
+      "En": "CITY PARKING"
+    },
+    "Telephone": "04-23019699",
+    "Address": "高雄市鳳山區鎮南里龍成路與鎮南街口",
+    "WebURL": "https://cityparking888.com/",
+    "LogoURL": "https://cityparking888.com/images/logo.png",
+    "BAN": "94577907"
+  },
+  {
+    "OperatorID": "24644312",
+    "OperatorName": {
+      "Zh_tw": "成家照明股份有限公司"
+    },
+    "Telephone": "03-85836006",
+    "Address": "新竹縣竹東鎮東寧路三段167號2樓",
+    "WebURL": "https://www.gochabar.com/",
+    "LogoURL": "https://www.gochabar.com/img/GCB-log.png",
+    "BAN": "24644312"
+  },
+  {
+    "OperatorID": "90807408",
+    "OperatorName": {
+      "Zh_tw": "華城電能科技股份有限公司",
+      "En": "Fortune Electric Value Company Limited"
+    },
+    "Telephone": "0800-885-150",
+    "Address": "臺北市南港區三重路66號12樓",
+    "WebURL": "https://www.evalue.com.tw/index/",
+    "LogoURL": "https://www.evalue.com.tw/data/10000/images/logo.png",
+    "BAN": "90807408"
+  },
+  {
+    "OperatorID": "90148497",
+    "OperatorName": {
+      "Zh_tw": "星舟快充"
+    },
+    "Telephone": "(02)28328057",
+    "Address": "臺中市北區臺灣大道二段360號5樓之1",
+    "WebURL": "https://starcharger.com.tw",
+    "LogoURL": "https://gcsms.starcharger.com.tw/file/group1/image/星舟 logo6923636959488028196.png?download=0",
+    "BAN": "90148497"
+  },
+  {
+    "OperatorID": "99732750",
+    "OperatorName": {
+      "Zh_tw": "台灣糖業股份有限公司 高雄區處"
+    },
+    "Telephone": "0977473382",
+    "Address": "高雄市橋頭區糖廠路24號",
+    "WebURL": "https://www.taisugar.com.tw/chinese/CP2.aspx?n=10582",
+    "LogoURL": "https://www.taisugar.com.tw/upload/logo/638445319147362969.jpg",
+    "BAN": "99732750"
+  },
+  {
+    "OperatorID": "47699077",
+    "OperatorName": {
+      "Zh_tw": "實衛中華新光停車場"
+    },
+    "Telephone": "07-5365807",
+    "Address": "高雄市前鎮區獅甲段二小段５５４地號",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "47699077"
+  },
+  {
+    "OperatorID": "12745271",
+    "OperatorName": {
+      "Zh_tw": "城市車旅",
+      "En": "CITY PARKING"
+    },
+    "Telephone": "04-23019699",
+    "Address": "台中市西區英才路530號10樓之 5",
+    "WebURL": "https://cityparking888.com/",
+    "LogoURL": "https://cityparking888.com/images/logo.png",
+    "BAN": "12745271"
+  },
+  {
+    "OperatorID": "28652185",
+    "OperatorName": {
+      "Zh_tw": "正好停股份有限公司"
+    },
+    "Telephone": "02-27995656",
+    "Address": "臺北市內湖區內湖路1段246號3樓",
+    "WebURL": "https://www.facebook.com/jrp27995657/?locale=zh_TW",
+    "LogoURL": "https://www.facebook.com/jrp27995657/?locale=zh_TW",
+    "BAN": "28652185"
+  },
+  {
+    "OperatorID": "82697499",
+    "OperatorName": {
+      "Zh_tw": "東五東六停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市鼓山區青海段251地號(美術東五路135號旁)",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "82697499"
+  },
+  {
+    "OperatorID": "82711393",
+    "OperatorName": {
+      "Zh_tw": "佐鄞憲政路停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市苓雅區五塊厝段四小段2699地號(憲政路212巷6號旁)",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "82711393"
+  },
+  {
+    "OperatorID": "82714379",
+    "OperatorName": {
+      "Zh_tw": "楠枳文學華夏停車場"
+    },
+    "Telephone": "07-5365807",
+    "Address": "高雄市左營區福山段17,18,21地號(文學路651號對面)",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "82714379"
+  },
+  {
+    "OperatorID": "82723953",
+    "OperatorName": {
+      "Zh_tw": "停網藍田路停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市楠梓區藍田中段30地號(藍田公園對面)",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "82723953"
+  },
+  {
+    "OperatorID": "82759754",
+    "OperatorName": {
+      "Zh_tw": "岩程大順建國停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市苓雅區正明段146,148-1,149~152,152-1地號(大順三路200號對面)",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "82759754"
+  },
+  {
+    "OperatorID": "82760133",
+    "OperatorName": {
+      "Zh_tw": "坴和大順建國第二停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市苓雅區正明段152-2,153,154地號(大順三路172號對面)",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "82760133"
+  },
+  {
+    "OperatorID": "85545398",
+    "OperatorName": {
+      "Zh_tw": "聯上高爾夫停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市鳳山區文德里文龍路18號、20號",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "85545398"
+  },
+  {
+    "OperatorID": "88033977",
+    "OperatorName": {
+      "Zh_tw": "谷杉加昌樂群停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市楠梓區加昌段1025,1025-1,1026,1026-1地號(加昌路608號旁)",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "88033977"
+  },
+  {
+    "OperatorID": "59229311",
+    "OperatorName": {
+      "Zh_tw": "高雄港區土地開發股份有限公司"
+    },
+    "Telephone": "0910887077",
+    "Address": "高雄市鹽埕區江南里大勇路11號3F",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "59229311"
+  },
+  {
+    "OperatorID": "00854559",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股粉有限公司楠梓青埔溝營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市楠梓區楠梓西巷９５弄４４號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00854559"
+  },
+  {
+    "OperatorID": "00855451",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山頂明營業所"
+    },
+    "Telephone": "0921139358",
+    "Address": "高雄市鳳山區頂庄路382號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00855451"
+  },
+  {
+    "OperatorID": "85539662",
+    "OperatorName": {
+      "Zh_tw": "武智街營業所"
+    },
+    "Telephone": "07  2361908",
+    "Address": "高雄市苓雅區武智街17號對面空地停車場",
+    "WebURL": "http://www.youparking.com.tw/",
+    "LogoURL": "http://www.youparking.com.tw/",
+    "BAN": "85539662"
+  },
+  {
+    "OperatorID": "61187474",
+    "OperatorName": {
+      "Zh_tw": "日月亭新興忠孝一停車場"
+    },
+    "Telephone": "07  236-1908",
+    "Address": "中正三路101號旁空地停車場",
+    "WebURL": "http://www.youparking.com.tw",
+    "LogoURL": "https://maps.app.goo.gl/aicxzCXRgGwRda489",
+    "BAN": "61187474"
+  },
+  {
+    "OperatorID": "61190652",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司苓雅四維營業所"
+    },
+    "Telephone": "0972091321",
+    "Address": "高雄市苓雅區四維一路151號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61190652"
+  },
+  {
+    "OperatorID": "00855467",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山國泰青年營業所"
+    },
+    "Telephone": "0912238225",
+    "Address": "高雄市鳳山區光華路與協利街口空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00855467"
+  },
+  {
+    "OperatorID": "00855473",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山中崙營業所"
+    },
+    "Telephone": "0921139358",
+    "Address": "高雄市鳳山區中崙二路528號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00855473"
+  },
+  {
+    "OperatorID": "00855488",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山頂新營業所"
+    },
+    "Telephone": "0921139358",
+    "Address": "高雄市鳳山區頂庄路88號(全聯旁)停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00855488"
+  },
+  {
+    "OperatorID": "00855494",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山福誠營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市鳳山區福誠三街26號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00855494"
+  },
+  {
+    "OperatorID": "00855500",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山南成營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市鳳山區南和一路與和成路口空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00855500"
+  },
+  {
+    "OperatorID": "00855537",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司苓雅苓中營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市苓雅區文橫二路103號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00855537"
+  },
+  {
+    "OperatorID": "00855558",
+    "OperatorName": {
+      "Zh_tw": "日月亭苓雅輔仁停車場"
+    },
+    "Telephone": "07  236-1908",
+    "Address": "高雄市苓雅區輔仁路89巷2號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw",
+    "LogoURL": "https://www.youparking.com.tw",
+    "BAN": "00855558"
+  },
+  {
+    "OperatorID": "00856178",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司前金自強三路營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市前金區自強三路271號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00856178"
+  },
+  {
+    "OperatorID": "00856310",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山鳳陽營業所"
+    },
+    "Telephone": "0916019506",
+    "Address": "高雄市鳳山區瑞大街15號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00856310"
+  },
+  {
+    "OperatorID": "00856326",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山北昌營業所"
+    },
+    "Telephone": "0912238227",
+    "Address": "高雄市鳳山區北昌路42號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00856326"
+  },
+  {
+    "OperatorID": "00856347",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山鳳甲營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市鳳山區南華一路與鳳甲二街口空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00856347"
+  },
+  {
+    "OperatorID": "00856590",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司三民皓東營業所"
+    },
+    "Telephone": "0912238227",
+    "Address": "高雄市三民區皓東路17巷21號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00856590"
+  },
+  {
+    "OperatorID": "00856634",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司三民聯興營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市三民區聯興路與大順一路口旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00856634"
+  },
+  {
+    "OperatorID": "00857417",
+    "OperatorName": {
+      "Zh_tw": "旗津貝殼館A"
+    },
+    "Telephone": "0910887077",
+    "Address": "高雄市旗津區旗津三路887號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "00857417"
+  },
+  {
+    "OperatorID": "25973655",
+    "OperatorName": {
+      "Zh_tw": "俥亭國軍左營醫院營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市左營區軍校路553號",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "25973655"
+  },
+  {
+    "OperatorID": "38742812",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司高雄鳳山營業所"
+    },
+    "Telephone": "0911768613",
+    "Address": "高雄市鳳山區光復路二段132號停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "38742812"
+  },
+  {
+    "OperatorID": "41284446",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司鹽埕二營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市鹽埕區大仁路10號",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "41284446"
+  },
+  {
+    "OperatorID": "41284847",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司興達港營業所"
+    },
+    "Telephone": "06-2096898",
+    "Address": "台北市南港區忠孝東路6段66號",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "41284847"
+  },
+  {
+    "OperatorID": "47645299",
+    "OperatorName": {
+      "Zh_tw": "日月亭學府停車場"
+    },
+    "Telephone": "0925405925",
+    "Address": "高雄市小港區高松二小段2007地號",
+    "WebURL": "http://www.youparking.com.tw/",
+    "LogoURL": "http://www.youparking.com.tw/",
+    "BAN": "47645299"
+  },
+  {
+    "OperatorID": "47710354",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司",
+      "En": "興達立體充電站"
+    },
+    "Telephone": "06-2096898",
+    "Address": "台北市南港區忠孝東路6段66號",
+    "WebURL": "httsp://www.youparking.com.tw",
+    "LogoURL": "httsp://www.youparking.com.tw",
+    "BAN": "47710354"
+  },
+  {
+    "OperatorID": "61104988",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司鳳山文清營業所"
+    },
+    "Telephone": "0965613293",
+    "Address": "高雄市鳳山區文德里文清街89巷10號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61104988"
+  },
+  {
+    "OperatorID": "61114780",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司岡山大義營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市岡山區信義里大義二路３５８號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61114780"
+  },
+  {
+    "OperatorID": "61165302",
+    "OperatorName": {
+      "Zh_tw": "左營海軍眷村緯五路第二停車場"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市左營區合群新村47-2號周邊空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61165302"
+  },
+  {
+    "OperatorID": "61166816",
+    "OperatorName": {
+      "Zh_tw": "左營海軍眷村緯七路第二停車場"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市左營區建業新村111號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61166816"
+  },
+  {
+    "OperatorID": "61166822",
+    "OperatorName": {
+      "Zh_tw": "左營海軍眷村緯五路第一停車場"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市左營區合群新村31號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61166822"
+  },
+  {
+    "OperatorID": "61166837",
+    "OperatorName": {
+      "Zh_tw": "左營海軍眷村緯七路第一停車場"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市左營區建業新村94-3號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61166837"
+  },
+  {
+    "OperatorID": "61169709",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司  新興復興二營業所"
+    },
+    "Telephone": "07  236-1908",
+    "Address": "高雄市新興區復興二路157號旁空地停車場",
+    "WebURL": "https://maps.app.goo.gl/A3XBCvoEyYjzpbRd6",
+    "LogoURL": "https://maps.app.goo.gl/A3XBCvoEyYjzpbRd6",
+    "BAN": "61169709"
+  },
+  {
+    "OperatorID": "61170591",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司鼓山新德營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "龍德新路２２６號（義享天地Ｂ館）對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "61170591"
+  },
+  {
+    "OperatorID": "82714188",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司左洲營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市左營區環潭路426巷58號",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "82714188"
+  },
+  {
+    "OperatorID": "85543814",
+    "OperatorName": {
+      "Zh_tw": "俥亭股份有限公司文化中心營業所"
+    },
+    "Telephone": "0972091321",
+    "Address": "高雄市苓雅區五福一路67號停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "85543814"
+  },
+  {
+    "OperatorID": "88038516",
+    "OperatorName": {
+      "Zh_tw": "日月亭民族一路停車場"
+    },
+    "Telephone": "(07)236-1908",
+    "Address": "高雄市三民區九如二路13巷(民族陸橋西側)空地停車場",
+    "WebURL": "http://www.youparking.com.tw/",
+    "LogoURL": "http://www.youparking.com.tw/",
+    "BAN": "88038516"
+  },
+  {
+    "OperatorID": "88038543",
+    "OperatorName": {
+      "Zh_tw": "日月亭林德官停車場"
+    },
+    "Telephone": "(07)236-1908",
+    "Address": "高雄市苓雅區廣州一街與廣東一街三巷口空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "88038543"
+  },
+  {
+    "OperatorID": "88039297",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司莒光營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市楠梓區後昌路546巷1號(油廠教會)旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "88039297"
+  },
+  {
+    "OperatorID": "88042814",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司正勤中山營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市前鎮區中山三路與正勤路口旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "88042814"
+  },
+  {
+    "OperatorID": "88042841",
+    "OperatorName": {
+      "Zh_tw": "日月亭英明停場"
+    },
+    "Telephone": "(07)236-1908",
+    "Address": "高雄市苓雅區英明路與英明路１６３巷口旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "88042841"
+  },
+  {
+    "OperatorID": "88042856",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司高雄福德營業所"
+    },
+    "Telephone": "0916019506",
+    "Address": "高雄市苓雅區建國一路與福德二路口旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "88042856"
+  },
+  {
+    "OperatorID": "91493995",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司仁義街營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市前金區仁義街293號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "91493995"
+  },
+  {
+    "OperatorID": "91537895",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司仁武停八營業所"
+    },
+    "Telephone": "(07)531-4002",
+    "Address": "京富路310號旁空地停車場",
+    "WebURL": "https://www.youparking.com",
+    "LogoURL": "https://www.youparking.com",
+    "BAN": "91537895"
+  },
+  {
+    "OperatorID": "91537918",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司仁武慈惠營業所"
+    },
+    "Telephone": "(07)531-4002",
+    "Address": "赤仁路60號對面空地停車場",
+    "WebURL": "https://www.youparking.com",
+    "LogoURL": "https://www.youparking.com",
+    "BAN": "91537918"
+  },
+  {
+    "OperatorID": "91537924",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司五甲國民住宅營業所"
+    },
+    "Telephone": "0965847181",
+    "Address": "高雄市鳳山區國隆路6號",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "91537924"
+  },
+  {
+    "OperatorID": "91537966",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司三民寶華營業所"
+    },
+    "Telephone": "0912339091",
+    "Address": "高雄市三民區陽明路16巷36號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "91537966"
+  },
+  {
+    "OperatorID": "91537972",
+    "OperatorName": {
+      "Zh_tw": "日月亭龍江公園停車場"
+    },
+    "Telephone": "(07)236-1908",
+    "Address": "高雄市三民區龍江街37號對面空地停車場",
+    "WebURL": "http://www.youparking.com.tw/",
+    "LogoURL": "http://www.youparking.com.tw/",
+    "BAN": "91537972"
+  },
+  {
+    "OperatorID": "91538135",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司都會公園營業所"
+    },
+    "Telephone": "0987196674",
+    "Address": "高雄市楠梓區德民路、高楠公路、監理南街交口空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "91538135"
+  },
+  {
+    "OperatorID": "91538162",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司高楠公路營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市楠梓區高楠公路1872巷8號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "91538162"
+  },
+  {
+    "OperatorID": "91538233",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司曾子營業所"
+    },
+    "Telephone": "(07)531-4002",
+    "Address": "左營區自由三路與曾子路交叉口停車場",
+    "WebURL": "https://www.youparking.com",
+    "LogoURL": "https://www.youparking.com",
+    "BAN": "91538233"
+  },
+  {
+    "OperatorID": "92103539",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山運動園區地下停車場"
+    },
+    "Telephone": "0916019506",
+    "Address": "高雄市鳳山區體育路65號地下B1停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "92103539"
+  },
+  {
+    "OperatorID": "92104170",
+    "OperatorName": {
+      "Zh_tw": "宜舍楠梓廣昌營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市楠梓區廣昌街141巷125號空地旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "92104170"
+  },
+  {
+    "OperatorID": "92107535",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司楠梓惠豐營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市楠梓區加昌路18巷籃球場對面停車場",
+    "WebURL": "https://www.youparking.com.tw",
+    "LogoURL": "https://www.youparking.com.tw",
+    "BAN": "92107535"
+  },
+  {
+    "OperatorID": "92164850",
+    "OperatorName": {
+      "Zh_tw": "宜舍前鎮沱江停車場"
+    },
+    "Telephone": "07  236-1908",
+    "Address": "高雄市前鎮區管仲路38號空地停車場",
+    "WebURL": "http://www.youparking.com.tw",
+    "LogoURL": "http://www.youparking.com.tw",
+    "BAN": "92164850"
+  },
+  {
+    "OperatorID": "92173295",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市鼓山區內惟路與銘傳路口旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "92173295"
+  },
+  {
+    "OperatorID": "92182668",
+    "OperatorName": {
+      "Zh_tw": "宜舍華泰營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市鼓山區華泰路210號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "92182668"
+  },
+  {
+    "OperatorID": "92184650",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車股份有限公司衛武營東側停車場"
+    },
+    "Telephone": "0916463055",
+    "Address": "高雄市鳳山區新強里國興街與南京路交叉路口停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "92184650"
+  },
+  {
+    "OperatorID": "93275572",
+    "OperatorName": {
+      "Zh_tw": "俥亭仁武八德"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市仁武區八德南路228號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93275572"
+  },
+  {
+    "OperatorID": "93278711",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司左營富民營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市左營區富民路466號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93278711"
+  },
+  {
+    "OperatorID": "93278775",
+    "OperatorName": {
+      "Zh_tw": "日月亭楠梓清安營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市楠梓區清安街29號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93278775"
+  },
+  {
+    "OperatorID": "93278959",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司楠梓歡樂17營業所"
+    },
+    "Telephone": "0987196674",
+    "Address": "高雄市楠梓區後昌路837巷69號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93278959"
+  },
+  {
+    "OperatorID": "93279063",
+    "OperatorName": {
+      "Zh_tw": "宜舍三民金鼎"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市三民區金山路與金山路18巷口旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93279063"
+  },
+  {
+    "OperatorID": "93279079",
+    "OperatorName": {
+      "Zh_tw": "宜舍三民本和營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市三民區鼎勇街與鼎文街口",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93279079"
+  },
+  {
+    "OperatorID": "93279107",
+    "OperatorName": {
+      "Zh_tw": "宜舍前鎮英德停車場"
+    },
+    "Telephone": "07  236-1908",
+    "Address": "高雄市前鎮區和平二路與英德街口空地停車場",
+    "WebURL": "http://www.youparking.com.tw",
+    "LogoURL": "http://www.youparking.com.tw",
+    "BAN": "93279107"
+  },
+  {
+    "OperatorID": "93286199",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司橋頭仕興營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市橋頭區仕豐里仕豐路信義巷69號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93286199"
+  },
+  {
+    "OperatorID": "93286395",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司彌陀公園營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市彌陀區中正北路５號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93286395"
+  },
+  {
+    "OperatorID": "93286579",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司橋頭建樹營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市橋頭區德松里中正路４８巷１９號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93286579"
+  },
+  {
+    "OperatorID": "93287036",
+    "OperatorName": {
+      "Zh_tw": "俥亭新興忠孝停車場"
+    },
+    "Telephone": "07  236-1908",
+    "Address": "高雄市新興區忠孝一路331號地下停車場",
+    "WebURL": "https://www.youparking.com.tw",
+    "LogoURL": "https://www.youparking.com.tw",
+    "BAN": "93287036"
+  },
+  {
+    "OperatorID": "93289956",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司湖內長壽營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市湖內區長壽路128號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93289956"
+  },
+  {
+    "OperatorID": "93290927",
+    "OperatorName": {
+      "Zh_tw": "日月亭仁武澄仁公園營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市仁武區澄仁路60號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "93290927"
+  },
+  {
+    "OperatorID": "94566845",
+    "OperatorName": {
+      "Zh_tw": "俥亭左營北站停車場"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市左營區進學路１號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94566845"
+  },
+  {
+    "OperatorID": "94569759",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司阿蓮南蓮營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市阿蓮區忠孝路176號旁邊停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94569759"
+  },
+  {
+    "OperatorID": "94569765",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司阿蓮德宜營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市阿蓮區成功街175號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94569765"
+  },
+  {
+    "OperatorID": "94569771",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司阿蓮如意公園營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市阿蓮區大崗山入口意象園區(台19甲末端附近)停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94569771"
+  },
+  {
+    "OperatorID": "94570995",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司楠梓藍田營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市楠梓區藍田路812巷23號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94570995"
+  },
+  {
+    "OperatorID": "94573655",
+    "OperatorName": {
+      "Zh_tw": "俥亭哈囉市場停車場"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市左營區左營大路672巷7號空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94573655"
+  },
+  {
+    "OperatorID": "94574205",
+    "OperatorName": {
+      "Zh_tw": "宜舍左營左東營業所"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市左營區菜公路148號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94574205"
+  },
+  {
+    "OperatorID": "94574444",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司岡山公園西營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市岡山區公園西路三段189號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94574444"
+  },
+  {
+    "OperatorID": "94577316",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司梓官蚵仔寮B營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市梓官區中正路75號後方(全聯後面)停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94577316"
+  },
+  {
+    "OperatorID": "94577575",
+    "OperatorName": {
+      "Zh_tw": "俥亭事業股份有限公司鳳山黃埔新村營業所"
+    },
+    "Telephone": "0912238225",
+    "Address": "高雄市鳳山區中山東路16號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94577575"
+  },
+  {
+    "OperatorID": "94577630",
+    "OperatorName": {
+      "Zh_tw": "日月亭新興復橫停車場"
+    },
+    "Telephone": "07  2361908",
+    "Address": "高雄市新興區復橫一路283號旁停車場",
+    "WebURL": "http://www.youparking.com.tw/",
+    "LogoURL": "http://www.youparking.com.tw/",
+    "BAN": "94577630"
+  },
+  {
+    "OperatorID": "94581331",
+    "OperatorName": {
+      "Zh_tw": "俥亭股份有限公司鳥松育英營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市鳥松區育成三街83號對面停車場",
+    "WebURL": "https://www.youparking.com",
+    "LogoURL": "https://www.youparking.com",
+    "BAN": "94581331"
+  },
+  {
+    "OperatorID": "94581347",
+    "OperatorName": {
+      "Zh_tw": "俥亭鳥松神農停車場"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市鳥松區江埤路53號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94581347"
+  },
+  {
+    "OperatorID": "94636758",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司鳳山黃埔新村二營業所"
+    },
+    "Telephone": "0912238225",
+    "Address": "高雄市鳳山區生明里黃埔新村西一巷停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94636758"
+  },
+  {
+    "OperatorID": "94651820",
+    "OperatorName": {
+      "Zh_tw": "旗津燈塔停車場"
+    },
+    "Telephone": "0912875537",
+    "Address": "高雄市旗津區海岸路36-1號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94651820"
+  },
+  {
+    "OperatorID": "94670018",
+    "OperatorName": {
+      "Zh_tw": "宜舍企業股份有限公司楠梓莒光公園營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市楠梓區後昌路782巷115號對面停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94670018"
+  },
+  {
+    "OperatorID": "94671972",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司鳳山五甲社區營業所"
+    },
+    "Telephone": "0965613293",
+    "Address": "高雄市鳳山區國富路21巷1號空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94671972"
+  },
+  {
+    "OperatorID": "94706472",
+    "OperatorName": {
+      "Zh_tw": "仁武八德西"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市仁武區八德西路1116號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94706472"
+  },
+  {
+    "OperatorID": "94706557",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山慈暉二村營業所"
+    },
+    "Telephone": "0902023593",
+    "Address": "高雄市鳳山區博愛路100號之一號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94706557"
+  },
+  {
+    "OperatorID": "94706607",
+    "OperatorName": {
+      "Zh_tw": "苓雅三多一營業所"
+    },
+    "Telephone": "07  2361908",
+    "Address": "高雄市苓雅區三多一路37號旁停車場",
+    "WebURL": "http://www.youparking.com.tw/",
+    "LogoURL": "http://www.youparking.com.tw/",
+    "BAN": "94706607"
+  },
+  {
+    "OperatorID": "94707015",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車股份有限公司大寮鳳林三營業所"
+    },
+    "Telephone": "0916019506",
+    "Address": "高雄市會社里鳳林三路３４４巷１０號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94707015"
+  },
+  {
+    "OperatorID": "94708422",
+    "OperatorName": {
+      "Zh_tw": "俥亭鳳山鳳東七營業所"
+    },
+    "Telephone": "0916019506",
+    "Address": "鳳東七街57號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94708422"
+  },
+  {
+    "OperatorID": "94708605",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司鼓山龍勝營業所"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市鼓山區龍子里龍勝路333號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94708605"
+  },
+  {
+    "OperatorID": "94710911",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司梓官蚵仔寮A營業所"
+    },
+    "Telephone": "0989779677",
+    "Address": "高雄市梓官區漁港一路138號停車場(漁市場對面)",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94710911"
+  },
+  {
+    "OperatorID": "94710948",
+    "OperatorName": {
+      "Zh_tw": "俥亭俥亭股份有限公司五甲七老爺營業所"
+    },
+    "Telephone": "0921139358",
+    "Address": "高雄市鳳山區正義里五甲二路105巷24號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94710948"
+  },
+  {
+    "OperatorID": "94833982",
+    "OperatorName": {
+      "Zh_tw": "俥亭停車事業股份有限公司鳳山田中央營業所"
+    },
+    "Telephone": "092139358",
+    "Address": "高雄市鳳山區過埤里田中央路113號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94833982"
+  },
+  {
+    "OperatorID": "94859103",
+    "OperatorName": {
+      "Zh_tw": "宜舍左營三角公園停車場"
+    },
+    "Telephone": "075314002",
+    "Address": "高雄市左營區左營大路2-87號旁停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94859103"
+  },
+  {
+    "OperatorID": "94859413",
+    "OperatorName": {
+      "Zh_tw": "鳥松濱湖"
+    },
+    "Telephone": "07-5314002",
+    "Address": "高雄市鳥松區文海街11號旁空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94859413"
+  },
+  {
+    "OperatorID": "94860072",
+    "OperatorName": {
+      "Zh_tw": "日月亭股份有限公司鳳山誠勇營業所"
+    },
+    "Telephone": "0921139358",
+    "Address": "高雄市鳳山區誠義里誠勇路３號對面空地停車場",
+    "WebURL": "https://www.youparking.com.tw/",
+    "LogoURL": "https://www.youparking.com.tw/",
+    "BAN": "94860072"
+  },
+  {
+    "OperatorID": "54207653",
+    "OperatorName": {
+      "Zh_tw": "春森停車場"
+    },
+    "Telephone": "0921067701",
+    "Address": "高雄市鳳山區文教路151號",
+    "WebURL": "https://maps.app.goo.gl/jps1vXg51YpshH4k7",
+    "LogoURL": "https://maps.gstatic.com/tactile/pane/default_geocode-1x.png",
+    "BAN": "54207653"
+  },
+  {
+    "OperatorID": "47709758",
+    "OperatorName": {
+      "Zh_tw": "侑停東五裕國停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市鼓山區龍中段234等地號(美術東五路與裕國街口旁)",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "47709758"
+  },
+  {
+    "OperatorID": "61104431",
+    "OperatorName": {
+      "Zh_tw": "弎多大順莊敬停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市三民區大順二路739號旁",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "61104431"
+  },
+  {
+    "OperatorID": "61176639",
+    "OperatorName": {
+      "Zh_tw": "酬善正義路停車場"
+    },
+    "Telephone": "75365807",
+    "Address": "高雄市三民區澄清路257巷與正義路口",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "61176639"
+  },
+  {
+    "OperatorID": "61179122",
+    "OperatorName": {
+      "Zh_tw": "優停大順覺民停車場"
+    },
+    "Telephone": "75365807",
+    "Address": "高雄市三民區大順二路63號旁",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "61179122"
+  },
+  {
+    "OperatorID": "72191767",
+    "OperatorName": {
+      "Zh_tw": "峇淂明華明倫停車場"
+    },
+    "Telephone": "07-5365807",
+    "Address": "高雄市鼓山區龍華段八小段2319、2320-1、2321、2322地號(明華路251號旁空地)",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "72191767"
+  },
+  {
+    "OperatorID": "81086077",
+    "OperatorName": {
+      "Zh_tw": "實全中華路停車場"
+    },
+    "Telephone": "07-5365807",
+    "Address": "高雄市前鎮區獅甲段二小段551地號(中華五路與新光路口空地)",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "81086077"
+  },
+  {
+    "OperatorID": "88057858",
+    "OperatorName": {
+      "Zh_tw": "文橫民生停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市新興區文橫一路39號旁",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "88057858"
+  },
+  {
+    "OperatorID": "88060158",
+    "OperatorName": {
+      "Zh_tw": "霖園藍田援中停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市楠梓區藍田東段194地號",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "88060158"
+  },
+  {
+    "OperatorID": "92169659",
+    "OperatorName": {
+      "Zh_tw": "酬誠明華明倫第二停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市鼓山區明華路251號旁",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "92169659"
+  },
+  {
+    "OperatorID": "92182203",
+    "OperatorName": {
+      "Zh_tw": "建武建興停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市三民區建武路109號旁",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "92182203"
+  },
+  {
+    "OperatorID": "94669363",
+    "OperatorName": {
+      "Zh_tw": "酬勤裕興路停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市鼓山區裕興路129巷18號旁",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "94669363"
+  },
+  {
+    "OperatorID": "94708730",
+    "OperatorName": {
+      "Zh_tw": "酬薪一心籬仔內停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市前鎮區籬仔內路166號斜對面",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "94708730"
+  },
+  {
+    "OperatorID": "94855248",
+    "OperatorName": {
+      "Zh_tw": "棨賢德中援港第二停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市楠梓區德中路508號對面空地",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "94855248"
+  },
+  {
+    "OperatorID": "94855253",
+    "OperatorName": {
+      "Zh_tw": "大術大學二十八街停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市楠梓區大學二十八街412號旁",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "94855253"
+  },
+  {
+    "OperatorID": "94862141",
+    "OperatorName": {
+      "Zh_tw": "酬勤文昌文教停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市鳳山區文教路23號對面",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "94862141"
+  },
+  {
+    "OperatorID": "91534026",
+    "OperatorName": {
+      "Zh_tw": "坴圭富國88停車場"
+    },
+    "Telephone": "075365807",
+    "Address": "高雄市左營區富國路71號、71之1號、73號、忠言路42巷6號3樓至5樓",
+    "WebURL": "https://www.tisparking.com.tw/tispark/",
+    "LogoURL": "https://www.tisparking.com.tw/tispark/images/TISLogo.png",
+    "BAN": "91534026"
+  },
+  {
+    "OperatorID": "85510905",
+    "OperatorName": {
+      "Zh_tw": "高雄市鳳山區公所"
+    },
+    "Telephone": "(07)7422111",
+    "Address": "高雄市鳳山區經武路30號",
+    "WebURL": "https://fsdo.kcg.gov.tw/",
+    "LogoURL": "https://orgws.kcg.gov.tw/001/KcgOrgUploadFiles/10/sites/pagebackimage/564302e4-e043-4aa6-b4d5-8fd69bdb6a6a.png",
+    "BAN": "85510905"
+  }
+]

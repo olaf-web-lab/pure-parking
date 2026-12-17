@@ -1,0 +1,46 @@
+[
+  {
+    "StationID": "85051710-S75",
+    "StationName": {
+      "Zh_tw": "嘉義客家文化會館"
+    },
+    "Description": "○本站訂閱用戶享充電優惠：平日離峰、假日全時段皆適用-○適用星晴費率，採時間電價計費-全天候開放，停車場旁設有公共廁所",
+    "OperatorID": "85051710",
+    "OperationType": 3,
+    "PositionLat": 23.4465475,
+    "PositionLon": 120.4943672,
+    "Spaces": 2,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24小時",
+    "ParkingRate": "每小時20元",
+    "ChargingRate": "○星晴電價(非夏季):週一至週五21:00〜隔日14:59、週六00:00〜06:59,每度6.5元○尖峰費率(非夏季):週一至週五15:00〜20:59,每度14.9元<br>○假日費費率(週六週日與國定假日):假日首日00:00〜06:59,適用星晴電價,其餘採假日費率每度8.4元計算<br>○車廠優惠費率方案與上述優惠共享&nbsp;<br><br>「啟動前請確認車輛已到位並完成插槍。若因誤觸啟動導致非本人車輛充電，相關扣費恕不退還。」&nbsp;",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "嘉義縣",
+        "Town": "中埔鄉",
+        "Road": "金蘭村頂山門"
+      },
+      "Address": {
+        "City": "嘉義縣",
+        "Town": "中埔鄉",
+        "Road": "金蘭村頂山門",
+        "No": "29"
+      }
+    },
+    "Telephone": "05-2397565"
+  }
+]

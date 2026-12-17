@@ -1,0 +1,87 @@
+[
+  {
+    "OperatorID": "12745271",
+    "OperatorName": {
+      "Zh_tw": "竑穗興業股份有限公司"
+    },
+    "Telephone": "0423019699",
+    "Address": "臺中市西區英才路530號10樓之5",
+    "WebURL": "https://www.pss-group.com/",
+    "LogoURL": "https://cityparking888.com/images/logo.png",
+    "TsAndCsURL": "https://cityparking888.com/index.php",
+    "BAN": "12745271"
+  },
+  {
+    "OperatorID": "53758995",
+    "OperatorName": {
+      "Zh_tw": "依德科技-雙翼生活",
+      "En": "Jotangi - Twin Wings life"
+    },
+    "Telephone": "02-2577-1568",
+    "Address": "台北市松山區南京東路四段130號9樓之一",
+    "WebURL": "https://www.jotangi.com.tw/jtgweb/",
+    "LogoURL": "https://www.jotangi.com.tw/jtgweb/wp-content/uploads/2021/04/cropped-cropped-91501971_149160669968054_886334379192745984_o-3.png",
+    "TsAndCsURL": "https://www.jotangi.com.tw/jtgweb/?page_id=3",
+    "BAN": "53758995"
+  },
+  {
+    "OperatorID": "42642316",
+    "OperatorName": {
+      "Zh_tw": "儷京企業股份有限公司"
+    },
+    "Telephone": "049-2850085#8520",
+    "Address": "南投縣魚池鄉中正路312號",
+    "WebURL": "https://wyndhamsunmoonlake.com/",
+    "LogoURL": "https://wyndhamsunmoonlake.com/",
+    "BAN": "42642316"
+  },
+  {
+    "OperatorID": "97179430",
+    "OperatorName": {
+      "Zh_tw": "遠傳電信股份有限公司",
+      "En": "Far Eastone Telecommunications Co., Ltd."
+    },
+    "Telephone": "(02)7723-5000",
+    "Address": "114 台北市內湖區瑞光路468號",
+    "WebURL": "https://www.fetnet.net/content/cbu/tw/index.html",
+    "LogoURL": "https://service.fetnet.net/images/logo.png",
+    "TsAndCsURL": "https://corporate.fetnet.net/content/corp/tw/AboutUs/FETnetRegulations/FETnetContract.html",
+    "BAN": "97179430"
+  },
+  {
+    "OperatorID": "24311573",
+    "OperatorName": {
+      "Zh_tw": "剛鈺股份有限公司",
+      "En": "AI-RIDER"
+    },
+    "Telephone": "02-26000809",
+    "Address": "新北市林口區文化二路一段266號21樓之4",
+    "WebURL": "https://www.ai-rider.com/",
+    "LogoURL": "https://www.ai-rider.com/wp-content/uploads/2019/10/airiderlogo.png",
+    "TsAndCsURL": "https://www.ai-rider.com/privacy-policy/softphone/",
+    "BAN": "24311573"
+  },
+  {
+    "OperatorID": "92606743",
+    "OperatorName": {
+      "Zh_tw": "旭盟科技股份有限公司"
+    },
+    "Telephone": "0800-333-889",
+    "Address": "彰化縣員林市員東路2段498號5樓",
+    "WebURL": "https://www.jojozoopark.com/",
+    "LogoURL": "https://www.jojozoopark.com/",
+    "BAN": "92606743"
+  },
+  {
+    "OperatorID": "55787622",
+    "OperatorName": {
+      "Zh_tw": "凱映國際股份有限公司",
+      "En": "CARIN"
+    },
+    "Telephone": "02-23966920",
+    "Address": "臺北市中正區仁愛路2段99號5樓",
+    "WebURL": "https://www.mycar-in.com/",
+    "LogoURL": "https://www.mycar-in.com/images/layout04/common/logo.svg",
+    "BAN": "55787622"
+  }
+]

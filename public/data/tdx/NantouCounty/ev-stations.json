@@ -1,0 +1,1263 @@
+[
+  {
+    "StationID": "12745271-SPSSHA025",
+    "StationName": {
+      "Zh_tw": "城市車旅埔基站"
+    },
+    "Description": "快慢充收費機制：7kW 10元/度。未充電佔用 10元/0.5H 充電插頭J1772。充電格位數3。",
+    "OperatorID": "12745271",
+    "OperationType": 3,
+    "PositionLat": 23.9706153,
+    "PositionLon": 120.9462861,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/每日/20元每小時",
+    "ChargingRate": "7kW 8元/度；120kW 10元/度",
+    "Floors": "平面",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "鐵山路"
+      }
+    },
+    "Telephone": "0800208333"
+  },
+  {
+    "StationID": "53758995-S68944b3b961d9a9a483ab504",
+    "StationName": {
+      "Zh_tw": "南投市停一停車場"
+    },
+    "Description": "充電費率\r\n慢充1台，每度10元，槍頭J-1772，充電格位數1。\r\n快充1台，每度13元，CCS1+CCS2，充電格位數2。",
+    "OperatorID": "53758995",
+    "OperationType": 2,
+    "PositionLat": 23.911904,
+    "PositionLon": 120.688246,
+    "Spaces": 3,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      },
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時每小時20元",
+    "ChargingRate": "慢充-每度10元 快充-每度13元",
+    "Floors": "平面",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "南陽路"
+      }
+    },
+    "Telephone": "04-37025499"
+  },
+  {
+    "StationID": "53758995-S68944bc7961d9a9a483ab506",
+    "StationName": {
+      "Zh_tw": "南投市停二三四停車場"
+    },
+    "Description": "充電費率\r\n慢充2台，每度10元，槍頭J-1772，充電格位數2。\r\n快充1台，每度13元，CCS1+CCS2，充電格位數2。",
+    "OperatorID": "53758995",
+    "OperationType": 2,
+    "PositionLat": 23.905994,
+    "PositionLon": 120.688586,
+    "Spaces": 4,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      },
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時每小時20元",
+    "ChargingRate": "慢充-每度10元 快充-每度13元",
+    "Floors": "平面",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "大同街"
+      }
+    },
+    "Telephone": "04-37025499"
+  },
+  {
+    "StationID": "53758995-S67e356af8e197cd52378e926",
+    "StationName": {
+      "Zh_tw": "南投市停五停車場"
+    },
+    "Description": "充電費率\r\n慢充2台，每度10元，槍頭J-1772，充電格位數2。",
+    "OperatorID": "53758995",
+    "OperationType": 2,
+    "PositionLat": 23.908745,
+    "PositionLon": 120.690153,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時每小時20元",
+    "ChargingRate": "每度10元",
+    "Floors": "平面",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "平和街"
+      }
+    },
+    "Telephone": "04-37025499"
+  },
+  {
+    "StationID": "53758995-S67e357098e197cd52378e928",
+    "StationName": {
+      "Zh_tw": "南投市停六停車場"
+    },
+    "Description": "充電費率\r\n慢充1台，每度10元，槍頭J-1772，充電格位數1。",
+    "OperatorID": "53758995",
+    "OperationType": 2,
+    "PositionLat": 23.904468,
+    "PositionLon": 120.68388,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時每小時20元",
+    "ChargingRate": "每度10元",
+    "Floors": "平面",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "集賢路"
+      }
+    },
+    "Telephone": "04-37025499"
+  },
+  {
+    "StationID": "53758995-S68944c24961d9a9a483ab508",
+    "StationName": {
+      "Zh_tw": "南投市停七停車場"
+    },
+    "Description": "充電費率\r\n慢充2台，每度10元，槍頭J-1772，充電格位數2。\r\n快充1台，每度13元，CCS1+CCS2，充電格位數2。",
+    "OperatorID": "53758995",
+    "OperationType": 2,
+    "PositionLat": 23.907811,
+    "PositionLon": 120.681727,
+    "Spaces": 4,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      },
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時每小時20元",
+    "ChargingRate": "慢充-每度10元 快充-每度13元",
+    "Floors": "平面",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "民權街"
+      }
+    },
+    "Telephone": "04-37025499"
+  },
+  {
+    "StationID": "53758995-S67e357358e197cd52378e92a",
+    "StationName": {
+      "Zh_tw": "南投市停八停車場"
+    },
+    "Description": "充電費率\r\n慢充1台，每度10元，槍頭J-1772，充電格位數1。",
+    "OperatorID": "53758995",
+    "OperationType": 2,
+    "PositionLat": 23.908697,
+    "PositionLon": 120.681335,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時每小時20元",
+    "ChargingRate": "每度10元",
+    "Floors": "平面",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "建國路"
+      }
+    },
+    "Telephone": "04-37025499"
+  },
+  {
+    "StationID": "53758995-S67e357838e197cd52378e92c",
+    "StationName": {
+      "Zh_tw": "南投市停九停車場"
+    },
+    "Description": "充電費率\r\n慢充1台，每度10元，槍頭J-1772，充電格位數2。",
+    "OperatorID": "53758995",
+    "OperationType": 2,
+    "PositionLat": 23.911574,
+    "PositionLon": 120.675777,
+    "Spaces": 2,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時每小時20元",
+    "ChargingRate": "每度10元",
+    "Floors": "平面",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "文化路"
+      }
+    },
+    "Telephone": "04-37025499"
+  },
+  {
+    "StationID": "53758995-S68944c74961d9a9a483ab50a",
+    "StationName": {
+      "Zh_tw": "南投市民族路停車場"
+    },
+    "Description": "充電費率\r\n慢充1台，每度10元，槍頭J-1772，充電格位數3。",
+    "OperatorID": "53758995",
+    "OperationType": 2,
+    "PositionLat": 23.907313,
+    "PositionLon": 120.682403,
+    "Spaces": 3,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時每小時20元",
+    "ChargingRate": "每度10元",
+    "Floors": "平面",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "民族路"
+      }
+    },
+    "Telephone": "04-37025499"
+  },
+  {
+    "StationID": "42642316-S001",
+    "StationName": {
+      "Zh_tw": "日月潭力麗溫德姆溫泉酒店停車場"
+    },
+    "Description": "充電費率每度8.5元。充電插頭J-1772。充電格位數4。充電插頭Type2。充電格位數4",
+    "OperatorID": "42642316",
+    "OperationType": 3,
+    "PositionLat": 23.847472,
+    "PositionLon": 120.931278,
+    "Spaces": 8,
+    "ChargingPoints": 8,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 4
+      },
+      {
+        "Type": 6,
+        "Power": 1,
+        "Quantity": 4
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/平日/60元每小時、假日/80元每小時",
+    "ChargingRate": "計度每度8.5元",
+    "Floors": "B1",
+    "UsageRestriction": "任何車輛皆可",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "魚池鄉",
+        "Road": "中正路"
+      }
+    },
+    "Telephone": "049-2850085#8520"
+  },
+  {
+    "StationID": "42642316-S002",
+    "StationName": {
+      "Zh_tw": "日月潭力麗溫德姆溫泉酒店公共停車場"
+    },
+    "Description": "BMW、特斯拉、保時捷等廠牌免費",
+    "OperatorID": "42642316",
+    "OperationType": 3,
+    "PositionLat": 23.847472,
+    "PositionLon": 120.931278,
+    "Spaces": 6,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 4
+      },
+      {
+        "Type": 4,
+        "Power": 1,
+        "Quantity": 1
+      },
+      {
+        "Type": 6,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時/平日/60元每小時、假日/80元每小時",
+    "ChargingRate": "免費",
+    "Floors": "B2",
+    "UsageRestriction": "BMW、特斯拉、保時捷專用",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "魚池鄉",
+        "Road": "中正路"
+      }
+    },
+    "Telephone": "049-2850085#8520"
+  },
+  {
+    "StationID": "97179430-S124",
+    "StationName": {
+      "Zh_tw": "南投縣集集鎮_集集國小地下停車場"
+    },
+    "Description": "本站目前共有7樁 7kW 充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 23.8266936,
+    "PositionLon": 120.7860976,
+    "Spaces": 7,
+    "ChargingPoints": 7,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 7
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時 /平日/20 元每小時\n計時 /假日/40 元每小時\n每日最高收費上限100元，進場未滿15分鐘內離場免予收費。",
+    "ChargingRate": "計度 $8/每度",
+    "Floors": "B1",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "集集鎮",
+        "Road": "民權路"
+      }
+    },
+    "Telephone": "0809095665"
+  },
+  {
+    "StationID": "97179430-S126",
+    "StationName": {
+      "Zh_tw": "草屯療養院"
+    },
+    "Description": "本站目前共有1樁7kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 23.989661,
+    "PositionLon": 120.70417,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度 $10/每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "草屯鎮",
+        "Road": "玉屏路"
+      }
+    },
+    "Telephone": "0809095665"
+  },
+  {
+    "StationID": "24311573-S0001",
+    "StationName": {
+      "Zh_tw": "竹山鎮親子館停車場充電站"
+    },
+    "Description": "充電費率交流慢充$6-$10/KWH。充電插頭J-1772。充電格位數1。",
+    "OperatorID": "24311573",
+    "OperationType": 1,
+    "PositionLat": 23.75923,
+    "PositionLon": 120.67213,
+    "Spaces": 1,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24 小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "交流慢充$6-$10/KWH",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "竹山鎮",
+        "Road": "公所路"
+      },
+      "Place": {
+        "POI": "竹山鎮親子館"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "竹山鎮",
+        "Road": "公所路",
+        "No": "120號"
+      }
+    },
+    "Telephone": "049-2642175"
+  },
+  {
+    "StationID": "24311573-S0002",
+    "StationName": {
+      "Zh_tw": "竹山鎮廣停三停車場充電站"
+    },
+    "Description": "充電費率直流快充$8-$12/KWH。充電插頭CCS1&CCS2。充電格位數2。",
+    "OperatorID": "24311573",
+    "OperationType": 1,
+    "PositionLat": 23.75261,
+    "PositionLon": 120.67932,
+    "Spaces": 2,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24 小時",
+    "ParkingRate": "計時每小時20元",
+    "ChargingRate": "直流快充$8-$12/KWH",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "竹山鎮",
+        "Road": "大智路"
+      },
+      "Place": {
+        "POI": "竹山鎮戶政事務所"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "竹山鎮",
+        "Road": "大智路",
+        "No": "823號"
+      }
+    },
+    "Telephone": "049-2642175"
+  },
+  {
+    "StationID": "24311573-S0003",
+    "StationName": {
+      "Zh_tw": "竹山鎮水塔一巷停車場充電站"
+    },
+    "Description": "充電費率直流快充$8-$12/KWH。充電插頭CCS1&CCS2。充電格位數2。",
+    "OperatorID": "24311573",
+    "OperationType": 1,
+    "PositionLat": 23.75153,
+    "PositionLon": 120.68034,
+    "Spaces": 2,
+    "ChargingPoints": 1,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "7x24 小時",
+    "ParkingRate": "計時每小時20元",
+    "ChargingRate": "直流快充$8-$12/KWH",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "竹山鎮",
+        "Road": "鯉南路"
+      },
+      "Place": {
+        "POI": "竹山鎮水塔一巷停車場"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "竹山鎮",
+        "Road": "鯉南路",
+        "No": "19號"
+      }
+    },
+    "Telephone": "049-2642175"
+  },
+  {
+    "StationID": "24311573-S0004",
+    "StationName": {
+      "Zh_tw": "竹山鎮中山停車場充電站"
+    },
+    "Description": "充電費率交流慢充$6-$10/KWH、充電費率直流快充$8-$12/KWH。充電插頭CCS1&CCS2、J-1772。充電格位數5。",
+    "OperatorID": "24311573",
+    "OperationType": 1,
+    "PositionLat": 23.75355,
+    "PositionLon": 120.68514,
+    "Spaces": 5,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "7x24 小時",
+    "ParkingRate": "免費",
+    "ChargingRate": "直流快充$8-$12/KWH、交流慢充$6-$10/KWH",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "竹山鎮",
+        "Road": "橫街"
+      },
+      "Place": {
+        "POI": "竹山鎮中山停車場"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "竹山鎮",
+        "Road": "橫街",
+        "No": "8號"
+      }
+    },
+    "Telephone": "049-2642175"
+  },
+  {
+    "StationID": "92606743-S0001",
+    "StationName": {
+      "Zh_tw": "九九峰動物園"
+    },
+    "Description": "充電費率每度電8元",
+    "OperatorID": "92606743",
+    "OperationType": 3,
+    "PositionLat": 23.9621892,
+    "PositionLon": 120.7072459,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "平日/09:00-17:00~ 假日/09:00-17:30",
+    "ParkingRate": "無",
+    "ChargingRate": "8元",
+    "Floors": "1樓",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "草屯鎮",
+        "Road": "富頂路一段726巷101號"
+      }
+    },
+    "Telephone": "0800-333-889"
+  },
+  {
+    "StationID": "97179430-S188",
+    "StationName": {
+      "Zh_tw": "中興大學南投校區_內轆溪停車場",
+      "En": "NCHU_Nantou_Neilu"
+    },
+    "Description": "本站目前共有1樁180kW 充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 3,
+    "PositionLat": 23.943563,
+    "PositionLon": 120.700877,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時 /每日/20元每半小時",
+    "ChargingRate": "計度 /固定 /12元 DC 180kW每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "光明里"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S189",
+    "StationName": {
+      "Zh_tw": "中興大學南投校區_循環經濟學院前停車場",
+      "En": "NCHU_Nantou_CircularEconomy"
+    },
+    "Description": "本站目前共有1樁180kW 充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 3,
+    "PositionLat": 23.938172,
+    "PositionLon": 120.699935,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "計時 /每日/20元每半小時",
+    "ChargingRate": "計度 /固定 /12元 DC 180kW每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "光明路"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S190",
+    "StationName": {
+      "Zh_tw": "南投縣埔里鎮_第三市場停車場",
+      "En": "Puli_3rd_Market"
+    },
+    "Description": "本站目前共有2樁7kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 23.96962,
+    "PositionLon": 120.970581,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/固定/AC 5元每度",
+    "Floors": "B1",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "六合路"
+      },
+      "Place": {
+        "POI": "第三市場停車場"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "六合路",
+        "No": "230號"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S191",
+    "StationName": {
+      "Zh_tw": "南投縣埔里鎮_埔里行政園區停車場",
+      "En": "Puli_ADPark"
+    },
+    "Description": "本站目前共有3樁120kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 23.967407,
+    "PositionLon": 120.968149,
+    "Spaces": 6,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 3
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/尖峰/週一至周五15:00-22:00/DC 13元每度 計度/離峰/週一至周五22:00-15:00/DC 5.5元每度 計度/假日/00:00-24:00/DC 6.5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "北辰街"
+      },
+      "Place": {
+        "POI": "埔里行政園區停車場"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "北辰街",
+        "No": "97號"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S192",
+    "StationName": {
+      "Zh_tw": "南投縣埔里鎮_納骨塔停車場",
+      "En": "Puli_Columbarium"
+    },
+    "Description": "本站目前共有2樁7kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 23.972843,
+    "PositionLon": 120.990027,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/固定/AC5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "鯉魚路"
+      },
+      "Place": {
+        "POI": "納骨塔停車場"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "鯉魚路",
+        "No": "2-15號545"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S193",
+    "StationName": {
+      "Zh_tw": "南投縣埔里鎮_大坪頂公有停車場",
+      "En": "Puli_Dapinding"
+    },
+    "Description": "本站目前共有4樁7kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 24.036235,
+    "PositionLon": 120.926379,
+    "Spaces": 4,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 4
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/固定/AC5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "西安路三段"
+      },
+      "Place": {
+        "POI": "大坪頂公有停車場"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S194",
+    "StationName": {
+      "Zh_tw": "南投縣埔里鎮_福興溫泉遊客中心停車場",
+      "En": "Puli_FX_VisitCenter"
+    },
+    "Description": "本站目前共有2樁120kW充電樁以及2樁7kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 24.009181,
+    "PositionLon": 120.967526,
+    "Spaces": 6,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      },
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/固定/AC5元每度 計度/尖峰/週一至周五15:00-22:00/DC 13元每度 計度/離峰/週一至周五22:00-15:00/DC 5.5元每度 計度/假日/00:00-24:00/DC 6.5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "福興路"
+      },
+      "Place": {
+        "POI": "福興溫泉遊客中心停車場"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "福興路",
+        "No": "293號"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S195",
+    "StationName": {
+      "Zh_tw": "南投縣埔里鎮_地理中心碑停車場",
+      "En": "Puli_Geo_Center"
+    },
+    "Description": "本站目前共有3樁120kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 23.973733,
+    "PositionLon": 120.979838,
+    "Spaces": 6,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 3
+      },
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 3
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/尖峰/週一至周五15:00-22:00/DC 13元每度 計度/離峰/週一至周五22:00-15:00/DC 5.5元每度 計度/假日/00:00-24:00/DC 6.5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "中山路一段"
+      },
+      "Place": {
+        "POI": "地理中心碑停車場"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "中山路一段",
+        "No": "421號"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S196",
+    "StationName": {
+      "Zh_tw": "南投縣埔里鎮_觀音瀑布停車場",
+      "En": "Puli_GuanyinFall"
+    },
+    "Description": "本站目前共有2樁120kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 23.994364,
+    "PositionLon": 121.033301,
+    "Spaces": 4,
+    "ChargingPoints": 4,
+    "Connectors": [
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/尖峰/週一至周五15:00-22:00/DC 13元每度 計度/離峰/週一至周五22:00-15:00/DC 5.5元每度 計度/假日/00:00-24:00/DC 6.5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "蜈蚣里"
+      },
+      "Place": {
+        "POI": "觀音瀑布停車場"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S197",
+    "StationName": {
+      "Zh_tw": "南投縣埔里鎮_游泳池停車場",
+      "En": "Puli_SwmmingPool"
+    },
+    "Description": "本站目前共有2樁7kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 23.96962,
+    "PositionLon": 120.970581,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/固定/AC5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "六合路"
+      },
+      "Place": {
+        "POI": "游泳池停車場"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "六合路",
+        "No": "230號"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S198",
+    "StationName": {
+      "Zh_tw": "南投縣埔里鎮_埔里鎮公所停車場",
+      "En": "Puli_Township"
+    },
+    "Description": "本站目前共有1樁120kW充電樁以及1樁7kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 23.966155,
+    "PositionLon": 120.969387,
+    "Spaces": 3,
+    "ChargingPoints": 3,
+    "Connectors": [
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 1
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/固定/AC5元每度 計度/尖峰/週一至周五15:00-22:00/DC 13元每度 計度/離峰/週一至周五22:00-15:00/DC 5.5元每度 計度/假日/00:00-24:00/DC 6.5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "北辰街"
+      },
+      "Place": {
+        "POI": "埔里鎮公所停車場"
+      },
+      "Address": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "北辰街",
+        "No": "110號"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "97179430-S199",
+    "StationName": {
+      "Zh_tw": "南投縣埔里鎮_福興溫泉壘球場停車場",
+      "En": "Puli_FuxingSoftbell"
+    },
+    "Description": "本站目前共有2樁120kW充電樁以及2樁7kW充電樁",
+    "OperatorID": "97179430",
+    "OperationType": 2,
+    "PositionLat": 24.010921,
+    "PositionLon": 120.966181,
+    "Spaces": 6,
+    "ChargingPoints": 6,
+    "Connectors": [
+      {
+        "Type": 2,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 1,
+        "Power": 2,
+        "Quantity": 2
+      },
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 2
+      }
+    ],
+    "ServiceTime": "每日/00:00-24:00",
+    "ParkingRate": "免費",
+    "ChargingRate": "計度/固定/AC5元每度 計度/尖峰/週一至周五15:00-22:00/DC 13元每度 計度/離峰/週一至周五22:00-15:00/DC 5.5元每度 計度/假日/00:00-24:00/DC 6.5元每度",
+    "Floors": "1F",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "埔里鎮",
+        "Road": "福興里"
+      },
+      "Place": {
+        "POI": "福興溫泉壘球場停車場"
+      }
+    },
+    "Telephone": "0809-095-665"
+  },
+  {
+    "StationID": "55787622-S69",
+    "StationName": {
+      "Zh_tw": "凱映南投三塊厝停車場充電站"
+    },
+    "Description": "充電費率每度電10元。充電插頭J-1772/TYPE2。充電格位數2。",
+    "OperatorID": "55787622",
+    "OperationType": 1,
+    "PositionLat": 23.90941,
+    "PositionLon": 120.68883,
+    "Spaces": 2,
+    "ChargingPoints": 2,
+    "Connectors": [
+      {
+        "Type": 5,
+        "Power": 1,
+        "Quantity": 1
+      },
+      {
+        "Type": 6,
+        "Power": 1,
+        "Quantity": 1
+      }
+    ],
+    "ServiceTime": "24H",
+    "ParkingRate": "平日:15元/半H，最高上限150元；假日:20元/半H，當日無最高上限。",
+    "ChargingRate": "充電費率每度電10元",
+    "Floors": "1F",
+    "UsageRestriction": "本充電站限會員使用",
+    "PhotoURLs": [],
+    "Location": {
+      "CityRoad": {
+        "City": "南投縣",
+        "Town": "南投市",
+        "Road": "民族路"
+      }
+    },
+    "Telephone": "0800-885-150"
+  }
+]

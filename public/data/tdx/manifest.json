@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-17T12:00:05Z",
+  "generatedAt": "2026-12-17T13:01:03Z",
   "cities": {
     "Taipei": {
       "offstreetCarParks": {
@@ -17,6 +17,21 @@
         "file": "Taipei/onstreet-spots.json",
         "recordCount": 40879,
         "downloadedAt": "2026-12-16T14:21:01Z"
+      },
+      "evStations": {
+        "file": "Taipei/ev-stations.json",
+        "recordCount": 436,
+        "downloadedAt": "2026-12-17T12:48:06Z"
+      },
+      "evOperators": {
+        "file": "Taipei/ev-operators.json",
+        "recordCount": 84,
+        "downloadedAt": "2026-12-17T12:52:02Z"
+      },
+      "evConnectors": {
+        "file": "Taipei/ev-connectors.json",
+        "recordCount": 1947,
+        "downloadedAt": "2026-12-17T12:56:02Z"
       }
     },
     "NewTaipei": {
@@ -29,6 +44,21 @@
         "file": "NewTaipei/onstreet-spots.json",
         "recordCount": 21487,
         "downloadedAt": "2026-12-16T14:25:04Z"
+      },
+      "evStations": {
+        "file": "NewTaipei/ev-stations.json",
+        "recordCount": 309,
+        "downloadedAt": "2026-12-17T12:48:06Z"
+      },
+      "evOperators": {
+        "file": "NewTaipei/ev-operators.json",
+        "recordCount": 55,
+        "downloadedAt": "2026-12-17T12:52:02Z"
+      },
+      "evConnectors": {
+        "file": "NewTaipei/ev-connectors.json",
+        "recordCount": 1446,
+        "downloadedAt": "2026-12-17T12:57:00Z"
       }
     },
     "Taoyuan": {
@@ -41,6 +71,21 @@
         "file": "Taoyuan/onstreet-segments.json",
         "recordCount": 1016,
         "downloadedAt": "2026-12-16T14:11:01Z"
+      },
+      "evStations": {
+        "file": "Taoyuan/ev-stations.json",
+        "recordCount": 400,
+        "downloadedAt": "2026-12-17T12:48:06Z"
+      },
+      "evOperators": {
+        "file": "Taoyuan/ev-operators.json",
+        "recordCount": 91,
+        "downloadedAt": "2026-12-17T12:52:02Z"
+      },
+      "evConnectors": {
+        "file": "Taoyuan/ev-connectors.json",
+        "recordCount": 1502,
+        "downloadedAt": "2026-12-17T12:57:02Z"
       }
     },
     "Taichung": {
@@ -58,6 +103,21 @@
         "file": "Taichung/onstreet-spots.json",
         "recordCount": 7721,
         "downloadedAt": "2026-12-16T14:27:02Z"
+      },
+      "evStations": {
+        "file": "Taichung/ev-stations.json",
+        "recordCount": 463,
+        "downloadedAt": "2026-12-17T12:48:07Z"
+      },
+      "evOperators": {
+        "file": "Taichung/ev-operators.json",
+        "recordCount": 67,
+        "downloadedAt": "2026-12-17T12:52:03Z"
+      },
+      "evConnectors": {
+        "file": "Taichung/ev-connectors.json",
+        "recordCount": 1617,
+        "downloadedAt": "2026-12-17T12:57:03Z"
       }
     },
     "Tainan": {
@@ -75,6 +135,21 @@
         "file": "Tainan/onstreet-spots.json",
         "recordCount": 14550,
         "downloadedAt": "2026-12-16T14:30:01Z"
+      },
+      "evStations": {
+        "file": "Tainan/ev-stations.json",
+        "recordCount": 453,
+        "downloadedAt": "2026-12-17T12:48:07Z"
+      },
+      "evOperators": {
+        "file": "Tainan/ev-operators.json",
+        "recordCount": 89,
+        "downloadedAt": "2026-12-17T12:53:02Z"
+      },
+      "evConnectors": {
+        "file": "Tainan/ev-connectors.json",
+        "recordCount": 1379,
+        "downloadedAt": "2026-12-17T12:58:02Z"
       }
     },
     "Kaohsiung": {
@@ -92,6 +167,21 @@
         "file": "Kaohsiung/onstreet-spots.json",
         "recordCount": 43773,
         "downloadedAt": "2026-12-16T14:39:01Z"
+      },
+      "evStations": {
+        "file": "Kaohsiung/ev-stations.json",
+        "recordCount": 536,
+        "downloadedAt": "2026-12-17T12:49:01Z"
+      },
+      "evOperators": {
+        "file": "Kaohsiung/ev-operators.json",
+        "recordCount": 204,
+        "downloadedAt": "2026-12-17T12:53:02Z"
+      },
+      "evConnectors": {
+        "file": "Kaohsiung/ev-connectors.json",
+        "recordCount": 1705,
+        "downloadedAt": "2026-12-17T12:58:03Z"
       }
     },
     "Keelung": {
@@ -99,6 +189,21 @@
         "file": "Keelung/offstreet-carparks.json",
         "recordCount": 40,
         "downloadedAt": "2026-12-16T14:07:02Z"
+      },
+      "evStations": {
+        "file": "Keelung/ev-stations.json",
+        "recordCount": 57,
+        "downloadedAt": "2026-12-17T12:49:02Z"
+      },
+      "evOperators": {
+        "file": "Keelung/ev-operators.json",
+        "recordCount": 26,
+        "downloadedAt": "2026-12-17T12:53:02Z"
+      },
+      "evConnectors": {
+        "file": "Keelung/ev-connectors.json",
+        "recordCount": 157,
+        "downloadedAt": "2026-12-17T12:58:03Z"
       }
     },
     "Hsinchu": {
@@ -106,6 +211,21 @@
         "file": "Hsinchu/offstreet-carparks.json",
         "recordCount": 24,
         "downloadedAt": "2026-12-16T14:07:02Z"
+      },
+      "evStations": {
+        "file": "Hsinchu/ev-stations.json",
+        "recordCount": 73,
+        "downloadedAt": "2026-12-17T12:49:03Z"
+      },
+      "evOperators": {
+        "file": "Hsinchu/ev-operators.json",
+        "recordCount": 22,
+        "downloadedAt": "2026-12-17T12:53:03Z"
+      },
+      "evConnectors": {
+        "file": "Hsinchu/ev-connectors.json",
+        "recordCount": 509,
+        "downloadedAt": "2026-12-17T12:59:00Z"
       }
     },
     "HsinchuCounty": {
@@ -123,6 +243,21 @@
         "file": "HsinchuCounty/onstreet-spots.json",
         "recordCount": 156,
         "downloadedAt": "2026-12-16T14:39:01Z"
+      },
+      "evStations": {
+        "file": "HsinchuCounty/ev-stations.json",
+        "recordCount": 65,
+        "downloadedAt": "2026-12-17T12:49:03Z"
+      },
+      "evOperators": {
+        "file": "HsinchuCounty/ev-operators.json",
+        "recordCount": 12,
+        "downloadedAt": "2026-12-17T12:53:03Z"
+      },
+      "evConnectors": {
+        "file": "HsinchuCounty/ev-connectors.json",
+        "recordCount": 634,
+        "downloadedAt": "2026-12-17T12:59:01Z"
       }
     },
     "MiaoliCounty": {
@@ -130,6 +265,21 @@
         "file": "MiaoliCounty/offstreet-carparks.json",
         "recordCount": 104,
         "downloadedAt": "2026-12-16T14:07:03Z"
+      },
+      "evStations": {
+        "file": "MiaoliCounty/ev-stations.json",
+        "recordCount": 46,
+        "downloadedAt": "2026-12-17T12:49:03Z"
+      },
+      "evOperators": {
+        "file": "MiaoliCounty/ev-operators.json",
+        "recordCount": 9,
+        "downloadedAt": "2026-12-17T12:54:00Z"
+      },
+      "evConnectors": {
+        "file": "MiaoliCounty/ev-connectors.json",
+        "recordCount": 233,
+        "downloadedAt": "2026-12-17T12:59:01Z"
       }
     },
     "ChanghuaCounty": {
@@ -142,6 +292,21 @@
         "file": "ChanghuaCounty/onstreet-segments.json",
         "recordCount": 129,
         "downloadedAt": "2026-12-16T14:12:01Z"
+      },
+      "evStations": {
+        "file": "ChanghuaCounty/ev-stations.json",
+        "recordCount": 50,
+        "downloadedAt": "2026-12-17T12:50:01Z"
+      },
+      "evOperators": {
+        "file": "ChanghuaCounty/ev-operators.json",
+        "recordCount": 14,
+        "downloadedAt": "2026-12-17T12:54:00Z"
+      },
+      "evConnectors": {
+        "file": "ChanghuaCounty/ev-connectors.json",
+        "recordCount": 175,
+        "downloadedAt": "2026-12-17T12:59:02Z"
       }
     },
     "NantouCounty": {
@@ -149,6 +314,21 @@
         "file": "NantouCounty/offstreet-carparks.json",
         "recordCount": 80,
         "downloadedAt": "2026-12-16T14:08:02Z"
+      },
+      "evStations": {
+        "file": "NantouCounty/ev-stations.json",
+        "recordCount": 31,
+        "downloadedAt": "2026-12-17T12:50:01Z"
+      },
+      "evOperators": {
+        "file": "NantouCounty/ev-operators.json",
+        "recordCount": 7,
+        "downloadedAt": "2026-12-17T12:54:02Z"
+      },
+      "evConnectors": {
+        "file": "NantouCounty/ev-connectors.json",
+        "recordCount": 101,
+        "downloadedAt": "2026-12-17T12:59:02Z"
       }
     },
     "YunlinCounty": {
@@ -156,6 +336,21 @@
         "file": "YunlinCounty/offstreet-carparks.json",
         "recordCount": 4,
         "downloadedAt": "2026-12-16T14:08:02Z"
+      },
+      "evStations": {
+        "file": "YunlinCounty/ev-stations.json",
+        "recordCount": 18,
+        "downloadedAt": "2026-12-17T12:50:03Z"
+      },
+      "evOperators": {
+        "file": "YunlinCounty/ev-operators.json",
+        "recordCount": 8,
+        "downloadedAt": "2026-12-17T12:54:03Z"
+      },
+      "evConnectors": {
+        "file": "YunlinCounty/ev-connectors.json",
+        "recordCount": 71,
+        "downloadedAt": "2026-12-17T13:00:01Z"
       }
     },
     "ChiayiCounty": {
@@ -163,6 +358,21 @@
         "file": "ChiayiCounty/offstreet-carparks.json",
         "recordCount": 51,
         "downloadedAt": "2026-12-16T14:08:02Z"
+      },
+      "evStations": {
+        "file": "ChiayiCounty/ev-stations.json",
+        "recordCount": 1,
+        "downloadedAt": "2026-12-17T12:50:03Z"
+      },
+      "evOperators": {
+        "file": "ChiayiCounty/ev-operators.json",
+        "recordCount": 1,
+        "downloadedAt": "2026-12-17T12:54:03Z"
+      },
+      "evConnectors": {
+        "file": "ChiayiCounty/ev-connectors.json",
+        "recordCount": 2,
+        "downloadedAt": "2026-12-17T13:00:01Z"
       }
     },
     "Chiayi": {
@@ -170,6 +380,21 @@
         "file": "Chiayi/offstreet-carparks.json",
         "recordCount": 30,
         "downloadedAt": "2026-12-16T14:08:03Z"
+      },
+      "evStations": {
+        "file": "Chiayi/ev-stations.json",
+        "recordCount": 44,
+        "downloadedAt": "2026-12-17T12:50:03Z"
+      },
+      "evOperators": {
+        "file": "Chiayi/ev-operators.json",
+        "recordCount": 7,
+        "downloadedAt": "2026-12-17T12:55:00Z"
+      },
+      "evConnectors": {
+        "file": "Chiayi/ev-connectors.json",
+        "recordCount": 93,
+        "downloadedAt": "2026-12-17T13:00:03Z"
       }
     },
     "PingtungCounty": {
@@ -187,6 +412,21 @@
         "file": "PingtungCounty/onstreet-spots.json",
         "recordCount": 1967,
         "downloadedAt": "2026-12-16T14:39:03Z"
+      },
+      "evStations": {
+        "file": "PingtungCounty/ev-stations.json",
+        "recordCount": 70,
+        "downloadedAt": "2026-12-17T12:51:01Z"
+      },
+      "evOperators": {
+        "file": "PingtungCounty/ev-operators.json",
+        "recordCount": 37,
+        "downloadedAt": "2026-12-17T12:55:02Z"
+      },
+      "evConnectors": {
+        "file": "PingtungCounty/ev-connectors.json",
+        "recordCount": 423,
+        "downloadedAt": "2026-12-17T13:00:04Z"
       }
     },
     "YilanCounty": {
@@ -194,6 +434,21 @@
         "file": "YilanCounty/offstreet-carparks.json",
         "recordCount": 79,
         "downloadedAt": "2026-12-16T14:09:02Z"
+      },
+      "evStations": {
+        "file": "YilanCounty/ev-stations.json",
+        "recordCount": 110,
+        "downloadedAt": "2026-12-17T12:51:03Z"
+      },
+      "evOperators": {
+        "file": "YilanCounty/ev-operators.json",
+        "recordCount": 27,
+        "downloadedAt": "2026-12-17T12:55:02Z"
+      },
+      "evConnectors": {
+        "file": "YilanCounty/ev-connectors.json",
+        "recordCount": 314,
+        "downloadedAt": "2026-12-17T13:00:04Z"
       }
     },
     "HualienCounty": {
@@ -211,6 +466,21 @@
         "file": "HualienCounty/onstreet-spots.json",
         "recordCount": 0,
         "downloadedAt": "2026-12-16T14:40:01Z"
+      },
+      "evStations": {
+        "file": "HualienCounty/ev-stations.json",
+        "recordCount": 52,
+        "downloadedAt": "2026-12-17T12:51:03Z"
+      },
+      "evOperators": {
+        "file": "HualienCounty/ev-operators.json",
+        "recordCount": 15,
+        "downloadedAt": "2026-12-17T12:55:03Z"
+      },
+      "evConnectors": {
+        "file": "HualienCounty/ev-connectors.json",
+        "recordCount": 178,
+        "downloadedAt": "2026-12-17T13:01:01Z"
       }
     },
     "TaitungCounty": {
@@ -218,6 +488,21 @@
         "file": "TaitungCounty/offstreet-carparks.json",
         "recordCount": 4,
         "downloadedAt": "2026-12-16T14:09:03Z"
+      },
+      "evStations": {
+        "file": "TaitungCounty/ev-stations.json",
+        "recordCount": 43,
+        "downloadedAt": "2026-12-17T12:51:03Z"
+      },
+      "evOperators": {
+        "file": "TaitungCounty/ev-operators.json",
+        "recordCount": 7,
+        "downloadedAt": "2026-12-17T12:55:03Z"
+      },
+      "evConnectors": {
+        "file": "TaitungCounty/ev-connectors.json",
+        "recordCount": 131,
+        "downloadedAt": "2026-12-17T13:01:01Z"
       }
     },
     "PenghuCounty": {
@@ -230,6 +515,21 @@
         "file": "PenghuCounty/onstreet-segments.json",
         "recordCount": 62,
         "downloadedAt": "2026-12-16T14:13:00Z"
+      },
+      "evStations": {
+        "file": "PenghuCounty/ev-stations.json",
+        "recordCount": 10,
+        "downloadedAt": "2026-12-17T12:51:04Z"
+      },
+      "evOperators": {
+        "file": "PenghuCounty/ev-operators.json",
+        "recordCount": 2,
+        "downloadedAt": "2026-12-17T12:56:01Z"
+      },
+      "evConnectors": {
+        "file": "PenghuCounty/ev-connectors.json",
+        "recordCount": 45,
+        "downloadedAt": "2026-12-17T13:01:01Z"
       }
     },
     "KinmenCounty": {
@@ -237,6 +537,21 @@
         "file": "KinmenCounty/offstreet-carparks.json",
         "recordCount": 5,
         "downloadedAt": "2026-12-16T14:10:11Z"
+      },
+      "evStations": {
+        "file": "KinmenCounty/ev-stations.json",
+        "recordCount": 20,
+        "downloadedAt": "2026-12-17T12:52:02Z"
+      },
+      "evOperators": {
+        "file": "KinmenCounty/ev-operators.json",
+        "recordCount": 2,
+        "downloadedAt": "2026-12-17T12:56:02Z"
+      },
+      "evConnectors": {
+        "file": "KinmenCounty/ev-connectors.json",
+        "recordCount": 101,
+        "downloadedAt": "2026-12-17T13:01:01Z"
       }
     },
     "LienchiangCounty": {

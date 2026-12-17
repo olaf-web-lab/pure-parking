@@ -1,5 +1,7 @@
 import contextlib
 import io
+import json
+import os
 import tempfile
 import unittest
 from email.message import Message
@@ -149,6 +151,37 @@ class CredentialTests(unittest.TestCase):
 
 
 class DatasetTests(unittest.TestCase):
+    def test_write_json_skips_unchanged_content_and_preserves_timestamp(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            output_path = Path(temporary_directory) / "records.json"
+            records = [{"id": "one"}]
+
+            self.assertTrue(fetch_parking.write_json(output_path, records))
+            os.utime(output_path, (1765900000, 1765900000))
+            original_mtime = output_path.stat().st_mtime_ns
+
+            self.assertFalse(fetch_parking.write_json(output_path, records))
+            self.assertEqual(output_path.stat().st_mtime_ns, original_mtime)
+
+            changed_records = [{"id": "two"}]
+            self.assertTrue(fetch_parking.write_json(output_path, changed_records))
+            self.assertEqual(
+                json.loads(output_path.read_text(encoding="utf-8")),
+                changed_records,
+            )
+            self.assertNotEqual(output_path.stat().st_mtime_ns, original_mtime)
+
+    def test_write_json_replaces_invalid_existing_json(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            output_path = Path(temporary_directory) / "records.json"
+            output_path.write_text("invalid", encoding="utf-8")
+
+            self.assertTrue(fetch_parking.write_json(output_path, []))
+            self.assertEqual(
+                output_path.read_text(encoding="utf-8"),
+                "[]\n",
+            )
+
     def test_dataset_routes_match_tdx_openapi(self):
         requests = []
         cases = (
@@ -169,6 +202,24 @@ class DatasetTests(unittest.TestCase):
                 "Taipei",
                 "/api/basic/v1/Parking/OnStreet/ParkingSpot/City/Taipei",
                 "ParkingSegmentSpots",
+            ),
+            (
+                "EVStations",
+                "Taipei",
+                "/api/basic/v1/EV/Station/City/Taipei",
+                "Stations",
+            ),
+            (
+                "EVOperators",
+                "NewTaipei",
+                "/api/basic/v1/EV/Operator/City/NewTaipei",
+                "Operators",
+            ),
+            (
+                "EVConnectors",
+                "Taipei",
+                "/api/basic/v1/EV/Connector/City/Taipei",
+                "Connectors",
             ),
         )
 
@@ -191,6 +242,21 @@ class DatasetTests(unittest.TestCase):
             [urlsplit(request.full_url).path for request in requests],
             [expected_path for _, _, expected_path, _ in cases],
         )
+
+    def test_ev_connector_wrapped_records_are_extracted(self):
+        response = {
+            "Connectors": [{"ConnectorID": "connector-1"}],
+        }
+        with patch.object(
+            fetch_parking,
+            "urlopen",
+            return_value=CredentialTests.Response(response),
+        ):
+            records = fetch_parking.fetch_dataset(
+                "token", "EVConnectors", "Taipei"
+            )
+
+        self.assertEqual(records, [{"ConnectorID": "connector-1"}])
 
     def test_wrapped_records_are_extracted_and_paginated(self):
         requests = []
@@ -259,6 +325,14 @@ class DatasetTests(unittest.TestCase):
                 )
         urlopen.assert_not_called()
 
+    def test_ev_api_rejects_lienchiang_before_request(self):
+        with patch.object(fetch_parking, "urlopen") as urlopen:
+            with self.assertRaisesRegex(RuntimeError, "未提供 LienchiangCounty"):
+                fetch_parking.fetch_dataset(
+                    "token", "EVStations", "LienchiangCounty"
+                )
+        urlopen.assert_not_called()
+
     def test_selected_cities_write_requested_paths(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             with patch(
@@ -288,6 +362,12 @@ class DatasetTests(unittest.TestCase):
                     call("token", "OnStreetSegments", "NewTaipei"),
                     call("token", "OnStreetSpots", "Taipei"),
                     call("token", "OnStreetSpots", "NewTaipei"),
+                    call("token", "EVStations", "Taipei"),
+                    call("token", "EVStations", "NewTaipei"),
+                    call("token", "EVOperators", "Taipei"),
+                    call("token", "EVOperators", "NewTaipei"),
+                    call("token", "EVConnectors", "Taipei"),
+                    call("token", "EVConnectors", "NewTaipei"),
                 ],
             )
             self.assertEqual(
@@ -296,13 +376,93 @@ class DatasetTests(unittest.TestCase):
                     for path in Path(temporary_directory).rglob("*.json")
                 ),
                 [
+                    "NewTaipei/ev-connectors.json",
+                    "NewTaipei/ev-operators.json",
+                    "NewTaipei/ev-stations.json",
                     "NewTaipei/onstreet-segments.json",
                     "NewTaipei/onstreet-spots.json",
+                    "Taipei/ev-connectors.json",
+                    "Taipei/ev-operators.json",
+                    "Taipei/ev-stations.json",
                     "Taipei/offstreet-carparks.json",
                     "Taipei/onstreet-segments.json",
                     "Taipei/onstreet-spots.json",
+                    "manifest.json",
                 ],
             )
+            manifest_path = Path(temporary_directory) / "manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            self.assertEqual(
+                manifest["cities"]["Taipei"]["offstreetCarParks"]["file"],
+                "Taipei/offstreet-carparks.json",
+            )
+            self.assertEqual(
+                manifest["cities"]["NewTaipei"]["onstreetSegments"]["recordCount"],
+                0,
+            )
+            self.assertEqual(
+                manifest["cities"]["Taipei"]["evConnectors"]["file"],
+                "Taipei/ev-connectors.json",
+            )
+
+    def test_selected_dataset_downloads_only_requested_dataset(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            with patch(
+                "sys.argv",
+                [
+                    "fetch_parking.py",
+                    "--cities",
+                    "Taipei",
+                    "--datasets",
+                    "EVStations",
+                    "--output-dir",
+                    temporary_directory,
+                ],
+            ), patch.object(
+                fetch_parking, "get_credentials", return_value=("id", "secret")
+            ), patch.object(
+                fetch_parking, "get_access_token", return_value="token"
+            ), patch.object(
+                fetch_parking, "fetch_dataset", return_value=[]
+            ) as fetch_dataset:
+                self.assertEqual(fetch_parking.main(), 0)
+
+            fetch_dataset.assert_called_once_with("token", "EVStations", "Taipei")
+            self.assertTrue(
+                (Path(temporary_directory) / "Taipei" / "ev-stations.json").is_file()
+            )
+
+    def test_manifest_records_paths_counts_and_file_timestamps(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            output_dir = Path(temporary_directory)
+            data_path = output_dir / "Taipei" / "onstreet-spots.json"
+            fetch_parking.write_json(
+                data_path,
+                [{"ParkingSpotID": "one"}, {"ParkingSpotID": "two"}],
+            )
+            os.utime(data_path, (1765900000, 1765900000))
+
+            manifest = fetch_parking.build_manifest(output_dir)
+
+        self.assertEqual(manifest["schemaVersion"], 1)
+        self.assertTrue(manifest["generatedAt"].endswith("Z"))
+        self.assertEqual(
+            manifest["cities"]["Taipei"]["onstreetSpots"],
+            {
+                "file": "Taipei/onstreet-spots.json",
+                "recordCount": 2,
+                "downloadedAt": "2025-12-16T15:46:40Z",
+            },
+        )
+
+    def test_manifest_rejects_invalid_dataset_json(self):
+        with tempfile.TemporaryDirectory() as temporary_directory:
+            data_path = Path(temporary_directory) / "Taipei" / "onstreet-spots.json"
+            data_path.parent.mkdir(parents=True)
+            data_path.write_text('{"not":"an array"}', encoding="utf-8")
+
+            with self.assertRaisesRegex(RuntimeError, "不是 JSON 物件陣列"):
+                fetch_parking.build_manifest(Path(temporary_directory))
 
 
 if __name__ == "__main__":
