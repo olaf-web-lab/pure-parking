@@ -9,6 +9,7 @@ export interface DirectHttpOptions {
   timeoutMs?: number;
   disableRedirects?: boolean;
   signal?: AbortSignal;
+  skipStringifyJsonData?: boolean;
 }
 
 export interface DirectHttpResult {
@@ -46,6 +47,7 @@ export const DIRECT_CAPACITOR_CITIES = new Set([
   'ChanghuaCounty',
   'Hsinchu',
   'HsinchuCounty',
+  'MiaoliCounty',
   'NantouCounty',
   'YunlinCounty',
   'Chiayi',
@@ -134,7 +136,7 @@ export async function clientHttpRequest(options: DirectHttpOptions): Promise<Dir
     const isStringData = typeof resp.data === 'string';
     const text = isStringData
       ? resp.data
-      : resp.data === undefined || resp.data === null
+      : options.skipStringifyJsonData || resp.data === undefined || resp.data === null
         ? ''
         : JSON.stringify(resp.data);
 
@@ -191,7 +193,7 @@ export async function clientRequestJson<T = unknown>(
   options: DirectHttpOptions,
   errorLabel: string
 ): Promise<T> {
-  const res = await clientHttpRequest(options);
+  const res = await clientHttpRequest({ ...options, skipStringifyJsonData: true });
   if (!res.ok) {
     throw new Error(`${errorLabel} (${res.status})`);
   }

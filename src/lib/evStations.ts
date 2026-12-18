@@ -1,10 +1,181 @@
-import { apiUrl } from './api';
+import { apiUrl, isCapacitorNative } from './api';
+import {
+  tryFetchDirectEvRealtime,
+  type DirectEvRealtimePayload,
+} from './directParking';
 import { tryBuildClientStaticTdxEvStationsResponse } from './tdxStaticJson';
-import type { EvChargingStationsResponse } from '../types/parking';
+import type { EvChargingStationItem, EvChargingStationsResponse } from '../types/parking';
 
 const inFlightRequests = new Map<string, Promise<EvChargingStationsResponse>>();
 const EV_LIMIT_DAY_STORAGE_KEY = 'parkpulse_ev_limit_day_v1';
 const EV_LIMIT_REPORTED_DAY_STORAGE_KEY = 'parkpulse_ev_limit_reported_day_v1';
+
+function haversineMeters(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const R = 6371000;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+}
+
+function normalizeEvMatchName(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[\s()（）「」『』\-_.,·・]/g, '')
+    .replace(/停車場|充電站|充電樁|地下|立體|平面|公有|市立|智慧|電動車/g, '');
+}
+
+function mergeEvRealtimeIntoResponse(
+  baseResp: EvChargingStationsResponse,
+  live: DirectEvRealtimePayload,
+  params: { lat: number; lng: number; radiusMeters: number; limit: number }
+): EvChargingStationsResponse {
+  const { lat, lng, radiusMeters, limit } = params;
+  const matchedLiveIds = new Set<string>();
+  let enrichedAny = false;
+
+  const updatedStations: EvChargingStationItem[] = baseResp.stations.map((st) => {
+    const tdxLive = live.tdxLiveByStationId[st.id];
+    if (tdxLive) {
+      enrichedAny = true;
+      return {
+        ...st,
+        availableSpaces: tdxLive.availableSpaces,
+        totalSpaces: tdxLive.totalSpaces ?? st.totalSpaces ?? null,
+        availabilityUpdatedAt: tdxLive.updatedAt,
+        availabilitySource: 'TDX 即時充電樁狀態',
+      };
+    }
+
+    const stNorm = normalizeEvMatchName(st.name);
+    let bestRec: DirectEvRealtimePayload['records'][number] | null = null;
+    let bestDist = Infinity;
+
+    for (const rec of live.records) {
+      const dist = haversineMeters(st.lat, st.lng, rec.lat, rec.lng);
+      if (dist > 140) continue;
+      const recNorm = normalizeEvMatchName(rec.name);
+      const nameOverlap =
+        stNorm.length >= 2 &&
+        recNorm.length >= 2 &&
+        (stNorm.includes(recNorm) || recNorm.includes(stNorm));
+      if (dist <= 65 || nameOverlap) {
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestRec = rec;
+        }
+      }
+    }
+
+    if (bestRec) {
+      matchedLiveIds.add(bestRec.id);
+      enrichedAny = true;
+      return {
+        ...st,
+        availableSpaces: bestRec.availableSpaces,
+        totalSpaces: bestRec.totalSpaces ?? st.totalSpaces ?? null,
+        chargingRate: st.chargingRate || bestRec.chargingRate || null,
+        availabilityUpdatedAt: bestRec.updatedAt,
+        availabilitySource: bestRec.source,
+      };
+    }
+
+    return st;
+  });
+
+  for (const rec of live.records) {
+    if (matchedLiveIds.has(rec.id)) continue;
+    const dist = haversineMeters(lat, lng, rec.lat, rec.lng);
+    if (dist > radiusMeters) continue;
+    enrichedAny = true;
+    updatedStations.push({
+      id: rec.id,
+      name: rec.name,
+      brandName: null,
+      address: rec.address,
+      lat: rec.lat,
+      lng: rec.lng,
+      distanceMeters: dist,
+      connectors: [],
+      chargingAvailabilityId: null,
+      totalSpaces: rec.totalSpaces,
+      availableSpaces: rec.availableSpaces,
+      availabilityUpdatedAt: rec.updatedAt,
+      availabilitySource: rec.source,
+      chargingRate: rec.chargingRate ?? null,
+    });
+  }
+
+  updatedStations.sort((a, b) => a.distanceMeters - b.distanceMeters);
+  const sliced = updatedStations.slice(0, limit);
+  const sourceLabel = live.sources.join('、');
+
+  return {
+    stations: sliced,
+    meta: {
+      ...baseResp.meta,
+      attribution:
+        enrichedAny && sourceLabel
+          ? `${baseResp.meta.attribution} + ${sourceLabel}`
+          : baseResp.meta.attribution,
+      realtimeEnriched: enrichedAny,
+      realtimeSource: sourceLabel || undefined,
+    },
+  };
+}
+
+async function fetchBackendEvRealtime(params: {
+  lat: number;
+  lng: number;
+  cityCode?: string;
+  radiusMeters: number;
+  signal?: AbortSignal;
+}): Promise<DirectEvRealtimePayload | null> {
+  const query = new URLSearchParams({
+    lat: params.lat.toFixed(5),
+    lng: params.lng.toFixed(5),
+    radius: String(params.radiusMeters),
+  });
+  if (params.cityCode) {
+    query.set('city', params.cityCode);
+  }
+  const controller = new AbortController();
+  const timeout = window.setTimeout(() => controller.abort(), 6500);
+  const onParentAbort = () => controller.abort();
+  params.signal?.addEventListener('abort', onParentAbort, { once: true });
+
+  try {
+    const resp = await fetch(apiUrl(`/api/ev/realtime?${query.toString()}`), {
+      cache: 'no-store',
+      signal: controller.signal,
+    });
+    if (!resp.ok) return null;
+    const data = (await resp.json()) as Partial<DirectEvRealtimePayload> & {
+      items?: DirectEvRealtimePayload['records'];
+    };
+    const records = Array.isArray(data.records)
+      ? data.records
+      : Array.isArray(data.items)
+        ? data.items
+        : [];
+    return {
+      records,
+      tdxLiveByStationId:
+        data.tdxLiveByStationId && typeof data.tdxLiveByStationId === 'object'
+          ? data.tdxLiveByStationId
+          : {},
+      sources: Array.isArray(data.sources) ? data.sources : [],
+    };
+  } catch {
+    return null;
+  } finally {
+    window.clearTimeout(timeout);
+    params.signal?.removeEventListener('abort', onParentAbort);
+  }
+}
 
 function currentUtcDayKey(): string {
   return new Date().toISOString().slice(0, 10);
@@ -136,6 +307,7 @@ export async function fetchNearbyEvStations(params: {
 
   const run = (async (): Promise<EvChargingStationsResponse> => {
     // 1. Primary: Local Cache Storage + GitHub Pages TDX static EV JSON (city + common)
+    //    enriched with municipal & TDX realtime charging availability
     try {
       const staticTdxEv = await tryBuildClientStaticTdxEvStationsResponse({
         lat,
@@ -146,6 +318,57 @@ export async function fetchNearbyEvStations(params: {
         signal,
       });
       if (staticTdxEv) {
+        let live: DirectEvRealtimePayload | null = null;
+        if (isCapacitorNative()) {
+          live = await tryFetchDirectEvRealtime({ lat, lng, cityCode, radiusMeters });
+          const hasLiveRecords =
+            Boolean(live) &&
+            ((live?.records.length ?? 0) > 0 ||
+              Object.keys(live?.tdxLiveByStationId ?? {}).length > 0);
+          // For Taoyuan (or when direct municipal feed has no EV live counts),
+          // also check backend /api/ev/realtime for TDX EV ConnectorLiveStatus
+          if (!hasLiveRecords || cityCode === 'Taoyuan') {
+            const backendLive = await fetchBackendEvRealtime({
+              lat,
+              lng,
+              cityCode,
+              radiusMeters,
+              signal,
+            });
+            if (backendLive) {
+              live = live
+                ? {
+                    records: [...live.records, ...backendLive.records],
+                    tdxLiveByStationId: {
+                      ...live.tdxLiveByStationId,
+                      ...backendLive.tdxLiveByStationId,
+                    },
+                    sources: Array.from(new Set([...live.sources, ...backendLive.sources])),
+                  }
+                : backendLive;
+            }
+          }
+        } else {
+          live = await fetchBackendEvRealtime({
+            lat,
+            lng,
+            cityCode,
+            radiusMeters,
+            signal,
+          });
+        }
+
+        if (
+          live &&
+          (live.records.length > 0 || Object.keys(live.tdxLiveByStationId).length > 0)
+        ) {
+          return mergeEvRealtimeIntoResponse(staticTdxEv, live, {
+            lat,
+            lng,
+            radiusMeters,
+            limit,
+          });
+        }
         return staticTdxEv;
       }
     } catch (err) {
@@ -155,7 +378,7 @@ export async function fetchNearbyEvStations(params: {
       // Fall through to backend API fallback
     }
 
-    // 2. Fallback: Backend /api/ev/stations (backend TDX static -> TomTom fallback)
+    // 2. Fallback: Backend /api/ev/stations (backend TDX static + realtime -> TomTom fallback)
     const query = new URLSearchParams({
       lat: lat.toFixed(5),
       lng: lng.toFixed(5),
@@ -205,6 +428,8 @@ export async function fetchNearbyEvStations(params: {
         cached: Boolean(payload.meta?.cached),
         fetchedAt: payload.meta?.fetchedAt || new Date().toISOString(),
         radiusMeters: payload.meta?.radiusMeters ?? radiusMeters,
+        realtimeEnriched: payload.meta?.realtimeEnriched,
+        realtimeSource: payload.meta?.realtimeSource,
       },
     };
   })();

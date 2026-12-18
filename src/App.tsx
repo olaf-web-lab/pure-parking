@@ -249,7 +249,7 @@ export default function App() {
               payload = staticTdxPayload;
             } else {
               setSpotsError(
-                '此縣市目前未配置 TDX 服務金鑰，請選擇台北市、新北市、基隆市、桃園市、新竹市、新竹縣、台中市、彰化縣、南投縣、雲林縣、嘉義市、嘉義縣、台南市、高雄市、宜蘭縣、台東縣或連江縣。'
+                '此縣市目前未配置 TDX 服務金鑰，請選擇台北市、新北市、基隆市、桃園市、新竹市、新竹縣、苗栗縣、台中市、彰化縣、南投縣、雲林縣、嘉義市、嘉義縣、台南市、高雄市、宜蘭縣、台東縣或連江縣。'
               );
               setSpots([]);
               setSelectedSpot(null);
@@ -303,33 +303,36 @@ export default function App() {
                       ? 'hsinchupass'
                       : cityCode === 'HsinchuCounty'
                         ? 'hcpark'
-                        : cityCode === 'Taichung'
-                          ? 'taichung'
-                          : cityCode === 'ChanghuaCounty'
-                            ? 'changhua'
-                            : cityCode === 'Chiayi'
-                              ? 'chiayi'
-                              : cityCode === 'ChiayiCounty' ||
-                                  cityCode === 'MiaoliCounty' ||
-                                  cityCode === 'PingtungCounty' ||
-                                  cityCode === 'PenghuCounty' ||
-                                  cityCode === 'KinmenCounty'
-                                ? 'nlsc'
-                                : cityCode === 'Tainan'
-                                  ? 'tainan'
-                                  : cityCode === 'Kaohsiung'
-                                    ? 'kaohsiung'
-                                    : cityCode === 'NantouCounty'
-                                      ? 'nantou'
-                                      : cityCode === 'YilanCounty'
-                                        ? 'yilan'
-                                        : cityCode === 'TaitungCounty'
-                                          ? 'taitung'
-                                          : cityCode === 'LienchiangCounty'
-                                            ? 'matsu'
-                                            : PURE_STATIC_CITIES.has(cityCode)
-                                              ? 'static'
-                                              : 'tdx')
+                        : cityCode === 'MiaoliCounty'
+                          ? 'miaoli'
+                          : cityCode === 'Taichung'
+                            ? 'taichung'
+                            : cityCode === 'ChanghuaCounty'
+                              ? 'changhua'
+                              : cityCode === 'YunlinCounty'
+                                ? 'yunlin'
+                                : cityCode === 'Chiayi'
+                                  ? 'chiayi'
+                                  : cityCode === 'ChiayiCounty' ||
+                                      cityCode === 'PingtungCounty' ||
+                                      cityCode === 'PenghuCounty' ||
+                                      cityCode === 'KinmenCounty'
+                                    ? 'nlsc'
+                                    : cityCode === 'Tainan'
+                                      ? 'tainan'
+                                      : cityCode === 'Kaohsiung'
+                                        ? 'kaohsiung'
+                                        : cityCode === 'NantouCounty'
+                                          ? 'nantou'
+                                          : cityCode === 'YilanCounty'
+                                            ? 'yilan'
+                                            : cityCode === 'TaitungCounty'
+                                              ? 'taitung'
+                                              : cityCode === 'LienchiangCounty'
+                                                ? 'matsu'
+                                                : PURE_STATIC_CITIES.has(cityCode)
+                                                  ? 'static'
+                                                  : 'tdx')
         );
         setDataMode(
           payload.meta?.dataMode ??

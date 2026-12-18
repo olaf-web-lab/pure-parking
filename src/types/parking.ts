@@ -7,8 +7,10 @@ export type ParkingDataSource =
   | 'taoyuan'
   | 'hsinchupass'
   | 'hcpark'
+  | 'miaoli'
   | 'taichung'
   | 'changhua'
+  | 'yunlin'
   | 'tainan'
   | 'kaohsiung'
   | 'keelung'
@@ -28,6 +30,9 @@ export interface ParkingSpotFacilities {
   women?: boolean;
   disabled?: boolean;
   truck?: boolean;
+  motorcycle?: boolean;
+  heavyMotorcycle?: boolean;
+  bus?: boolean;
 }
 
 export interface ParkingSpotItem {
@@ -40,6 +45,8 @@ export interface ParkingSpotItem {
   distanceMeters: number;
   availableSpaces: number;
   totalSpaces: number | null;
+  chargingAvailableSpaces?: number | null;
+  chargingTotalSpaces?: number | null;
   fareDescription: string;
   serviceStatus: string;
   updatedAt: string | null;
@@ -159,6 +166,9 @@ export interface EvChargingStationItem {
   serviceTime?: string | null;
   floors?: string | null;
   totalSpaces?: number | null;
+  availableSpaces?: number | null;
+  availabilityUpdatedAt?: string | null;
+  availabilitySource?: string | null;
 }
 
 export interface EvChargingStationsResponse {
@@ -169,6 +179,8 @@ export interface EvChargingStationsResponse {
     cached: boolean;
     fetchedAt: string;
     radiusMeters: number;
+    realtimeEnriched?: boolean;
+    realtimeSource?: string;
   };
 }
 

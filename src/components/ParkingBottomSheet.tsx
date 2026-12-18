@@ -2,9 +2,12 @@ import React, { useRef, useState } from 'react';
 import {
   Accessibility,
   Baby,
+  Bike,
+  Bus,
   ChevronDown,
   ChevronUp,
   Clock,
+  Motorbike,
   Navigation,
   PlayCircle,
   RefreshCw,
@@ -423,44 +426,117 @@ export function ParkingBottomSheet({
                             {(spot.facilities?.charging ||
                               spot.facilities?.women ||
                               spot.facilities?.disabled ||
-                              spot.facilities?.truck) && (
+                              spot.facilities?.truck ||
+                              spot.facilities?.motorcycle ||
+                              spot.facilities?.heavyMotorcycle ||
+                              spot.facilities?.bus) && (
                               <span className="inline-flex items-center gap-1 shrink-0">
-                                {spot.facilities?.charging && (
-                                  <span
-                                    title="充電車位"
-                                    aria-label="有充電車位"
-                                    className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-emerald-50 text-emerald-600 border border-emerald-200/80"
-                                  >
-                                    <Zap className="w-3 h-3" />
-                                  </span>
-                                )}
-                                {spot.facilities?.women && (
-                                  <span
-                                    title="婦女車位"
-                                    aria-label="有婦女車位"
-                                    className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-pink-50 text-pink-600 border border-pink-200/80"
-                                  >
-                                    <Baby className="w-3 h-3" />
-                                  </span>
-                                )}
-                                {spot.facilities?.disabled && (
-                                  <span
-                                    title="殘障車位"
-                                    aria-label="有殘障車位"
-                                    className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-sky-50 text-sky-700 border border-sky-200/80"
-                                  >
-                                    <Accessibility className="w-3 h-3" />
-                                  </span>
-                                )}
-                                {spot.facilities?.truck && (
-                                  <span
-                                    title="貨車車位"
-                                    aria-label="有貨車車位"
-                                    className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-amber-50 text-amber-700 border border-amber-200/80"
-                                  >
-                                    <Truck className="w-3 h-3" />
-                                  </span>
-                                )}
+                                {(
+                                  [
+                                    {
+                                      key: 'charging',
+                                      label: '充電車位',
+                                      activeClass:
+                                        'bg-emerald-50 text-emerald-600 border-emerald-200/80',
+                                      Icon: Zap,
+                                    },
+                                    {
+                                      key: 'women',
+                                      label: '婦女車位',
+                                      activeClass: 'bg-pink-50 text-pink-600 border-pink-200/80',
+                                      Icon: Baby,
+                                    },
+                                    {
+                                      key: 'disabled',
+                                      label: '殘障車位',
+                                      activeClass: 'bg-sky-50 text-sky-700 border-sky-200/80',
+                                      Icon: Accessibility,
+                                    },
+                                    {
+                                      key: 'truck',
+                                      label: '貨車車位',
+                                      activeClass: 'bg-amber-50 text-amber-700 border-amber-200/80',
+                                      Icon: Truck,
+                                    },
+                                    {
+                                      key: 'motorcycle',
+                                      label: '機車車位',
+                                      activeClass: 'bg-teal-50 text-teal-700 border-teal-200/80',
+                                      Icon: Bike,
+                                    },
+                                    {
+                                      key: 'heavyMotorcycle',
+                                      label: '重型機車車位',
+                                      activeClass:
+                                        'bg-violet-50 text-violet-700 border-violet-200/80',
+                                      Icon: Motorbike,
+                                    },
+                                    {
+                                      key: 'bus',
+                                      label: '大型車/大客車位',
+                                      activeClass:
+                                        'bg-indigo-50 text-indigo-700 border-indigo-200/80',
+                                      Icon: Bus,
+                                    },
+                                  ] as const
+                                ).map(({ key, label, activeClass, Icon }) => {
+                                  const hasBay = Boolean(
+                                    spot.facilities?.[key] ||
+                                      spot.availableFacilities?.[key] ||
+                                      spot.unavailableFacilities?.[key]
+                                  );
+                                  if (!hasBay) return null;
+                                  const isAvailable = Boolean(spot.availableFacilities?.[key]);
+                                  const isUnavailable =
+                                    Boolean(spot.unavailableFacilities?.[key]) && !isAvailable;
+                                  const statusDesc = isAvailable
+                                    ? `尚有${label}`
+                                    : isUnavailable
+                                      ? `${label}已滿`
+                                      : `有${label}`;
+                                  return (
+                                    <span
+                                      key={key}
+                                      title={statusDesc}
+                                      aria-label={statusDesc}
+                                      className={`relative inline-flex items-center justify-center w-5 h-5 rounded-md border ${
+                                        isUnavailable
+                                          ? 'bg-slate-100 text-slate-400 border-slate-200/90'
+                                          : activeClass
+                                      }`}
+                                    >
+                                      <Icon className="w-3 h-3" />
+                                      {isUnavailable && (
+                                        <svg
+                                          viewBox="0 0 16 16"
+                                          fill="none"
+                                          className="w-4 h-4 absolute inset-0 m-auto pointer-events-none"
+                                          aria-hidden="true"
+                                        >
+                                          <line
+                                            x1="2.2"
+                                            y1="13.8"
+                                            x2="13.8"
+                                            y2="2.2"
+                                            stroke="#ffffff"
+                                            strokeWidth="3"
+                                            strokeLinecap="round"
+                                            opacity="0.88"
+                                          />
+                                          <line
+                                            x1="2.2"
+                                            y1="13.8"
+                                            x2="13.8"
+                                            y2="2.2"
+                                            stroke="#EF4444"
+                                            strokeWidth="1.8"
+                                            strokeLinecap="round"
+                                          />
+                                        </svg>
+                                      )}
+                                    </span>
+                                  );
+                                })}
                               </span>
                             )}
                           </div>
@@ -492,6 +568,32 @@ export function ParkingBottomSheet({
                                 {isLow ? ' (緊張)' : ' (充足)'}
                               </span>
                             )}
+                            {spot.chargingAvailableSpaces !== null &&
+                              spot.chargingAvailableSpaces !== undefined && (
+                                <>
+                                  <span aria-hidden="true">·</span>
+                                  <span
+                                    className={`inline-flex items-center gap-0.5 font-mono tabular-nums font-semibold ${
+                                      spot.chargingAvailableSpaces > 0
+                                        ? 'text-emerald-700'
+                                        : 'text-rose-600'
+                                    }`}
+                                  >
+                                    <Zap className="w-3 h-3 shrink-0" />
+                                    {spot.chargingAvailableSpaces > 0
+                                      ? `充電剩 ${spot.chargingAvailableSpaces}${
+                                          spot.chargingTotalSpaces
+                                            ? `/${spot.chargingTotalSpaces}`
+                                            : ''
+                                        } 格`
+                                      : `充電已滿${
+                                          spot.chargingTotalSpaces
+                                            ? ` (0/${spot.chargingTotalSpaces})`
+                                            : ''
+                                        }`}
+                                  </span>
+                                </>
+                              )}
                           </div>
 
                           <div className="mt-1 text-[11px] text-slate-500 leading-snug break-words">

@@ -341,6 +341,11 @@ export function ParkingMapView({
   const onEvLimitReachedRef = useRef(onEvLimitReached);
   const isPickingLocationRef = useRef(isPickingLocation);
   const cityCodeRef = useRef(cityCode);
+  const onStreetStallsRef = useRef<OnStreetStallItem[]>([]);
+  onStreetStallsRef.current = onStreetStalls;
+  const refreshOnStreetStallsRef = useRef<
+    (resolved: { lat: number; lng: number; cityCode: string }) => void
+  >(() => {});
   const lastSpotSelectNonceRef = useRef(0);
   const lastEvResetNonceRef = useRef(0);
 
@@ -684,7 +689,28 @@ export function ParkingMapView({
       });
     }
     map.panTo([selectedSpot.lat, selectedSpot.lng], { animate: true });
-  }, [selectedSpot, spotSelectNonce, isNavigating]);
+
+    if (
+      selectedSpot.type === 'onstreet' &&
+      !selectedSpot.id.startsWith('stall-') &&
+      map.getZoom() >= STALL_ZOOM_THRESHOLD
+    ) {
+      const segKey = extractOnStreetSegmentKey(selectedSpot.id);
+      const hasRoadStalls = onStreetStallsRef.current.some(
+        (s) =>
+          (segKey !== null && s.segmentId === segKey) ||
+          s.segmentName === selectedSpot.name ||
+          s.segmentName.startsWith(`${selectedSpot.name}（`)
+      );
+      if (!hasRoadStalls) {
+        refreshOnStreetStallsRef.current({
+          lat: selectedSpot.lat,
+          lng: selectedSpot.lng,
+          cityCode,
+        });
+      }
+    }
+  }, [selectedSpot, spotSelectNonce, isNavigating, cityCode]);
 
   // Pan to active navigation step
   const stepLat = activeStepLocation?.lat;
@@ -901,10 +927,27 @@ export function ParkingMapView({
 
     evStations.forEach((station) => {
       const isSelected = activeEvStation?.id === station.id;
-      const primaryBadge = station.connectors[0]?.label ?? 'EV';
-      const pillClass = isSelected
-        ? 'bg-emerald-700 text-white border-white scale-110'
-        : 'bg-emerald-600 text-white border-white/90';
+      const hasRealtime = typeof station.availableSpaces === 'number';
+      const isFull = hasRealtime && (station.availableSpaces ?? 0) === 0;
+      const primaryBadge = hasRealtime
+        ? isFull
+          ? '已滿'
+          : `剩${station.availableSpaces}位`
+        : station.connectors[0]?.label ?? 'EV';
+      const pillClass = isFull
+        ? isSelected
+          ? 'bg-rose-700 text-white border-white scale-110'
+          : 'bg-rose-600 text-white border-white/90'
+        : isSelected
+          ? 'bg-emerald-700 text-white border-white scale-110'
+          : 'bg-emerald-600 text-white border-white/90';
+      const pointerClass = isFull
+        ? isSelected
+          ? 'bg-rose-700 border-white'
+          : 'bg-rose-600 border-white/90'
+        : isSelected
+          ? 'bg-emerald-700 border-white'
+          : 'bg-emerald-600 border-white/90';
 
       const icon = L.divIcon({
         className: '',
@@ -913,19 +956,25 @@ export function ParkingMapView({
         html: `
           <div style="transform: translate(-50%, -100%);" class="inline-flex flex-col items-center cursor-pointer transition-transform duration-150">
             <div class="flex items-center gap-1 px-2 py-1 rounded-xl border text-[11px] font-semibold shadow-md whitespace-nowrap ${pillClass}">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3 shrink-0 text-emerald-100"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
-              <span>${escapeHtml(primaryBadge)}</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3 shrink-0 ${
+                isFull ? 'text-rose-100' : 'text-emerald-100'
+              }"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg>
+              <span class="font-mono tabular-nums">${escapeHtml(primaryBadge)}</span>
             </div>
-            <div class="w-2 h-2 rotate-45 -mt-1 border-r border-b ${
-              isSelected ? 'bg-emerald-700 border-white' : 'bg-emerald-600 border-white/90'
-            }"></div>
+            <div class="w-2 h-2 rotate-45 -mt-1 border-r border-b ${pointerClass}"></div>
           </div>
         `,
       });
 
       const marker = L.marker([station.lat, station.lng], {
         icon,
-        title: `充電站：${station.name}`,
+        title: `充電站：${station.name}${
+          hasRealtime
+            ? isFull
+              ? '（充電樁已滿）'
+              : `（剩 ${station.availableSpaces} 位）`
+            : ''
+        }`,
         zIndexOffset: isSelected ? 390 : 140,
       });
 
@@ -999,11 +1048,11 @@ export function ParkingMapView({
       const bounds = map.getBounds();
       const sw = bounds.getSouthWest();
       const ne = bounds.getNorthEast();
-      // Cover at least a ~1.3 km neighborhood box around resolved center, clamped within API's 0.08 deg limit
-      const minLat = Math.max(resolved.lat - 0.035, Math.min(sw.lat, resolved.lat - 0.006));
-      const maxLat = Math.min(resolved.lat + 0.035, Math.max(ne.lat, resolved.lat + 0.006));
-      const minLng = Math.max(resolved.lng - 0.035, Math.min(sw.lng, resolved.lng - 0.006));
-      const maxLng = Math.min(resolved.lng + 0.035, Math.max(ne.lng, resolved.lng + 0.006));
+      // Cover a focused ~660 m neighborhood box around resolved center (clamped to <= 3.3 km) so dense areas don't truncate center road stalls
+      const minLat = Math.max(resolved.lat - 0.015, Math.min(sw.lat, resolved.lat - 0.003));
+      const maxLat = Math.min(resolved.lat + 0.015, Math.max(ne.lat, resolved.lat + 0.003));
+      const minLng = Math.max(resolved.lng - 0.015, Math.min(sw.lng, resolved.lng - 0.003));
+      const maxLng = Math.min(resolved.lng + 0.015, Math.max(ne.lng, resolved.lng + 0.003));
 
       const boundsKey = `${sw.lat.toFixed(4)},${ne.lat.toFixed(4)},${sw.lng.toFixed(
         4
@@ -1112,7 +1161,10 @@ export function ParkingMapView({
       })
         .then((directData) => {
           if (controller.signal.aborted) return;
-          if (directData) {
+          if (
+            directData &&
+            ((directData.segments?.length ?? 0) > 0 || (directData.stalls?.length ?? 0) > 0)
+          ) {
             handleStallsLoaded(directData.segments ?? [], directData.stalls ?? [], false);
             return;
           }
@@ -1125,6 +1177,7 @@ export function ParkingMapView({
     },
     [handleStallsLoaded, isNavigating]
   );
+  refreshOnStreetStallsRef.current = refreshOnStreetStalls;
 
   // Manual Refresh Handler (resolves GPS/center city quickly, then updates nearest spots + visible road stalls in parallel)
   async function handleManualRefreshClick() {
@@ -1175,6 +1228,20 @@ export function ParkingMapView({
   }, [origin.lat, origin.lng, origin.label]);
 
   const showStreetDetail = !isNavigating && !showEvStations && currentZoom >= STALL_ZOOM_THRESHOLD;
+
+  // Auto-load street stalls once when the user zooms into street level (>= 17) via pinch or '+' button
+  useEffect(() => {
+    if (!showStreetDetail || stallsLoadedOnce || stallsLoading) return;
+    const map = mapRef.current;
+    if (!map) return;
+    const center = map.getCenter();
+    refreshOnStreetStalls({
+      lat: center.lat,
+      lng: center.lng,
+      cityCode,
+    });
+  }, [showStreetDetail, stallsLoadedOnce, stallsLoading, cityCode, refreshOnStreetStalls]);
+
   const markerStalls = useMemo(
     () =>
       showStreetDetail
@@ -1320,10 +1387,18 @@ export function ParkingMapView({
       const redSlashOverlayHtml = `<svg viewBox="0 0 16 16" fill="none" class="w-3.5 h-3.5 absolute inset-0 pointer-events-none" aria-hidden="true"><line x1="2.2" y1="13.8" x2="13.8" y2="2.2" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" opacity="0.88"/><line x1="2.2" y1="13.8" x2="13.8" y2="2.2" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/></svg>`;
 
       const renderSpecialIcon = (
-        key: 'charging' | 'women' | 'disabled' | 'truck',
+        key:
+          | 'charging'
+          | 'women'
+          | 'disabled'
+          | 'truck'
+          | 'motorcycle'
+          | 'heavyMotorcycle'
+          | 'bus',
         labelZh: string,
         colorClass: string,
-        innerSvgPaths: string
+        innerSvgPaths: string,
+        countSuffix?: string
       ) => {
         const hasBay = Boolean(fac?.[key] || avail?.[key] || unavail?.[key]);
         if (!hasBay) return;
@@ -1334,30 +1409,46 @@ export function ParkingMapView({
           : isUnavailable
             ? `${labelZh}已滿`
             : `有${labelZh}`;
-        specialTitles.push(statusDesc);
+        specialTitles.push(
+          countSuffix ? `${labelZh}${countSuffix === '滿' ? '已滿' : `剩${countSuffix}位`}` : statusDesc
+        );
         const iconColor = isUnavailable
           ? isSelected
             ? 'text-white/55'
-            : isOffStreet
-              ? 'text-slate-400'
-              : 'text-slate-400'
+            : 'text-slate-400'
           : colorClass;
+        const countHtml = countSuffix
+          ? `<span class="font-mono tabular-nums text-[10px] font-bold leading-none ${
+              countSuffix === '滿'
+                ? isSelected
+                  ? 'text-rose-200'
+                  : 'text-rose-600'
+                : colorClass
+            }">${escapeHtml(countSuffix)}</span>`
+          : '';
         specialIcons.push(
-          `<span class="relative inline-flex items-center justify-center w-3.5 h-3.5 shrink-0" aria-label="${escapeHtml(
+          `<span class="relative inline-flex items-center justify-center gap-0.5 h-3.5 shrink-0" aria-label="${escapeHtml(
             statusDesc
-          )}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3 shrink-0 ${iconColor}">${innerSvgPaths}</svg>${
+          )}"><span class="relative inline-flex items-center justify-center w-3.5 h-3.5 shrink-0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="w-3 h-3 shrink-0 ${iconColor}">${innerSvgPaths}</svg>${
             isUnavailable ? redSlashOverlayHtml : ''
-          }</span>`
+          }</span>${countHtml}</span>`
         );
       };
 
       const specialIcons: string[] = [];
       const specialTitles: string[] = [];
+      const chargingCountSuffix =
+        typeof spot.chargingAvailableSpaces === 'number'
+          ? spot.chargingAvailableSpaces > 0
+            ? String(spot.chargingAvailableSpaces)
+            : '滿'
+          : undefined;
       renderSpecialIcon(
         'charging',
         '充電車位',
         isSelected ? 'text-emerald-200' : isOffStreet ? 'text-emerald-600' : 'text-emerald-400',
-        '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>'
+        '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+        chargingCountSuffix
       );
       renderSpecialIcon(
         'women',
@@ -1376,6 +1467,24 @@ export function ParkingMapView({
         '貨車車位',
         isSelected ? 'text-amber-200' : isOffStreet ? 'text-amber-700' : 'text-amber-300',
         '<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>'
+      );
+      renderSpecialIcon(
+        'motorcycle',
+        '機車車位',
+        isSelected ? 'text-teal-200' : isOffStreet ? 'text-teal-700' : 'text-teal-300',
+        '<circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/>'
+      );
+      renderSpecialIcon(
+        'heavyMotorcycle',
+        '重型機車車位',
+        isSelected ? 'text-violet-200' : isOffStreet ? 'text-violet-700' : 'text-violet-300',
+        '<path d="m18 14-1-3"/><path d="m3 9 6 2a2 2 0 0 1 2-2h2a2 2 0 0 1 1.99 1.81"/><path d="M8 17h3a1 1 0 0 0 1-1 6 6 0 0 1 6-6 1 1 0 0 0 1-1v-.75A5 5 0 0 0 17 5"/><circle cx="19" cy="17" r="3"/><circle cx="5" cy="17" r="3"/>'
+      );
+      renderSpecialIcon(
+        'bus',
+        '大型車/大客車位',
+        isSelected ? 'text-indigo-200' : isOffStreet ? 'text-indigo-700' : 'text-indigo-300',
+        '<path d="M8 6v6"/><path d="M15 6v6"/><path d="M2 12h19.6"/><path d="M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><path d="M9 18h5"/><circle cx="16" cy="18" r="2"/>'
       );
 
       const specialIconsHtml =
@@ -1430,9 +1539,9 @@ export function ParkingMapView({
   function triggerZoomToStreetLevel() {
     const map = mapRef.current;
     if (!map) return;
-    map.setZoom(18, { animate: true });
-    if (!stallsLoadedOnce && !stallsLoading) {
-      const center = map.getCenter();
+    const center = map.getCenter();
+    map.setView(center, 18, { animate: false });
+    if (!stallsLoading && (!stallsLoadedOnce || viewportDirty || onStreetStallsRef.current.length === 0)) {
       refreshOnStreetStalls({
         lat: center.lat,
         lng: center.lng,
@@ -1681,6 +1790,24 @@ export function ParkingMapView({
               <span className="font-mono tabular-nums font-semibold text-slate-800">
                 {formatDistance(activeEvStation.distanceMeters)}
               </span>
+              {typeof activeEvStation.availableSpaces === 'number' && (
+                <>
+                  {' · '}
+                  <span
+                    className={`font-mono tabular-nums font-bold ${
+                      activeEvStation.availableSpaces > 0 ? 'text-emerald-700' : 'text-rose-600'
+                    }`}
+                  >
+                    {activeEvStation.availableSpaces > 0
+                      ? `即時剩 ${activeEvStation.availableSpaces}${
+                          activeEvStation.totalSpaces ? `/${activeEvStation.totalSpaces}` : ''
+                        } 格`
+                      : `充電樁已滿${
+                          activeEvStation.totalSpaces ? ` (0/${activeEvStation.totalSpaces})` : ''
+                        }`}
+                  </span>
+                </>
+              )}
               {' · '}
               <span>{activeEvStation.address}</span>
             </p>
@@ -1699,7 +1826,9 @@ export function ParkingMapView({
               </div>
             ) : (
               <p className="text-[10px] text-slate-500 mt-1">
-                僅提供充電站位置資訊（現場規格為準）
+                {typeof activeEvStation.availableSpaces === 'number'
+                  ? '提供充電樁即時空位資訊（現場規格為準）'
+                  : '僅提供充電站位置資訊（現場規格為準）'}
               </p>
             )}
             {(activeEvStation.floors || activeEvStation.serviceTime || activeEvStation.chargingRate) && (
@@ -1714,7 +1843,10 @@ export function ParkingMapView({
               </p>
             )}
             <p className="text-[10px] text-slate-400 mt-1 truncate">
-              資料來源：{evAttribution || '交通部 TDX 充電樁靜態資料'}
+              資料來源：{activeEvStation.availabilitySource || evAttribution || '交通部 TDX 充電樁靜態資料'}
+              {activeEvStation.availabilityUpdatedAt
+                ? ` · 更新 ${formatUpdatedAt(activeEvStation.availabilityUpdatedAt) ?? activeEvStation.availabilityUpdatedAt}`
+                : ''}
             </p>
           </div>
 
